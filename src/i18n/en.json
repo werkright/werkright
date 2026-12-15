@@ -21,14 +21,14 @@
     "CH": "Switzerland"
   },
   "JOBS": {
-    "COUNT": "{n} open jobs",
+    "COUNT": "{{ n }} open jobs",
     "EMPTY": "No open jobs match this search."
   },
   "JOB": {
     "NEW": "New",
-    "FOUND": "Found {when}",
-    "POSTED": "Posted {when}",
-    "VIA": "via {source}",
+    "FOUND": "Found {{ when }}",
+    "POSTED": "Posted {{ when }}",
+    "VIA": "via {{ source }}",
     "ORIGINAL": "Open original posting",
     "WORKPLACE": {
       "REMOTE": "Remote",
@@ -65,9 +65,22 @@
   },
   "PAY": {
     "TO": "to",
-    "PER": "per {period}"
+    "PER": "per {{ period }}"
   },
   "META": {
     "DESCRIPTION": "Jobs with a salary on every listing."
+  },
+  "COMMON": {
+    "TOGGLE_THEME": "Toggle theme",
+    "SWITCH_LANGUAGE": "Switch language"
+  },
+  "THEME": {
+    "LIGHT": "Light",
+    "DARK": "Dark",
+    "SYSTEM": "System"
+  },
+  "LANGUAGE": {
+    "EN": "English",
+    "DE": "German"
   }
 }

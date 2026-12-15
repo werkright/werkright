@@ -1,9 +1,10 @@
 import { useSearchParams, type RouteDefinition } from "@solidjs/router";
 import { For, Show, createMemo } from "solid-js";
-import JobCard from "../../components/job-card";
-import { buttonVariants } from "../../components/ui/button";
-import { useLocale, useT, type MessageKey } from "../../i18n";
-import { PAGE_SIZE, getJobs } from "../../lib/api";
+import JobCard from "../components/job-card";
+import { buttonVariants } from "../components/ui/button";
+import { useLocale, useT, type MessageKey } from "../i18n";
+import { useHref } from "../i18n/routing";
+import { PAGE_SIZE, getJobs } from "../lib/api";
 
 type Search = { q: string; country: string; page: string };
 
@@ -28,23 +29,23 @@ export const route = {
 export default function Jobs() {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
   const [params] = useSearchParams<Search>();
   const page = () => Number(params.page ?? 1) || 1;
   const result = createMemo(() =>
     getJobs(params.q ?? "", params.country ?? "", page()),
   );
   const link = (over: Partial<Search>) => {
-    const next = new URLSearchParams();
-    const merged = {
-      q: params.q ?? "",
-      country: params.country ?? "",
+    const next = {
+      q: params.q,
+      country: params.country,
       page: String(page()),
       ...over,
     };
-    for (const [k, v] of Object.entries(merged))
-      if (v && !(k === "page" && v === "1")) next.set(k, v);
-    const s = next.toString();
-    return s ? `/${locale()}?${s}` : `/${locale()}`;
+    return href("/", undefined, {
+      ...next,
+      page: next.page === "1" ? undefined : next.page,
+    });
   };
   return (
     <div class="mx-auto flex max-w-5xl flex-col gap-4">

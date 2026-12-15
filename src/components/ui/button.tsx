@@ -16,6 +16,7 @@ const sizes = {
   sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5",
   lg: "h-10 gap-1.5 rounded-md px-3",
   icon: "size-9 rounded-md",
+  "icon-sm": "size-8 rounded-[min(var(--radius-md),10px)]",
 };
 
 export type ButtonVariant = keyof typeof variants;

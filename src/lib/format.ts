@@ -1,5 +1,5 @@
 import type { Locale } from "../i18n";
-import type { Pay } from "./api";
+import type { Pay } from "../openapi";
 
 const intlLocale = (l: Locale) => (l === "de" ? "de-DE" : "en-GB");
 
@@ -26,7 +26,7 @@ export function isNew(iso: string): boolean {
 
 /** "65.000 € to 80.000 € per year". Returns null when the posting states no figure. */
 export function payRange(
-  pay: Pay | null,
+  pay: Pay | null | undefined,
   locale: Locale,
   words: { to: string; per: (period: string) => string },
 ): string | null {

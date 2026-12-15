@@ -1,14 +1,14 @@
 import { Title } from "@solidjs/meta";
 import { type RouteDefinition, type RouteProps } from "@solidjs/router";
 import { Show, createMemo } from "solid-js";
-import Icon from "../../../components/icon";
-import { workplaceKey } from "../../../components/job-card";
-import SalaryPanel from "../../../components/salary-panel";
-import { buttonVariants } from "../../../components/ui/button";
-import { Card } from "../../../components/ui/card";
-import { useLocale, useT } from "../../../i18n";
-import { getJob } from "../../../lib/api";
-import { ago, sourceName } from "../../../lib/format";
+import { workplaceKey } from "../../components/job-card";
+import SalaryPanel from "../../components/salary-panel";
+import { buttonVariants } from "../../components/ui/button";
+import { Card } from "../../components/ui/card";
+import { useLocale, useT } from "../../i18n";
+import { useHref } from "../../i18n/routing";
+import { getJob } from "../../lib/api";
+import { ago, sourceName } from "../../lib/format";
 
 export const route = {
   preload: ({ params }) => {
@@ -16,21 +16,22 @@ export const route = {
   },
 } satisfies RouteDefinition;
 
-export default function JobPage(props: RouteProps<"/:locale/jobs/:id">) {
+export default function JobPage(props: RouteProps<"/jobs/:id">) {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
   const job = createMemo(() => getJob(props.params.id));
   return (
     <div class="mx-auto flex max-w-5xl flex-col gap-5">
       <Title>{`${job().title} · werkright`}</Title>
       <a
-        href={`/${locale()}`}
+        href={href("/")}
         class={[
           buttonVariants("ghost", "sm"),
           "self-start text-muted-foreground",
         ]}
       >
-        <Icon name="back" class="size-4" />
+        <span class="icon-[lucide--chevron-left] size-4" aria-hidden="true" />
         {t("DETAIL.BACK")}
       </a>
       <Card class="flex">
@@ -43,13 +44,16 @@ export default function JobPage(props: RouteProps<"/:locale/jobs/:id">) {
           <h2 class="text-2xl font-semibold tracking-tight">{job().title}</h2>
           <dl class="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
             <div class="flex items-center gap-2">
-              <Icon name="pin" class="size-4" />
+              <span class="icon-[lucide--map-pin] size-4" aria-hidden="true" />
               {job().locations.join(" · ") || t("JOB.LOCATION_UNKNOWN")}
             </div>
             <Show when={workplaceKey(job().workplace)}>
               {(key) => (
                 <div class="flex items-center gap-2">
-                  <Icon name="home" class="size-4" />
+                  <span
+                    class="icon-[lucide--house] size-4"
+                    aria-hidden="true"
+                  />
                   {t(key())}
                 </div>
               )}
@@ -57,7 +61,10 @@ export default function JobPage(props: RouteProps<"/:locale/jobs/:id">) {
             <Show when={job().employment_type}>
               {(type) => (
                 <div class="flex items-center gap-2">
-                  <Icon name="clock" class="size-4" />
+                  <span
+                    class="icon-[lucide--clock] size-4"
+                    aria-hidden="true"
+                  />
                   {type()}
                 </div>
               )}
@@ -71,7 +78,10 @@ export default function JobPage(props: RouteProps<"/:locale/jobs/:id">) {
               class={buttonVariants("default", "lg")}
             >
               {t("JOB.ORIGINAL")}
-              <Icon name="external" class="size-4" />
+              <span
+                class="icon-[lucide--external-link] size-4"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useLocation } from "@solidjs/router";
-import { Loading, type ParentProps } from "solid-js";
+import { Errored, Loading, createEffect, type ParentProps } from "solid-js";
 import Shell from "./components/shell";
+import NotFound from "./routes/[...404]";
 import { I18nProvider, isLocale } from "./i18n";
 import { Router } from "./router";
 import "./app.css";
@@ -16,6 +17,10 @@ function Localized(props: ParentProps) {
     const first = location.pathname.split("/")[1];
     return isLocale(first) ? first : "en";
   };
+  // The document is rendered once on the server, client navigation updates lang.
+  createEffect(locale, (lang) => {
+    document.documentElement.lang = lang;
+  });
   return <I18nProvider locale={locale()}>{props.children}</I18nProvider>;
 }
 
@@ -26,7 +31,10 @@ export default function App() {
         <Loading fallback={spinner()}>
           <Localized>
             <Shell>
-              <Loading fallback={spinner()}>{props.children}</Loading>
+              {/* A failed API read (missing job, API down) shows the not found page instead of halting the app. */}
+              <Errored fallback={() => <NotFound />}>
+                <Loading fallback={spinner()}>{props.children}</Loading>
+              </Errored>
             </Shell>
           </Localized>
         </Loading>

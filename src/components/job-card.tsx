@@ -1,14 +1,14 @@
 import { Show } from "solid-js";
 import { useLocale, useT, type MessageKey } from "../i18n";
-import type { Job } from "../lib/api";
+import type { Job } from "../openapi";
 import { ago, isNew, sourceName } from "../lib/format";
-import Icon from "./icon";
 import SalaryPanel from "./salary-panel";
+import { useHref } from "../i18n/routing";
 import { Badge } from "./ui/badge";
 import { buttonVariants } from "./ui/button";
 import { Card } from "./ui/card";
 
-export function workplaceKey(w: string | null): MessageKey | null {
+export function workplaceKey(w?: string | null): MessageKey | null {
   const v = (w ?? "").toLowerCase();
   if (v.includes("remote")) return "JOB.WORKPLACE.REMOTE";
   if (v.includes("hybrid")) return "JOB.WORKPLACE.HYBRID";
@@ -20,6 +20,7 @@ export function workplaceKey(w: string | null): MessageKey | null {
 export default function JobCard(props: { job: Job }) {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
   const initial = () =>
     (props.job.company ?? props.job.title).trim().charAt(0).toUpperCase();
   const place = () =>
@@ -41,7 +42,7 @@ export default function JobCard(props: { job: Job }) {
               </Show>
             </div>
             <a
-              href={`/${locale()}/jobs/${props.job.id}`}
+              href={href("/jobs/:id", { id: props.job.id })}
               class="block truncate text-base font-semibold hover:underline"
             >
               {props.job.title}
@@ -57,13 +58,13 @@ export default function JobCard(props: { job: Job }) {
         </div>
         <dl class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
           <div class="flex items-center gap-2">
-            <Icon name="pin" class="size-4" />
+            <span class="icon-[lucide--map-pin] size-4" aria-hidden="true" />
             {place()}
           </div>
           <Show when={workplaceKey(props.job.workplace)}>
             {(key) => (
               <div class="flex items-center gap-2">
-                <Icon name="home" class="size-4" />
+                <span class="icon-[lucide--house] size-4" aria-hidden="true" />
                 {t(key())}
               </div>
             )}
@@ -71,7 +72,7 @@ export default function JobCard(props: { job: Job }) {
           <Show when={props.job.employment_type}>
             {(type) => (
               <div class="flex items-center gap-2">
-                <Icon name="clock" class="size-4" />
+                <span class="icon-[lucide--clock] size-4" aria-hidden="true" />
                 <span class="truncate">{type()}</span>
               </div>
             )}
@@ -85,7 +86,10 @@ export default function JobCard(props: { job: Job }) {
             class={buttonVariants()}
           >
             {t("JOB.ORIGINAL")}
-            <Icon name="external" class="size-4" />
+            <span
+              class="icon-[lucide--external-link] size-4"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import { useLocale, useT, type MessageKey } from "../i18n";
-import type { Job } from "../lib/api";
+import type { Job } from "../openapi";
 import { payRange } from "../lib/format";
 
 const periods: Record<string, MessageKey> = {

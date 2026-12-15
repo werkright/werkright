@@ -1,31 +1,58 @@
 import type { ParentProps } from "solid-js";
 import { For } from "solid-js";
-import { Meta, Title } from "@solidjs/meta";
-import { useSearchParams } from "@solidjs/router";
-import { useLocale, useT, type MessageKey } from "../i18n";
-import Icon, { type IconName } from "./icon";
+import { Link, Meta, Title } from "@solidjs/meta";
+import { useLocation, useSearchParams } from "@solidjs/router";
+import { LOCALES, useLocale, useT, type MessageKey } from "../i18n";
+import {
+  SITE_URL,
+  switchLocaleHref,
+  useHref,
+  type StaticPathname,
+} from "../i18n/routing";
+import { LanguageToggle } from "./toggle/language-toggle";
+import { ThemeToggle } from "./toggle/theme-toggle";
 import { buttonVariants } from "./ui/button";
 import { Input } from "./ui/input";
 
-const nav: { icon: IconName; key: MessageKey; path: string }[] = [
-  { icon: "jobs", key: "NAV.JOBS", path: "" },
-  { icon: "saved", key: "NAV.SAVED", path: "/saved" },
-  { icon: "applications", key: "NAV.APPLICATIONS", path: "/applications" },
-  { icon: "salaries", key: "NAV.SALARIES", path: "/salaries" },
+const nav: { icon: string; key: MessageKey; path: StaticPathname }[] = [
+  { icon: "icon-[lucide--briefcase]", key: "NAV.JOBS", path: "/" },
+  { icon: "icon-[lucide--heart]", key: "NAV.SAVED", path: "/saved" },
+  {
+    icon: "icon-[lucide--file-text]",
+    key: "NAV.APPLICATIONS",
+    path: "/applications",
+  },
+  {
+    icon: "icon-[lucide--circle-dollar-sign]",
+    key: "NAV.SALARIES",
+    path: "/salaries",
+  },
 ];
 
 /** App frame like Jobright: icon rail on the left, title and search on top. */
 export default function Shell(props: ParentProps) {
   const t = useT();
+  const href = useHref();
   const locale = useLocale();
+  const location = useLocation();
   const [params] = useSearchParams<{ q: string; country: string }>();
   return (
     <div class="flex min-h-screen">
       <Title>werkright</Title>
       <Meta name="description" content={t("META.DESCRIPTION")} />
+      <For each={LOCALES}>
+        {(alternate) => (
+          <Link
+            rel="alternate"
+            hreflang={alternate}
+            href={`${SITE_URL}${switchLocaleHref(location.pathname, location.search, locale(), alternate)}`}
+          />
+        )}
+      </For>
+      <Link rel="alternate" hreflang="x-default" href={SITE_URL} />
       <aside class="sticky top-0 flex h-screen w-16 shrink-0 flex-col items-center gap-1 border-r bg-card py-4">
         <a
-          href={`/${locale()}`}
+          href={href("/")}
           class="mb-4 grid size-9 place-items-center rounded-lg bg-primary text-base font-bold text-primary-foreground"
           aria-label="werkright"
         >
@@ -34,21 +61,21 @@ export default function Shell(props: ParentProps) {
         <For each={nav}>
           {(item) => (
             <a
-              href={`/${locale()}${item.path}`}
+              href={href(item.path)}
               title={t(item.key)}
               class={[buttonVariants("ghost", "icon"), "text-muted-foreground"]}
             >
-              <Icon name={item.icon} />
+              <span class={[item.icon, "size-5"]} aria-hidden="true" />
             </a>
           )}
         </For>
         <div class="mt-auto">
           <a
-            href={`/${locale()}/settings`}
+            href={href("/settings")}
             title={t("NAV.SETTINGS")}
             class={[buttonVariants("ghost", "icon"), "text-muted-foreground"]}
           >
-            <Icon name="settings" />
+            <span class="icon-[lucide--settings] size-5" aria-hidden="true" />
           </a>
         </div>
       </aside>
@@ -56,13 +83,13 @@ export default function Shell(props: ParentProps) {
         <header class="sticky top-0 z-10 flex h-14 items-center gap-6 border-b bg-background/80 px-6 backdrop-blur">
           <h1 class="text-base font-semibold">{t("TOP.TITLE")}</h1>
           <form
-            action={`/${locale()}`}
+            action={href("/")}
             method="get"
             class="relative ml-auto w-full max-w-sm"
           >
-            <Icon
-              name="search"
-              class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+            <span
+              class="pointer-events-none absolute top-1/2 left-2.5 icon-[lucide--search] size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
             />
             <Input
               type="search"
@@ -76,7 +103,11 @@ export default function Shell(props: ParentProps) {
               {t("SEARCH.SUBMIT")}
             </button>
           </form>
-          <a href={`/${locale()}/signin`} class={buttonVariants()}>
+          <div class="flex items-center gap-1">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
+          <a href={href("/signin")} class={buttonVariants()}>
             {t("TOP.SIGN_IN")}
           </a>
         </header>

@@ -21,14 +21,14 @@
     "CH": "Schweiz"
   },
   "JOBS": {
-    "COUNT": "{n} offene Stellen",
+    "COUNT": "{{ n }} offene Stellen",
     "EMPTY": "Keine offenen Stellen für diese Suche."
   },
   "JOB": {
     "NEW": "Neu",
-    "FOUND": "Gefunden {when}",
-    "POSTED": "Veröffentlicht {when}",
-    "VIA": "über {source}",
+    "FOUND": "Gefunden {{ when }}",
+    "POSTED": "Veröffentlicht {{ when }}",
+    "VIA": "über {{ source }}",
     "ORIGINAL": "Originalanzeige öffnen",
     "WORKPLACE": {
       "REMOTE": "Remote",
@@ -65,9 +65,22 @@
   },
   "PAY": {
     "TO": "bis",
-    "PER": "pro {period}"
+    "PER": "pro {{ period }}"
   },
   "META": {
     "DESCRIPTION": "Jobs mit Gehalt bei jeder Anzeige."
+  },
+  "COMMON": {
+    "TOGGLE_THEME": "Design wechseln",
+    "SWITCH_LANGUAGE": "Sprache wechseln"
+  },
+  "THEME": {
+    "LIGHT": "Hell",
+    "DARK": "Dunkel",
+    "SYSTEM": "System"
+  },
+  "LANGUAGE": {
+    "EN": "Englisch",
+    "DE": "Deutsch"
   }
 }
