@@ -48,3 +48,15 @@ export function payRange(
 export function sourceName(source: string): string {
   return source.replace(/^(ats|board|api|feed)\./, "");
 }
+
+export function money(
+  amount: number,
+  currency: string,
+  locale: Locale,
+): string {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}

@@ -4,7 +4,9 @@
     "SAVED": "Saved",
     "APPLICATIONS": "Applications",
     "SALARIES": "Salaries",
-    "SETTINGS": "Settings"
+    "SETTINGS": "Settings",
+    "EXPLORE": "Explore",
+    "COLLECTIONS": "Collections"
   },
   "TOP": {
     "TITLE": "Jobs",
@@ -35,13 +37,18 @@
       "HYBRID": "Hybrid",
       "ONSITE": "On site"
     },
-    "LOCATION_UNKNOWN": "Location not stated"
+    "LOCATION_UNKNOWN": "Location not stated",
+    "APPLY": "Apply",
+    "SAVE": "Save",
+    "UNSAVE": "Remove from saved",
+    "MARK_APPLIED": "Mark as applied",
+    "APPLIED": "Applied"
   },
   "SALARY": {
     "TITLE": "Salary",
     "STATED": "Stated in the posting",
     "PENDING": "Estimate coming soon",
-    "PENDING_NOTE": "This posting states no pay. werkright will estimate it from comparable jobs."
+    "PENDING_NOTE": "This posting states no pay. {{ app }} will estimate it from comparable jobs."
   },
   "PERIOD": {
     "HOUR": "hour",
@@ -57,7 +64,12 @@
   "DETAIL": {
     "BACK": "Back to jobs",
     "DESCRIPTION": "Job description",
-    "NO_DESCRIPTION": "The source shows no description for this job."
+    "NO_DESCRIPTION": "The source shows no description for this job.",
+    "CLOSE": "Close",
+    "ORIGINAL_TITLE": "Original posting",
+    "SOURCE": "Source",
+    "FIRST_SEEN": "First seen",
+    "POSTED": "Posted"
   },
   "NOT_FOUND": {
     "TITLE": "Page not found",
@@ -82,5 +94,71 @@
   "LANGUAGE": {
     "EN": "English",
     "DE": "German"
+  },
+  "SIDE": {
+    "ACTIVITY": "Your activity",
+    "LOCAL_NOTE": "Saved jobs and applications stay in this browser until accounts launch."
+  },
+  "SAVED": {
+    "EMPTY_TITLE": "No saved jobs yet",
+    "EMPTY_TEXT": "Tap the heart on a job to keep it here.",
+    "BROWSE": "View jobs"
+  },
+  "APPLICATIONS": {
+    "SEARCH": "Search your applications",
+    "ALL": "All",
+    "EXPORT": "Export CSV",
+    "APPLIED_ON": "Applied {{ date }}",
+    "FOLLOW_UP": "Follow up",
+    "NOTE": "Note",
+    "NOTE_PLACEHOLDER": "Contact person, interview dates, salary talk",
+    "REMOVE": "Remove",
+    "OVERDUE": "Follow up due",
+    "EMPTY_TITLE": "No applications yet",
+    "EMPTY_TEXT": "Mark a job as applied and track every step here.",
+    "NO_MATCH": "No application matches this search.",
+    "STATUS": "Status"
+  },
+  "STATUS": {
+    "APPLIED": "Applied",
+    "INTERVIEWING": "Interviewing",
+    "OFFER": "Offer",
+    "REJECTED": "Rejected",
+    "ARCHIVED": "Archived"
+  },
+  "SALARIES": {
+    "PLACEHOLDER": "Job title, for example developer",
+    "SUBMIT": "Show salaries",
+    "MEDIAN": "Median salary",
+    "PER_YEAR": "per year",
+    "BASED_ON": "From {{ n }} open jobs that state their pay",
+    "LOW": "Low",
+    "MIDDLE": "Middle half",
+    "HIGH": "High",
+    "NOTE": "Ranges count by their midpoint. Hourly, daily and monthly pay is scaled to a full time year.",
+    "TOO_FEW": "Too few jobs with stated pay for this search.",
+    "SIMILAR": "Pay for similar jobs",
+    "SIMILAR_TEXT": "Median of {{ n }} open jobs titled like this one",
+    "CURRENCY": "Currency",
+    "COUNTRY": "Country"
+  },
+  "SETTINGS": {
+    "APPEARANCE": "Appearance",
+    "APPEARANCE_TEXT": "Light, dark or follow your system.",
+    "LANGUAGE": "Language",
+    "LANGUAGE_TEXT": "Also changes the page addresses.",
+    "DATA": "Your data",
+    "DATA_TEXT": "{{ saved }} saved jobs and {{ applications }} applications, stored only in this browser.",
+    "EXPORT": "Export",
+    "CLEAR": "Delete all",
+    "CLEAR_CONFIRM": "Delete all saved jobs and applications in this browser?"
+  },
+  "SIGNIN": {
+    "TITLE": "Welcome to {{ app }}",
+    "GOOGLE": "Continue with Google",
+    "GITHUB": "Continue with GitHub",
+    "SOON": "Soon",
+    "TEXT": "Accounts are coming soon. Until then everything you save stays in this browser.",
+    "BROWSE": "Browse jobs"
   }
 }

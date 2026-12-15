@@ -1,0 +1,49 @@
+import { For } from "solid-js";
+import { useT } from "../i18n";
+import { useHref } from "../i18n/routing";
+import { useCollections } from "../lib/collections";
+
+/** Right column card, where Jobright shows the user row and its coaching checklist. */
+export default function ActivityCard() {
+  const t = useT();
+  const href = useHref();
+  const collections = useCollections();
+  const rows = [
+    {
+      icon: "icon-[lucide--heart]",
+      label: () => t("NAV.SAVED"),
+      count: () => Object.keys(collections.store.saved).length,
+      href: href("/saved"),
+    },
+    {
+      icon: "icon-[lucide--list-checks]",
+      label: () => t("NAV.APPLICATIONS"),
+      count: () => Object.keys(collections.store.applications).length,
+      href: href("/applications"),
+    },
+  ];
+  return (
+    <section class="overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10">
+      <h2 class="bg-brand/15 px-4 py-3 text-sm font-semibold">
+        {t("SIDE.ACTIVITY")}
+      </h2>
+      <div class="flex flex-col p-2">
+        <For each={rows}>
+          {(row) => (
+            <a
+              href={row.href}
+              class="flex h-10 items-center gap-2 rounded-lg px-2 text-sm hover:bg-muted"
+            >
+              <span class={[row.icon, "size-4"]} aria-hidden="true" />
+              <span class="flex-1">{row.label()}</span>
+              <span class="font-semibold tabular-nums">{row.count()}</span>
+            </a>
+          )}
+        </For>
+      </div>
+      <p class="border-t px-4 py-3 text-xs text-muted-foreground">
+        {t("SIDE.LOCAL_NOTE")}
+      </p>
+    </section>
+  );
+}

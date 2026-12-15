@@ -73,6 +73,19 @@ function matchPattern(pattern: string, path: string) {
   return params;
 }
 
+/** Which page a localized URL shows, with its params. */
+export function matchRoute(
+  pathname: string,
+  locale: Locale,
+): { path: Pathname; params: Record<string, string> } | null {
+  const rest = pathname.slice(locale.length + 1) || "/";
+  for (const path of Object.keys(pathnames).filter(isPathname)) {
+    const params = matchPattern(pathnames[path][locale], rest);
+    if (params) return { path, params };
+  }
+  return null;
+}
+
 /** The same page in another locale, search kept. Unknown pages fall back to the home page. */
 export function switchLocaleHref(
   pathname: string,
@@ -80,12 +93,8 @@ export function switchLocaleHref(
   from: Locale,
   to: Locale,
 ): string {
-  const rest = pathname.slice(from.length + 1) || "/";
-  for (const path of Object.keys(pathnames).filter(isPathname)) {
-    const params = matchPattern(pathnames[path][from], rest);
-    if (params) return build(to, path, params, search);
-  }
-  return `/${to}`;
+  const match = matchRoute(pathname, from);
+  return match ? build(to, match.path, match.params, search) : `/${to}`;
 }
 
 /** Every localized pattern of a file route, for the router to match. */

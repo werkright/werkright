@@ -4,7 +4,7 @@
 /* shadcn semantic tokens with UnoRouter's light and dark palettes. Components
    use only these names. The theme is just `color-scheme` on <html>. */
 @theme {
-  --color-background: light-dark(#ffffff, #050505);
+  --color-background: light-dark(#fafafa, #050505);
   --color-foreground: light-dark(#09090b, #f8fafc);
   --color-card: light-dark(#ffffff, #0a0a0a);
   --color-card-foreground: light-dark(#09090b, #f8fafc);
@@ -19,6 +19,14 @@
   --color-accent: light-dark(#f4f4f5, rgb(255 255 255 / 0.05));
   --color-accent-foreground: light-dark(#18181b, #f8fafc);
   --color-success: #10b981;
+  /* Jobright's mint, for the primary action and highlights. */
+  --color-brand: #00f0a0;
+  --color-brand-foreground: #000000;
+  --color-info: #14c8f0;
+  /* Salary tile on job cards, dark in both themes like Jobright's match panel. */
+  --color-tile: #000000;
+  --color-tile-stated: #00503d;
+  --color-tile-pending: #425250;
   --color-destructive: #ef4444;
   --color-border: light-dark(#e4e4e7, rgb(255 255 255 / 0.1));
   --color-input: light-dark(#e4e4e7, rgb(255 255 255 / 0.1));

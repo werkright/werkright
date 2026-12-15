@@ -15,6 +15,7 @@
       },
       "devDependencies": {
         "@iconify-json/flag": "^1.2.17",
+        "@iconify-json/logos": "^1.2.21",
         "@iconify-json/lucide": "^1.2.166",
         "@iconify/tailwind4": "^1.2.3",
         "@solidjs/vite-plugin": "^3.0.1",
@@ -100,6 +101,8 @@
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
     "@iconify-json/flag": ["@iconify-json/flag@1.2.17", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-N+53rllXkdjkm+8DvC9sG+ehuJVbn6HVnKF+CYQ34Eu6s0wQqx2BNc0670lPXenabDQ25qIcze7oDGel5Tb52w=="],
+
+    "@iconify-json/logos": ["@iconify-json/logos@1.2.21", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-iGTg0qaVfEvrmz7Cml9zDlv8S5wSOjn9Jg4MoTml9o/GKpMDbeF/tgtbPfR7/0UhzMnBfmmiKeyG6hlR3KpaaA=="],
 
     "@iconify-json/lucide": ["@iconify-json/lucide@1.2.166", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-PTGV6/FqmU+9aNHZJpsSnoNqFgOa65B3q2M4zdjWMyoVKi0FhxPev268OeK2jpWDLYM2cfdxIEsAVBYRDIt6Qg=="],
 

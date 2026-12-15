@@ -1,5 +1,6 @@
 import { useSearchParams, type RouteDefinition } from "@solidjs/router";
 import { For, Show, createMemo } from "solid-js";
+import ActivityCard from "../components/activity-card";
 import JobCard from "../components/job-card";
 import { buttonVariants } from "../components/ui/button";
 import { useLocale, useT, type MessageKey } from "../i18n";
@@ -8,11 +9,11 @@ import { PAGE_SIZE, getJobs } from "../lib/api";
 
 type Search = { q: string; country: string; page: string };
 
-const countries: { code: string; key: MessageKey }[] = [
-  { code: "", key: "FILTER.ALL" },
-  { code: "DE", key: "FILTER.DE" },
-  { code: "AT", key: "FILTER.AT" },
-  { code: "CH", key: "FILTER.CH" },
+const countries: { code: string; key: MessageKey; icon: string }[] = [
+  { code: "", key: "FILTER.ALL", icon: "icon-[lucide--globe]" },
+  { code: "DE", key: "FILTER.DE", icon: "icon-[flag--de-4x3]" },
+  { code: "AT", key: "FILTER.AT", icon: "icon-[flag--at-4x3]" },
+  { code: "CH", key: "FILTER.CH", icon: "icon-[flag--ch-4x3]" },
 ];
 
 export const route = {
@@ -48,56 +49,64 @@ export default function Jobs() {
     });
   };
   return (
-    <div class="mx-auto flex max-w-5xl flex-col gap-4">
-      <div class="flex flex-wrap items-center gap-1">
-        <For each={countries}>
-          {(c) => (
+    <div class="mx-auto flex max-w-7xl gap-4">
+      <div class="flex min-w-0 flex-1 flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-1">
+          <For each={countries}>
+            {(c) => (
+              <a
+                href={link({ country: c.code, page: "1" })}
+                class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-card px-2.5 text-[13px] ring-1 ring-foreground/10 hover:bg-muted aria-[current=page]:bg-brand/15 aria-[current=page]:ring-brand/60"
+                aria-current={
+                  (params.country ?? "") === c.code ? "page" : undefined
+                }
+              >
+                <span
+                  class={[c.icon, "h-3 w-4 rounded-xs"]}
+                  aria-hidden="true"
+                />
+                {t(c.key)}
+              </a>
+            )}
+          </For>
+          <span class="ml-auto text-sm text-muted-foreground">
+            {t("JOBS.COUNT", { n: result().total.toLocaleString(locale()) })}
+          </span>
+        </div>
+        <Show
+          when={result().jobs.length}
+          fallback={
+            <p class="py-16 text-center text-muted-foreground">
+              {t("JOBS.EMPTY")}
+            </p>
+          }
+        >
+          <For each={result().jobs}>{(job) => <JobCard job={job} />}</For>
+        </Show>
+        <nav class="flex justify-between py-4 text-sm">
+          <Show when={page() > 1} fallback={<span />}>
             <a
-              href={link({ country: c.code, page: "1" })}
-              class={buttonVariants(
-                (params.country ?? "") === c.code ? "secondary" : "ghost",
-                "sm",
-              )}
-              aria-current={
-                (params.country ?? "") === c.code ? "page" : undefined
-              }
+              href={link({ page: String(page() - 1) })}
+              class={buttonVariants("outline")}
             >
-              {t(c.key)}
+              {t("PAGER.PREV")}
             </a>
-          )}
-        </For>
-        <span class="ml-auto text-sm text-muted-foreground">
-          {t("JOBS.COUNT", { n: result().total.toLocaleString(locale()) })}
-        </span>
+          </Show>
+          <Show when={page() * PAGE_SIZE < result().total}>
+            <a
+              href={link({ page: String(page() + 1) })}
+              class={buttonVariants("outline")}
+            >
+              {t("PAGER.NEXT")}
+            </a>
+          </Show>
+        </nav>
       </div>
-      <Show
-        when={result().jobs.length}
-        fallback={
-          <p class="py-16 text-center text-muted-foreground">
-            {t("JOBS.EMPTY")}
-          </p>
-        }
-      >
-        <For each={result().jobs}>{(job) => <JobCard job={job} />}</For>
-      </Show>
-      <nav class="flex justify-between py-4 text-sm">
-        <Show when={page() > 1} fallback={<span />}>
-          <a
-            href={link({ page: String(page() - 1) })}
-            class={buttonVariants("outline")}
-          >
-            {t("PAGER.PREV")}
-          </a>
-        </Show>
-        <Show when={page() * PAGE_SIZE < result().total}>
-          <a
-            href={link({ page: String(page() + 1) })}
-            class={buttonVariants("outline")}
-          >
-            {t("PAGER.NEXT")}
-          </a>
-        </Show>
-      </nav>
+      <aside class="hidden w-80 shrink-0 xl:block">
+        <div class="sticky top-20 flex flex-col gap-4">
+          <ActivityCard />
+        </div>
+      </aside>
     </div>
   );
 }

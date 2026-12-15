@@ -57,6 +57,25 @@ export interface Page {
   total: number;
 }
 
+/**
+ * Stated pay of open jobs, normalized to a yearly amount (midpoint of the range).
+ */
+export interface Salaries {
+  /** Jobs whose posting states pay. */
+  count: number;
+  currency: string;
+  /** @nullable */
+  median?: number | null;
+  /** @nullable */
+  p10?: number | null;
+  /** @nullable */
+  p25?: number | null;
+  /** @nullable */
+  p75?: number | null;
+  /** @nullable */
+  p90?: number | null;
+}
+
 export type ListJobsParams = {
   /** Words that must all appear in title or company. */
   q?: string;
@@ -66,6 +85,15 @@ export type ListJobsParams = {
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+};
+
+export type GetSalariesParams = {
+  /** Words that must all appear in the job title. */
+  q?: string;
+  /** ISO country code, upper case. */
+  country?: string;
+  /** ISO currency code, EUR when empty. */
+  currency?: string;
 };
 
 export const getListJobsUrl = (params?: ListJobsParams) => {
@@ -109,6 +137,35 @@ export const getJob = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<JobDetail> => {
   return apiFetch<JobDetail>(getGetJobUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetSalariesUrl = (params?: GetSalariesParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/salaries?${stringifiedParams}`
+    : `/v1/salaries`;
+};
+
+/**
+ * @summary Pay distribution of matching open jobs that state their salary.
+ */
+export const getSalaries = async (
+  params?: GetSalariesParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Salaries> => {
+  return apiFetch<Salaries>(getGetSalariesUrl(params), {
     ...options,
     method: "GET",
   });

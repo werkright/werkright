@@ -4,6 +4,8 @@ import { omit } from "solid-js";
 const variants = {
   secondary: "bg-secondary text-secondary-foreground",
   success: "bg-success/15 text-success",
+  brand: "bg-brand/15 text-foreground",
+  info: "bg-info/15 text-foreground",
 };
 
 export type BadgeVariant = keyof typeof variants;

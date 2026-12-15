@@ -9,6 +9,9 @@ const variants = {
   secondary:
     "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
   ghost: "border-transparent hover:bg-muted/50 hover:text-foreground",
+  /** Jobright's primary action, a mint pill with uppercase label. */
+  brand:
+    "rounded-full! border-transparent bg-brand font-bold text-brand-foreground uppercase hover:bg-brand/80",
 };
 
 const sizes = {

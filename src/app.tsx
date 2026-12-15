@@ -1,6 +1,8 @@
 import { useLocation } from "@solidjs/router";
 import { Errored, Loading, createEffect, type ParentProps } from "solid-js";
 import Shell from "./components/shell";
+import { CollectionsProvider } from "./lib/collections";
+import { ThemeProvider } from "./lib/theme";
 import NotFound from "./routes/[...404]";
 import { I18nProvider, isLocale } from "./i18n";
 import { Router } from "./router";
@@ -30,12 +32,16 @@ export default function App() {
       {(props) => (
         <Loading fallback={spinner()}>
           <Localized>
-            <Shell>
-              {/* A failed API read (missing job, API down) shows the not found page instead of halting the app. */}
-              <Errored fallback={() => <NotFound />}>
-                <Loading fallback={spinner()}>{props.children}</Loading>
-              </Errored>
-            </Shell>
+            <ThemeProvider>
+              <CollectionsProvider>
+                <Shell>
+                  {/* A failed API read (missing job, API down) shows the not found page instead of halting the app. */}
+                  <Errored fallback={() => <NotFound />}>
+                    <Loading fallback={spinner()}>{props.children}</Loading>
+                  </Errored>
+                </Shell>
+              </CollectionsProvider>
+            </ThemeProvider>
           </Localized>
         </Loading>
       )}

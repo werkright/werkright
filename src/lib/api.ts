@@ -1,5 +1,9 @@
 import { query } from "@solidjs/router";
-import { getJob as fetchJob, listJobs } from "../openapi";
+import {
+  getJob as fetchJob,
+  getSalaries as fetchSalaries,
+  listJobs,
+} from "../openapi";
 
 export const PAGE_SIZE = 20;
 
@@ -22,3 +26,15 @@ export const getJob = query(async (id: string) => {
   if (!Number.isSafeInteger(n)) throw new Error("not found");
   return fetchJob(n);
 }, "job");
+
+export const getSalaries = query(
+  async (q: string, country: string, currency: string) => {
+    "use server";
+    return fetchSalaries({
+      q: q || undefined,
+      country: country || undefined,
+      currency: currency || undefined,
+    });
+  },
+  "salaries",
+);

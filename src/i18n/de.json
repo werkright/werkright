@@ -4,7 +4,9 @@
     "SAVED": "Gemerkt",
     "APPLICATIONS": "Bewerbungen",
     "SALARIES": "Gehälter",
-    "SETTINGS": "Einstellungen"
+    "SETTINGS": "Einstellungen",
+    "EXPLORE": "Entdecken",
+    "COLLECTIONS": "Sammlungen"
   },
   "TOP": {
     "TITLE": "Jobs",
@@ -35,13 +37,18 @@
       "HYBRID": "Hybrid",
       "ONSITE": "Vor Ort"
     },
-    "LOCATION_UNKNOWN": "Ort nicht angegeben"
+    "LOCATION_UNKNOWN": "Ort nicht angegeben",
+    "APPLY": "Bewerben",
+    "SAVE": "Merken",
+    "UNSAVE": "Nicht mehr merken",
+    "MARK_APPLIED": "Als beworben markieren",
+    "APPLIED": "Beworben"
   },
   "SALARY": {
     "TITLE": "Gehalt",
     "STATED": "Laut Anzeige",
     "PENDING": "Schätzung folgt",
-    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. werkright schätzt es bald aus vergleichbaren Stellen."
+    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. {{ app }} schätzt es bald aus vergleichbaren Stellen."
   },
   "PERIOD": {
     "HOUR": "Stunde",
@@ -57,7 +64,12 @@
   "DETAIL": {
     "BACK": "Zurück zu den Jobs",
     "DESCRIPTION": "Stellenbeschreibung",
-    "NO_DESCRIPTION": "Die Quelle zeigt für diese Stelle keine Beschreibung."
+    "NO_DESCRIPTION": "Die Quelle zeigt für diese Stelle keine Beschreibung.",
+    "CLOSE": "Schließen",
+    "ORIGINAL_TITLE": "Originalanzeige",
+    "SOURCE": "Quelle",
+    "FIRST_SEEN": "Zuerst gesehen",
+    "POSTED": "Veröffentlicht"
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",
@@ -82,5 +94,71 @@
   "LANGUAGE": {
     "EN": "Englisch",
     "DE": "Deutsch"
+  },
+  "SIDE": {
+    "ACTIVITY": "Deine Aktivität",
+    "LOCAL_NOTE": "Gemerkte Jobs und Bewerbungen bleiben in diesem Browser, bis es Konten gibt."
+  },
+  "SAVED": {
+    "EMPTY_TITLE": "Noch keine gemerkten Jobs",
+    "EMPTY_TEXT": "Tippe bei einem Job auf das Herz, um ihn hier zu behalten.",
+    "BROWSE": "Jobs ansehen"
+  },
+  "APPLICATIONS": {
+    "SEARCH": "Bewerbungen durchsuchen",
+    "ALL": "Alle",
+    "EXPORT": "Als CSV exportieren",
+    "APPLIED_ON": "Beworben am {{ date }}",
+    "FOLLOW_UP": "Nachfassen",
+    "NOTE": "Notiz",
+    "NOTE_PLACEHOLDER": "Ansprechperson, Termine, Gehaltsgespräch",
+    "REMOVE": "Entfernen",
+    "OVERDUE": "Nachfassen fällig",
+    "EMPTY_TITLE": "Noch keine Bewerbungen",
+    "EMPTY_TEXT": "Markiere einen Job als beworben und verfolge hier jeden Schritt.",
+    "NO_MATCH": "Keine Bewerbung passt zu dieser Suche.",
+    "STATUS": "Status"
+  },
+  "STATUS": {
+    "APPLIED": "Beworben",
+    "INTERVIEWING": "Im Gespräch",
+    "OFFER": "Angebot",
+    "REJECTED": "Absage",
+    "ARCHIVED": "Archiviert"
+  },
+  "SALARIES": {
+    "PLACEHOLDER": "Jobtitel, zum Beispiel Entwickler",
+    "SUBMIT": "Gehälter anzeigen",
+    "MEDIAN": "Mediangehalt",
+    "PER_YEAR": "pro Jahr",
+    "BASED_ON": "Aus {{ n }} offenen Stellen mit Gehaltsangabe",
+    "LOW": "Niedrig",
+    "MIDDLE": "Mittlere Hälfte",
+    "HIGH": "Hoch",
+    "NOTE": "Spannen zählen mit ihrer Mitte. Stunden-, Tages- und Monatsgehälter werden auf ein Vollzeitjahr hochgerechnet.",
+    "TOO_FEW": "Zu wenige Stellen mit Gehaltsangabe für diese Suche.",
+    "SIMILAR": "Gehalt bei ähnlichen Stellen",
+    "SIMILAR_TEXT": "Median aus {{ n }} offenen Stellen mit ähnlichem Titel",
+    "CURRENCY": "Währung",
+    "COUNTRY": "Land"
+  },
+  "SETTINGS": {
+    "APPEARANCE": "Darstellung",
+    "APPEARANCE_TEXT": "Hell, dunkel oder wie dein System.",
+    "LANGUAGE": "Sprache",
+    "LANGUAGE_TEXT": "Ändert auch die Seitenadressen.",
+    "DATA": "Deine Daten",
+    "DATA_TEXT": "{{ saved }} gemerkte Jobs und {{ applications }} Bewerbungen, nur in diesem Browser gespeichert.",
+    "EXPORT": "Exportieren",
+    "CLEAR": "Alles löschen",
+    "CLEAR_CONFIRM": "Alle gemerkten Jobs und Bewerbungen in diesem Browser löschen?"
+  },
+  "SIGNIN": {
+    "TITLE": "Willkommen bei {{ app }}",
+    "GOOGLE": "Mit Google fortfahren",
+    "GITHUB": "Mit GitHub fortfahren",
+    "SOON": "Bald",
+    "TEXT": "Konten kommen bald. Bis dahin bleibt alles, was du speicherst, in diesem Browser.",
+    "BROWSE": "Jobs durchsuchen"
   }
 }
