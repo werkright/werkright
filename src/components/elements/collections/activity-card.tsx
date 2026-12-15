@@ -1,7 +1,7 @@
 import { For } from "solid-js";
-import { useT } from "../i18n";
-import { useHref } from "../i18n/routing";
-import { useCollections } from "../lib/collections";
+import { useT } from "../../../i18n";
+import { useHref } from "../../../i18n/routing";
+import { useCollections } from "../../provider/state/collections-provider";
 
 /** Right column card, where Jobright shows the user row and its coaching checklist. */
 export default function ActivityCard() {
@@ -12,13 +12,13 @@ export default function ActivityCard() {
     {
       icon: "icon-[lucide--heart]",
       label: () => t("NAV.SAVED"),
-      count: () => Object.keys(collections.store.saved).length,
+      count: collections.counts.saved,
       href: href("/saved"),
     },
     {
       icon: "icon-[lucide--list-checks]",
       label: () => t("NAV.APPLICATIONS"),
-      count: () => Object.keys(collections.store.applications).length,
+      count: collections.counts.applications,
       href: href("/applications"),
     },
   ];

@@ -1,7 +1,7 @@
 import type { ParentProps } from "solid-js";
 import { HydrationScript, getRequestEvent } from "@solidjs/web";
 import { isLocale } from "./i18n";
-import { colorScheme, themeCookie } from "./lib/theme";
+import { colorScheme, themeCookie } from "./lib/theme/theme";
 
 export default function Document(props: ParentProps) {
   const first = new URL(

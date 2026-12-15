@@ -1,24 +1,11 @@
 import { useSearchParams, type RouteDefinition } from "@solidjs/router";
-import { For, Show, createMemo } from "solid-js";
-import { buttonVariants } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { useLocale, useT, type MessageKey } from "../i18n";
-import { useHref } from "../i18n/routing";
-import { getSalaries } from "../lib/api";
-import { money } from "../lib/format";
-import SalaryRange from "../components/salary-range";
-
+import { Show, createMemo } from "solid-js";
+import SalaryRange from "../components/elements/salary/salary-range";
+import { SalarySearch } from "../components/pages/salaries/salary-search";
+import { useLocale, useT } from "../i18n";
+import { getSalaries } from "../lib/api/queries";
+import { money } from "../lib/utils/format";
 type Search = { q: string; country: string; currency: string };
-
-const countries: { code: string; key: MessageKey }[] = [
-  { code: "", key: "FILTER.ALL" },
-  { code: "DE", key: "FILTER.DE" },
-  { code: "AT", key: "FILTER.AT" },
-  { code: "CH", key: "FILTER.CH" },
-];
-const currencies = ["EUR", "CHF", "GBP", "USD"];
-const field =
-  "h-9 rounded-md bg-card px-2.5 text-sm ring-1 ring-foreground/10 outline-none focus-visible:ring-ring";
 
 export const route = {
   preload: ({ location }) => {
@@ -35,7 +22,6 @@ export const route = {
 export default function Salaries() {
   const t = useT();
   const locale = useLocale();
-  const href = useHref();
   const [params] = useSearchParams<Search>();
   const result = createMemo(() =>
     getSalaries(params.q ?? "", params.country ?? "", params.currency ?? "EUR"),
@@ -44,41 +30,11 @@ export default function Salaries() {
 
   return (
     <div class="mx-auto flex max-w-3xl flex-col gap-4">
-      <form
-        action={href("/salaries")}
-        method="get"
-        class="flex flex-wrap items-center gap-2 rounded-2xl bg-card p-3 ring-1 ring-foreground/10"
-      >
-        <Input
-          name="q"
-          value={params.q ?? ""}
-          placeholder={t("SALARIES.PLACEHOLDER")}
-          class="min-w-48 flex-1"
-        />
-        <select
-          name="country"
-          class={field}
-          value={params.country ?? ""}
-          aria-label={t("SALARIES.COUNTRY")}
-        >
-          <For each={countries}>
-            {(c) => <option value={c.code}>{t(c.key)}</option>}
-          </For>
-        </select>
-        <select
-          name="currency"
-          class={field}
-          value={params.currency ?? "EUR"}
-          aria-label={t("SALARIES.CURRENCY")}
-        >
-          <For each={currencies}>
-            {(code) => <option value={code}>{code}</option>}
-          </For>
-        </select>
-        <button type="submit" class={[buttonVariants("brand"), "px-5"]}>
-          {t("SALARIES.SUBMIT")}
-        </button>
-      </form>
+      <SalarySearch
+        q={params.q ?? ""}
+        country={params.country ?? ""}
+        currency={params.currency ?? "EUR"}
+      />
 
       <section class="rounded-2xl bg-card p-6 ring-1 ring-foreground/10">
         <Show

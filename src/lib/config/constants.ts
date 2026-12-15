@@ -1,0 +1,109 @@
+import type { Locale, MessageKey } from "../../i18n";
+import type { Pathname } from "../../i18n/routing";
+import { ApplicationStatus } from "../../openapi/model";
+import type { NavItem, Theme } from "../types";
+
+export const PAGE_SIZE = 20;
+export const THEME_COOKIE = "theme";
+export const COLLECTIONS_STORAGE_KEY = "werkright-collections";
+
+export const LANGUAGES: { locale: Locale; flag: string; label: MessageKey }[] =
+  [
+    { locale: "en", flag: "icon-[flag--us-4x3]", label: "LANGUAGE.EN" },
+    { locale: "de", flag: "icon-[flag--de-4x3]", label: "LANGUAGE.DE" },
+  ];
+
+export const THEMES = ["light", "dark", "system"] as const;
+
+export const THEME_OPTIONS: {
+  theme: Theme;
+  icon: string;
+  label: MessageKey;
+}[] = [
+  { theme: "light", icon: "icon-[lucide--sun]", label: "THEME.LIGHT" },
+  { theme: "dark", icon: "icon-[lucide--moon]", label: "THEME.DARK" },
+  { theme: "system", icon: "icon-[lucide--monitor]", label: "THEME.SYSTEM" },
+];
+
+/** Status options in tracker order, from the API spec. */
+export const STATUSES = Object.values(ApplicationStatus);
+
+export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
+  applied: "STATUS.APPLIED",
+  interviewing: "STATUS.INTERVIEWING",
+  offer: "STATUS.OFFER",
+  rejected: "STATUS.REJECTED",
+  archived: "STATUS.ARCHIVED",
+};
+
+/** Country filter on the job list and the salaries page, empty code means all. */
+export const COUNTRY_FILTERS: {
+  code: string;
+  key: MessageKey;
+  icon: string;
+}[] = [
+  { code: "", key: "FILTER.ALL", icon: "icon-[lucide--globe]" },
+  { code: "DE", key: "FILTER.DE", icon: "icon-[flag--de-4x3]" },
+  { code: "AT", key: "FILTER.AT", icon: "icon-[flag--at-4x3]" },
+  { code: "CH", key: "FILTER.CH", icon: "icon-[flag--ch-4x3]" },
+];
+
+/** Shown disabled on the sign in page until accounts exist. */
+export const SIGNIN_PROVIDERS: { icon: string; key: MessageKey }[] = [
+  { icon: "icon-[logos--google-icon]", key: "SIGNIN.GOOGLE" },
+  { icon: "icon-[lucide--github]", key: "SIGNIN.GITHUB" },
+  { icon: "icon-[logos--discord-icon]", key: "SIGNIN.DISCORD" },
+];
+
+export const CURRENCIES = ["EUR", "CHF", "GBP", "USD"];
+
+export const PERIOD_LABELS: Record<string, MessageKey> = {
+  hour: "PERIOD.HOUR",
+  day: "PERIOD.DAY",
+  week: "PERIOD.WEEK",
+  month: "PERIOD.MONTH",
+  year: "PERIOD.YEAR",
+};
+
+export const EXPLORE_NAV: NavItem[] = [
+  { icon: "icon-[lucide--briefcase]", key: "NAV.JOBS", path: "/jobs" },
+  {
+    icon: "icon-[lucide--circle-dollar-sign]",
+    key: "NAV.SALARIES",
+    path: "/salaries",
+  },
+];
+
+export const COLLECTIONS_NAV: NavItem[] = [
+  { icon: "icon-[lucide--heart]", key: "NAV.SAVED", path: "/saved" },
+  {
+    icon: "icon-[lucide--list-checks]",
+    key: "NAV.APPLICATIONS",
+    path: "/applications",
+  },
+];
+
+export const SETTINGS_NAV: NavItem = {
+  icon: "icon-[lucide--settings]",
+  key: "NAV.SETTINGS",
+  path: "/settings",
+};
+
+/** Every page link, for the footer and the phone tab bar. */
+export const ALL_NAV: NavItem[] = [
+  ...EXPLORE_NAV,
+  ...COLLECTIONS_NAV,
+  SETTINGS_NAV,
+];
+
+/** Big display title above app pages, none on the landing page and the job detail. */
+export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
+  "/": null,
+  "/jobs": "NAV.JOBS",
+  "/jobs/:id": null,
+  "/saved": "NAV.SAVED",
+  "/applications": "NAV.APPLICATIONS",
+  "/salaries": "NAV.SALARIES",
+  "/settings": "NAV.SETTINGS",
+  "/signin": null,
+};

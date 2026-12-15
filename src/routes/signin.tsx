@@ -1,13 +1,9 @@
 import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { buttonVariants } from "../components/ui/button";
-import { useT, type MessageKey } from "../i18n";
+import { useT } from "../i18n";
+import { SIGNIN_PROVIDERS } from "../lib/config/constants";
 import { useHref } from "../i18n/routing";
-
-const providers: { icon: string; key: MessageKey }[] = [
-  { icon: "icon-[logos--google-icon]", key: "SIGNIN.GOOGLE" },
-  { icon: "icon-[lucide--github]", key: "SIGNIN.GITHUB" },
-];
 
 /** Jobright's sign in modal as a page. Accounts are not live yet, so the buttons say so. */
 export default function SignIn() {
@@ -19,7 +15,7 @@ export default function SignIn() {
         <h2 class="mb-2 text-center text-2xl font-light">
           {t("SIGNIN.TITLE", { app: env.VITE_APP_NAME })}
         </h2>
-        <For each={providers}>
+        <For each={SIGNIN_PROVIDERS}>
           {(provider) => (
             <button
               type="button"

@@ -1,13 +1,9 @@
 import { useLocation } from "@solidjs/router";
 import { For } from "solid-js";
-import { useLocale, useT, type Locale, type MessageKey } from "../../i18n";
+import { useLocale, useT } from "../../i18n";
+import { LANGUAGES } from "../../lib/config/constants";
 import { switchLocaleHref } from "../../i18n/routing";
 import { DropdownMenu, menuItemClass } from "../ui/dropdown-menu";
-
-const LANGUAGES: { locale: Locale; flag: string; label: MessageKey }[] = [
-  { locale: "en", flag: "icon-[flag--us-4x3]", label: "LANGUAGE.EN" },
-  { locale: "de", flag: "icon-[flag--de-4x3]", label: "LANGUAGE.DE" },
-];
 
 export function LanguageToggle() {
   const t = useT();

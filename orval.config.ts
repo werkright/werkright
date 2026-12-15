@@ -6,7 +6,9 @@ export default defineConfig({
   api: {
     input: { target: `${apiUrl}/openapi.json` },
     output: {
-      target: "./src/openapi.ts",
+      target: "./src/openapi/client.ts",
+      // Models apart from the fetch functions, so client code never pulls in the server mutator.
+      schemas: "./src/openapi/model",
       client: "fetch",
       override: {
         mutator: { path: "./src/server/fetch.ts", name: "apiFetch" },

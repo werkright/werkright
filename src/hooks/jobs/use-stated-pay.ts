@@ -1,0 +1,18 @@
+import { useLocale, useT } from "../../i18n";
+import { PERIOD_LABELS } from "../../lib/config/constants";
+import { payRange } from "../../lib/utils/format";
+import type { Job } from "../../openapi/model";
+
+/** The posting's own pay as text, null when it states none. */
+export function useStatedPay(job: () => Job) {
+  const t = useT();
+  const locale = useLocale();
+  return () =>
+    payRange(job().pay, locale(), {
+      to: t("PAY.TO"),
+      per: (p) =>
+        t("PAY.PER", { period: PERIOD_LABELS[p] ? t(PERIOD_LABELS[p]) : p }),
+    }) ??
+    job().pay_text ??
+    null;
+}

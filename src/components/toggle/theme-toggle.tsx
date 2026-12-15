@@ -1,6 +1,7 @@
 import { For } from "solid-js";
 import { useT } from "../../i18n";
-import { THEME_OPTIONS, useTheme } from "../../lib/theme";
+import { THEME_OPTIONS } from "../../lib/config/constants";
+import { useTheme } from "../provider/app/theme-provider";
 import { DropdownMenu, menuItemClass } from "../ui/dropdown-menu";
 
 export function ThemeToggle() {

@@ -1,0 +1,63 @@
+import { useNavigate } from "@solidjs/router";
+import { Show, onSettled } from "solid-js";
+import { useLocale, useT } from "../../../i18n";
+import { useHref } from "../../../i18n/routing";
+import { ago, isNew } from "../../../lib/utils/format";
+import type { JobDetail } from "../../../openapi/model";
+import { AppliedButton, SaveButton } from "../../elements/job/job-actions";
+import { Badge } from "../../ui/badge";
+import { buttonVariants } from "../../ui/button";
+
+/** Jobright's sticky bar above the detail: close with ESC, badges, save, applied and apply. */
+export function JobActionBar(props: { job: JobDetail }) {
+  const t = useT();
+  const locale = useLocale();
+  const href = useHref();
+  const navigate = useNavigate();
+  const close = (event: KeyboardEvent) => {
+    if (event.key === "Escape") navigate(href("/jobs"));
+  };
+  onSettled(() => {
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  });
+  return (
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={href("/jobs")}
+        aria-label={t("DETAIL.CLOSE")}
+        title={t("DETAIL.CLOSE")}
+        class="flex h-8 items-center gap-2 rounded-lg bg-card px-2 ring-1 ring-foreground/10 hover:bg-muted"
+      >
+        <span class="icon-[lucide--x] size-4" aria-hidden="true" />
+        <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
+          ESC
+        </kbd>
+      </a>
+      <Badge variant="brand" class="h-8 rounded-lg px-3 text-[13px]">
+        {ago(props.job.posted_at ?? props.job.first_seen, locale())}
+      </Badge>
+      <Show when={isNew(props.job.posted_at ?? props.job.first_seen)}>
+        <Badge variant="info" class="h-8 rounded-lg px-3 text-[13px]">
+          {t("JOB.NEW")}
+        </Badge>
+      </Show>
+      <div class="ml-auto flex items-center gap-2">
+        <SaveButton job={props.job} />
+        <AppliedButton job={props.job} />
+        <a
+          href={props.job.url}
+          target="_blank"
+          rel="noopener"
+          class={[buttonVariants("brand", "sm"), "px-5"]}
+        >
+          {t("JOB.APPLY")}
+          <span
+            class="icon-[lucide--arrow-up-right] size-4"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </div>
+  );
+}

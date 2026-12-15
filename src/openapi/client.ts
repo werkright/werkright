@@ -4,98 +4,15 @@
  * werkright API
  * OpenAPI spec version: 0.1.0
  */
-import { apiFetch } from "./server/fetch";
-/**
- * Pay as the posting states it.
- */
-export interface Pay {
-  /** @nullable */
-  currency?: string | null;
-  /** @nullable */
-  max?: number | null;
-  /** @nullable */
-  min?: number | null;
-  /**
-   * hour, day, week, month or year
-   * @nullable
-   */
-  period?: string | null;
-}
+import type {
+  GetSalariesParams,
+  JobDetail,
+  ListJobsParams,
+  Page,
+  Salaries,
+} from "./model";
 
-/**
- * One listing as the website shows it.
- */
-export interface Job {
-  /** @nullable */
-  company?: string | null;
-  countries: string[];
-  /** @nullable */
-  employment_type?: string | null;
-  first_seen: string;
-  id: number;
-  locations: string[];
-  pay?: Pay | null;
-  /** @nullable */
-  pay_text?: string | null;
-  /** @nullable */
-  posted_at?: string | null;
-  source: string;
-  title: string;
-  url: string;
-  /** @nullable */
-  workplace?: string | null;
-}
-
-export type JobDetail = Job & {
-  /** @nullable */
-  description?: string | null;
-};
-
-export interface Page {
-  jobs: Job[];
-  /** @minimum 0 */
-  total: number;
-}
-
-/**
- * Stated pay of open jobs, normalized to a yearly amount (midpoint of the range).
- */
-export interface Salaries {
-  /** Jobs whose posting states pay. */
-  count: number;
-  currency: string;
-  /** @nullable */
-  median?: number | null;
-  /** @nullable */
-  p10?: number | null;
-  /** @nullable */
-  p25?: number | null;
-  /** @nullable */
-  p75?: number | null;
-  /** @nullable */
-  p90?: number | null;
-}
-
-export type ListJobsParams = {
-  /** Words that must all appear in title or company. */
-  q?: string;
-  /** ISO country code, upper case. */
-  country?: string;
-  /** @minimum 0 */
-  limit?: number;
-  /** @minimum 0 */
-  offset?: number;
-};
-
-export type GetSalariesParams = {
-  /** Words that must all appear in the job title. */
-  q?: string;
-  /** ISO country code, upper case. */
-  country?: string;
-  /** ISO currency code, EUR when empty. */
-  currency?: string;
-};
-
+import { apiFetch } from "../server/fetch";
 export const getListJobsUrl = (params?: ListJobsParams) => {
   const normalizedParams = new URLSearchParams();
 

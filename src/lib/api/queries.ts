@@ -3,9 +3,8 @@ import {
   getJob as fetchJob,
   getSalaries as fetchSalaries,
   listJobs,
-} from "../openapi";
-
-export const PAGE_SIZE = 20;
+} from "../../openapi/client";
+import { PAGE_SIZE } from "../config/constants";
 
 export const getJobs = query(
   async (q: string, country: string, page: number) => {

@@ -1,40 +1,13 @@
 import { makePersisted } from "@solid-primitives/storage";
+import { COLLECTIONS_STORAGE_KEY } from "../../../lib/config/constants";
+import type { Application, SavedJob } from "../../../lib/types";
+import type { Job } from "../../../openapi/model";
 import {
   createContext,
   createStore,
   useContext,
   type ParentProps,
 } from "solid-js";
-import type { MessageKey } from "../i18n";
-import type { Job } from "../openapi";
-
-export const STATUSES = [
-  "applied",
-  "interviewing",
-  "offer",
-  "rejected",
-  "archived",
-] as const;
-export type Status = (typeof STATUSES)[number];
-
-export const STATUS_LABELS: Record<Status, MessageKey> = {
-  applied: "STATUS.APPLIED",
-  interviewing: "STATUS.INTERVIEWING",
-  offer: "STATUS.OFFER",
-  rejected: "STATUS.REJECTED",
-  archived: "STATUS.ARCHIVED",
-};
-
-export type SavedJob = { job: Job; savedAt: string };
-
-/** What Jobright's tracker lacks and job seekers ask for: a note and a follow up date. */
-export type Application = {
-  job: Job;
-  status: Status;
-  appliedAt: string;
-  followUp: string;
-  note: string;
-};
 
 type Collections = {
   saved: Record<string, SavedJob>;
@@ -43,6 +16,7 @@ type Collections = {
 
 type CollectionsState = {
   store: Collections;
+  counts: { saved: () => number; applications: () => number };
   isSaved: (id: number) => boolean;
   toggleSaved: (job: Job) => void;
   isApplied: (id: number) => boolean;
@@ -58,10 +32,14 @@ const CollectionsContext = createContext<CollectionsState | null>(null);
 export function CollectionsProvider(props: ParentProps) {
   const [store, setStore] = makePersisted(
     createStore<Collections>({ saved: {}, applications: {} }),
-    { name: "werkright-collections", hydrated: true },
+    { name: COLLECTIONS_STORAGE_KEY, hydrated: true },
   );
   const state: CollectionsState = {
     store,
+    counts: {
+      saved: () => Object.keys(store.saved).length,
+      applications: () => Object.keys(store.applications).length,
+    },
     // A property read is tracked, `in` misses keys that the restore adds later.
     isSaved: (id) => store.saved[String(id)] !== undefined,
     toggleSaved: (job) =>

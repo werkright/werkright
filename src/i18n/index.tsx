@@ -1,11 +1,11 @@
 import * as i18n from "@solid-primitives/i18n";
+import en from "./en.json";
 import {
   createContext,
   createMemo,
   useContext,
   type ParentProps,
 } from "solid-js";
-import type en from "./en.json";
 
 export type Locale = "de" | "en";
 export const LOCALES: Locale[] = ["de", "en"];

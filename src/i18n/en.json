@@ -160,7 +160,8 @@
     "GITHUB": "Continue with GitHub",
     "SOON": "Soon",
     "TEXT": "Accounts are coming soon. Until then everything you save stays in this browser.",
-    "BROWSE": "Browse jobs"
+    "BROWSE": "Browse jobs",
+    "DISCORD": "Continue with Discord"
   },
   "FOOTER": {
     "OPEN_SOURCE": "Open source"

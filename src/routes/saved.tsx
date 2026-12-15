@@ -1,10 +1,10 @@
 import { For, Show } from "solid-js";
-import ActivityCard from "../components/activity-card";
-import JobCard from "../components/job-card";
-import { EmptyState } from "../components/job-parts";
+import ActivityCard from "../components/elements/collections/activity-card";
+import JobCard from "../components/elements/job/job-card";
+import { EmptyState } from "../components/elements/feedback/empty-state";
 import { useT } from "../i18n";
 import { useHref } from "../i18n/routing";
-import { useCollections } from "../lib/collections";
+import { useCollections } from "../components/provider/state/collections-provider";
 
 export default function Saved() {
   const t = useT();

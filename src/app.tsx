@@ -1,48 +1,30 @@
-import { useLocation } from "@solidjs/router";
-import { Errored, Loading, createEffect, type ParentProps } from "solid-js";
-import Shell from "./components/shell";
-import { CollectionsProvider } from "./lib/collections";
-import { ThemeProvider } from "./lib/theme";
-import NotFound from "./routes/[...404]";
-import { I18nProvider, isLocale } from "./i18n";
-import { Router } from "./router";
+import { Errored, Loading } from "solid-js";
 import "./app.css";
-
-const spinner = () => (
-  <div class="mx-auto my-24 size-8 animate-spin rounded-full border-2 border-border border-t-foreground" />
-);
-
-/** The locale is the first path segment, so server and browser always agree on it. */
-function Localized(props: ParentProps) {
-  const location = useLocation();
-  const locale = () => {
-    const first = location.pathname.split("/")[1];
-    return isLocale(first) ? first : "en";
-  };
-  // The document is rendered once on the server, client navigation updates lang.
-  createEffect(locale, (lang) => {
-    document.documentElement.lang = lang;
-  });
-  return <I18nProvider locale={locale()}>{props.children}</I18nProvider>;
-}
+import { Spinner } from "./components/elements/feedback/spinner";
+import Shell from "./components/layout/shell";
+import { LocalizedProvider } from "./components/provider/app/localized-provider";
+import { ThemeProvider } from "./components/provider/app/theme-provider";
+import { CollectionsProvider } from "./components/provider/state/collections-provider";
+import { Router } from "./router";
+import NotFound from "./routes/[...404]";
 
 export default function App() {
   return (
     <Router>
       {(props) => (
-        <Loading fallback={spinner()}>
-          <Localized>
+        <Loading fallback={<Spinner />}>
+          <LocalizedProvider>
             <ThemeProvider>
               <CollectionsProvider>
                 <Shell>
                   {/* A failed API read (missing job, API down) shows the not found page instead of halting the app. */}
                   <Errored fallback={() => <NotFound />}>
-                    <Loading fallback={spinner()}>{props.children}</Loading>
+                    <Loading fallback={<Spinner />}>{props.children}</Loading>
                   </Errored>
                 </Shell>
               </CollectionsProvider>
             </ThemeProvider>
-          </Localized>
+          </LocalizedProvider>
         </Loading>
       )}
     </Router>
