@@ -1,16 +1,23 @@
-import type { Locale } from '../i18n';
-import type { Pay } from './api';
+import type { Locale } from "../i18n";
+import type { Pay } from "./api";
 
-const intlLocale = (l: Locale) => (l === 'de' ? 'de-DE' : 'en-GB');
+const intlLocale = (l: Locale) => (l === "de" ? "de-DE" : "en-GB");
 
 export function ago(iso: string, locale: Locale): string {
   const secs = (new Date(iso).getTime() - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: 'auto' });
-  const units: [Intl.RelativeTimeFormatUnit, number][] = [['day', 86400], ['hour', 3600], ['minute', 60]];
+  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), {
+    numeric: "auto",
+  });
+  const units: [Intl.RelativeTimeFormatUnit, number][] = [
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+  ];
   for (const [unit, size] of units) {
-    if (Math.abs(secs) >= size) return rtf.format(Math.round(secs / size), unit);
+    if (Math.abs(secs) >= size)
+      return rtf.format(Math.round(secs / size), unit);
   }
-  return rtf.format(0, 'minute');
+  return rtf.format(0, "minute");
 }
 
 export function isNew(iso: string): boolean {
@@ -18,19 +25,26 @@ export function isNew(iso: string): boolean {
 }
 
 /** "65.000 € to 80.000 € per year". Returns null when the posting states no figure. */
-export function payRange(pay: Pay | null, locale: Locale, words: { to: string; per: (period: string) => string }): string | null {
+export function payRange(
+  pay: Pay | null,
+  locale: Locale,
+  words: { to: string; per: (period: string) => string },
+): string | null {
   const low = pay?.min ?? pay?.max;
   const high = pay?.max ?? pay?.min;
   if (!pay || low == null || high == null) return null;
   const nf = new Intl.NumberFormat(intlLocale(locale), {
-    style: pay.currency ? 'currency' : 'decimal',
+    style: pay.currency ? "currency" : "decimal",
     currency: pay.currency ?? undefined,
     maximumFractionDigits: 0,
   });
-  const range = low === high ? nf.format(low) : `${nf.format(low)} ${words.to} ${nf.format(high)}`;
+  const range =
+    low === high
+      ? nf.format(low)
+      : `${nf.format(low)} ${words.to} ${nf.format(high)}`;
   return pay.period ? `${range} ${words.per(pay.period)}` : range;
 }
 
 export function sourceName(source: string): string {
-  return source.replace(/^(ats|board|api|feed)\./, '');
+  return source.replace(/^(ats|board|api|feed)\./, "");
 }

@@ -9,7 +9,9 @@
     "build": "vite build",
     "start": "bun run compile && ./dist/werkright",
     "typecheck": "vite build --logLevel error && tsc --noEmit",
-    "compile": "vite build && bun scripts/compile.ts"
+    "compile": "vite build && bun scripts/compile.ts",
+    "lint": "oxlint",
+    "format": "oxfmt"
   },
   "dependencies": {
     "@solid-primitives/i18n": "^3.0.1",
@@ -17,16 +19,19 @@
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
     "solid-js": "^2.0.5",
-    "valibot": "^1.4.2"
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
+    "eslint-plugin-solid": "^0.20.1",
     "filesystem-routing": "0.5.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.4"
   }
 }

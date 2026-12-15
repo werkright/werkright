@@ -7,10 +7,10 @@
 // `query()` data for the page the client will show (the collector reruns
 // that route's preloads on the server), and the router seeds its cache from
 // the envelope instead of refetching.
-import { configureServerFunctionsServer } from '@solidjs/web/server-functions/server';
-import { createFlightDataCollector } from '@solidjs/router/server';
+import { configureServerFunctionsServer } from "@solidjs/web/server-functions/server";
+import { createFlightDataCollector } from "@solidjs/router/server";
 
-import { Router } from './router';
+import { Router } from "./router";
 
 configureServerFunctionsServer({
   collectFlightData: createFlightDataCollector(Router),

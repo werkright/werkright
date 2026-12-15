@@ -1,7 +1,12 @@
-import { query } from '@solidjs/router';
-import { apiGet } from '../server/api';
+import { query } from "@solidjs/router";
+import { apiGet } from "../server/api";
 
-export type Pay = { min: number | null; max: number | null; currency: string | null; period: string | null };
+export type Pay = {
+  min: number | null;
+  max: number | null;
+  currency: string | null;
+  period: string | null;
+};
 
 export type Job = {
   id: number;
@@ -23,15 +28,21 @@ export type JobDetail = Job & { description: string | null };
 export type JobPage = { total: number; jobs: Job[] };
 export const PAGE_SIZE = 20;
 
-export const getJobs = query(async (q: string, country: string, page: number) => {
-  'use server';
-  const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(Math.max(0, page - 1) * PAGE_SIZE) });
-  if (q) params.set('q', q);
-  if (country) params.set('country', country);
-  return apiGet<JobPage>(`/v1/jobs?${params}`);
-}, 'jobs');
+export const getJobs = query(
+  async (q: string, country: string, page: number) => {
+    "use server";
+    const params = new URLSearchParams({
+      limit: String(PAGE_SIZE),
+      offset: String(Math.max(0, page - 1) * PAGE_SIZE),
+    });
+    if (q) params.set("q", q);
+    if (country) params.set("country", country);
+    return apiGet<JobPage>(`/v1/jobs?${params}`);
+  },
+  "jobs",
+);
 
 export const getJob = query(async (id: string) => {
-  'use server';
+  "use server";
   return apiGet<JobDetail>(`/v1/jobs/${encodeURIComponent(id)}`);
-}, 'job');
+}, "job");
