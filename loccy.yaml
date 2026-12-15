@@ -1,0 +1,11 @@
+modules:
+  default:
+    # @solid-primitives/i18n is not a preset, custom scans t("KEY") calls and key strings.
+    framework: custom
+    translations:
+      glob: "src/i18n/*.json"
+      layout: "{locale}.json"
+    usages:
+      include: ["src/**/*.{ts,tsx}"]
+      exclude: ["src/openapi.ts"]
+      quoteType: double

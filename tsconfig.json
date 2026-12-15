@@ -16,7 +16,7 @@
     // Type Checking & Safety
     "strict": true,
     "skipLibCheck": true,
-    "types": ["vite/client", "bun"]
+    "types": ["vite/client", "bun", "@solidjs/vite-plugin/boundary-modules"]
   },
   "exclude": ["dist", "node_modules"]
 }

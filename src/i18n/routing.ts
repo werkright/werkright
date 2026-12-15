@@ -16,9 +16,6 @@ export const pathnames = {
 
 export type Pathname = keyof typeof pathnames;
 
-/** Public origin for absolute URLs (hreflang), the proxy hides the real scheme. */
-export const SITE_URL = "https://werkright.com";
-
 type ParamNames<P extends string> = P extends `${string}:${infer N}/${infer R}`
   ? N | ParamNames<`/${R}`>
   : P extends `${string}:${infer N}`

@@ -4,13 +4,13 @@ import { Link, Meta, Title } from "@solidjs/meta";
 import { useLocation, useSearchParams } from "@solidjs/router";
 import { LOCALES, useLocale, useT, type MessageKey } from "../i18n";
 import {
-  SITE_URL,
   switchLocaleHref,
   useHref,
   type StaticPathname,
 } from "../i18n/routing";
 import { LanguageToggle } from "./toggle/language-toggle";
 import { ThemeToggle } from "./toggle/theme-toggle";
+import { requestOrigin } from "../lib/origin";
 import { buttonVariants } from "./ui/button";
 import { Input } from "./ui/input";
 
@@ -35,6 +35,7 @@ export default function Shell(props: ParentProps) {
   const href = useHref();
   const locale = useLocale();
   const location = useLocation();
+  const origin = requestOrigin();
   const [params] = useSearchParams<{ q: string; country: string }>();
   return (
     <div class="flex min-h-screen">
@@ -45,11 +46,11 @@ export default function Shell(props: ParentProps) {
           <Link
             rel="alternate"
             hreflang={alternate}
-            href={`${SITE_URL}${switchLocaleHref(location.pathname, location.search, locale(), alternate)}`}
+            href={`${origin}${switchLocaleHref(location.pathname, location.search, locale(), alternate)}`}
           />
         )}
       </For>
-      <Link rel="alternate" hreflang="x-default" href={SITE_URL} />
+      <Link rel="alternate" hreflang="x-default" href={origin} />
       <aside class="sticky top-0 flex h-screen w-16 shrink-0 flex-col items-center gap-1 border-r bg-card py-4">
         <a
           href={href("/")}
