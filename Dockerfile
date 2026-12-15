@@ -1,20 +1,14 @@
-FROM oven/bun:1 AS build
+FROM oven/bun:1.4 AS builder
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
-RUN bun run build
+ARG TARGETARCH
+RUN TARGET=bun-linux-$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64) bun run compile
 
-FROM oven/bun:1 AS deps
+FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
 WORKDIR /app
-COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production
-
-FROM node:24-slim
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY package.json ./
 ENV HOST=0.0.0.0 PORT=3000
+COPY --from=builder --chown=nonroot:nonroot /app/dist/werkright ./werkright
 EXPOSE 3000
-CMD ["node", "dist/server/node.js"]
+ENTRYPOINT ["/app/werkright"]
