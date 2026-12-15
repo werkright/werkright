@@ -1,0 +1,73 @@
+{
+  "NAV": {
+    "JOBS": "Jobs",
+    "SAVED": "Saved",
+    "APPLICATIONS": "Applications",
+    "SALARIES": "Salaries",
+    "SETTINGS": "Settings"
+  },
+  "TOP": {
+    "TITLE": "Jobs",
+    "SIGN_IN": "Sign in"
+  },
+  "SEARCH": {
+    "PLACEHOLDER": "Search by title or company",
+    "SUBMIT": "Search"
+  },
+  "FILTER": {
+    "ALL": "All countries",
+    "DE": "Germany",
+    "AT": "Austria",
+    "CH": "Switzerland"
+  },
+  "JOBS": {
+    "COUNT": "{n} open jobs",
+    "EMPTY": "No open jobs match this search."
+  },
+  "JOB": {
+    "NEW": "New",
+    "FOUND": "Found {when}",
+    "POSTED": "Posted {when}",
+    "VIA": "via {source}",
+    "ORIGINAL": "Open original posting",
+    "WORKPLACE": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On site"
+    },
+    "LOCATION_UNKNOWN": "Location not stated"
+  },
+  "SALARY": {
+    "TITLE": "Salary",
+    "STATED": "Stated in the posting",
+    "PENDING": "Estimate coming soon",
+    "PENDING_NOTE": "This posting states no pay. werkright will estimate it from comparable jobs."
+  },
+  "PERIOD": {
+    "HOUR": "hour",
+    "DAY": "day",
+    "WEEK": "week",
+    "MONTH": "month",
+    "YEAR": "year"
+  },
+  "PAGER": {
+    "PREV": "Previous",
+    "NEXT": "Next"
+  },
+  "DETAIL": {
+    "BACK": "Back to jobs",
+    "DESCRIPTION": "Job description",
+    "NO_DESCRIPTION": "The source shows no description for this job."
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page not found",
+    "BACK": "Back to jobs"
+  },
+  "PAY": {
+    "TO": "to",
+    "PER": "per {period}"
+  },
+  "META": {
+    "DESCRIPTION": "Jobs with a salary on every listing."
+  }
+}

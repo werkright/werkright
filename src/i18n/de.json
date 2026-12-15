@@ -1,0 +1,73 @@
+{
+  "NAV": {
+    "JOBS": "Jobs",
+    "SAVED": "Gemerkt",
+    "APPLICATIONS": "Bewerbungen",
+    "SALARIES": "Gehälter",
+    "SETTINGS": "Einstellungen"
+  },
+  "TOP": {
+    "TITLE": "Jobs",
+    "SIGN_IN": "Anmelden"
+  },
+  "SEARCH": {
+    "PLACEHOLDER": "Nach Titel oder Firma suchen",
+    "SUBMIT": "Suchen"
+  },
+  "FILTER": {
+    "ALL": "Alle Länder",
+    "DE": "Deutschland",
+    "AT": "Österreich",
+    "CH": "Schweiz"
+  },
+  "JOBS": {
+    "COUNT": "{n} offene Stellen",
+    "EMPTY": "Keine offenen Stellen für diese Suche."
+  },
+  "JOB": {
+    "NEW": "Neu",
+    "FOUND": "Gefunden {when}",
+    "POSTED": "Veröffentlicht {when}",
+    "VIA": "über {source}",
+    "ORIGINAL": "Originalanzeige öffnen",
+    "WORKPLACE": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "Vor Ort"
+    },
+    "LOCATION_UNKNOWN": "Ort nicht angegeben"
+  },
+  "SALARY": {
+    "TITLE": "Gehalt",
+    "STATED": "Laut Anzeige",
+    "PENDING": "Schätzung folgt",
+    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. werkright schätzt es bald aus vergleichbaren Stellen."
+  },
+  "PERIOD": {
+    "HOUR": "Stunde",
+    "DAY": "Tag",
+    "WEEK": "Woche",
+    "MONTH": "Monat",
+    "YEAR": "Jahr"
+  },
+  "PAGER": {
+    "PREV": "Zurück",
+    "NEXT": "Weiter"
+  },
+  "DETAIL": {
+    "BACK": "Zurück zu den Jobs",
+    "DESCRIPTION": "Stellenbeschreibung",
+    "NO_DESCRIPTION": "Die Quelle zeigt für diese Stelle keine Beschreibung."
+  },
+  "NOT_FOUND": {
+    "TITLE": "Seite nicht gefunden",
+    "BACK": "Zurück zu den Jobs"
+  },
+  "PAY": {
+    "TO": "bis",
+    "PER": "pro {period}"
+  },
+  "META": {
+    "DESCRIPTION": "Jobs mit Gehalt bei jeder Anzeige."
+  }
+}
