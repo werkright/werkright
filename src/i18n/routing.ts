@@ -6,6 +6,7 @@ import { LOCALES, useLocale, type Locale } from ".";
  */
 export const pathnames = {
   "/": { en: "/", de: "/" },
+  "/jobs": { en: "/jobs", de: "/stellen" },
   "/jobs/:id": { en: "/jobs/:id", de: "/stellen/:id" },
   "/saved": { en: "/saved", de: "/gespeichert" },
   "/applications": { en: "/applications", de: "/bewerbungen" },
@@ -98,8 +99,10 @@ export function switchLocaleHref(
 }
 
 /** Every localized pattern of a file route, for the router to match. */
-export function localizedPatterns(path: string): string | string[] {
-  if (!isPathname(path)) return path;
+export function localizedPatterns(file: string): string | string[] {
+  // An index file inside a folder routes as "/jobs/", the pathnames key is "/jobs".
+  const path = file.length > 1 ? file.replace(/\/$/, "") : file;
+  if (!isPathname(path)) return file;
   return LOCALES.map((locale) => {
     const pattern = pathnames[path][locale];
     return `/${locale}${pattern === "/" ? "" : pattern}`;

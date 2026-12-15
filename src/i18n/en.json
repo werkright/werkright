@@ -10,7 +10,8 @@
   },
   "TOP": {
     "TITLE": "Jobs",
-    "SIGN_IN": "Sign in"
+    "SIGN_IN": "Sign in",
+    "START": "Start free"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search by title or company",
@@ -160,5 +161,44 @@
     "SOON": "Soon",
     "TEXT": "Accounts are coming soon. Until then everything you save stays in this browser.",
     "BROWSE": "Browse jobs"
+  },
+  "FOOTER": {
+    "OPEN_SOURCE": "Open source"
+  },
+  "HOME": {
+    "HERO_TOP": "No more job hunting in the dark",
+    "HERO_MAIN": "Pay first",
+    "HERO_TEXT": "Fresh jobs straight from employer career sites, the stated salary on every listing and a tracker for every application. Free.",
+    "HERO_CTA": "Start for free",
+    "BADGE_OPEN_TOP": "Open source",
+    "BADGE_OPEN": "AGPL",
+    "BADGE_EU_TOP": "Hosted in",
+    "BADGE_EU": "Germany",
+    "BADGE_FREE_TOP": "Core plan",
+    "BADGE_FREE": "Free",
+    "RESULTS": "Real data, not promises",
+    "STAT_OPEN": "open jobs right now",
+    "STAT_PAY": "listings that state their salary",
+    "STAT_FREE": "to search, save and track",
+    "HUB_LIGHT": "Every job ",
+    "HUB_BOLD": "in one place",
+    "HUB_TOTAL": "Open jobs",
+    "HUB_PAY": "With salary",
+    "PLATFORM_TOP": "The job search",
+    "PLATFORM_BOTTOM": "that shows the pay",
+    "F1_TITLE": "Straight from the employer",
+    "F1_TEXT": "We read career sites and applicant systems directly, every day. No reposts, no recruiter spam, each job links to the original.",
+    "F1_CTA": "Browse jobs",
+    "F2_TITLE": "Salary data from real postings",
+    "F2_TEXT": "See what jobs like yours pay, based on postings that state their salary, not on guesses.",
+    "F2_CTA": "See salaries",
+    "F3_TITLE": "Every application in view",
+    "F3_TEXT": "Track the status of each application, keep notes and set a date to follow up, so nothing goes quiet.",
+    "F3_CTA": "Open tracker",
+    "F4_TITLE": "Open and European",
+    "F4_TEXT": "The code is open source under AGPL and the service runs in Germany. Your saved jobs stay in your browser.",
+    "F4_CTA": "View on GitHub",
+    "CLOSING": "open jobs waiting for you",
+    "CLOSING_CTA": "Find your next job"
   }
 }

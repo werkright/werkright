@@ -89,7 +89,7 @@ export default function Applications() {
             icon="icon-[lucide--list-checks]"
             title={t("APPLICATIONS.EMPTY_TITLE")}
             text={t("APPLICATIONS.EMPTY_TEXT")}
-            action={{ href: href("/"), label: t("SAVED.BROWSE") }}
+            action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
           />
         }
       >

@@ -38,7 +38,7 @@ export default function SignIn() {
           {t("SIGNIN.TEXT")}
         </p>
         <a
-          href={href("/")}
+          href={href("/jobs")}
           class={[buttonVariants("default", "lg"), "rounded-lg! uppercase"]}
         >
           {t("SIGNIN.BROWSE")}

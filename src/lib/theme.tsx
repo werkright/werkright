@@ -1,4 +1,5 @@
 import { cookieStorage, makePersisted } from "@solid-primitives/storage";
+import { isServer } from "@solidjs/web";
 import {
   createContext,
   createSignal,
@@ -38,13 +39,17 @@ type ThemeState = {
 const ThemeContext = createContext<ThemeState | null>(null);
 
 export function ThemeProvider(props: ParentProps) {
-  const [theme, setTheme] = makePersisted(createSignal<Theme>("system"), {
-    name: "theme",
-    storage: cookieStorage,
-    storageOptions: { path: "/", maxAge: 31536000, sameSite: "Lax" },
-    serialize: (value) => value,
-    deserialize: toTheme,
-  });
+  // The server reads the cookie once, a write during the server render is not allowed.
+  const initial = createSignal<Theme>(themeCookie());
+  const [theme, setTheme] = isServer
+    ? initial
+    : makePersisted(initial, {
+        name: "theme",
+        storage: cookieStorage,
+        storageOptions: { path: "/", maxAge: 31536000, sameSite: "Lax" },
+        serialize: (value) => value,
+        deserialize: toTheme,
+      });
   const choose = (next: Theme, event: MouseEvent) => {
     const root = document.documentElement;
     root.style.setProperty("--reveal-x", `${event.clientX}px`);

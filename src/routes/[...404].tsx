@@ -12,7 +12,7 @@ export default function NotFound() {
       <h2 class="mb-4 text-2xl font-semibold tracking-tight">
         {t("NOT_FOUND.TITLE")}
       </h2>
-      <a href={href("/")} class={buttonVariants("outline")}>
+      <a href={href("/jobs")} class={buttonVariants("outline")}>
         {t("NOT_FOUND.BACK")}
       </a>
     </div>

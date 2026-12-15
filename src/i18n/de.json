@@ -10,7 +10,8 @@
   },
   "TOP": {
     "TITLE": "Jobs",
-    "SIGN_IN": "Anmelden"
+    "SIGN_IN": "Anmelden",
+    "START": "Jetzt starten"
   },
   "SEARCH": {
     "PLACEHOLDER": "Nach Titel oder Firma suchen",
@@ -160,5 +161,44 @@
     "SOON": "Bald",
     "TEXT": "Konten kommen bald. Bis dahin bleibt alles, was du speicherst, in diesem Browser.",
     "BROWSE": "Jobs durchsuchen"
+  },
+  "FOOTER": {
+    "OPEN_SOURCE": "Open Source"
+  },
+  "HOME": {
+    "HERO_TOP": "Nie wieder Jobsuche im Blindflug",
+    "HERO_MAIN": "Gehalt zuerst",
+    "HERO_TEXT": "Frische Jobs direkt von den Karriereseiten der Arbeitgeber, das angegebene Gehalt bei jeder Anzeige und ein Tracker für jede Bewerbung. Kostenlos.",
+    "HERO_CTA": "Kostenlos starten",
+    "BADGE_OPEN_TOP": "Open Source",
+    "BADGE_OPEN": "AGPL",
+    "BADGE_EU_TOP": "Gehostet in",
+    "BADGE_EU": "Deutschland",
+    "BADGE_FREE_TOP": "Basisplan",
+    "BADGE_FREE": "Kostenlos",
+    "RESULTS": "Echte Daten, keine Versprechen",
+    "STAT_OPEN": "offene Stellen gerade jetzt",
+    "STAT_PAY": "Anzeigen mit Gehaltsangabe",
+    "STAT_FREE": "zum Suchen, Merken und Verfolgen",
+    "HUB_LIGHT": "Alle Jobs ",
+    "HUB_BOLD": "an einem Ort",
+    "HUB_TOTAL": "Offene Jobs",
+    "HUB_PAY": "Mit Gehalt",
+    "PLATFORM_TOP": "Die Jobsuche,",
+    "PLATFORM_BOTTOM": "die das Gehalt zeigt",
+    "F1_TITLE": "Direkt vom Arbeitgeber",
+    "F1_TEXT": "Wir lesen Karriereseiten und Bewerbersysteme direkt, jeden Tag. Keine Reposts, kein Vermittler-Spam, jeder Job verlinkt das Original.",
+    "F1_CTA": "Jobs ansehen",
+    "F2_TITLE": "Gehaltsdaten aus echten Anzeigen",
+    "F2_TEXT": "Sieh, was Jobs wie deiner zahlen, auf Basis von Anzeigen mit Gehaltsangabe, nicht von Schätzungen.",
+    "F2_CTA": "Gehälter ansehen",
+    "F3_TITLE": "Jede Bewerbung im Blick",
+    "F3_TEXT": "Verfolge den Stand jeder Bewerbung, halte Notizen fest und setze ein Datum zum Nachfassen, damit nichts versandet.",
+    "F3_CTA": "Tracker öffnen",
+    "F4_TITLE": "Offen und europäisch",
+    "F4_TEXT": "Der Code ist Open Source unter AGPL und der Dienst läuft in Deutschland. Deine gemerkten Jobs bleiben in deinem Browser.",
+    "F4_CTA": "Auf GitHub ansehen",
+    "CLOSING": "offene Stellen warten auf dich",
+    "CLOSING_CTA": "Finde deinen nächsten Job"
   }
 }

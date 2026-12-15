@@ -24,7 +24,7 @@ export default function Saved() {
               icon="icon-[lucide--heart]"
               title={t("SAVED.EMPTY_TITLE")}
               text={t("SAVED.EMPTY_TEXT")}
-              action={{ href: href("/"), label: t("SAVED.BROWSE") }}
+              action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
             />
           }
         >

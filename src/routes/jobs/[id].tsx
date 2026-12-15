@@ -39,7 +39,7 @@ export default function JobPage(props: RouteProps<"/jobs/:id">) {
   const stated = useStatedPay(job);
 
   const close = (event: KeyboardEvent) => {
-    if (event.key === "Escape") navigate(href("/"));
+    if (event.key === "Escape") navigate(href("/jobs"));
   };
   onSettled(() => {
     window.addEventListener("keydown", close);
@@ -52,7 +52,7 @@ export default function JobPage(props: RouteProps<"/jobs/:id">) {
       <div class="flex min-w-0 flex-1 flex-col gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <a
-            href={href("/")}
+            href={href("/jobs")}
             aria-label={t("DETAIL.CLOSE")}
             title={t("DETAIL.CLOSE")}
             class="flex h-8 items-center gap-2 rounded-lg bg-card px-2 ring-1 ring-foreground/10 hover:bg-muted"
