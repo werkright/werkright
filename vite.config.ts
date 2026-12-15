@@ -6,8 +6,8 @@ import solid from '@solidjs/vite-plugin';
 export default defineConfig({
   plugins: [
     solid({
-      // Streaming SSR with the plugin's own Node server (dist/server/node.js).
-      start: { nodeServer: true, middleware: './src/middleware.ts', app: './src/app.tsx', document: './src/document.tsx' },
+      // dist/server/server.js exports handleRequest, scripts/compile.ts serves it with Bun.serve.
+      start: { middleware: './src/middleware.ts', app: './src/app.tsx', document: './src/document.tsx' },
       ssr: true,
       // Registers the router as single-flight collector, so a mutation returns the refreshed queries.
       serverFunctions: { serverSetup: './src/server-config.ts' },
