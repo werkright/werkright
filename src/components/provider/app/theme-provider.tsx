@@ -1,7 +1,7 @@
 import { cookieStorage } from "@solid-primitives/storage";
-import { THEME_COOKIE } from "../../../lib/config/constants";
-import { colorScheme, themeCookie } from "../../../lib/theme/theme";
-import type { Theme } from "../../../lib/types";
+import { THEME_COOKIE } from "@/lib/config/constants";
+import { colorScheme, themeCookie } from "@/lib/theme/theme";
+import type { Theme } from "@/lib/types";
 import {
   createContext,
   createSignal,

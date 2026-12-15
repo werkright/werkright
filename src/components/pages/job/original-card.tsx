@@ -1,8 +1,8 @@
 import { Show } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { sourceName } from "../../../lib/utils/format";
-import type { JobDetail } from "../../../openapi/model";
-import { buttonVariants } from "../../ui/button";
+import { useLocale, useT } from "@/i18n";
+import { sourceName } from "@/lib/utils/format";
+import type { JobDetail } from "@/openapi/model";
+import { buttonVariants } from "@/components/ui/button";
 
 const card = "rounded-2xl bg-card ring-1 ring-foreground/10";
 

@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 export function EmptyState(props: {
   icon: string;
   title: string;
@@ -13,7 +14,7 @@ export function EmptyState(props: {
       <p class="text-sm text-muted-foreground">{props.text}</p>
       <a
         href={props.action.href}
-        class="mt-3 inline-flex h-10 items-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground hover:bg-primary/80"
+        class={[buttonVariants("default", "lg"), "mt-3 rounded-full! px-8"]}
       >
         {props.action.label}
       </a>

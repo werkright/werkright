@@ -1,4 +1,4 @@
-import type { Job } from "../../../openapi/model";
+import type { Job } from "@/openapi/model";
 
 /** Company initial on a tinted tile, where Jobright shows the logo. */
 export function CompanyTile(props: { job: Job; size: "sm" | "lg" }) {

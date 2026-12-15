@@ -1,5 +1,5 @@
 {
-  "name": "werkright",
+  "name": "web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "start": "bun run compile && ./dist/werkright",
+    "start": "bun run compile && ./dist/app",
     "typecheck": "vite build --logLevel error && tsc --noEmit",
     "compile": "vite build && bun scripts/compile.ts",
     "lint": "oxlint",
@@ -22,6 +22,7 @@
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
+    "solid-base-ui": "github:werkright/solid-base-ui",
     "solid-js": "^2.0.5",
     "valibot": "^1.6.0"
   },

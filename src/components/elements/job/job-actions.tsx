@@ -1,42 +1,43 @@
-import { useT } from "../../../i18n";
-import type { Job } from "../../../openapi/model";
-import { useCollections } from "../../provider/state/collections-provider";
-
-const roundButton =
-  "grid size-8 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent [&>span]:size-4";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { Toggle } from "@/components/ui/toggle";
+import { useT } from "@/i18n";
+import type { Job } from "@/openapi/model";
 
 export function SaveButton(props: { job: Job }) {
   const t = useT();
   const collections = useCollections();
   const saved = () => collections.isSaved(props.job.id);
+  const label = () => (saved() ? t("JOB.UNSAVE") : t("JOB.SAVE"));
   return (
-    <button
-      type="button"
-      class={[roundButton, { "bg-destructive/15! text-destructive": saved() }]}
-      aria-pressed={saved() ? "true" : "false"}
-      title={saved() ? t("JOB.UNSAVE") : t("JOB.SAVE")}
-      aria-label={saved() ? t("JOB.UNSAVE") : t("JOB.SAVE")}
-      onClick={() => collections.toggleSaved(props.job)}
+    <Toggle
+      variant="soft-destructive"
+      size="icon-sm"
+      pressed={saved()}
+      onPressedChange={() => collections.toggleSaved(props.job)}
+      title={label()}
+      aria-label={label()}
     >
-      <span class="icon-[lucide--heart]" aria-hidden="true" />
-    </button>
+      <span class="icon-[lucide--heart] size-4" aria-hidden="true" />
+    </Toggle>
   );
 }
 
+/** Marking is one way, the tracker is where an application gets removed. */
 export function AppliedButton(props: { job: Job }) {
   const t = useT();
   const collections = useCollections();
   const applied = () => collections.isApplied(props.job.id);
+  const label = () => (applied() ? t("JOB.APPLIED") : t("JOB.MARK_APPLIED"));
   return (
-    <button
-      type="button"
-      class={[roundButton, { "bg-brand/25!": applied() }]}
-      aria-pressed={applied() ? "true" : "false"}
-      title={applied() ? t("JOB.APPLIED") : t("JOB.MARK_APPLIED")}
-      aria-label={applied() ? t("JOB.APPLIED") : t("JOB.MARK_APPLIED")}
-      onClick={() => collections.markApplied(props.job)}
+    <Toggle
+      variant="soft"
+      size="icon-sm"
+      pressed={applied()}
+      onPressedChange={() => collections.markApplied(props.job)}
+      title={label()}
+      aria-label={label()}
     >
-      <span class="icon-[lucide--check-check]" aria-hidden="true" />
-    </button>
+      <span class="icon-[lucide--check-check] size-4" aria-hidden="true" />
+    </Toggle>
   );
 }

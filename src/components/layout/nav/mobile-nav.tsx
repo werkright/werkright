@@ -1,8 +1,8 @@
 import { For } from "solid-js";
-import { useCurrentRoute } from "../../../hooks/ui/use-current-route";
-import { useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { ALL_NAV } from "../../../lib/config/constants";
+import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { ALL_NAV } from "@/lib/config/constants";
 
 /** Bottom tab bar on phones, where the header has no room for the pill nav. */
 export function MobileNav() {

@@ -1,9 +1,10 @@
 import { useLocation } from "@solidjs/router";
 import { For } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { switchLocaleHref } from "../../../i18n/routing";
-import { LANGUAGES } from "../../../lib/config/constants";
-import { SettingsSection, optionClass } from "./settings-section";
+import { useLocale, useT } from "@/i18n";
+import { switchLocaleHref } from "@/i18n/routing";
+import { LANGUAGES } from "@/lib/config/constants";
+import { toggleVariants } from "@/components/ui/toggle";
+import { SettingsSection } from "./settings-section";
 
 export function LanguageSettings() {
   const t = useT();
@@ -24,7 +25,7 @@ export function LanguageSettings() {
               language.locale,
             )}
             hreflang={language.locale}
-            class={optionClass}
+            class={toggleVariants("outline")}
             aria-current={locale() === language.locale ? "true" : undefined}
           >
             <span

@@ -1,6 +1,6 @@
 import { cookieStorage } from "@solid-primitives/storage";
-import { THEME_COOKIE, THEMES } from "../config/constants";
-import type { Theme } from "../types";
+import { THEME_COOKIE, THEMES } from "@/lib/config/constants";
+import type { Theme } from "@/lib/types";
 
 export const toTheme = (value: string | null): Theme =>
   THEMES.find((theme) => theme === value) ?? "system";

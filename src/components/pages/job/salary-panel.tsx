@@ -1,8 +1,8 @@
 import { Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
-import { useStatedPay } from "../../../hooks/jobs/use-stated-pay";
-import { useT } from "../../../i18n";
-import type { JobDetail } from "../../../openapi/model";
+import { useStatedPay } from "@/hooks/jobs/use-stated-pay";
+import { useT } from "@/i18n";
+import type { JobDetail } from "@/openapi/model";
 
 /** Jobright's score panel shape, filled with the stated pay. */
 export function SalaryPanel(props: { job: JobDetail }) {

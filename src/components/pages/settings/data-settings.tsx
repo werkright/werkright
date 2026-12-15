@@ -1,7 +1,8 @@
-import { useT } from "../../../i18n";
-import { downloadFile } from "../../../lib/utils/download";
-import { useCollections } from "../../provider/state/collections-provider";
-import { buttonVariants } from "../../ui/button";
+import { env } from "virtual:solid-env/client";
+import { useT } from "@/i18n";
+import { downloadFile } from "@/lib/utils/download";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { Button } from "@/components/ui/button";
 import { SettingsSection } from "./settings-section";
 
 export function DataSettings() {
@@ -15,30 +16,29 @@ export function DataSettings() {
         applications: collections.counts.applications(),
       })}
     >
-      <button
-        type="button"
-        class={buttonVariants("outline")}
+      <Button
+        variant="outline"
         onClick={() =>
           downloadFile(
             JSON.stringify(collections.store, null, 2),
-            "werkright-data.json",
+            `${env.VITE_APP_NAME}-data.json`,
             "application/json",
           )
         }
       >
         <span class="icon-[lucide--download] size-4" aria-hidden="true" />
         {t("SETTINGS.EXPORT")}
-      </button>
-      <button
-        type="button"
-        class={[buttonVariants("ghost"), "text-destructive"]}
+      </Button>
+      <Button
+        variant="ghost"
+        class="text-destructive"
         onClick={() => {
           if (window.confirm(t("SETTINGS.CLEAR_CONFIRM"))) collections.clear();
         }}
       >
         <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
         {t("SETTINGS.CLEAR")}
-      </button>
+      </Button>
     </SettingsSection>
   );
 }

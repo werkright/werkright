@@ -1,8 +1,8 @@
 import { Show, createMemo } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { getSalaries } from "../../../lib/api/queries";
-import { money } from "../../../lib/utils/format";
-import type { JobDetail } from "../../../openapi/model";
+import { useLocale, useT } from "@/i18n";
+import { getSalaries } from "@/lib/api/queries";
+import { money } from "@/lib/utils/format";
+import type { JobDetail } from "@/openapi/model";
 
 const card = "rounded-2xl bg-card ring-1 ring-foreground/10";
 

@@ -1,5 +1,5 @@
-import { useLocale, useT } from "../../../i18n";
-import type { Page, Salaries } from "../../../openapi/model";
+import { useLocale, useT } from "@/i18n";
+import type { Page, Salaries } from "@/openapi/model";
 import { container } from "./classes";
 
 export function HubSection(props: { jobs: Page; pay: Salaries }) {

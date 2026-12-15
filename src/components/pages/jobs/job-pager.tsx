@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
-import { useT } from "../../../i18n";
-import { PAGE_SIZE } from "../../../lib/config/constants";
-import { buttonVariants } from "../../ui/button";
+import { useT } from "@/i18n";
+import { PAGE_SIZE } from "@/lib/config/constants";
+import { buttonVariants } from "@/components/ui/button";
 
 export function JobPager(props: {
   page: number;

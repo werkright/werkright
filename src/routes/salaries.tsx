@@ -1,10 +1,10 @@
 import { useSearchParams, type RouteDefinition } from "@solidjs/router";
 import { Show, createMemo } from "solid-js";
-import SalaryRange from "../components/elements/salary/salary-range";
-import { SalarySearch } from "../components/pages/salaries/salary-search";
-import { useLocale, useT } from "../i18n";
-import { getSalaries } from "../lib/api/queries";
-import { money } from "../lib/utils/format";
+import SalaryRange from "@/components/elements/salary/salary-range";
+import { SalarySearch } from "@/components/pages/salaries/salary-search";
+import { useLocale, useT } from "@/i18n";
+import { getSalaries } from "@/lib/api/queries";
+import { money } from "@/lib/utils/format";
 type Search = { q: string; country: string; currency: string };
 
 export const route = {

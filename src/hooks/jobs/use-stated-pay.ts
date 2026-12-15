@@ -1,7 +1,7 @@
-import { useLocale, useT } from "../../i18n";
-import { PERIOD_LABELS } from "../../lib/config/constants";
-import { payRange } from "../../lib/utils/format";
-import type { Job } from "../../openapi/model";
+import { useLocale, useT } from "@/i18n";
+import { PERIOD_LABELS } from "@/lib/config/constants";
+import { payRange } from "@/lib/utils/format";
+import type { Job } from "@/openapi/model";
 
 /** The posting's own pay as text, null when it states none. */
 export function useStatedPay(job: () => Job) {

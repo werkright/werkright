@@ -5,14 +5,67 @@
  * OpenAPI spec version: 0.1.0
  */
 import type {
+  Application,
+  ApplicationInput,
   GetSalariesParams,
+  ImportInput,
   JobDetail,
   ListJobsParams,
+  Me,
   Page,
   Salaries,
+  SavedJob,
 } from "./model";
 
 import { apiFetch } from "../server/fetch";
+const getHeaders = (
+  ...sources: (
+    | RequestInit["headers"]
+    | Record<
+        string,
+        string | number | boolean | bigint | readonly string[] | undefined
+      >
+  )[]
+) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries =
+      source instanceof Headers
+        ? source.entries()
+        : Symbol.iterator in source
+          ? Array.from(
+              source as Iterable<Iterable<string>>,
+              (entry) => Array.from(entry) as [string, string],
+            )
+          : Object.entries<
+              string | number | boolean | bigint | readonly string[] | undefined
+            >(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase()))
+        layer.push([name, typeof value === "object" ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<
+    RequestInit["headers"],
+    Record<string, unknown>
+  >;
+};
+
+const jsonRequestOptions = <Method extends string>(
+  method: Method,
+  body: unknown,
+  headers: globalThis.Parameters<typeof getHeaders>[number],
+) => ({
+  method,
+  headers: getHeaders({ "Content-Type": "application/json" }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getListJobsUrl = (params?: ListJobsParams) => {
   const normalizedParams = new URLSearchParams();
 
@@ -56,6 +109,131 @@ export const getJob = async (
   return apiFetch<JobDetail>(getGetJobUrl(id), {
     ...options,
     method: "GET",
+  });
+};
+
+export const getGetMeUrl = () => {
+  return `/v1/me`;
+};
+
+/**
+ * @summary The signed in user.
+ */
+export const getMe = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Me> => {
+  return apiFetch<Me>(getGetMeUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListApplicationsUrl = () => {
+  return `/v1/me/applications`;
+};
+
+/**
+ * @summary Applications, newest first.
+ */
+export const listApplications = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Application[]> => {
+  return apiFetch<Application[]>(getListApplicationsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getPutApplicationUrl = (jobId: number) => {
+  return `/v1/me/applications/${jobId}`;
+};
+
+/**
+ * @summary Creates or updates the application for one job.
+ */
+export const putApplication = async (
+  jobId: number,
+  applicationInput: ApplicationInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getPutApplicationUrl(jobId), {
+    ...options,
+    ...jsonRequestOptions("PUT", applicationInput, options?.headers),
+  });
+};
+
+export const getDeleteApplicationUrl = (jobId: number) => {
+  return `/v1/me/applications/${jobId}`;
+};
+
+export const deleteApplication = async (
+  jobId: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteApplicationUrl(jobId), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getImportCollectionsUrl = () => {
+  return `/v1/me/import`;
+};
+
+/**
+ * @summary Merges what the browser kept before sign in. Rows the account already has win.
+ */
+export const importCollections = async (
+  importInput: ImportInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getImportCollectionsUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", importInput, options?.headers),
+  });
+};
+
+export const getListSavedUrl = () => {
+  return `/v1/me/saved`;
+};
+
+/**
+ * @summary Saved jobs, newest first.
+ */
+export const listSaved = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<SavedJob[]> => {
+  return apiFetch<SavedJob[]>(getListSavedUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getSaveJobUrl = (jobId: number) => {
+  return `/v1/me/saved/${jobId}`;
+};
+
+export const saveJob = async (
+  jobId: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getSaveJobUrl(jobId), {
+    ...options,
+    method: "PUT",
+  });
+};
+
+export const getUnsaveJobUrl = (jobId: number) => {
+  return `/v1/me/saved/${jobId}`;
+};
+
+export const unsaveJob = async (
+  jobId: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getUnsaveJobUrl(jobId), {
+    ...options,
+    method: "DELETE",
   });
 };
 

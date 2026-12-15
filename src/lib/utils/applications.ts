@@ -1,5 +1,5 @@
-import type { ApplicationStatus } from "../../openapi/model";
-import type { Application } from "../types";
+import type { ApplicationStatus } from "@/openapi/model";
+import type { Application } from "@/lib/types";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const isOpen = (status: ApplicationStatus) =>

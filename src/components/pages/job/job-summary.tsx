@@ -1,9 +1,9 @@
 import { Show } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { ago, sourceName } from "../../../lib/utils/format";
-import { workplaceKey } from "../../../lib/utils/job";
-import type { JobDetail } from "../../../openapi/model";
-import { CompanyTile } from "../../elements/job/company-tile";
+import { useLocale, useT } from "@/i18n";
+import { ago, sourceName } from "@/lib/utils/format";
+import { workplaceKey } from "@/lib/utils/job";
+import type { JobDetail } from "@/openapi/model";
+import { CompanyTile } from "@/components/elements/job/company-tile";
 
 /** Company, title and the facts grid at the top of the detail card. */
 export function JobSummary(props: { job: JobDetail }) {

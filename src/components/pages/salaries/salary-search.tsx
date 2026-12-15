@@ -1,12 +1,9 @@
-import { For } from "solid-js";
-import { useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { COUNTRY_FILTERS, CURRENCIES } from "../../../lib/config/constants";
-import { buttonVariants } from "../../ui/button";
-import { Input } from "../../ui/input";
-
-const field =
-  "h-9 rounded-md bg-card px-2.5 text-sm ring-1 ring-foreground/10 outline-none focus-visible:ring-ring";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { COUNTRY_FILTERS, CURRENCIES } from "@/lib/config/constants";
 
 /** Title, country and currency, submitted as a plain GET form. */
 export function SalarySearch(props: {
@@ -28,29 +25,24 @@ export function SalarySearch(props: {
         placeholder={t("SALARIES.PLACEHOLDER")}
         class="min-w-48 flex-1"
       />
-      <select
+      <Select
         name="country"
-        class={field}
         value={props.country}
         aria-label={t("SALARIES.COUNTRY")}
-      >
-        <For each={COUNTRY_FILTERS}>
-          {(c) => <option value={c.code}>{t(c.key)}</option>}
-        </For>
-      </select>
-      <select
+        options={COUNTRY_FILTERS.map((c) => ({
+          value: c.code,
+          label: t(c.key),
+        }))}
+      />
+      <Select
         name="currency"
-        class={field}
         value={props.currency}
         aria-label={t("SALARIES.CURRENCY")}
-      >
-        <For each={CURRENCIES}>
-          {(code) => <option value={code}>{code}</option>}
-        </For>
-      </select>
-      <button type="submit" class={[buttonVariants("brand"), "px-5"]}>
+        options={CURRENCIES.map((code) => ({ value: code, label: code }))}
+      />
+      <Button type="submit" variant="brand" class="px-5">
         {t("SALARIES.SUBMIT")}
-      </button>
+      </Button>
     </form>
   );
 }

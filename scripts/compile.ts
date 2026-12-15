@@ -40,7 +40,7 @@ const build = Bun.spawn(
     "--minify",
     `--target=${target}`,
     "dist/serve.ts",
-    "--outfile=dist/werkright",
+    "--outfile=dist/app",
   ],
   { stdio: ["inherit", "inherit", "inherit"] },
 );

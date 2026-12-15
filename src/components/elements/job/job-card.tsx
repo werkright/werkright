@@ -1,14 +1,14 @@
 import { Show } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import type { Job } from "../../../openapi/model";
-import { ago, isNew, sourceName } from "../../../lib/utils/format";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import type { Job } from "@/openapi/model";
+import { ago, isNew, sourceName } from "@/lib/utils/format";
 import { AppliedButton, SaveButton } from "./job-actions";
 import { CompanyTile } from "./company-tile";
 import { SalaryTile } from "./salary-tile";
-import { workplaceKey } from "../../../lib/utils/job";
-import { Badge } from "../../ui/badge";
-import { buttonVariants } from "../../ui/button";
+import { workplaceKey } from "@/lib/utils/job";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 
 /** Jobright's card anatomy: facts and actions on the left, a dark tile on the right. */
 export default function JobCard(props: { job: Job }) {

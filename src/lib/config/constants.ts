@@ -1,11 +1,11 @@
-import type { Locale, MessageKey } from "../../i18n";
-import type { Pathname } from "../../i18n/routing";
-import { ApplicationStatus } from "../../openapi/model";
-import type { NavItem, Theme } from "../types";
+import type { Locale, MessageKey } from "@/i18n";
+import type { Pathname } from "@/i18n/routing";
+import { ApplicationStatus } from "@/openapi/model";
+import type { NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
 export const THEME_COOKIE = "theme";
-export const COLLECTIONS_STORAGE_KEY = "werkright-collections";
+export const COLLECTIONS_STORAGE_KEY = "collections";
 
 export const LANGUAGES: { locale: Locale; flag: string; label: MessageKey }[] =
   [
@@ -48,12 +48,17 @@ export const COUNTRY_FILTERS: {
   { code: "CH", key: "FILTER.CH", icon: "icon-[flag--ch-4x3]" },
 ];
 
-/** Shown disabled on the sign in page until accounts exist. */
-export const SIGNIN_PROVIDERS: { icon: string; key: MessageKey }[] = [
-  { icon: "icon-[logos--google-icon]", key: "SIGNIN.GOOGLE" },
-  { icon: "icon-[lucide--github]", key: "SIGNIN.GITHUB" },
-  { icon: "icon-[logos--discord-icon]", key: "SIGNIN.DISCORD" },
-];
+/** Social sign in, each id matches the API route /auth/{id}/login. */
+export const SIGNIN_PROVIDERS: { id: string; icon: string; key: MessageKey }[] =
+  [
+    { id: "google", icon: "icon-[logos--google-icon]", key: "SIGNIN.GOOGLE" },
+    { id: "github", icon: "icon-[lucide--github]", key: "SIGNIN.GITHUB" },
+    {
+      id: "discord",
+      icon: "icon-[logos--discord-icon]",
+      key: "SIGNIN.DISCORD",
+    },
+  ];
 
 export const CURRENCIES = ["EUR", "CHF", "GBP", "USD"];
 

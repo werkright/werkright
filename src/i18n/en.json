@@ -11,7 +11,9 @@
   "TOP": {
     "TITLE": "Jobs",
     "SIGN_IN": "Sign in",
-    "START": "Start free"
+    "START": "Start free",
+    "SIGN_OUT": "Sign out",
+    "ACCOUNT": "Account"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search by title or company",
@@ -98,7 +100,8 @@
   },
   "SIDE": {
     "ACTIVITY": "Your activity",
-    "LOCAL_NOTE": "Saved jobs and applications stay in this browser until accounts launch."
+    "LOCAL_NOTE": "Saved jobs and applications stay in this browser until accounts launch.",
+    "SYNCED_NOTE": "Synced with your account on every device."
   },
   "SAVED": {
     "EMPTY_TITLE": "No saved jobs yet",
@@ -158,10 +161,10 @@
     "TITLE": "Welcome to {{ app }}",
     "GOOGLE": "Continue with Google",
     "GITHUB": "Continue with GitHub",
-    "SOON": "Soon",
-    "TEXT": "Accounts are coming soon. Until then everything you save stays in this browser.",
+    "TEXT": "Sign in to keep your saved jobs and applications on every device. What you saved in this browser comes along.",
     "BROWSE": "Browse jobs",
-    "DISCORD": "Continue with Discord"
+    "DISCORD": "Continue with Discord",
+    "SIGNED_IN": "Signed in as {{ name }}"
   },
   "FOOTER": {
     "OPEN_SOURCE": "Open source"

@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
-import { useT } from "../../i18n";
-import { useHref } from "../../i18n/routing";
-import { ALL_NAV } from "../../lib/config/constants";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { ALL_NAV } from "@/lib/config/constants";
 
 export function Footer() {
   const t = useT();

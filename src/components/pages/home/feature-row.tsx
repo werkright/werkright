@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
-import { useT, type MessageKey } from "../../../i18n";
-import { useHref, type StaticPathname } from "../../../i18n/routing";
+import { useT, type MessageKey } from "@/i18n";
+import { useHref, type StaticPathname } from "@/i18n/routing";
 import { container, pill } from "./classes";
 
 /** Text with a black pill on the left, a mint panel with a mockup on the right. */

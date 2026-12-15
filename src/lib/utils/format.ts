@@ -1,5 +1,5 @@
-import type { Locale } from "../../i18n";
-import type { Pay } from "../../openapi/model";
+import type { Locale } from "@/i18n";
+import type { Pay } from "@/openapi/model";
 
 const intlLocale = (l: Locale) => (l === "de" ? "de-DE" : "en-GB");
 

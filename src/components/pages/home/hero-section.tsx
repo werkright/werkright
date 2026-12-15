@@ -1,9 +1,9 @@
 import { For } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { money } from "../../../lib/utils/format";
-import type { Page, Salaries } from "../../../openapi/model";
-import JobCard from "../../elements/job/job-card";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { money } from "@/lib/utils/format";
+import type { Page, Salaries } from "@/openapi/model";
+import JobCard from "@/components/elements/job/job-card";
 import { container, pill } from "./classes";
 import { Laurel } from "./laurel";
 import { Stat } from "./stat";

@@ -1,8 +1,8 @@
 import { For } from "solid-js";
-import { useLocale } from "../../../i18n";
-import { ago } from "../../../lib/utils/format";
-import type { Page } from "../../../openapi/model";
-import { CompanyTile } from "../../elements/job/company-tile";
+import { useLocale } from "@/i18n";
+import { ago } from "@/lib/utils/format";
+import type { Page } from "@/openapi/model";
+import { CompanyTile } from "@/components/elements/job/company-tile";
 
 /** Black band of the newest jobs scrolling past, paused for reduced motion. */
 export function JobTicker(props: { jobs: Page }) {

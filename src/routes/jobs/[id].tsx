@@ -2,13 +2,13 @@ import { Title } from "@solidjs/meta";
 import type { RouteDefinition, RouteProps } from "@solidjs/router";
 import { Errored, createMemo } from "solid-js";
 import { env } from "virtual:solid-env/client";
-import { JobActionBar } from "../../components/pages/job/job-action-bar";
-import { JobDescription } from "../../components/pages/job/job-description";
-import { JobSummary } from "../../components/pages/job/job-summary";
-import { OriginalCard } from "../../components/pages/job/original-card";
-import { SalaryPanel } from "../../components/pages/job/salary-panel";
-import { SimilarPay } from "../../components/pages/job/similar-pay";
-import { getJob } from "../../lib/api/queries";
+import { JobActionBar } from "@/components/pages/job/job-action-bar";
+import { JobDescription } from "@/components/pages/job/job-description";
+import { JobSummary } from "@/components/pages/job/job-summary";
+import { OriginalCard } from "@/components/pages/job/original-card";
+import { SalaryPanel } from "@/components/pages/job/salary-panel";
+import { SimilarPay } from "@/components/pages/job/similar-pay";
+import { getJob } from "@/lib/api/queries";
 
 export const route = {
   preload: ({ params }) => {

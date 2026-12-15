@@ -1,12 +1,12 @@
 import type { RouteDefinition } from "@solidjs/router";
 import { createMemo } from "solid-js";
-import { ClosingSection } from "../components/pages/home/closing-section";
-import { Features } from "../components/pages/home/features";
-import { HeroSection } from "../components/pages/home/hero-section";
-import { HubSection } from "../components/pages/home/hub-section";
-import { JobTicker } from "../components/pages/home/job-ticker";
-import { PlatformTitle } from "../components/pages/home/platform-title";
-import { getJobs, getSalaries } from "../lib/api/queries";
+import { ClosingSection } from "@/components/pages/home/closing-section";
+import { Features } from "@/components/pages/home/features";
+import { HeroSection } from "@/components/pages/home/hero-section";
+import { HubSection } from "@/components/pages/home/hub-section";
+import { JobTicker } from "@/components/pages/home/job-ticker";
+import { PlatformTitle } from "@/components/pages/home/platform-title";
+import { getJobs, getSalaries } from "@/lib/api/queries";
 
 export const route = {
   preload: () => {

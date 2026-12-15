@@ -1,12 +1,15 @@
 import { useNavigate } from "@solidjs/router";
 import { Show, onSettled } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { ago, isNew } from "../../../lib/utils/format";
-import type { JobDetail } from "../../../openapi/model";
-import { AppliedButton, SaveButton } from "../../elements/job/job-actions";
-import { Badge } from "../../ui/badge";
-import { buttonVariants } from "../../ui/button";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { ago, isNew } from "@/lib/utils/format";
+import type { JobDetail } from "@/openapi/model";
+import {
+  AppliedButton,
+  SaveButton,
+} from "@/components/elements/job/job-actions";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 
 /** Jobright's sticky bar above the detail: close with ESC, badges, save, applied and apply. */
 export function JobActionBar(props: { job: JobDetail }) {

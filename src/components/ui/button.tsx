@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+import { Button as BaseButton, type ButtonProps } from "solid-base-ui/button";
 import { omit } from "solid-js";
 
 const variants = {
@@ -31,21 +31,18 @@ export function buttonVariants(
   size: ButtonSize = "default",
 ) {
   return [
-    "inline-flex shrink-0 items-center justify-center border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "inline-flex shrink-0 items-center justify-center border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     variants[variant],
     sizes[size],
   ];
 }
 
 export function Button(
-  props: JSX.IntrinsicElements["button"] & {
-    variant?: ButtonVariant;
-    size?: ButtonSize;
-  },
+  props: ButtonProps & { variant?: ButtonVariant; size?: ButtonSize },
 ) {
   const rest = omit(props, "class", "variant", "size");
   return (
-    <button
+    <BaseButton
       data-slot="button"
       {...rest}
       class={[buttonVariants(props.variant, props.size), props.class]}

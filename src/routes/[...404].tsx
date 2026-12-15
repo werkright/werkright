@@ -1,7 +1,7 @@
 import { Title } from "@solidjs/meta";
-import { buttonVariants } from "../components/ui/button";
-import { useT } from "../i18n";
-import { useHref } from "../i18n/routing";
+import { buttonVariants } from "@/components/ui/button";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 
 export default function NotFound() {
   const t = useT();

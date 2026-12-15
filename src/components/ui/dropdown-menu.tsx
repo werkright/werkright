@@ -1,61 +1,80 @@
 import type { JSX } from "@solidjs/web";
-import { createUniqueId, type ParentProps } from "solid-js";
+import { Menu } from "solid-base-ui/menu";
+import { omit, type ParentProps } from "solid-js";
 import { buttonVariants } from "./button";
 
-/** shadcn dropdown item look, for the `<button>` or `<a>` inside a DropdownMenu. */
-export const menuItemClass =
-  "relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground [&_span]:shrink-0";
+export const DropdownMenu = Menu.Root;
 
-/**
- * Native popover anchored to its trigger with CSS anchor positioning: the
- * browser handles top layer, light dismiss and Escape. Picking an item closes it.
- */
-export function DropdownMenu(
+export function DropdownMenuTrigger(props: JSX.IntrinsicElements["button"]) {
+  const rest = omit(props, "class");
+  return (
+    <Menu.Trigger
+      data-slot="dropdown-menu-trigger"
+      {...rest}
+      class={[buttonVariants("ghost", "icon-sm"), props.class]}
+    />
+  );
+}
+
+export function DropdownMenuContent(
   props: ParentProps<{
-    label: string;
-    trigger: JSX.Element;
-    align?: "start" | "end";
     class?: string;
+    align?: "start" | "center" | "end";
+    side?: "top" | "bottom";
+    sideOffset?: number;
   }>,
 ) {
-  const id = `menu-${createUniqueId().replace(/[^\w-]/g, "")}`;
   return (
-    <>
-      <button
-        type="button"
-        popovertarget={id}
-        aria-label={props.label}
-        title={props.label}
+    <Menu.Positioner
+      side={props.side}
+      align={props.align ?? "end"}
+      sideOffset={props.sideOffset}
+    >
+      <Menu.Popup
+        data-slot="dropdown-menu-content"
         class={[
-          buttonVariants("ghost", "icon-sm"),
-          "[anchor-name:var(--anchor)]",
-        ]}
-        style={{ "--anchor": `--${id}` }}
-      >
-        {props.trigger}
-      </button>
-      <div
-        id={id}
-        popover
-        role="menu"
-        style={{ "--anchor": `--${id}` }}
-        class={[
-          "inset-auto m-0 mt-1 min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 [position-anchor:var(--anchor)] [position-try-fallbacks:flip-block]",
-          props.align === "start"
-            ? "[position-area:bottom_span-right]"
-            : "[position-area:bottom_span-left]",
+          "min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10",
           props.class,
         ]}
-        onClick={(event) => {
-          if (
-            event.target instanceof Element &&
-            event.target.closest("[role=menuitem]")
-          )
-            event.currentTarget.hidePopover();
-        }}
       >
         {props.children}
-      </div>
-    </>
+      </Menu.Popup>
+    </Menu.Positioner>
+  );
+}
+
+const itemClass =
+  "relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:shrink-0";
+
+export function DropdownMenuItem(props: JSX.IntrinsicElements["button"]) {
+  const rest = omit(props, "class");
+  return (
+    <Menu.Item
+      data-slot="dropdown-menu-item"
+      {...rest}
+      class={[itemClass, props.class]}
+    />
+  );
+}
+
+export function DropdownMenuLinkItem(props: JSX.IntrinsicElements["a"]) {
+  const rest = omit(props, "class");
+  return (
+    <Menu.LinkItem
+      data-slot="dropdown-menu-item"
+      {...rest}
+      class={[itemClass, props.class]}
+    />
+  );
+}
+
+export function DropdownMenuSeparator(props: JSX.IntrinsicElements["div"]) {
+  const rest = omit(props, "class");
+  return (
+    <Menu.Separator
+      data-slot="dropdown-menu-separator"
+      {...rest}
+      class={["-mx-1 my-1 h-px bg-border", props.class]}
+    />
   );
 }

@@ -1,13 +1,13 @@
 import { env } from "virtual:solid-env/client";
 import { For, Show } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { STATUS_LABELS } from "../../../lib/config/constants";
-import type { ApplicationStatus } from "../../../openapi/model";
-import { money } from "../../../lib/utils/format";
-import type { Page, Salaries } from "../../../openapi/model";
-import { CompanyTile } from "../../elements/job/company-tile";
-import JobCard from "../../elements/job/job-card";
-import SalaryRange from "../../elements/salary/salary-range";
+import { useLocale, useT } from "@/i18n";
+import { STATUS_LABELS } from "@/lib/config/constants";
+import type { ApplicationStatus } from "@/openapi/model";
+import { money } from "@/lib/utils/format";
+import type { Page, Salaries } from "@/openapi/model";
+import { CompanyTile } from "@/components/elements/job/company-tile";
+import JobCard from "@/components/elements/job/job-card";
+import SalaryRange from "@/components/elements/salary/salary-range";
 import { FeatureRow } from "./feature-row";
 
 /** The four feature rows, each mockup built from live data. */
@@ -97,7 +97,9 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
             />
             <span class="icon-[lucide--github] size-12" aria-hidden="true" />
           </div>
-          <div class="font-mono text-sm">AGPL-3.0 · github.com/werkright</div>
+          <div class="font-mono text-sm">
+            AGPL-3.0 · {env.VITE_GITHUB_URL.replace(/^https?:\/\//, "")}
+          </div>
         </div>
       </FeatureRow>
     </>

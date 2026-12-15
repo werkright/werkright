@@ -1,9 +1,14 @@
 import { useLocation } from "@solidjs/router";
 import { For } from "solid-js";
-import { useLocale, useT } from "../../i18n";
-import { LANGUAGES } from "../../lib/config/constants";
-import { switchLocaleHref } from "../../i18n/routing";
-import { DropdownMenu, menuItemClass } from "../ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useLocale, useT } from "@/i18n";
+import { switchLocaleHref } from "@/i18n/routing";
+import { LANGUAGES } from "@/lib/config/constants";
 
 export function LanguageToggle() {
   const t = useT();
@@ -11,38 +16,38 @@ export function LanguageToggle() {
   const location = useLocation();
   const current = () =>
     LANGUAGES.find((language) => language.locale === locale());
-
   return (
-    <DropdownMenu
-      label={t("COMMON.SWITCH_LANGUAGE")}
-      trigger={
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t("COMMON.SWITCH_LANGUAGE")}
+        title={t("COMMON.SWITCH_LANGUAGE")}
+      >
         <span
           class={[current()?.flag, "h-3.5 w-5 rounded-sm"]}
           aria-hidden="true"
         />
-      }
-    >
-      <For each={LANGUAGES}>
-        {(language) => (
-          <a
-            role="menuitem"
-            hreflang={language.locale}
-            href={switchLocaleHref(
-              location.pathname,
-              location.search,
-              locale(),
-              language.locale,
-            )}
-            class={menuItemClass}
-          >
-            <span
-              class={[language.flag, "h-3.5 w-5 rounded-sm"]}
-              aria-hidden="true"
-            />
-            {t(language.label)}
-          </a>
-        )}
-      </For>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <For each={LANGUAGES}>
+          {(language) => (
+            <DropdownMenuLinkItem
+              hreflang={language.locale}
+              href={switchLocaleHref(
+                location.pathname,
+                location.search,
+                locale(),
+                language.locale,
+              )}
+            >
+              <span
+                class={[language.flag, "h-3.5 w-5 rounded-sm"]}
+                aria-hidden="true"
+              />
+              {t(language.label)}
+            </DropdownMenuLinkItem>
+          )}
+        </For>
+      </DropdownMenuContent>
     </DropdownMenu>
   );
 }

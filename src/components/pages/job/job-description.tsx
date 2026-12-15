@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
-import { useT } from "../../../i18n";
-import type { JobDetail } from "../../../openapi/model";
+import { useT } from "@/i18n";
+import type { JobDetail } from "@/openapi/model";
 
 export function JobDescription(props: { job: JobDetail }) {
   const t = useT();

@@ -1,10 +1,20 @@
 import { query } from "@solidjs/router";
+import { ApiError } from "@/server/fetch";
 import {
+  deleteApplication,
   getJob as fetchJob,
+  getMe as fetchMe,
   getSalaries as fetchSalaries,
+  importCollections,
+  listApplications,
   listJobs,
-} from "../../openapi/client";
-import { PAGE_SIZE } from "../config/constants";
+  listSaved,
+  putApplication,
+  saveJob,
+  unsaveJob,
+} from "@/openapi/client";
+import type { ApplicationInput, ImportInput } from "@/openapi/model";
+import { PAGE_SIZE } from "@/lib/config/constants";
 
 export const getJobs = query(
   async (q: string, country: string, page: number) => {
@@ -37,3 +47,44 @@ export const getSalaries = query(
   },
   "salaries",
 );
+
+/** The signed in user, null for visitors. */
+export const getMe = query(async () => {
+  "use server";
+  try {
+    return await fetchMe();
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return null;
+    throw error;
+  }
+}, "me");
+
+export const getSaved = query(async () => {
+  "use server";
+  return listSaved();
+}, "saved");
+
+export const getApplications = query(async () => {
+  "use server";
+  return listApplications();
+}, "applications");
+
+// Plain server functions, not router actions: a heart click must not revalidate every query.
+export async function setSaved(jobId: number, saved: boolean) {
+  "use server";
+  await (saved ? saveJob(jobId) : unsaveJob(jobId));
+}
+
+export async function setApplication(
+  jobId: number,
+  input: ApplicationInput | null,
+) {
+  "use server";
+  await (input ? putApplication(jobId, input) : deleteApplication(jobId));
+}
+
+/** Merges what the browser kept before sign in into the account. */
+export async function importLocal(input: ImportInput) {
+  "use server";
+  await importCollections(input);
+}

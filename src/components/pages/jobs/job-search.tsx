@@ -1,6 +1,6 @@
-import { useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { Input } from "../../ui/input";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { Input } from "@/components/ui/input";
 
 /** Pill search above the list, the country filter rides along. */
 export function JobSearch(props: { q: string; country: string }) {

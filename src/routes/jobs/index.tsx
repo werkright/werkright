@@ -1,13 +1,13 @@
 import { useSearchParams, type RouteDefinition } from "@solidjs/router";
 import { For, Show, createMemo } from "solid-js";
-import ActivityCard from "../../components/elements/collections/activity-card";
-import JobCard from "../../components/elements/job/job-card";
-import { CountryFilter } from "../../components/pages/jobs/country-filter";
-import { JobPager } from "../../components/pages/jobs/job-pager";
-import { JobSearch } from "../../components/pages/jobs/job-search";
-import { useLocale, useT } from "../../i18n";
-import { useHref } from "../../i18n/routing";
-import { getJobs } from "../../lib/api/queries";
+import ActivityCard from "@/components/elements/collections/activity-card";
+import JobCard from "@/components/elements/job/job-card";
+import { CountryFilter } from "@/components/pages/jobs/country-filter";
+import { JobPager } from "@/components/pages/jobs/job-pager";
+import { JobSearch } from "@/components/pages/jobs/job-search";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { getJobs } from "@/lib/api/queries";
 
 type Search = { q: string; country: string; page: string };
 

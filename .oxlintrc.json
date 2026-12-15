@@ -34,5 +34,10 @@
       }
     ]
   },
-  "ignorePatterns": ["dist/**", "solid-env.d.ts", "file-routes.d.ts"]
+  "ignorePatterns": [
+    "dist/**",
+    "file-routes.d.ts",
+    "solid-env.d.ts",
+    "src/openapi/**"
+  ]
 }

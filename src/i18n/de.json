@@ -11,7 +11,9 @@
   "TOP": {
     "TITLE": "Jobs",
     "SIGN_IN": "Anmelden",
-    "START": "Jetzt starten"
+    "START": "Jetzt starten",
+    "SIGN_OUT": "Abmelden",
+    "ACCOUNT": "Konto"
   },
   "SEARCH": {
     "PLACEHOLDER": "Nach Titel oder Firma suchen",
@@ -98,7 +100,8 @@
   },
   "SIDE": {
     "ACTIVITY": "Deine Aktivität",
-    "LOCAL_NOTE": "Gemerkte Jobs und Bewerbungen bleiben in diesem Browser, bis es Konten gibt."
+    "LOCAL_NOTE": "Gemerkte Jobs und Bewerbungen bleiben in diesem Browser, bis es Konten gibt.",
+    "SYNCED_NOTE": "Mit deinem Konto auf jedem Gerät synchronisiert."
   },
   "SAVED": {
     "EMPTY_TITLE": "Noch keine gemerkten Jobs",
@@ -158,10 +161,10 @@
     "TITLE": "Willkommen bei {{ app }}",
     "GOOGLE": "Mit Google fortfahren",
     "GITHUB": "Mit GitHub fortfahren",
-    "SOON": "Bald",
-    "TEXT": "Konten kommen bald. Bis dahin bleibt alles, was du speicherst, in diesem Browser.",
+    "TEXT": "Melde dich an, damit gemerkte Jobs und Bewerbungen auf jedem Gerät da sind. Was du in diesem Browser gespeichert hast, kommt mit.",
     "BROWSE": "Jobs durchsuchen",
-    "DISCORD": "Mit Discord fortfahren"
+    "DISCORD": "Mit Discord fortfahren",
+    "SIGNED_IN": "Angemeldet als {{ name }}"
   },
   "FOOTER": {
     "OPEN_SOURCE": "Open Source"

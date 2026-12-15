@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
-import { useStatedPay } from "../../../hooks/jobs/use-stated-pay";
-import { useT } from "../../../i18n";
-import type { Job } from "../../../openapi/model";
+import { useStatedPay } from "@/hooks/jobs/use-stated-pay";
+import { useT } from "@/i18n";
+import type { Job } from "@/openapi/model";
 
 /** Dark tile on the right of a card, where Jobright shows the match score. Ours leads with pay. */
 export function SalaryTile(props: { job: Job }) {

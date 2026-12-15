@@ -1,17 +1,18 @@
 import { For, Show, createSignal, onSettled } from "solid-js";
-import { useCurrentRoute } from "../../../hooks/ui/use-current-route";
-import { useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
+import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 import {
   COLLECTIONS_NAV,
   EXPLORE_NAV,
   SETTINGS_NAV,
-} from "../../../lib/config/constants";
-import { Logo } from "../../elements/brand/logo";
-import { useCollections } from "../../provider/state/collections-provider";
-import { LanguageToggle } from "../../toggle/language-toggle";
-import { ThemeToggle } from "../../toggle/theme-toggle";
-import { buttonVariants } from "../../ui/button";
+} from "@/lib/config/constants";
+import { Logo } from "@/components/elements/brand/logo";
+import { UserMenu } from "./user-menu";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { LanguageToggle } from "@/components/toggle/language-toggle";
+import { ThemeToggle } from "@/components/toggle/theme-toggle";
+import { buttonVariants } from "@/components/ui/button";
 
 /** Jobright's landing header: logo, pill nav, sign in and join pills. */
 export function Navbar() {
@@ -90,12 +91,19 @@ export function Navbar() {
           >
             <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
           </a>
-          <a
-            href={href("/signin")}
-            class="ml-2 hidden h-9 items-center rounded-full bg-foreground/5 px-7 text-[15px] font-medium uppercase hover:bg-foreground/10 md:flex"
+          <Show
+            when={collections.me()}
+            fallback={
+              <a
+                href={href("/signin")}
+                class="ml-2 hidden h-9 items-center rounded-full bg-foreground/5 px-7 text-[15px] font-medium uppercase hover:bg-foreground/10 md:flex"
+              >
+                {t("TOP.SIGN_IN")}
+              </a>
+            }
           >
-            {t("TOP.SIGN_IN")}
-          </a>
+            {(me) => <UserMenu me={me()} />}
+          </Show>
           <a
             href={href("/jobs")}
             class="ml-2 flex h-9 items-center rounded-full bg-foreground px-6 text-[15px] font-semibold text-background uppercase hover:bg-foreground/80"

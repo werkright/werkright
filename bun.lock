@@ -12,6 +12,7 @@
         "@solidjs/meta": "^2.0.0",
         "@solidjs/router": "^2.0.1",
         "@solidjs/web": "^2.0.5",
+        "solid-base-ui": "github:werkright/solid-base-ui",
         "solid-js": "^2.0.5",
         "valibot": "^1.6.0",
       },
@@ -679,6 +680,8 @@
     "shebang-regex": ["shebang-regex@3.0.0", "", {}, "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A=="],
 
     "signal-exit": ["signal-exit@4.1.0", "", {}, "sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw=="],
+
+    "solid-base-ui": ["solid-base-ui@github:werkright/solid-base-ui#020643b", { "peerDependencies": { "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "werkright-solid-base-ui-020643b", "sha512-HXz86SbrALEbtMSDO4K3zubxFc8ZbFQvNU6nSfnZoNG44X+bNaX3eJEdmcdDKNrLTFMGQSe4RER4bprPYBSiRw=="],
 
     "solid-js": ["solid-js@2.0.5", "", { "dependencies": { "@solidjs/signals": "^2.0.5", "seroval": "^1.8.0", "seroval-plugins": "^1.8.0" } }, "sha512-NCckQA6aM+SJQqRJr8Cnb6l7xqKrwW1srq6Ebz09LH7cOFlj8lUxY9UmrnMjjzlPW2Ylq+hyyp+0f2hHyfN8lA=="],
 

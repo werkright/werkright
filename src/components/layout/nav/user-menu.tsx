@@ -1,0 +1,63 @@
+import { Show } from "solid-js";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLinkItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { SETTINGS_NAV } from "@/lib/config/constants";
+import type { Me } from "@/openapi/model";
+
+/** Avatar in the header once signed in, with the account and sign out. */
+export function UserMenu(props: { me: Me }) {
+  const t = useT();
+  const href = useHref();
+  const collections = useCollections();
+  const label = () => props.me.name ?? props.me.email ?? t("TOP.ACCOUNT");
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t("TOP.ACCOUNT")}
+        title={label()}
+        class="ml-2 size-9! overflow-hidden rounded-full! p-0!"
+      >
+        <Show
+          when={props.me.avatar_url}
+          fallback={
+            <span class="grid size-full place-items-center bg-brand text-sm font-bold text-brand-foreground">
+              {label().charAt(0).toUpperCase()}
+            </span>
+          }
+        >
+          {(src) => <img src={src()} alt="" class="size-full object-cover" />}
+        </Show>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent class="min-w-56">
+        <div class="px-2 py-1.5">
+          <div class="truncate text-sm font-medium">{label()}</div>
+          <Show when={props.me.email}>
+            {(email) => (
+              <div class="truncate text-xs text-muted-foreground">
+                {email()}
+              </div>
+            )}
+          </Show>
+        </div>
+        <DropdownMenuSeparator />
+        <DropdownMenuLinkItem href={href(SETTINGS_NAV.path)}>
+          <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
+          {t(SETTINGS_NAV.key)}
+        </DropdownMenuLinkItem>
+        <DropdownMenuItem onClick={() => void collections.signOut()}>
+          <span class="icon-[lucide--log-out] size-4" aria-hidden="true" />
+          {t("TOP.SIGN_OUT")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

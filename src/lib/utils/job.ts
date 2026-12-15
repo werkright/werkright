@@ -1,4 +1,4 @@
-import type { MessageKey } from "../../i18n";
+import type { MessageKey } from "@/i18n";
 
 export function workplaceKey(w?: string | null): MessageKey | null {
   const v = (w ?? "").toLowerCase();

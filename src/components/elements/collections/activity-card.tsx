@@ -1,7 +1,7 @@
 import { For } from "solid-js";
-import { useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { useCollections } from "../../provider/state/collections-provider";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { useCollections } from "@/components/provider/state/collections-provider";
 
 /** Right column card, where Jobright shows the user row and its coaching checklist. */
 export default function ActivityCard() {
@@ -42,7 +42,7 @@ export default function ActivityCard() {
         </For>
       </div>
       <p class="border-t px-4 py-3 text-xs text-muted-foreground">
-        {t("SIDE.LOCAL_NOTE")}
+        {collections.me() ? t("SIDE.SYNCED_NOTE") : t("SIDE.LOCAL_NOTE")}
       </p>
     </section>
   );

@@ -1,14 +1,14 @@
 import { For, Show, createSignal } from "solid-js";
-import { EmptyState } from "../components/elements/feedback/empty-state";
-import { ApplicationRow } from "../components/pages/applications/application-row";
-import { ApplicationsToolbar } from "../components/pages/applications/applications-toolbar";
-import { useCollections } from "../components/provider/state/collections-provider";
-import { useT } from "../i18n";
-import { useHref } from "../i18n/routing";
-import { STATUS_LABELS } from "../lib/config/constants";
-import type { ApplicationStatus } from "../openapi/model";
-import { applicationsCsv, isOverdue } from "../lib/utils/applications";
-import { downloadFile } from "../lib/utils/download";
+import { EmptyState } from "@/components/elements/feedback/empty-state";
+import { ApplicationRow } from "@/components/pages/applications/application-row";
+import { ApplicationsToolbar } from "@/components/pages/applications/applications-toolbar";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { STATUS_LABELS } from "@/lib/config/constants";
+import type { ApplicationStatus } from "@/openapi/model";
+import { applicationsCsv, isOverdue } from "@/lib/utils/applications";
+import { downloadFile } from "@/lib/utils/download";
 
 /** Jobright's applied list with a status per row, plus notes and follow ups. */
 export default function Applications() {

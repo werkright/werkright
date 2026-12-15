@@ -1,7 +1,7 @@
-import type { StaticPathname } from "../../i18n/routing";
-import type { MessageKey } from "../../i18n";
-import type { ApplicationStatus, Job } from "../../openapi/model";
-import type { THEMES } from "../config/constants";
+import type { StaticPathname } from "@/i18n/routing";
+import type { MessageKey } from "@/i18n";
+import type { ApplicationStatus, Job } from "@/openapi/model";
+import type { THEMES } from "@/lib/config/constants";
 
 export type Theme = (typeof THEMES)[number];
 

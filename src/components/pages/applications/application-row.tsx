@@ -1,17 +1,22 @@
-import { For, Show } from "solid-js";
-import { useLocale, useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import { STATUSES, STATUS_LABELS } from "../../../lib/config/constants";
-import type { Application } from "../../../lib/types";
-import { isOverdue } from "../../../lib/utils/applications";
-import { sourceName } from "../../../lib/utils/format";
-import { CompanyTile } from "../../elements/job/company-tile";
-import { useCollections } from "../../provider/state/collections-provider";
-import { Badge } from "../../ui/badge";
-import { buttonVariants } from "../../ui/button";
-
-const field =
-  "h-8 rounded-lg bg-card px-2 text-[13px] ring-1 ring-foreground/10 outline-none focus-visible:ring-ring";
+import { Show } from "solid-js";
+import { CompanyTile } from "@/components/elements/job/company-tile";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
+import type { Application } from "@/lib/types";
+import { isOverdue } from "@/lib/utils/applications";
+import { sourceName } from "@/lib/utils/format";
 
 /** One tracked application: status, follow up date, note and remove. */
 export function ApplicationRow(props: { application: Application }) {
@@ -45,9 +50,9 @@ export function ApplicationRow(props: { application: Application }) {
         </Show>
         <label class="flex items-center gap-2 text-[13px] text-muted-foreground">
           {t("APPLICATIONS.FOLLOW_UP")}
-          <input
+          <Input
             type="date"
-            class={field}
+            class="h-8! w-auto!"
             value={a().followUp}
             onChange={(event) =>
               collections.update(a().job.id, {
@@ -56,49 +61,47 @@ export function ApplicationRow(props: { application: Application }) {
             }
           />
         </label>
-        <select
-          class={[field, "w-40"]}
+        <Select
+          size="sm"
+          class="w-40"
           value={a().status}
           aria-label={t("APPLICATIONS.STATUS")}
-          onChange={(event) => {
-            const next = STATUSES.find(
-              (status) => status === event.currentTarget.value,
-            );
+          options={STATUSES.map((status) => ({
+            value: status,
+            label: t(STATUS_LABELS[status]),
+          }))}
+          onValueChange={(value) => {
+            const next = STATUSES.find((status) => status === value);
             if (next) collections.update(a().job.id, { status: next });
           }}
-        >
-          <For each={STATUSES}>
-            {(status) => (
-              <option value={status}>{t(STATUS_LABELS[status])}</option>
-            )}
-          </For>
-        </select>
-        <button
-          type="button"
-          class={buttonVariants("ghost", "icon-sm")}
+        />
+        <Button
+          variant="ghost"
+          size="icon-sm"
           title={t("APPLICATIONS.REMOVE")}
           aria-label={t("APPLICATIONS.REMOVE")}
           onClick={() => collections.remove(a().job.id)}
         >
           <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
-      <details open={a().note !== ""} class="group">
-        <summary class="flex cursor-pointer list-none items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+      <Collapsible open={a().note !== ""}>
+        <CollapsibleTrigger>
           <span class="icon-[lucide--notebook-pen] size-4" aria-hidden="true" />
           {t("APPLICATIONS.NOTE")}
-        </summary>
-        <textarea
-          class="mt-2 min-h-20 w-full rounded-lg bg-muted/50 p-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
-          value={a().note}
-          onInput={(event) =>
-            collections.update(a().job.id, {
-              note: event.currentTarget.value,
-            })
-          }
-        />
-      </details>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <Textarea
+            placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
+            value={a().note}
+            onInput={(event) =>
+              collections.update(a().job.id, {
+                note: event.currentTarget.value,
+              })
+            }
+          />
+        </CollapsibleContent>
+      </Collapsible>
     </article>
   );
 }

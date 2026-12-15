@@ -1,6 +1,6 @@
-import { useLocale, useT } from "../../../i18n";
-import { useHref } from "../../../i18n/routing";
-import type { Page } from "../../../openapi/model";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import type { Page } from "@/openapi/model";
 import { container, pill } from "./classes";
 
 export function ClosingSection(props: { jobs: Page }) {
