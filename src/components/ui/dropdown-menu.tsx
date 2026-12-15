@@ -1,17 +1,19 @@
 import type { JSX } from "@solidjs/web";
 import { Menu } from "solid-base-ui/menu";
 import { omit, type ParentProps } from "solid-js";
-import { buttonVariants } from "./button";
+import { buttonVariants, type ButtonSize } from "./button";
 
 export const DropdownMenu = Menu.Root;
 
-export function DropdownMenuTrigger(props: JSX.IntrinsicElements["button"]) {
-  const rest = omit(props, "class");
+export function DropdownMenuTrigger(
+  props: JSX.IntrinsicElements["button"] & { size?: ButtonSize },
+) {
+  const rest = omit(props, "class", "size");
   return (
     <Menu.Trigger
       data-slot="dropdown-menu-trigger"
       {...rest}
-      class={[buttonVariants("ghost", "icon-sm"), props.class]}
+      class={[buttonVariants("ghost", props.size ?? "icon-sm"), props.class]}
     />
   );
 }

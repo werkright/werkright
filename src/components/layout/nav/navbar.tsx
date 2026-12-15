@@ -94,19 +94,21 @@ export function Navbar() {
           <Show
             when={collections.me()}
             fallback={
-              <a
-                href={href("/signin")}
-                class="ml-2 hidden h-9 items-center rounded-full bg-foreground/5 px-7 text-[15px] font-medium uppercase hover:bg-foreground/10 md:flex"
-              >
-                {t("TOP.SIGN_IN")}
-              </a>
+              <span class="ml-2 hidden md:block">
+                <a
+                  href={href("/signin")}
+                  class={[buttonVariants("secondary", "pill-sm"), "uppercase"]}
+                >
+                  {t("TOP.SIGN_IN")}
+                </a>
+              </span>
             }
           >
             {(me) => <UserMenu me={me()} />}
           </Show>
           <a
             href={href("/jobs")}
-            class="ml-2 flex h-9 items-center rounded-full bg-foreground px-6 text-[15px] font-semibold text-background uppercase hover:bg-foreground/80"
+            class={[buttonVariants("default", "pill-sm"), "ml-2 uppercase"]}
           >
             {t("TOP.START")}
           </a>

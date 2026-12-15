@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { For } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
@@ -23,7 +24,7 @@ export default function ActivityCard() {
     },
   ];
   return (
-    <section class="overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10">
+    <Card as="section" class="overflow-hidden">
       <h2 class="bg-brand/15 px-4 py-3 text-sm font-semibold">
         {t("SIDE.ACTIVITY")}
       </h2>
@@ -44,6 +45,6 @@ export default function ActivityCard() {
       <p class="border-t px-4 py-3 text-xs text-muted-foreground">
         {collections.me() ? t("SIDE.SYNCED_NOTE") : t("SIDE.LOCAL_NOTE")}
       </p>
-    </section>
+    </Card>
   );
 }

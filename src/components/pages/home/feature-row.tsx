@@ -2,7 +2,8 @@ import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 import { useT, type MessageKey } from "@/i18n";
 import { useHref, type StaticPathname } from "@/i18n/routing";
-import { container, pill } from "./classes";
+import { Container } from "@/components/layout/container";
+import { buttonVariants } from "@/components/ui/button";
 
 /** Text with a black pill on the left, a mint panel with a mockup on the right. */
 export function FeatureRow(
@@ -20,24 +21,22 @@ export function FeatureRow(
       ? { href: props.to.url, target: "_blank", rel: "noopener" }
       : { href: href(props.to.path) };
   return (
-    <section
-      class={[
-        container,
-        "grid items-center gap-12 py-20 lg:grid-cols-[1fr_728px]",
-      ]}
+    <Container
+      as="section"
+      class="grid items-center gap-12 py-20 lg:grid-cols-[1fr_728px]"
     >
       <div>
         <h3 class="font-display text-[48px] leading-[1.05] font-semibold">
           {t(props.title)}
         </h3>
         <p class="mt-4 max-w-sm text-base leading-6">{t(props.text)}</p>
-        <a {...link()} class={[pill, "mt-16 h-12 min-w-64 text-xl"]}>
+        <a {...link()} class={[buttonVariants("default", "pill"), "mt-16"]}>
           {t(props.cta)}
         </a>
       </div>
       <div class="grid h-[546px] place-items-center overflow-hidden rounded-[32px] bg-panel">
         {props.children}
       </div>
-    </section>
+    </Container>
   );
 }

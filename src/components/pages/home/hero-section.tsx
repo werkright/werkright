@@ -4,7 +4,8 @@ import { useHref } from "@/i18n/routing";
 import { money } from "@/lib/utils/format";
 import type { Page, Salaries } from "@/openapi/model";
 import JobCard from "@/components/elements/job/job-card";
-import { container, pill } from "./classes";
+import { Container } from "@/components/layout/container";
+import { buttonVariants } from "@/components/ui/button";
 import { Laurel } from "./laurel";
 import { Stat } from "./stat";
 
@@ -16,12 +17,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
   const number = (n: number) => n.toLocaleString(locale());
   return (
     <section class="bg-hero pb-28">
-      <div
-        class={[
-          container,
-          "grid items-center gap-12 pt-14 lg:grid-cols-[640px_1fr]",
-        ]}
-      >
+      <Container class="grid items-center gap-12 pt-14 lg:grid-cols-[640px_1fr]">
         <div class="overflow-hidden rounded-2xl bg-card ring-1 ring-foreground">
           <div class="flex h-10 items-center gap-1.5 border-b border-foreground px-4">
             <For each={[0, 1, 2]}>
@@ -44,13 +40,16 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
             {t("HOME.HERO_MAIN")}
           </p>
           <p class="mt-5 max-w-lg text-lg leading-6">{t("HOME.HERO_TEXT")}</p>
-          <a href={href("/jobs")} class={[pill, "mt-10 text-[22px] uppercase"]}>
+          <a
+            href={href("/jobs")}
+            class={[buttonVariants("default", "xl"), "mt-10 uppercase"]}
+          >
             {t("HOME.HERO_CTA")}
           </a>
         </div>
-      </div>
+      </Container>
 
-      <div class={[container, "mt-24 grid gap-12 lg:grid-cols-2"]}>
+      <Container class="mt-24 grid gap-12 lg:grid-cols-2">
         <div>
           <div class="flex flex-wrap gap-x-4 gap-y-3">
             <Laurel
@@ -84,7 +83,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
             icon="icon-[lucide--circle-check]"
           />
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

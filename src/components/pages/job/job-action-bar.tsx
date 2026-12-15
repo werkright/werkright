@@ -30,18 +30,18 @@ export function JobActionBar(props: { job: JobDetail }) {
         href={href("/jobs")}
         aria-label={t("DETAIL.CLOSE")}
         title={t("DETAIL.CLOSE")}
-        class="flex h-8 items-center gap-2 rounded-lg bg-card px-2 ring-1 ring-foreground/10 hover:bg-muted"
+        class={buttonVariants("outline", "sm")}
       >
         <span class="icon-[lucide--x] size-4" aria-hidden="true" />
         <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
           ESC
         </kbd>
       </a>
-      <Badge variant="brand" class="h-8 rounded-lg px-3 text-[13px]">
+      <Badge variant="brand" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>
       <Show when={isNew(props.job.posted_at ?? props.job.first_seen)}>
-        <Badge variant="info" class="h-8 rounded-lg px-3 text-[13px]">
+        <Badge variant="info" size="lg">
           {t("JOB.NEW")}
         </Badge>
       </Show>
@@ -52,7 +52,7 @@ export function JobActionBar(props: { job: JobDetail }) {
           href={props.job.url}
           target="_blank"
           rel="noopener"
-          class={[buttonVariants("brand", "sm"), "px-5"]}
+          class={buttonVariants("brand", "cta")}
         >
           {t("JOB.APPLY")}
           <span

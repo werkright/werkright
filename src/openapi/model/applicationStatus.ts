@@ -6,8 +6,7 @@
  */
 
 /**
- * Stage of one application in the tracker. The website keeps the tracker in the browser until
- * accounts exist. The spec still carries the enum, so the generated client never keeps a copy.
+ * Stage of one application in the tracker.
  */
 export type ApplicationStatus =
   (typeof ApplicationStatus)[keyof typeof ApplicationStatus];

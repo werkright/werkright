@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 export function EmptyState(props: {
   icon: string;
@@ -6,7 +7,7 @@ export function EmptyState(props: {
   action: { href: string; label: string };
 }) {
   return (
-    <div class="mx-auto my-16 flex max-w-md flex-col items-center gap-3 rounded-2xl bg-card p-10 text-center ring-1 ring-foreground/10">
+    <Card class="mx-auto my-16 flex max-w-md flex-col items-center gap-3 p-10 text-center">
       <div class="mb-2 grid size-16 place-items-center rounded-2xl bg-brand/15">
         <span class={[props.icon, "size-8"]} aria-hidden="true" />
       </div>
@@ -14,10 +15,10 @@ export function EmptyState(props: {
       <p class="text-sm text-muted-foreground">{props.text}</p>
       <a
         href={props.action.href}
-        class={[buttonVariants("default", "lg"), "mt-3 rounded-full! px-8"]}
+        class={[buttonVariants("default", "pill-sm"), "mt-3"]}
       >
         {props.action.label}
       </a>
-    </div>
+    </Card>
   );
 }

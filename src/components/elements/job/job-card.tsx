@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
@@ -20,7 +21,10 @@ export default function JobCard(props: { job: Job }) {
     t("JOB.LOCATION_UNKNOWN");
   const when = () => props.job.posted_at ?? props.job.first_seen;
   return (
-    <article class="relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 sm:min-h-58 sm:pr-45">
+    <Card
+      as="article"
+      class="relative flex flex-col overflow-hidden sm:min-h-58 sm:pr-45"
+    >
       <div class="flex min-w-0 flex-1 flex-col px-4 pt-4">
         <div class="flex gap-4">
           <CompanyTile job={props.job} size="lg" />
@@ -84,7 +88,7 @@ export default function JobCard(props: { job: Job }) {
             href={props.job.url}
             target="_blank"
             rel="noopener"
-            class={[buttonVariants("brand", "sm"), "px-5"]}
+            class={buttonVariants("brand", "cta")}
           >
             {t("JOB.APPLY")}
             <span
@@ -97,6 +101,6 @@ export default function JobCard(props: { job: Job }) {
       <div class="pointer-events-none p-1 sm:absolute sm:inset-y-1 sm:right-1 sm:w-41 sm:p-0 [&>div]:h-full">
         <SalaryTile job={props.job} />
       </div>
-    </article>
+    </Card>
   );
 }

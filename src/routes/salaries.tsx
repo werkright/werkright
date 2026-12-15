@@ -5,6 +5,7 @@ import { SalarySearch } from "@/components/pages/salaries/salary-search";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
 import { money } from "@/lib/utils/format";
+import { Card } from "@/components/ui/card";
 type Search = { q: string; country: string; currency: string };
 
 export const route = {
@@ -36,7 +37,7 @@ export default function Salaries() {
         currency={params.currency ?? "EUR"}
       />
 
-      <section class="rounded-2xl bg-card p-6 ring-1 ring-foreground/10">
+      <Card as="section" class="p-6">
         <Show
           when={
             result().count >= 5 &&
@@ -60,7 +61,7 @@ export default function Salaries() {
             format={format}
           />
         </Show>
-      </section>
+      </Card>
       <p class="px-2 text-xs text-muted-foreground">{t("SALARIES.NOTE")}</p>
     </div>
   );

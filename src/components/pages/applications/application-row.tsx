@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Show } from "solid-js";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { useCollections } from "@/components/provider/state/collections-provider";
@@ -30,7 +31,7 @@ export function ApplicationRow(props: { application: Application }) {
       dateStyle: "medium",
     });
   return (
-    <article class="flex flex-col gap-3 rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
+    <Card as="article" class="flex flex-col gap-3 p-4">
       <div class="flex flex-wrap items-center gap-3">
         <CompanyTile job={a().job} size="sm" />
         <div class="min-w-0 flex-1">
@@ -52,7 +53,7 @@ export function ApplicationRow(props: { application: Application }) {
           {t("APPLICATIONS.FOLLOW_UP")}
           <Input
             type="date"
-            class="h-8! w-auto!"
+            size="sm"
             value={a().followUp}
             onChange={(event) =>
               collections.update(a().job.id, {
@@ -102,6 +103,6 @@ export function ApplicationRow(props: { application: Application }) {
           />
         </CollapsibleContent>
       </Collapsible>
-    </article>
+    </Card>
   );
 }

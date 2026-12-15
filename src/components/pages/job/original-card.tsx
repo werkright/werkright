@@ -1,10 +1,9 @@
+import { Card } from "@/components/ui/card";
 import { Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { sourceName } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi/model";
 import { buttonVariants } from "@/components/ui/button";
-
-const card = "rounded-2xl bg-card ring-1 ring-foreground/10";
 
 export function OriginalCard(props: { job: JobDetail }) {
   const t = useT();
@@ -12,7 +11,7 @@ export function OriginalCard(props: { job: JobDetail }) {
   const day = (iso: string) =>
     new Date(iso).toLocaleDateString(locale(), { dateStyle: "medium" });
   return (
-    <section class={[card, "flex flex-col gap-3 p-4 text-sm"]}>
+    <Card as="section" class="flex flex-col gap-3 p-4 text-sm">
       <h2 class="font-semibold">{t("DETAIL.ORIGINAL_TITLE")}</h2>
       <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
         <dt class="text-muted-foreground">{t("DETAIL.SOURCE")}</dt>
@@ -37,7 +36,7 @@ export function OriginalCard(props: { job: JobDetail }) {
         {t("JOB.ORIGINAL")}
         <span class="icon-[lucide--external-link] size-4" aria-hidden="true" />
       </a>
-    </section>
+    </Card>
   );
 }
 

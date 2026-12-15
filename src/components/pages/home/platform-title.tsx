@@ -1,10 +1,10 @@
 import { useT } from "@/i18n";
-import { container } from "./classes";
+import { Container } from "@/components/layout/container";
 
 export function PlatformTitle() {
   const t = useT();
   return (
-    <section class={[container, "pt-28"]}>
+    <Container as="section" class="pt-28">
       <h2 class="font-display text-[56px] leading-[0.95] font-bold uppercase sm:text-[88px]">
         {t("HOME.PLATFORM_TOP")}
         <span
@@ -14,6 +14,6 @@ export function PlatformTitle() {
         <br />
         {t("HOME.PLATFORM_BOTTOM")}
       </h2>
-    </section>
+    </Container>
   );
 }

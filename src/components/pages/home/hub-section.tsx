@@ -1,13 +1,13 @@
 import { useLocale, useT } from "@/i18n";
 import type { Page, Salaries } from "@/openapi/model";
-import { container } from "./classes";
+import { Container } from "@/components/layout/container";
 
 export function HubSection(props: { jobs: Page; pay: Salaries }) {
   const t = useT();
   const locale = useLocale();
   const number = (n: number) => n.toLocaleString(locale());
   return (
-    <section class={[container, "py-24"]}>
+    <Container as="section" class="py-24">
       <h2 class="font-display text-[44px] leading-tight uppercase">
         {t("HOME.HUB_LIGHT")}
         <b>{t("HOME.HUB_BOLD")}</b>
@@ -29,7 +29,7 @@ export function HubSection(props: { jobs: Page; pay: Salaries }) {
           />
         </dl>
       </div>
-    </section>
+    </Container>
   );
 }
 

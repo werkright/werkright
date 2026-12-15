@@ -24,7 +24,8 @@ export function UserMenu(props: { me: Me }) {
       <DropdownMenuTrigger
         aria-label={t("TOP.ACCOUNT")}
         title={label()}
-        class="ml-2 size-9! overflow-hidden rounded-full! p-0!"
+        size="avatar"
+        class="ml-2"
       >
         <Show
           when={props.me.avatar_url}

@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -14,10 +15,11 @@ export function SalarySearch(props: {
   const t = useT();
   const href = useHref();
   return (
-    <form
+    <Card
+      as="form"
       action={href("/salaries")}
       method="get"
-      class="flex flex-wrap items-center gap-2 rounded-2xl bg-card p-3 ring-1 ring-foreground/10"
+      class="flex flex-wrap items-center gap-2 p-3"
     >
       <Input
         name="q"
@@ -40,9 +42,9 @@ export function SalarySearch(props: {
         aria-label={t("SALARIES.CURRENCY")}
         options={CURRENCIES.map((code) => ({ value: code, label: code }))}
       />
-      <Button type="submit" variant="brand" class="px-5">
+      <Button type="submit" variant="brand" size="cta">
         {t("SALARIES.SUBMIT")}
       </Button>
-    </form>
+    </Card>
   );
 }

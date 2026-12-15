@@ -22,17 +22,14 @@ export function ApplicationsToolbar(props: {
     props.onFilter(STATUSES.find((s) => s === value[0]) ?? "all");
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <div class="relative w-full sm:w-64">
-        <span
-          class="pointer-events-none absolute top-1/2 left-2.5 icon-[lucide--search] size-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        />
+      <div class="w-full sm:w-64">
         <Input
+          size="sm"
+          icon="icon-[lucide--search]"
           type="search"
           value={props.query}
           onInput={(event) => props.onQuery(event.currentTarget.value)}
           placeholder={t("APPLICATIONS.SEARCH")}
-          class="h-8! pl-8!"
         />
       </div>
       <ToggleGroup
