@@ -5,8 +5,9 @@ import { pickLocale } from './i18n';
 const localeRedirect: StartMiddleware = (event, next) => {
   const url = new URL(event.request.url);
   if (url.pathname === '/') {
-    url.pathname = `/${pickLocale(event.request.headers.get('accept-language'))}`;
-    return Response.redirect(url, 302);
+    // Relative, so the scheme and host the visitor used survive the proxy in front of us.
+    const location = `/${pickLocale(event.request.headers.get('accept-language'))}${url.search}`;
+    return new Response(null, { status: 302, headers: { location } });
   }
   return next();
 };
