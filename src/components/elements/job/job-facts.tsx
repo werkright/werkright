@@ -2,7 +2,7 @@ import { Show, type ParentProps } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { workplaceKey } from "@/lib/utils/job";
-import type { Job } from "@/openapi/model";
+import type { Job } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
 function Fact(props: ParentProps<{ icon: string }>) {

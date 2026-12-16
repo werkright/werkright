@@ -1,8 +1,7 @@
 import { Show } from "solid-js";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
-import { useSearch } from "@/hooks/ui/use-search";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
+import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { PAGE_TITLES } from "@/lib/config/constants";
 import { LogoMark } from "@/components/elements/brand/logo-mark";
 import {
@@ -16,7 +15,7 @@ export function AppHeader() {
   const t = useT();
   const href = useHref();
   const route = useCurrentRoute();
-  const search = useSearch();
+  const search = useRouteSearch(searches["/jobs"]);
   const title = () => {
     const current = route.current();
     return current ? PAGE_TITLES[current] : "NOT_FOUND.TITLE";
@@ -45,7 +44,7 @@ export function AppHeader() {
           <InputGroupInput
             type="search"
             name="q"
-            defaultValue={onJobs() ? search("q") : ""}
+            defaultValue={onJobs() ? search().q : ""}
             placeholder={t("SEARCH.PLACEHOLDER")}
             aria-label={t("SEARCH.SUBMIT")}
           />
@@ -56,7 +55,7 @@ export function AppHeader() {
             />
           </InputGroupAddon>
         </InputGroup>
-        <Show when={onJobs() && search("country")}>
+        <Show when={onJobs() && search().country}>
           {(country) => (
             <input type="hidden" name="country" value={country()} />
           )}

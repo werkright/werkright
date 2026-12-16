@@ -1,4 +1,4 @@
-import { ApplicationStatus, type Application } from "@/openapi/model";
+import { ApplicationStatus, type Application } from "@/openapi";
 import { today } from "@/lib/utils/format";
 
 const isOpen = (status: ApplicationStatus) =>

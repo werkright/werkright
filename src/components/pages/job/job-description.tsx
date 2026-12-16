@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import { useT } from "@/i18n";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 
 /** Jobright's section heading with its colored 32px icon, then the posting's own text. */
 export function JobDescription(props: { job: JobDetail }) {

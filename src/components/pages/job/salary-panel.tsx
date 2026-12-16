@@ -2,7 +2,7 @@ import { Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { usePayParts, useStatedPay } from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 
 /** Jobright's score panel, a big figure with its label, then a white box of rows, filled with the stated pay. */
 export function SalaryPanel(props: { job: JobDetail }) {

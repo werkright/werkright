@@ -1,5 +1,5 @@
 import { useLocale, useT } from "@/i18n";
-import type { Page, Salaries } from "@/openapi/model";
+import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 
 /** The speech bubble tail under the hero, then the two big job numbers. */

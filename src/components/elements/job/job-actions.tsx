@@ -6,7 +6,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useT } from "@/i18n";
-import type { Job } from "@/openapi/model";
+import type { Job } from "@/openapi";
 
 export function SaveButton(props: { job: Job }) {
   const t = useT();

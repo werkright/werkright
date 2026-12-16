@@ -8,7 +8,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useT } from "@/i18n";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
-import type { ApplicationStatus } from "@/openapi/model";
+import type { ApplicationStatus } from "@/openapi";
 
 /** Jobright's applied toolbar, search and Export, plus our status chips with counts. */
 export function ApplicationsToolbar(props: {

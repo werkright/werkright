@@ -5,23 +5,25 @@ import JobCard from "@/components/elements/job/job-card";
 import { AppPage } from "@/components/layout/app/app-page";
 import { JobFilters } from "@/components/pages/jobs/job-filters";
 import { JobPager } from "@/components/pages/jobs/job-pager";
-import { useSearch } from "@/hooks/ui/use-search";
+import { useLocation } from "@solidjs/router";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
+import {
+  readSearch,
+  searches,
+  useHref,
+  type RouteSearch,
+} from "@/i18n/routing";
 import { getJobs } from "@/lib/api/queries";
-import type { JobKind } from "@/openapi/model";
-
-type Search = { q: string; country: string; page: string };
+import type { JobKind } from "@/openapi";
 
 /** Preload of a list route, the same arguments the page reads. */
-export function preloadJobs(kind: JobKind, search: string) {
-  const p = new URLSearchParams(search);
-  void getJobs(
-    kind,
-    p.get("q") ?? "",
-    p.get("country") ?? "",
-    Number(p.get("page") ?? 1) || 1,
-  );
+export function preloadJobs(
+  kind: JobKind,
+  path: "/jobs" | "/freelance",
+  search: string,
+) {
+  const s = readSearch(searches[path], search);
+  void getJobs(kind, s.q, s.country, s.page);
 }
 
 /** Jobright's recommended jobs, chip row, cards, and the right column, for one listing category. */
@@ -31,23 +33,18 @@ export function JobListPage(props: {
 }) {
   const t = useT();
   const href = useHref();
-  const search = useSearch();
-  const page = () => Number(search("page") || 1) || 1;
+  const location = useLocation();
+  const search = () => readSearch(searches[props.path], location.search);
   const result = createMemo(() =>
-    getJobs(props.kind, search("q"), search("country"), page()),
+    getJobs(props.kind, search().q, search().country, search().page),
   );
   const loading = () => isPending(() => result());
-  const link = (over: Partial<Search>) => {
-    const next = {
-      q: search("q"),
-      country: search("country"),
-      page: String(page()),
-      ...over,
-    };
+  const link = (over: Partial<RouteSearch<"/jobs">>) => {
+    const next = { ...search(), ...over };
     return href(props.path, undefined, {
       q: next.q || undefined,
       country: next.country || undefined,
-      page: next.page === "1" ? undefined : next.page,
+      page: next.page === 1 ? undefined : next.page,
     });
   };
   return (
@@ -61,10 +58,10 @@ export function JobListPage(props: {
     >
       <JobFilters
         kind={props.kind}
-        q={search("q")}
-        country={search("country")}
+        q={search().q}
+        country={search().country}
         total={result().total}
-        link={(over) => link({ ...over, page: "1" })}
+        link={(over) => link({ ...over, page: 1 })}
       />
       <Show
         when={result().jobs.length}
@@ -85,9 +82,9 @@ export function JobListPage(props: {
         </div>
       </Show>
       <JobPager
-        page={page()}
+        page={search().page}
         total={result().total}
-        link={(n) => link({ page: String(n) })}
+        link={(n) => link({ page: n })}
       />
     </AppPage>
   );

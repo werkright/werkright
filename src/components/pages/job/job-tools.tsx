@@ -3,7 +3,7 @@ import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { getSalaries } from "@/lib/api/queries";
 import { money, sourceName } from "@/lib/utils/format";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { ToolCard } from "./tool-card";
 

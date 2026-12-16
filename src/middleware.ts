@@ -26,4 +26,15 @@ const authProxy: StartMiddleware = (event, next) => {
   });
 };
 
-export default [authProxy, localeRedirect] satisfies StartMiddleware[];
+// Generated company logos come from the API, served here so the browser still only talks to this site.
+const logoProxy: StartMiddleware = (event, next) => {
+  const url = new URL(event.request.url);
+  if (!url.pathname.startsWith("/logos/")) return next();
+  return fetch(`${env.WR_API_URL}/v1${url.pathname}`);
+};
+
+export default [
+  authProxy,
+  logoProxy,
+  localeRedirect,
+] satisfies StartMiddleware[];

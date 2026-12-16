@@ -6,7 +6,7 @@ import {
   STATUS_LABELS,
 } from "@/lib/config/constants";
 import { money } from "@/lib/utils/format";
-import type { Page, Salaries } from "@/openapi/model";
+import type { Page, Salaries } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import JobCard from "@/components/elements/job/job-card";
 import SalaryRange from "@/components/elements/salary/salary-range";

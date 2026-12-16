@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n";
 import { intlLocale } from "@/lib/config/constants";
-import type { Pay } from "@/openapi/model";
+import type { Pay } from "@/openapi";
 
 /** Today in the visitor's time zone, in the API's date format ("2026-12-17"). */
 export const today = () => Temporal.Now.plainDateISO().toString();

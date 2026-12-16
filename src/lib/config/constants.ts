@@ -1,6 +1,6 @@
 import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
-import { ApplicationStatus, JobKind } from "@/openapi/model";
+import { ApplicationStatus, JobKind } from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
@@ -154,20 +154,26 @@ export const LANDING_ROUTES: Pathname[] = ["/", "/signin"];
 /** Jobright forces the icon rail up to 1280px wide. */
 export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
 
-export const SETTINGS_TABS: { value: string; icon: string; key: MessageKey }[] =
-  [
-    {
-      value: "appearance",
-      icon: "icon-[lucide--palette]",
-      key: "SETTINGS.APPEARANCE",
-    },
-    { value: "data", icon: "icon-[lucide--database]", key: "SETTINGS.DATA" },
-    {
-      value: "account",
-      icon: "icon-[lucide--user-round]",
-      key: "SETTINGS.ACCOUNT",
-    },
-  ];
+export const SETTINGS_TAB_VALUES = ["appearance", "data", "account"] as const;
+export type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
+
+export const SETTINGS_TABS: {
+  value: SettingsTab;
+  icon: string;
+  key: MessageKey;
+}[] = [
+  {
+    value: "appearance",
+    icon: "icon-[lucide--palette]",
+    key: "SETTINGS.APPEARANCE",
+  },
+  { value: "data", icon: "icon-[lucide--database]", key: "SETTINGS.DATA" },
+  {
+    value: "account",
+    icon: "icon-[lucide--user-round]",
+    key: "SETTINGS.ACCOUNT",
+  },
+];
 
 /** Every page link, for the footer and the phone tab bar. */
 export const ALL_NAV: NavItem[] = [

@@ -25,7 +25,7 @@ import {
   type Job,
   type Me,
   type SavedJob,
-} from "@/openapi/model";
+} from "@/openapi";
 
 type Collections = {
   saved: Record<string, SavedJob>;

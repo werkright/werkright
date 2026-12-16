@@ -2,7 +2,7 @@ import type { RouteDefinition } from "@solidjs/router";
 import { Show, createMemo } from "solid-js";
 import SalaryRange from "@/components/elements/salary/salary-range";
 import { SalarySearch } from "@/components/pages/salaries/salary-search";
-import { useSearch } from "@/hooks/ui/use-search";
+import { readSearch, searches, useRouteSearch } from "@/i18n/routing";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
 import { money } from "@/lib/utils/format";
@@ -13,12 +13,8 @@ import { AppPage } from "@/components/layout/app/app-page";
 
 export const route = {
   preload: ({ location }) => {
-    const p = new URLSearchParams(location.search);
-    void getSalaries(
-      p.get("q") ?? "",
-      p.get("country") ?? "",
-      p.get("currency") ?? "",
-    );
+    const s = readSearch(searches["/salaries"], location.search);
+    void getSalaries(s.q, s.country, s.currency);
   },
 } satisfies RouteDefinition;
 
@@ -26,9 +22,9 @@ export const route = {
 export default function Salaries() {
   const t = useT();
   const locale = useLocale();
-  const search = useSearch();
+  const search = useRouteSearch(searches["/salaries"]);
   const result = createMemo(() =>
-    getSalaries(search("q"), search("country"), search("currency")),
+    getSalaries(search().q, search().country, search().currency),
   );
   const format = (amount: number) => money(amount, result().currency, locale());
 
@@ -44,8 +40,8 @@ export default function Salaries() {
       }
     >
       <SalarySearch
-        q={search("q")}
-        country={search("country")}
+        q={search().q}
+        country={search().country}
         currency={result().currency}
       />
 

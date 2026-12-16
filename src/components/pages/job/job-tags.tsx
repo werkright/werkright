@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
 import { workplaceKey } from "@/lib/utils/job";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
 /** Jobright's green tags under the summary, ours from the job type, work model and countries. */

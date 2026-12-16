@@ -9,7 +9,7 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUS_LABELS } from "@/lib/config/constants";
-import type { ApplicationStatus } from "@/openapi/model";
+import type { ApplicationStatus } from "@/openapi";
 import { applicationsCsv, isOverdue } from "@/lib/utils/applications";
 import { downloadFile } from "@/lib/utils/download";
 

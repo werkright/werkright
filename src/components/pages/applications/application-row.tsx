@@ -27,7 +27,7 @@ import {
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
-import type { Application } from "@/openapi/model";
+import type { Application } from "@/openapi";
 import { isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 

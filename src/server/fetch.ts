@@ -1,5 +1,6 @@
 import { getRequestEvent } from "@solidjs/web";
-import { env } from "virtual:solid-env/server";
+import * as v from "valibot";
+import schema from "../../env";
 
 export class ApiError extends Error {
   constructor(readonly status: number) {
@@ -7,9 +8,16 @@ export class ApiError extends Error {
   }
 }
 
-/** Orval's fetch mutator. Server only, the browser never talks to the API directly. */
+/**
+ * Orval's fetch mutator, server only: the browser never talks to the API directly. It reads the env
+ * at call time through the same schema instead of importing virtual:solid-env/server, so browser
+ * code may import types and enums from the generated `@/openapi`.
+ */
 export async function apiFetch<T>(url: string, init: RequestInit): Promise<T> {
-  const res = await fetch(`${env.WR_API_URL}${url}`, {
+  if (!import.meta.env.SSR)
+    throw new Error("the API is only reachable from the server");
+  const base = v.parse(schema.server.WR_API_URL, process.env.WR_API_URL);
+  const res = await fetch(`${base}${url}`, {
     ...init,
     headers: {
       accept: "application/json",

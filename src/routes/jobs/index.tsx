@@ -3,10 +3,10 @@ import {
   JobListPage,
   preloadJobs,
 } from "@/components/pages/jobs/job-list-page";
-import { JobKind } from "@/openapi/model";
+import { JobKind } from "@/openapi";
 
 export const route = {
-  preload: ({ location }) => preloadJobs(JobKind.job, location.search),
+  preload: ({ location }) => preloadJobs(JobKind.job, "/jobs", location.search),
 } satisfies RouteDefinition;
 
 export default function Jobs() {

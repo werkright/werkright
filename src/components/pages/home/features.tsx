@@ -3,7 +3,7 @@ import { For, createSignal, onSettled } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { LANDING_FEATURES, LANDING_STEP_PX } from "@/lib/config/constants";
-import type { Page, Salaries } from "@/openapi/model";
+import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";

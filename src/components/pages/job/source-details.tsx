@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { sourceName, formatDay } from "@/lib/utils/format";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 
 /** Where the posting comes from and when it was seen, the detail's second tab. */
 export function SourceDetails(props: { job: JobDetail }) {

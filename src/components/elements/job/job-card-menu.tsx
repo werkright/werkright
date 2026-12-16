@@ -1,6 +1,6 @@
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import type { Job } from "@/openapi/model";
+import type { Job } from "@/openapi";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

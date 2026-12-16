@@ -38,6 +38,6 @@
     "dist/**",
     "file-routes.d.ts",
     "solid-env.d.ts",
-    "src/openapi/**"
+    "src/openapi.ts"
   ]
 }

@@ -5,7 +5,7 @@ import { useHref } from "@/i18n/routing";
 import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { COUNTRY_FILTERS, LANDING_LAURELS } from "@/lib/config/constants";
 import { money } from "@/lib/utils/format";
-import type { Page, Salaries } from "@/openapi/model";
+import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";

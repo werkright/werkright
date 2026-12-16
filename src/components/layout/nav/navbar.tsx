@@ -14,7 +14,7 @@ import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
-import { JobKind } from "@/openapi/model";
+import { JobKind } from "@/openapi";
 import { MenuButton } from "./menu-button";
 import { UserMenu } from "./user-menu";
 

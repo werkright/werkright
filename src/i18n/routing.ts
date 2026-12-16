@@ -1,3 +1,7 @@
+import { useLocation } from "@solidjs/router";
+import { SETTINGS_TAB_VALUES } from "@/lib/config/constants";
+import { searchReader, type SearchReader } from "@/lib/utils/search";
+import { JobKind } from "@/openapi";
 import { LOCALES, useLocale, type Locale } from ".";
 
 /**
@@ -32,11 +36,55 @@ export type StaticPathname = {
   [P in Pathname]: [ParamNames<P>] extends [never] ? P : never;
 }[Pathname];
 
-type Search = Record<string, string | number | undefined>;
+const LIST_SEARCH = (r: SearchReader) => ({
+  q: r.str("q"),
+  country: r.str("country"),
+  page: r.int("page", 1),
+});
+
+/**
+ * The search params each page reads, typed like nuqs parsers: `href` only takes these keys and
+ * value types, and `useRouteSearch` and route preloads read them parsed with their fallbacks.
+ */
+export const searches = {
+  "/": (r) => ({ kind: r.oneOf("kind", Object.values(JobKind), JobKind.job) }),
+  "/jobs": LIST_SEARCH,
+  "/freelance": LIST_SEARCH,
+  "/salaries": (r) => ({
+    q: r.str("q"),
+    country: r.str("country"),
+    // Any ISO code, the API validates it and falls back to EUR.
+    currency: r.str("currency"),
+  }),
+  "/settings": (r) => ({
+    tab: r.oneOf("tab", SETTINGS_TAB_VALUES, "appearance"),
+  }),
+  "/signin": (r) => ({ return_to: r.str("return_to") }),
+} satisfies Partial<
+  Record<Pathname, (r: SearchReader) => Record<string, string | number>>
+>;
+
+type Searchable = keyof typeof searches;
+export type RouteSearch<P extends Searchable> = ReturnType<
+  (typeof searches)[P]
+>;
+type Search<P extends Pathname> = P extends Searchable
+  ? { [K in keyof RouteSearch<P>]?: RouteSearch<P>[K] | undefined }
+  : never;
 
 export type HrefArgs<P extends Pathname> = [ParamNames<P>] extends [never]
-  ? [params?: undefined, search?: Search]
-  : [params: Record<ParamNames<P>, string | number>, search?: Search];
+  ? [params?: undefined, search?: Search<P>]
+  : [params: Record<ParamNames<P>, string | number>, search?: Search<P>];
+
+/** A page's search params parsed from a URL search string: `readSearch(searches["/jobs"], location.search)`. */
+export const readSearch = <T>(read: (r: SearchReader) => T, search: string) =>
+  read(searchReader(search));
+
+/** A page's search params parsed from the current URL, as an accessor. */
+export function useRouteSearch<T>(read: (r: SearchReader) => T) {
+  const location = useLocation();
+  return () => readSearch(read, location.search);
+}
 
 const isPathname = (path: string): path is Pathname => path in pathnames;
 

@@ -4,7 +4,7 @@ import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { COUNTRY_FILTERS } from "@/lib/config/constants";
-import type { Page } from "@/openapi/model";
+import type { Page } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

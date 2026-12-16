@@ -16,7 +16,7 @@ import {
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { SETTINGS_NAV } from "@/lib/config/constants";
-import type { Me } from "@/openapi/model";
+import type { Me } from "@/openapi";
 
 /** Avatar in the header once signed in, with the account and sign out. */
 export function UserMenu(props: { me: Me }) {

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import type { Page } from "@/openapi/model";
+import type { Page } from "@/openapi";
 import JobCard from "@/components/elements/job/job-card";
 
 /** Jobright's hero browser window, three dots over a live job list where Jobright plays its video. */

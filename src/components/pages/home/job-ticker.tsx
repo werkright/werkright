@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { useLocale } from "@/i18n";
 import { ago } from "@/lib/utils/format";
-import type { Page } from "@/openapi/model";
+import type { Page } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 
 /** Black band of the newest jobs scrolling past, paused for reduced motion. */

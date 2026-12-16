@@ -1,7 +1,7 @@
 import { env } from "virtual:solid-env/client";
 import { For } from "solid-js";
 import { useLocale, useT } from "@/i18n";
-import type { Page } from "@/openapi/model";
+import type { Page } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { Container } from "@/components/layout/container";
 

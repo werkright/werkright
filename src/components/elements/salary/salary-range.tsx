@@ -1,5 +1,5 @@
 import { useLocale, useT } from "@/i18n";
-import type { Percentiles } from "@/openapi/model";
+import type { Percentiles } from "@/openapi";
 
 /** Median, a p10 to p90 bar with the middle half highlighted, and the three numbers under it. */
 export default function SalaryRange(props: {

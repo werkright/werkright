@@ -1,6 +1,6 @@
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";

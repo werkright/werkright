@@ -4,20 +4,177 @@
  * werkright API
  * OpenAPI spec version: 0.1.0
  */
-import type {
-  Application,
-  ApplicationInput,
-  GetSalariesParams,
-  ImportInput,
-  JobDetail,
-  ListJobsParams,
-  Me,
-  Page,
-  Salaries,
-  SavedJob,
-} from "./model";
+import { apiFetch } from "./server/fetch";
+/**
+ * Stage of one application in the tracker.
+ */
+export type ApplicationStatus =
+  (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
 
-import { apiFetch } from "../server/fetch";
+export const ApplicationStatus = {
+  applied: "applied",
+  interviewing: "interviewing",
+  offer: "offer",
+  rejected: "rejected",
+  archived: "archived",
+} as const;
+
+/**
+ * The editable part of an application.
+ */
+export interface ApplicationInput {
+  applied_at: string;
+  /** @nullable */
+  follow_up?: string | null;
+  note: string;
+  status: ApplicationStatus;
+}
+
+/**
+ * Pay as the posting states it.
+ */
+export interface Pay {
+  /** @nullable */
+  currency?: string | null;
+  /** @nullable */
+  max?: number | null;
+  /** @nullable */
+  min?: number | null;
+  /**
+   * hour, day, week, month or year
+   * @nullable
+   */
+  period?: string | null;
+}
+
+/**
+ * One listing as the website shows it.
+ */
+export interface Job {
+  /** @nullable */
+  company?: string | null;
+  countries: string[];
+  /** @nullable */
+  employment_type?: string | null;
+  first_seen: string;
+  id: number;
+  locations: string[];
+  /** The company logo, generated from the name until a source gives a real one. */
+  logo: string;
+  pay?: Pay | null;
+  /** @nullable */
+  pay_text?: string | null;
+  /** @nullable */
+  posted_at?: string | null;
+  source: string;
+  title: string;
+  url: string;
+  /** @nullable */
+  workplace?: string | null;
+}
+
+export type Application = ApplicationInput & {
+  job: Job;
+};
+
+export type ImportApplication = ApplicationInput & {
+  job_id: number;
+};
+
+/**
+ * What a browser collected before signing in, merged into the account once.
+ */
+export interface ImportInput {
+  applications: ImportApplication[];
+  saved: number[];
+}
+
+export type JobDetail = Job & {
+  /** Whether contact details were masked in `description`. */
+  contact_hidden: boolean;
+  /**
+   * The employer's text with mail addresses and phone numbers masked, the stored text keeps them.
+   * @nullable
+   */
+  description?: string | null;
+};
+
+/**
+ * The two categories the site splits listings into.
+ */
+export type JobKind = (typeof JobKind)[keyof typeof JobKind];
+
+export const JobKind = {
+  job: "job",
+  freelance: "freelance",
+} as const;
+
+export interface Me {
+  /** @nullable */
+  avatar_url?: string | null;
+  /** @nullable */
+  email?: string | null;
+  id: number;
+  /** @nullable */
+  name?: string | null;
+  /** Linked sign in providers, for example google or github. */
+  providers: string[];
+}
+
+export interface Page {
+  jobs: Job[];
+  /** @minimum 0 */
+  total: number;
+}
+
+/**
+ * Yearly pay at the 10th, 25th, 50th, 75th and 90th percentile.
+ */
+export interface Percentiles {
+  median: number;
+  p10: number;
+  p25: number;
+  p75: number;
+  p90: number;
+}
+
+/**
+ * Stated pay of open jobs, normalized to a yearly amount (midpoint of the range).
+ */
+export interface Salaries {
+  /** Jobs whose posting states pay. */
+  count: number;
+  currency: string;
+  range?: Percentiles | null;
+}
+
+export interface SavedJob {
+  job: Job;
+  saved_at: string;
+}
+
+export type ListJobsParams = {
+  /** Words that must all appear in title or company. */
+  q?: string;
+  /** ISO country code, upper case. */
+  country?: string;
+  /** Freelance projects or employment, both when empty. */
+  kind?: JobKind;
+  /** @minimum 0 */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type GetSalariesParams = {
+  /** Words that must all appear in the job title. */
+  q?: string;
+  /** ISO country code, upper case. */
+  country?: string;
+  /** ISO currency code, EUR when empty. */
+  currency?: string;
+};
+
 const getHeaders = (
   ...sources: (
     | RequestInit["headers"]
@@ -107,6 +264,24 @@ export const getJob = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<JobDetail> => {
   return apiFetch<JobDetail>(getGetJobUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLogoUrl = (initials: string, hue: number) => {
+  return `/v1/logos/${initials}/${hue}`;
+};
+
+/**
+ * @summary A generated company logo. The URL holds everything the image depends on, so it never changes.
+ */
+export const getLogo = async (
+  initials: string,
+  hue: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Blob> => {
+  return apiFetch<Blob>(getGetLogoUrl(initials, hue), {
     ...options,
     method: "GET",
   });

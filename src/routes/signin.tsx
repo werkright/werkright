@@ -4,9 +4,8 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils/cn";
-import { useSearch } from "@/hooks/ui/use-search";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
+import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { SIGNIN_PROVIDERS } from "@/lib/config/constants";
 
 /** Jobright's sign in modal as a page, each button starts that provider's flow in the API. */
@@ -14,8 +13,8 @@ export default function SignIn() {
   const t = useT();
   const href = useHref();
   const collections = useCollections();
-  const search = useSearch();
-  const back = () => search("return_to") || href("/jobs");
+  const search = useRouteSearch(searches["/signin"]);
+  const back = () => search().return_to || href("/jobs");
   return (
     <div class="grid place-items-center py-10 sm:py-16">
       <Card class="w-full max-w-[488px] gap-3 rounded-3xl p-8 shadow-lg ring-0">

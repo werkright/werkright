@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 import { usePayParts, useStatedPay } from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
-import type { Job } from "@/openapi/model";
+import type { Job } from "@/openapi";
 
 /** Jobright's dark match panel on the right of a card, holding the stated pay instead of a score. */
 export function SalaryTile(props: { job: Job }) {

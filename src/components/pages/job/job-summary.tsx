@@ -1,6 +1,6 @@
 import { useLocale } from "@/i18n";
 import { ago } from "@/lib/utils/format";
-import type { JobDetail } from "@/openapi/model";
+import type { JobDetail } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { JobFacts } from "@/components/elements/job/job-facts";
 

@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import type { Job } from "@/openapi/model";
+import type { Job } from "@/openapi";
 import { ago, isNew, sourceName } from "@/lib/utils/format";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";

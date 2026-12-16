@@ -13,8 +13,8 @@ import {
   putApplication,
   saveJob,
   unsaveJob,
-} from "@/openapi/client";
-import type { ApplicationInput, ImportInput, JobKind } from "@/openapi/model";
+} from "@/openapi";
+import type { ApplicationInput, ImportInput, JobKind } from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
 
 export const getJobs = query(

@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@solidjs/router";
+import { useNavigate } from "@solidjs/router";
 import { AppPage } from "@/components/layout/app/app-page";
 import { AccountSettings } from "@/components/pages/settings/account-settings";
 import { AppearanceSettings } from "@/components/pages/settings/appearance-settings";
@@ -9,22 +9,15 @@ import { SettingsHeading } from "@/components/pages/settings/settings-row";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
-import { SETTINGS_TABS } from "@/lib/config/constants";
+import { searches, useHref, useRouteSearch } from "@/i18n/routing";
+import { SETTINGS_TAB_VALUES } from "@/lib/config/constants";
 
 /** Jobright's settings modal laid out as a page, nav on the left, the chosen pane on the right. */
 export default function Settings() {
   const t = useT();
   const href = useHref();
-  const location = useLocation();
   const navigate = useNavigate();
-  const tab = () => {
-    const wanted = new URLSearchParams(location.search).get("tab");
-    return (
-      SETTINGS_TABS.find((item) => item.value === wanted)?.value ??
-      SETTINGS_TABS[0]?.value
-    );
-  };
+  const search = useRouteSearch(searches["/settings"]);
   return (
     <AppPage>
       <Card
@@ -33,11 +26,11 @@ export default function Settings() {
       >
         <Tabs
           orientation="vertical"
-          value={tab()}
+          value={search().tab}
           onValueChange={(value) =>
             navigate(
               href("/settings", undefined, {
-                tab: typeof value === "string" ? value : undefined,
+                tab: SETTINGS_TAB_VALUES.find((tab) => tab === value),
               }),
               { replace: true, scroll: false },
             )

@@ -9,18 +9,12 @@ import { JobTicker } from "@/components/pages/home/job-ticker";
 import { LiveJobsSection } from "@/components/pages/home/live-jobs-section";
 import { PlatformTitle } from "@/components/pages/home/platform-title";
 import { useLandingKind } from "@/hooks/ui/use-landing-kind";
+import { readSearch, searches } from "@/i18n/routing";
 import { getJobs, getSalaries } from "@/lib/api/queries";
-import { JobKind } from "@/openapi/model";
 
 export const route = {
   preload: ({ location }) => {
-    const kind = new URLSearchParams(location.search).get("kind");
-    void getJobs(
-      kind === JobKind.freelance ? JobKind.freelance : JobKind.job,
-      "",
-      "",
-      1,
-    );
+    void getJobs(readSearch(searches["/"], location.search).kind, "", "", 1);
     void getSalaries("", "", "");
   },
 } satisfies RouteDefinition;

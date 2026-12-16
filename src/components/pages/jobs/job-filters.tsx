@@ -3,7 +3,7 @@ import { useLocale, useT } from "@/i18n";
 import { buttonVariants } from "@/components/ui/button";
 import { COUNT_KEYS } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
-import type { JobKind } from "@/openapi/model";
+import type { JobKind } from "@/openapi";
 import { CountryFilter } from "./country-filter";
 
 /** Jobright's chip row above the list, the filters, a chip for the search words and the result count. */

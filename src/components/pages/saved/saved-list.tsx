@@ -3,7 +3,7 @@ import JobCard from "@/components/elements/job/job-card";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import type { SavedJob } from "@/openapi/model";
+import type { SavedJob } from "@/openapi";
 
 export function SavedList(props: { jobs: SavedJob[] }) {
   const t = useT();
