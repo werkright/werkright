@@ -1,4 +1,7 @@
-import { Button as BaseButton, type ButtonProps } from "solid-base-ui/button";
+import {
+  Button as BaseButton,
+  type ButtonProps,
+} from "@werkright/solid-base-ui/button";
 import { omit } from "solid-js";
 
 const variants = {
@@ -9,7 +12,9 @@ const variants = {
   secondary:
     "border-transparent bg-secondary font-medium text-secondary-foreground hover:bg-secondary/80",
   ghost:
-    "border-transparent font-medium hover:bg-muted/50 hover:text-foreground",
+    "border-transparent font-medium hover:bg-muted/50 hover:text-foreground aria-expanded:bg-muted/50",
+  destructive:
+    "border-transparent bg-destructive/10 font-medium text-destructive hover:bg-destructive/20",
   /** Jobright's primary action, a mint pill with uppercase label. */
   brand:
     "border-transparent bg-brand font-bold text-brand-foreground uppercase hover:bg-brand/80",
@@ -49,7 +54,11 @@ export function buttonVariants(
 }
 
 export function Button(
-  props: ButtonProps & { variant?: ButtonVariant; size?: ButtonSize },
+  props: Omit<ButtonProps, "class"> & {
+    class?: string;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+  },
 ) {
   const rest = omit(props, "class", "variant", "size");
   return (

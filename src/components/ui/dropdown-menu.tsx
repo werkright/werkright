@@ -1,12 +1,15 @@
-import type { JSX } from "@solidjs/web";
-import { Menu } from "solid-base-ui/menu";
-import { omit, type ParentProps } from "solid-js";
+import { Menu } from "@werkright/solid-base-ui/menu";
+import type { Separator } from "@werkright/solid-base-ui/separator";
+import { omit } from "solid-js";
 import { buttonVariants, type ButtonSize } from "./button";
 
 export const DropdownMenu = Menu.Root;
 
 export function DropdownMenuTrigger(
-  props: JSX.IntrinsicElements["button"] & { size?: ButtonSize },
+  props: Omit<Menu.Trigger.Props, "class"> & {
+    class?: string;
+    size?: ButtonSize;
+  },
 ) {
   const rest = omit(props, "class", "size");
   return (
@@ -19,36 +22,39 @@ export function DropdownMenuTrigger(
 }
 
 export function DropdownMenuContent(
-  props: ParentProps<{
-    class?: string;
-    align?: "start" | "center" | "end";
-    side?: "top" | "bottom";
-    sideOffset?: number;
-  }>,
+  props: Omit<Menu.Popup.Props, "class"> &
+    Pick<Menu.Positioner.Props, "side" | "align" | "sideOffset"> & {
+      class?: string;
+    },
 ) {
+  const rest = omit(props, "class", "side", "align", "sideOffset");
   return (
-    <Menu.Positioner
-      side={props.side}
-      align={props.align ?? "end"}
-      sideOffset={props.sideOffset}
-    >
-      <Menu.Popup
-        data-slot="dropdown-menu-content"
-        class={[
-          "min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10",
-          props.class,
-        ]}
+    <Menu.Portal>
+      <Menu.Positioner
+        class="z-50 outline-none"
+        side={props.side ?? "bottom"}
+        align={props.align ?? "end"}
+        sideOffset={props.sideOffset ?? 4}
       >
-        {props.children}
-      </Menu.Popup>
-    </Menu.Positioner>
+        <Menu.Popup
+          data-slot="dropdown-menu-content"
+          {...rest}
+          class={[
+            "min-w-36 rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none",
+            props.class,
+          ]}
+        />
+      </Menu.Positioner>
+    </Menu.Portal>
   );
 }
 
 const itemClass =
-  "relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_span]:shrink-0";
+  "relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_span]:shrink-0";
 
-export function DropdownMenuItem(props: JSX.IntrinsicElements["button"]) {
+export function DropdownMenuItem(
+  props: Omit<Menu.Item.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <Menu.Item
@@ -59,7 +65,9 @@ export function DropdownMenuItem(props: JSX.IntrinsicElements["button"]) {
   );
 }
 
-export function DropdownMenuLinkItem(props: JSX.IntrinsicElements["a"]) {
+export function DropdownMenuLinkItem(
+  props: Omit<Menu.LinkItem.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <Menu.LinkItem
@@ -70,7 +78,9 @@ export function DropdownMenuLinkItem(props: JSX.IntrinsicElements["a"]) {
   );
 }
 
-export function DropdownMenuSeparator(props: JSX.IntrinsicElements["div"]) {
+export function DropdownMenuSeparator(
+  props: Omit<Separator.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <Menu.Separator

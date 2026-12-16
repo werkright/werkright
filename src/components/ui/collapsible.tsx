@@ -1,24 +1,29 @@
-import type { JSX } from "@solidjs/web";
-import { Collapsible as Base } from "solid-base-ui/collapsible";
+import { Collapsible as Base } from "@werkright/solid-base-ui/collapsible";
 import { omit } from "solid-js";
 
-export const Collapsible = Base.Root;
+export function Collapsible(props: Base.Root.Props) {
+  return <Base.Root data-slot="collapsible" {...props} />;
+}
 
-export function CollapsibleTrigger(props: JSX.IntrinsicElements["summary"]) {
+export function CollapsibleTrigger(
+  props: Omit<Base.Trigger.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <Base.Trigger
       data-slot="collapsible-trigger"
       {...rest}
       class={[
-        "flex w-fit cursor-pointer list-none items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden",
+        "flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
         props.class,
       ]}
     />
   );
 }
 
-export function CollapsibleContent(props: JSX.IntrinsicElements["div"]) {
+export function CollapsibleContent(
+  props: Omit<Base.Panel.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <Base.Panel

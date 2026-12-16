@@ -2,6 +2,13 @@ import { env } from "virtual:solid-env/client";
 import { useT } from "@/i18n";
 import { downloadFile } from "@/lib/utils/download";
 import { useCollections } from "@/components/provider/state/collections-provider";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { SettingsSection } from "./settings-section";
 
@@ -29,16 +36,26 @@ export function DataSettings() {
         <span class="icon-[lucide--download] size-4" aria-hidden="true" />
         {t("SETTINGS.EXPORT")}
       </Button>
-      <Button
-        variant="ghost"
-        class="text-destructive"
-        onClick={() => {
-          if (window.confirm(t("SETTINGS.CLEAR_CONFIRM"))) collections.clear();
-        }}
-      >
-        <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
-        {t("SETTINGS.CLEAR")}
-      </Button>
+      <AlertDialog>
+        <AlertDialogTrigger variant="ghost" class="text-destructive">
+          <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
+          {t("SETTINGS.CLEAR")}
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>{t("SETTINGS.CLEAR_CONFIRM")}</AlertDialogTitle>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <AlertDialogClose variant="outline">
+              {t("COMMON.CANCEL")}
+            </AlertDialogClose>
+            <AlertDialogClose
+              variant="destructive"
+              onClick={() => collections.clear()}
+            >
+              {t("SETTINGS.CLEAR")}
+            </AlertDialogClose>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </SettingsSection>
   );
 }

@@ -1,5 +1,4 @@
-import type { JSX } from "@solidjs/web";
-import { Input as BaseInput } from "solid-base-ui/input";
+import { Input as BaseInput } from "@werkright/solid-base-ui/input";
 import { Show, omit } from "solid-js";
 
 const sizes = {
@@ -29,7 +28,8 @@ const base =
 
 /** shadcn input on Base UI's Input, an optional leading icon replaces the input group markup. */
 export function Input(
-  props: Omit<JSX.IntrinsicElements["input"], "size"> & {
+  props: Omit<BaseInput.Props, "class" | "size"> & {
+    class?: string;
     size?: keyof typeof sizes;
     icon?: string;
   },

@@ -14,17 +14,17 @@ export function AppearanceSettings() {
       title={t("SETTINGS.APPEARANCE")}
       text={t("SETTINGS.APPEARANCE_TEXT")}
     >
-      <ToggleGroup value={[theme.theme()]}>
+      <ToggleGroup
+        value={[theme.theme()]}
+        onValueChange={(value, details) => {
+          const next = THEMES.find((item) => item === value[0]);
+          if (next && details.event instanceof MouseEvent)
+            theme.choose(next, details.event);
+        }}
+      >
         <For each={THEME_OPTIONS}>
           {(item) => (
-            <Toggle
-              value={item.theme}
-              variant="outline"
-              onClick={(event) => {
-                const next = THEMES.find((value) => value === item.theme);
-                if (next) theme.choose(next, event);
-              }}
-            >
+            <Toggle value={item.theme} variant="outline">
               <span class={[item.icon, "size-4"]} aria-hidden="true" />
               {t(item.label)}
             </Toggle>

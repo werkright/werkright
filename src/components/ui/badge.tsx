@@ -14,11 +14,9 @@ const sizes = {
   lg: "h-8 rounded-lg px-3 text-[13px]",
 };
 
-export type BadgeVariant = keyof typeof variants;
-
 export function Badge(
   props: JSX.IntrinsicElements["span"] & {
-    variant?: BadgeVariant;
+    variant?: keyof typeof variants;
     size?: keyof typeof sizes;
   },
 ) {

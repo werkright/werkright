@@ -88,6 +88,7 @@
   "COMMON": {
     "TOGGLE_THEME": "Toggle theme",
     "SWITCH_LANGUAGE": "Switch language",
+    "CANCEL": "Cancel",
     "PENDING": "[to be added]"
   },
   "THEME": {

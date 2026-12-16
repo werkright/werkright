@@ -10,6 +10,7 @@ import {
 } from "@/components/elements/job/job-actions";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 /** Jobright's sticky bar above the detail: close with ESC, badges, save, applied and apply. */
 export function JobActionBar(props: { job: JobDetail }) {
@@ -26,17 +27,21 @@ export function JobActionBar(props: { job: JobDetail }) {
   });
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <a
-        href={href("/jobs")}
-        aria-label={t("DETAIL.CLOSE")}
-        title={t("DETAIL.CLOSE")}
-        class={buttonVariants("outline", "sm")}
-      >
-        <span class="icon-[lucide--x] size-4" aria-hidden="true" />
-        <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
-          ESC
-        </kbd>
-      </a>
+      <Tooltip
+        label={t("DETAIL.CLOSE")}
+        render={(trigger) => (
+          <a
+            {...trigger}
+            href={href("/jobs")}
+            class={buttonVariants("outline", "sm")}
+          >
+            <span class="icon-[lucide--x] size-4" aria-hidden="true" />
+            <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
+              ESC
+            </kbd>
+          </a>
+        )}
+      />
       <Badge variant="brand" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>

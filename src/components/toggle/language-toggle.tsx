@@ -6,6 +6,7 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Tooltip } from "@/components/ui/tooltip";
 import { useLocale, useT } from "@/i18n";
 import { switchLocaleHref } from "@/i18n/routing";
 import { LANGUAGES } from "@/lib/config/constants";
@@ -18,15 +19,17 @@ export function LanguageToggle() {
     LANGUAGES.find((language) => language.locale === locale());
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={t("COMMON.SWITCH_LANGUAGE")}
-        title={t("COMMON.SWITCH_LANGUAGE")}
-      >
-        <span
-          class={[current()?.flag, "h-3.5 w-5 rounded-sm"]}
-          aria-hidden="true"
-        />
-      </DropdownMenuTrigger>
+      <Tooltip
+        label={t("COMMON.SWITCH_LANGUAGE")}
+        render={(trigger) => (
+          <DropdownMenuTrigger {...trigger}>
+            <span
+              class={[current()?.flag, "h-3.5 w-5 rounded-sm"]}
+              aria-hidden="true"
+            />
+          </DropdownMenuTrigger>
+        )}
+      />
       <DropdownMenuContent>
         <For each={LANGUAGES}>
           {(language) => (

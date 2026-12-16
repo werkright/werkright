@@ -1,44 +1,44 @@
-import type { JSX } from "@solidjs/web";
-import { Field as BaseField } from "solid-base-ui/field";
+import { Field as BaseField } from "@werkright/solid-base-ui/field";
 import { omit } from "solid-js";
 
+const orientations = {
+  vertical: "flex-col gap-1.5",
+  horizontal: "flex-row items-center gap-2",
+};
+
 export function Field(
-  props: JSX.IntrinsicElements["div"] & {
-    invalid?: boolean;
-    disabled?: boolean;
+  props: Omit<BaseField.Root.Props, "class"> & {
+    class?: string;
+    orientation?: keyof typeof orientations;
   },
 ) {
-  const rest = omit(props, "class");
+  const rest = omit(props, "class", "orientation");
   return (
     <BaseField.Root
       data-slot="field"
-      {...rest}
-      class={["flex flex-col gap-1.5", props.class]}
-    />
-  );
-}
-
-export function FieldLabel(props: JSX.IntrinsicElements["label"]) {
-  const rest = omit(props, "class");
-  return (
-    <BaseField.Label
-      data-slot="field-label"
+      data-orientation={props.orientation ?? "vertical"}
       {...rest}
       class={[
-        "flex items-center gap-2 text-sm leading-none font-medium select-none",
+        "flex",
+        orientations[props.orientation ?? "vertical"],
         props.class,
       ]}
     />
   );
 }
 
-export function FieldDescription(props: JSX.IntrinsicElements["p"]) {
+export function FieldLabel(
+  props: Omit<BaseField.Label.Props, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
-    <BaseField.Description
-      data-slot="field-description"
+    <BaseField.Label
+      data-slot="field-label"
       {...rest}
-      class={["text-sm text-muted-foreground", props.class]}
+      class={[
+        "flex items-center gap-2 text-sm leading-none font-medium select-none data-disabled:opacity-50",
+        props.class,
+      ]}
     />
   );
 }

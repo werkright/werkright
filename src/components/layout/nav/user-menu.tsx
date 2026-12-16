@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Tooltip } from "@/components/ui/tooltip";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { SETTINGS_NAV } from "@/lib/config/constants";
@@ -21,23 +22,31 @@ export function UserMenu(props: { me: Me }) {
   const label = () => props.me.name ?? props.me.email ?? t("TOP.ACCOUNT");
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={t("TOP.ACCOUNT")}
-        title={label()}
-        size="avatar"
-        class="ml-2"
-      >
-        <Show
-          when={props.me.avatar_url}
-          fallback={
-            <span class="grid size-full place-items-center bg-brand text-sm font-bold text-brand-foreground">
-              {label().charAt(0).toUpperCase()}
-            </span>
-          }
-        >
-          {(src) => <img src={src()} alt="" class="size-full object-cover" />}
-        </Show>
-      </DropdownMenuTrigger>
+      <Tooltip
+        label={label()}
+        side="bottom"
+        render={(trigger) => (
+          <DropdownMenuTrigger
+            {...trigger}
+            aria-label={t("TOP.ACCOUNT")}
+            size="avatar"
+            class="ml-2"
+          >
+            <Show
+              when={props.me.avatar_url}
+              fallback={
+                <span class="grid size-full place-items-center bg-brand text-sm font-bold text-brand-foreground">
+                  {label().charAt(0).toUpperCase()}
+                </span>
+              }
+            >
+              {(src) => (
+                <img src={src()} alt="" class="size-full object-cover" />
+              )}
+            </Show>
+          </DropdownMenuTrigger>
+        )}
+      />
       <DropdownMenuContent class="min-w-56">
         <div class="px-2 py-1.5">
           <div class="truncate text-sm font-medium">{label()}</div>

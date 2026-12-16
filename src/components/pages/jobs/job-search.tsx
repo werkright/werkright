@@ -13,10 +13,15 @@ export function JobSearch(props: { q: string; country: string }) {
         icon="icon-[lucide--search]"
         type="search"
         name="q"
-        value={props.q}
+        defaultValue={props.q}
         placeholder={t("SEARCH.PLACEHOLDER")}
       />
-      <input type="hidden" name="country" value={props.country} />
+      <input
+        type="hidden"
+        name="country"
+        value={props.country}
+        disabled={!props.country}
+      />
     </form>
   );
 }

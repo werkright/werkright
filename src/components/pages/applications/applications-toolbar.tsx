@@ -28,7 +28,7 @@ export function ApplicationsToolbar(props: {
           icon="icon-[lucide--search]"
           type="search"
           value={props.query}
-          onInput={(event) => props.onQuery(event.currentTarget.value)}
+          onValueChange={(value) => props.onQuery(value)}
           placeholder={t("APPLICATIONS.SEARCH")}
         />
       </div>

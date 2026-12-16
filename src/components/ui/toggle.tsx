@@ -1,4 +1,7 @@
-import { Toggle as BaseToggle, type ToggleProps } from "solid-base-ui/toggle";
+import {
+  Toggle as BaseToggle,
+  type ToggleProps,
+} from "@werkright/solid-base-ui/toggle";
 import { omit } from "solid-js";
 
 const variants = {
@@ -30,7 +33,8 @@ export function toggleVariants(
 }
 
 export function Toggle(
-  props: ToggleProps & {
+  props: Omit<ToggleProps, "class"> & {
+    class?: string;
     variant?: keyof typeof variants;
     size?: keyof typeof sizes;
   },

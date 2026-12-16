@@ -1,10 +1,12 @@
 import {
   ToggleGroup as BaseToggleGroup,
   type ToggleGroupProps,
-} from "solid-base-ui/toggle-group";
+} from "@werkright/solid-base-ui/toggle-group";
 import { omit } from "solid-js";
 
-export function ToggleGroup(props: ToggleGroupProps) {
+export function ToggleGroup(
+  props: Omit<ToggleGroupProps, "class"> & { class?: string },
+) {
   const rest = omit(props, "class");
   return (
     <BaseToggleGroup

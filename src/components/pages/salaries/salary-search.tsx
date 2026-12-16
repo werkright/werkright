@@ -23,13 +23,13 @@ export function SalarySearch(props: {
     >
       <Input
         name="q"
-        value={props.q}
+        defaultValue={props.q}
         placeholder={t("SALARIES.PLACEHOLDER")}
         class="min-w-48 flex-1"
       />
       <Select
         name="country"
-        value={props.country}
+        defaultValue={props.country}
         aria-label={t("SALARIES.COUNTRY")}
         options={COUNTRY_FILTERS.map((c) => ({
           value: c.code,
@@ -38,7 +38,7 @@ export function SalarySearch(props: {
       />
       <Select
         name="currency"
-        value={props.currency}
+        defaultValue={props.currency}
         aria-label={t("SALARIES.CURRENCY")}
         options={CURRENCIES.map((code) => ({ value: code, label: code }))}
       />
