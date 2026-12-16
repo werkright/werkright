@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource/titillium-web/latin-400.css";
 @import "@fontsource/titillium-web/latin-600.css";
@@ -48,6 +49,79 @@
   --font-display: "Titillium Web", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* shadcn's state variants (shadcn/tailwind.css), matching Base UI's data attributes. */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+/* There is no .dark class, the theme is the inline color-scheme on <html> or, without one, the system's. */
+@custom-variant dark {
+  &:where(:root[style*="color-scheme: dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([style*="color-scheme"]) *) {
+      @slot;
+    }
+  }
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -57,6 +131,13 @@
 @layer base {
   html {
     color-scheme: light dark;
+  }
+
+  /* Raw names some shadcn classes read through var(). */
+  :root {
+    --radius: var(--radius-lg);
+    --secondary: var(--color-secondary);
+    --foreground: var(--color-foreground);
   }
 
   * {

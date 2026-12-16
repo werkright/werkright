@@ -4,6 +4,7 @@ import { useLocale, useT } from "@/i18n";
 import { switchLocaleHref } from "@/i18n/routing";
 import { LANGUAGES } from "@/lib/config/constants";
 import { toggleVariants } from "@/components/ui/toggle";
+import { cn } from "@/lib/utils/cn";
 import { SettingsSection } from "./settings-section";
 
 export function LanguageSettings() {
@@ -25,7 +26,10 @@ export function LanguageSettings() {
               language.locale,
             )}
             hreflang={language.locale}
-            class={toggleVariants("outline")}
+            class={cn(
+              toggleVariants({ variant: "outline" }),
+              "aria-[current=true]:bg-muted",
+            )}
             aria-current={locale() === language.locale ? "true" : undefined}
           >
             <span

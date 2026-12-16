@@ -25,7 +25,7 @@ export default function JobPage(props: RouteProps<"/jobs/:id">) {
       <Title>{`${job().title} · ${env.VITE_APP_NAME}`}</Title>
       <div class="flex min-w-0 flex-1 flex-col gap-3">
         <JobActionBar job={job()} />
-        <Card as="article" class="p-6">
+        <Card role="article" class="gap-0 p-6">
           <div class="flex flex-col gap-6 lg:flex-row">
             <JobSummary job={job()} />
             <SalaryPanel job={job()} />

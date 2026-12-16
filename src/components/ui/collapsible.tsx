@@ -1,35 +1,19 @@
-import { Collapsible as Base } from "@werkright/solid-base-ui/collapsible";
-import { omit } from "solid-js";
+import { Collapsible as CollapsiblePrimitive } from "@werkright/solid-base-ui/collapsible";
 
-export function Collapsible(props: Base.Root.Props) {
-  return <Base.Root data-slot="collapsible" {...props} />;
+function Collapsible(props: CollapsiblePrimitive.Root.Props) {
+  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
 }
 
-export function CollapsibleTrigger(
-  props: Omit<Base.Trigger.Props, "class"> & { class?: string },
-) {
-  const rest = omit(props, "class");
+function CollapsibleTrigger(props: CollapsiblePrimitive.Trigger.Props) {
   return (
-    <Base.Trigger
-      data-slot="collapsible-trigger"
-      {...rest}
-      class={[
-        "flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-        props.class,
-      ]}
-    />
+    <CollapsiblePrimitive.Trigger data-slot="collapsible-trigger" {...props} />
   );
 }
 
-export function CollapsibleContent(
-  props: Omit<Base.Panel.Props, "class"> & { class?: string },
-) {
-  const rest = omit(props, "class");
+function CollapsibleContent(props: CollapsiblePrimitive.Panel.Props) {
   return (
-    <Base.Panel
-      data-slot="collapsible-content"
-      {...rest}
-      class={["pt-2", props.class]}
-    />
+    <CollapsiblePrimitive.Panel data-slot="collapsible-content" {...props} />
   );
 }
+
+export { Collapsible, CollapsibleTrigger, CollapsibleContent };

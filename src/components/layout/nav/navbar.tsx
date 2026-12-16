@@ -13,7 +13,12 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
-import { Tooltip } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils/cn";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 /** Jobright's landing header: logo, pill nav, sign in and join pills. */
 export function Navbar() {
@@ -81,31 +86,34 @@ export function Navbar() {
         <div class="ml-auto flex items-center gap-1 lg:ml-0">
           <LanguageToggle />
           <ThemeToggle />
-          <Tooltip
-            label={t(SETTINGS_NAV.key)}
-            render={(trigger) => (
-              <a
-                {...trigger}
-                href={href(SETTINGS_NAV.path)}
-                class={[
-                  buttonVariants("ghost", "icon-sm"),
-                  "hidden sm:inline-flex",
-                ]}
-              >
-                <span
-                  class={[SETTINGS_NAV.icon, "size-4"]}
-                  aria-hidden="true"
+          <Tooltip>
+            <TooltipTrigger
+              aria-label={t(SETTINGS_NAV.key)}
+              render={(trigger) => (
+                <a
+                  {...trigger}
+                  href={href(SETTINGS_NAV.path)}
+                  class={cn(
+                    buttonVariants({ variant: "ghost", size: "icon-sm" }),
+                    "hidden sm:inline-flex",
+                  )}
                 />
-              </a>
-            )}
-          />
+              )}
+            >
+              <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
+            </TooltipTrigger>
+            <TooltipContent>{t(SETTINGS_NAV.key)}</TooltipContent>
+          </Tooltip>
           <Show
             when={collections.me()}
             fallback={
               <span class="ml-2 hidden md:block">
                 <a
                   href={href("/signin")}
-                  class={[buttonVariants("secondary", "pill-sm"), "uppercase"]}
+                  class={cn(
+                    buttonVariants({ variant: "secondary", size: "pill-sm" }),
+                    "uppercase",
+                  )}
                 >
                   {t("TOP.SIGN_IN")}
                 </a>
@@ -116,7 +124,7 @@ export function Navbar() {
           </Show>
           <a
             href={href("/jobs")}
-            class={[buttonVariants("default", "pill-sm"), "ml-2 uppercase"]}
+            class={cn(buttonVariants({ size: "pill-sm" }), "ml-2 uppercase")}
           >
             {t("TOP.START")}
           </a>

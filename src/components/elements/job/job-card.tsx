@@ -10,6 +10,7 @@ import { SalaryTile } from "./salary-tile";
 import { workplaceKey } from "@/lib/utils/job";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
 
 /** Jobright's card anatomy: facts and actions on the left, a dark tile on the right. */
 export default function JobCard(props: { job: Job }) {
@@ -21,10 +22,7 @@ export default function JobCard(props: { job: Job }) {
     t("JOB.LOCATION_UNKNOWN");
   const when = () => props.job.posted_at ?? props.job.first_seen;
   return (
-    <Card
-      as="article"
-      class="relative flex flex-col overflow-hidden sm:min-h-58 sm:pr-45"
-    >
+    <Card role="article" class="relative gap-0 py-0 sm:min-h-58 sm:pr-45">
       <div class="flex min-w-0 flex-1 flex-col px-4 pt-4">
         <div class="flex gap-4">
           <CompanyTile job={props.job} size="lg" />
@@ -88,7 +86,7 @@ export default function JobCard(props: { job: Job }) {
             href={props.job.url}
             target="_blank"
             rel="noopener"
-            class={buttonVariants("brand", "cta")}
+            class={cn(buttonVariants({ variant: "brand", size: "cta" }))}
           >
             {t("JOB.APPLY")}
             <span

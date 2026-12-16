@@ -6,7 +6,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useT } from "@/i18n";
 import { THEME_OPTIONS } from "@/lib/config/constants";
 
@@ -17,15 +22,23 @@ export function ThemeToggle() {
     THEME_OPTIONS.find((option) => option.theme === theme.theme())?.icon;
   return (
     <DropdownMenu>
-      <Tooltip
-        label={t("COMMON.TOGGLE_THEME")}
-        render={(trigger) => (
-          <DropdownMenuTrigger {...trigger}>
-            <span class={[icon(), "size-4"]} aria-hidden="true" />
-          </DropdownMenuTrigger>
-        )}
-      />
-      <DropdownMenuContent>
+      <Tooltip>
+        <TooltipTrigger
+          aria-label={t("COMMON.TOGGLE_THEME")}
+          render={(trigger) => (
+            <DropdownMenuTrigger
+              {...trigger}
+              render={(menu) => (
+                <Button {...menu} variant="ghost" size="icon-sm" />
+              )}
+            >
+              <span class={[icon(), "size-4"]} aria-hidden="true" />
+            </DropdownMenuTrigger>
+          )}
+        />
+        <TooltipContent>{t("COMMON.TOGGLE_THEME")}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent align="end">
         <For each={THEME_OPTIONS}>
           {(option) => (
             <DropdownMenuItem

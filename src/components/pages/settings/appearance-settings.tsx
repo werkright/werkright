@@ -1,7 +1,6 @@
 import { For } from "solid-js";
 import { useTheme } from "@/components/provider/app/theme-provider";
-import { Toggle } from "@/components/ui/toggle";
-import { ToggleGroup } from "@/components/ui/toggle-group";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useT } from "@/i18n";
 import { THEME_OPTIONS, THEMES } from "@/lib/config/constants";
 import { SettingsSection } from "./settings-section";
@@ -15,6 +14,9 @@ export function AppearanceSettings() {
       text={t("SETTINGS.APPEARANCE_TEXT")}
     >
       <ToggleGroup
+        variant="outline"
+        spacing={1}
+        class="flex-wrap"
         value={[theme.theme()]}
         onValueChange={(value, details) => {
           const next = THEMES.find((item) => item === value[0]);
@@ -24,10 +26,10 @@ export function AppearanceSettings() {
       >
         <For each={THEME_OPTIONS}>
           {(item) => (
-            <Toggle value={item.theme} variant="outline">
+            <ToggleGroupItem value={item.theme}>
               <span class={[item.icon, "size-4"]} aria-hidden="true" />
               {t(item.label)}
-            </Toggle>
+            </ToggleGroupItem>
           )}
         </For>
       </ToggleGroup>

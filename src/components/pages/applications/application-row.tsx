@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Show } from "solid-js";
+import { For, Show, createUniqueId } from "solid-js";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Badge } from "@/components/ui/badge";
@@ -11,9 +11,19 @@ import {
 } from "@/components/ui/collapsible";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Tooltip } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
@@ -28,12 +38,18 @@ export function ApplicationRow(props: { application: Application }) {
   const href = useHref();
   const collections = useCollections();
   const a = () => props.application;
+  const followUpId = createUniqueId();
+  const statuses = () =>
+    STATUSES.map((status) => ({
+      value: status,
+      label: t(STATUS_LABELS[status]),
+    }));
   const day = (date: string) =>
     new Date(`${date}T00:00:00`).toLocaleDateString(locale(), {
       dateStyle: "medium",
     });
   return (
-    <Card as="article" class="flex flex-col gap-3 p-4">
+    <Card role="article" class="gap-3 p-4">
       <div class="flex flex-wrap items-center gap-3">
         <CompanyTile job={a().job} size="sm" />
         <div class="min-w-0 flex-1">
@@ -51,58 +67,83 @@ export function ApplicationRow(props: { application: Application }) {
         <Show when={isOverdue(a())}>
           <Badge variant="info">{t("APPLICATIONS.OVERDUE")}</Badge>
         </Show>
-        <Field orientation="horizontal" class="text-muted-foreground">
-          <FieldLabel class="text-[13px]! leading-normal! font-normal!">
+        <Field
+          orientation="horizontal"
+          class="w-auto gap-2 text-muted-foreground"
+        >
+          <FieldLabel
+            for={followUpId}
+            class="text-[13px] leading-normal font-normal"
+          >
             {t("APPLICATIONS.FOLLOW_UP")}
           </FieldLabel>
           <Input
+            id={followUpId}
             type="date"
-            size="sm"
+            class="h-8"
             value={a().followUp}
-            onValueChange={(value) =>
-              collections.update(a().job.id, { followUp: value })
+            onInput={(event) =>
+              collections.update(a().job.id, {
+                followUp: event.currentTarget.value,
+              })
             }
           />
         </Field>
         <Select
-          size="sm"
-          class="w-40"
           value={a().status}
-          aria-label={t("APPLICATIONS.STATUS")}
-          options={STATUSES.map((status) => ({
-            value: status,
-            label: t(STATUS_LABELS[status]),
-          }))}
+          items={statuses()}
           onValueChange={(value) => {
             const next = STATUSES.find((status) => status === value);
             if (next) collections.update(a().job.id, { status: next });
           }}
-        />
-        <Tooltip
-          label={t("APPLICATIONS.REMOVE")}
-          render={(trigger) => (
-            <Button
-              {...trigger}
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => collections.remove(a().job.id)}
-            >
-              <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
-            </Button>
-          )}
-        />
+        >
+          <SelectTrigger
+            size="sm"
+            class="w-40"
+            aria-label={t("APPLICATIONS.STATUS")}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <For each={statuses()}>
+              {(status) => (
+                <SelectItem value={status.value}>{status.label}</SelectItem>
+              )}
+            </For>
+          </SelectContent>
+        </Select>
+        <Tooltip>
+          <TooltipTrigger
+            aria-label={t("APPLICATIONS.REMOVE")}
+            render={(trigger) => (
+              <Button
+                {...trigger}
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => collections.remove(a().job.id)}
+              />
+            )}
+          >
+            <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
+          </TooltipTrigger>
+          <TooltipContent>{t("APPLICATIONS.REMOVE")}</TooltipContent>
+        </Tooltip>
       </div>
       <Collapsible defaultOpen={a().note !== ""}>
-        <CollapsibleTrigger>
+        <CollapsibleTrigger class="flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
           <span class="icon-[lucide--notebook-pen] size-4" aria-hidden="true" />
           {t("APPLICATIONS.NOTE")}
         </CollapsibleTrigger>
-        <CollapsibleContent>
+        <CollapsibleContent class="pt-2">
           <Textarea
             aria-label={t("APPLICATIONS.NOTE")}
             placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
             value={a().note}
-            onValueChange={(note) => collections.update(a().job.id, { note })}
+            onInput={(event) =>
+              collections.update(a().job.id, {
+                note: event.currentTarget.value,
+              })
+            }
           />
         </CollapsibleContent>
       </Collapsible>

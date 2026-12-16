@@ -1,11 +1,15 @@
+import { createSignal } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { useT } from "@/i18n";
 import { downloadFile } from "@/lib/utils/download";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import {
   AlertDialog,
-  AlertDialogClose,
+  AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
@@ -15,6 +19,7 @@ import { SettingsSection } from "./settings-section";
 export function DataSettings() {
   const t = useT();
   const collections = useCollections();
+  const [confirming, setConfirming] = createSignal(false);
   return (
     <SettingsSection
       title={t("SETTINGS.DATA")}
@@ -36,24 +41,31 @@ export function DataSettings() {
         <span class="icon-[lucide--download] size-4" aria-hidden="true" />
         {t("SETTINGS.EXPORT")}
       </Button>
-      <AlertDialog>
-        <AlertDialogTrigger variant="ghost" class="text-destructive">
+      <AlertDialog open={confirming()} onOpenChange={setConfirming}>
+        <AlertDialogTrigger
+          render={(trigger) => (
+            <Button {...trigger} variant="ghost" class="text-destructive" />
+          )}
+        >
           <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
           {t("SETTINGS.CLEAR")}
         </AlertDialogTrigger>
         <AlertDialogContent>
-          <AlertDialogTitle>{t("SETTINGS.CLEAR_CONFIRM")}</AlertDialogTitle>
-          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <AlertDialogClose variant="outline">
-              {t("COMMON.CANCEL")}
-            </AlertDialogClose>
-            <AlertDialogClose
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("SETTINGS.CLEAR_CONFIRM")}</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("COMMON.CANCEL")}</AlertDialogCancel>
+            <AlertDialogAction
               variant="destructive"
-              onClick={() => collections.clear()}
+              onClick={() => {
+                collections.clear();
+                setConfirming(false);
+              }}
             >
               {t("SETTINGS.CLEAR")}
-            </AlertDialogClose>
-          </div>
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </SettingsSection>

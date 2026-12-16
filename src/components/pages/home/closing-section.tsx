@@ -3,6 +3,7 @@ import { useHref } from "@/i18n/routing";
 import type { Page } from "@/openapi/model";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
 
 export function ClosingSection(props: { jobs: Page }) {
   const t = useT();
@@ -18,7 +19,10 @@ export function ClosingSection(props: { jobs: Page }) {
         {number(props.jobs.total)}+
       </div>
       <p class="text-lg">{t("HOME.CLOSING")}</p>
-      <a href={href("/jobs")} class={[buttonVariants("default", "xl"), "mt-6"]}>
+      <a
+        href={href("/jobs")}
+        class={cn(buttonVariants({ size: "xl" }), "mt-6")}
+      >
         {t("HOME.CLOSING_CTA")}
       </a>
     </Container>

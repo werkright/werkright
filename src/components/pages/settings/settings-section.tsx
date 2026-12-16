@@ -5,10 +5,7 @@ export function SettingsSection(
   props: ParentProps<{ title: string; text: string }>,
 ) {
   return (
-    <Card
-      as="section"
-      class="flex flex-col gap-4 p-6 sm:flex-row sm:items-center"
-    >
+    <Card class="gap-4 p-6 sm:flex-row sm:items-center">
       <div class="flex-1">
         <h2 class="text-[13px] font-semibold">{props.title}</h2>
         <p class="text-sm text-muted-foreground">{props.text}</p>

@@ -10,7 +10,12 @@ import {
 } from "@/components/elements/job/job-actions";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Tooltip } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils/cn";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 /** Jobright's sticky bar above the detail: close with ESC, badges, save, applied and apply. */
 export function JobActionBar(props: { job: JobDetail }) {
@@ -27,21 +32,24 @@ export function JobActionBar(props: { job: JobDetail }) {
   });
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <Tooltip
-        label={t("DETAIL.CLOSE")}
-        render={(trigger) => (
-          <a
-            {...trigger}
-            href={href("/jobs")}
-            class={buttonVariants("outline", "sm")}
-          >
-            <span class="icon-[lucide--x] size-4" aria-hidden="true" />
-            <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
-              ESC
-            </kbd>
-          </a>
-        )}
-      />
+      <Tooltip>
+        <TooltipTrigger
+          aria-label={t("DETAIL.CLOSE")}
+          render={(trigger) => (
+            <a
+              {...trigger}
+              href={href("/jobs")}
+              class={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            />
+          )}
+        >
+          <span class="icon-[lucide--x] size-4" aria-hidden="true" />
+          <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
+            ESC
+          </kbd>
+        </TooltipTrigger>
+        <TooltipContent>{t("DETAIL.CLOSE")}</TooltipContent>
+      </Tooltip>
       <Badge variant="brand" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>
@@ -57,7 +65,7 @@ export function JobActionBar(props: { job: JobDetail }) {
           href={props.job.url}
           target="_blank"
           rel="noopener"
-          class={buttonVariants("brand", "cta")}
+          class={cn(buttonVariants({ variant: "brand", size: "cta" }))}
         >
           {t("JOB.APPLY")}
           <span

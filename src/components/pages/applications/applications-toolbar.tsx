@@ -1,8 +1,11 @@
 import { For } from "solid-js";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Toggle } from "@/components/ui/toggle";
-import { ToggleGroup } from "@/components/ui/toggle-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useT } from "@/i18n";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import type { ApplicationStatus } from "@/openapi/model";
@@ -22,30 +25,35 @@ export function ApplicationsToolbar(props: {
     props.onFilter(STATUSES.find((s) => s === value[0]) ?? "all");
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <div class="w-full sm:w-64">
-        <Input
-          size="sm"
-          icon="icon-[lucide--search]"
+      <InputGroup class="h-8 sm:w-64">
+        <InputGroupInput
           type="search"
           value={props.query}
-          onValueChange={(value) => props.onQuery(value)}
+          onInput={(event) => props.onQuery(event.currentTarget.value)}
           placeholder={t("APPLICATIONS.SEARCH")}
         />
-      </div>
+        <InputGroupAddon>
+          <span class="icon-[lucide--search] size-4" aria-hidden="true" />
+        </InputGroupAddon>
+      </InputGroup>
       <ToggleGroup
+        variant="outline"
+        size="sm"
+        spacing={1}
+        class="flex-wrap"
         value={[props.filter === "all" ? "all" : props.filter]}
         onValueChange={pick}
       >
-        <Toggle value="all" variant="outline" size="sm">
+        <ToggleGroupItem value="all">
           {t("APPLICATIONS.ALL")}
           <span class="text-muted-foreground">{props.total}</span>
-        </Toggle>
+        </ToggleGroupItem>
         <For each={STATUSES}>
           {(status) => (
-            <Toggle value={status} variant="outline" size="sm">
+            <ToggleGroupItem value={status}>
               {t(STATUS_LABELS[status])}
               <span class="text-muted-foreground">{props.count(status)}</span>
-            </Toggle>
+            </ToggleGroupItem>
           )}
         </For>
       </ToggleGroup>

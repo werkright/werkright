@@ -15,7 +15,7 @@ export default function ActivityCard() {
     "/applications": collections.counts.applications,
   };
   return (
-    <Card as="section" class="overflow-hidden">
+    <Card class="gap-0 py-0">
       <h2 class="bg-brand/15 px-4 py-3 text-sm font-semibold">
         {t("SIDE.ACTIVITY")}
       </h2>

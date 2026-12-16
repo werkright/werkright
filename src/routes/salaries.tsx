@@ -37,7 +37,7 @@ export default function Salaries() {
         currency={params.currency ?? "EUR"}
       />
 
-      <Card as="section" class="p-6">
+      <Card class="p-6">
         <Show
           when={
             result().count >= 5 &&

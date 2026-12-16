@@ -4,6 +4,7 @@ import { useT, type MessageKey } from "@/i18n";
 import { useHref, type StaticPathname } from "@/i18n/routing";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
 
 /** Text with a black pill on the left, a mint panel with a mockup on the right. */
 export function FeatureRow(
@@ -30,7 +31,7 @@ export function FeatureRow(
           {t(props.title)}
         </h3>
         <p class="mt-4 max-w-sm text-base leading-6">{t(props.text)}</p>
-        <a {...link()} class={[buttonVariants("default", "pill"), "mt-16"]}>
+        <a {...link()} class={cn(buttonVariants({ size: "pill" }), "mt-16")}>
           {t(props.cta)}
         </a>
       </div>

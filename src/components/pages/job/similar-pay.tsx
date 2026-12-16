@@ -25,7 +25,7 @@ export function SimilarPay(props: { job: JobDetail }) {
   return (
     <Show when={salaries().count >= 5 && salaries().median}>
       {(median) => (
-        <Card as="section" class="flex flex-col gap-1 p-4 text-sm">
+        <Card class="gap-1 p-4">
           <h2 class="font-semibold">{t("SALARIES.SIMILAR")}</h2>
           <p class="text-2xl font-bold">
             {money(median(), salaries().currency, locale())}

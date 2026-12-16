@@ -1,68 +1,23 @@
-import { Input as BaseInput } from "@werkright/solid-base-ui/input";
-import { Show, omit } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
+import { Input as InputPrimitive } from "@werkright/solid-base-ui/input";
+import { omit } from "solid-js";
+import { cn } from "@/lib/utils/cn";
 
-const sizes = {
-  sm: {
-    field: "h-8 rounded-md text-sm",
-    x: "px-2.5",
-    icon: "pr-2.5 pl-8",
-    at: "left-2.5",
-  },
-  default: {
-    field: "h-9 rounded-md text-base md:text-sm",
-    x: "px-2.5",
-    icon: "pr-2.5 pl-8",
-    at: "left-2.5",
-  },
-  /** Jobright's round search field on the job list. */
-  search: {
-    field: "h-11 rounded-full bg-card text-[15px]",
-    x: "px-4",
-    icon: "pr-4 pl-11",
-    at: "left-4",
-  },
-};
-
-const base =
-  "w-full min-w-0 border border-input bg-input/30 py-1 shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20";
-
-/** shadcn input on Base UI's Input, an optional leading icon replaces the input group markup. */
-export function Input(
-  props: Omit<BaseInput.Props, "class" | "size"> & {
-    class?: string;
-    size?: keyof typeof sizes;
-    icon?: string;
-  },
+function Input(
+  props: Omit<ComponentProps<"input">, "class"> & { class?: string },
 ) {
-  const rest = omit(props, "class", "size", "icon");
-  const size = () => sizes[props.size ?? "default"];
-  const field = () => (
-    <BaseInput
+  const rest = omit(props, "class", "type");
+  return (
+    <InputPrimitive
+      type={props.type}
       data-slot="input"
-      {...rest}
-      class={[
-        base,
-        size().field,
-        props.icon ? size().icon : size().x,
+      class={cn(
+        "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
         props.class,
-      ]}
+      )}
+      {...rest}
     />
   );
-  return (
-    <Show when={props.icon} fallback={field()}>
-      {(icon) => (
-        <span class="relative block w-full">
-          <span
-            class={[
-              "pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-muted-foreground",
-              size().at,
-              icon(),
-            ]}
-            aria-hidden="true"
-          />
-          {field()}
-        </span>
-      )}
-    </Show>
-  );
 }
+
+export { Input };

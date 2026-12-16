@@ -3,10 +3,15 @@ import { For } from "solid-js";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuLinkItem,
+  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useLocale, useT } from "@/i18n";
 import { switchLocaleHref } from "@/i18n/routing";
 import { LANGUAGES } from "@/lib/config/constants";
@@ -19,27 +24,40 @@ export function LanguageToggle() {
     LANGUAGES.find((language) => language.locale === locale());
   return (
     <DropdownMenu>
-      <Tooltip
-        label={t("COMMON.SWITCH_LANGUAGE")}
-        render={(trigger) => (
-          <DropdownMenuTrigger {...trigger}>
-            <span
-              class={[current()?.flag, "h-3.5 w-5 rounded-sm"]}
-              aria-hidden="true"
-            />
-          </DropdownMenuTrigger>
-        )}
-      />
-      <DropdownMenuContent>
+      <Tooltip>
+        <TooltipTrigger
+          aria-label={t("COMMON.SWITCH_LANGUAGE")}
+          render={(trigger) => (
+            <DropdownMenuTrigger
+              {...trigger}
+              render={(menu) => (
+                <Button {...menu} variant="ghost" size="icon-sm" />
+              )}
+            >
+              <span
+                class={[current()?.flag, "h-3.5 w-5 rounded-sm"]}
+                aria-hidden="true"
+              />
+            </DropdownMenuTrigger>
+          )}
+        />
+        <TooltipContent>{t("COMMON.SWITCH_LANGUAGE")}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent align="end">
         <For each={LANGUAGES}>
           {(language) => (
-            <DropdownMenuLinkItem
-              hreflang={language.locale}
-              href={switchLocaleHref(
-                location.pathname,
-                location.search,
-                locale(),
-                language.locale,
+            <DropdownMenuItem
+              render={(item) => (
+                <a
+                  {...item}
+                  hreflang={language.locale}
+                  href={switchLocaleHref(
+                    location.pathname,
+                    location.search,
+                    locale(),
+                    language.locale,
+                  )}
+                />
               )}
             >
               <span
@@ -47,7 +65,7 @@ export function LanguageToggle() {
                 aria-hidden="true"
               />
               {t(language.label)}
-            </DropdownMenuLinkItem>
+            </DropdownMenuItem>
           )}
         </For>
       </DropdownMenuContent>

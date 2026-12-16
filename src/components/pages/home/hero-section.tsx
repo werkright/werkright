@@ -6,6 +6,7 @@ import type { Page, Salaries } from "@/openapi/model";
 import JobCard from "@/components/elements/job/job-card";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
 import { Laurel } from "./laurel";
 import { Stat } from "./stat";
 
@@ -42,7 +43,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
           <p class="mt-5 max-w-lg text-lg leading-6">{t("HOME.HERO_TEXT")}</p>
           <a
             href={href("/jobs")}
-            class={[buttonVariants("default", "xl"), "mt-10 uppercase"]}
+            class={cn(buttonVariants({ size: "xl" }), "mt-10 uppercase")}
           >
             {t("HOME.HERO_CTA")}
           </a>
