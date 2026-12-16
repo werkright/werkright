@@ -35,6 +35,8 @@ function SelectValue(
 const selectTriggerVariants = {
   default: "",
   chip: "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] dark:bg-card",
+  status:
+    "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] data-[size=sm]:h-8 w-40 dark:bg-card focus-visible:ring-1 focus-visible:ring-input focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-ring",
   fill: "data-[size=default]:h-12 rounded-[12px] border-transparent bg-foreground/4 px-3 font-medium shadow-none data-placeholder:text-foreground dark:bg-foreground/4 dark:hover:bg-foreground/8",
 };
 
@@ -133,15 +135,25 @@ function SelectLabel(
   );
 }
 
+// Jobright tints the chosen status mint.
+const selectItemVariants = {
+  default: "",
+  tint: "data-[selected]:bg-brand/10 data-[selected]:font-medium data-[selected]:focus:bg-brand/20",
+};
+
 function SelectItem(
-  props: Omit<SelectPrimitive.Item.Props, "class"> & { class?: string },
+  props: Omit<SelectPrimitive.Item.Props, "class"> & {
+    class?: string;
+    variant?: keyof typeof selectItemVariants;
+  },
 ) {
-  const rest = omit(props, "class", "children");
+  const rest = omit(props, "class", "children", "variant");
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
       class={cn(
         "focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        selectItemVariants[props.variant ?? "default"],
         props.class,
       )}
       {...rest}

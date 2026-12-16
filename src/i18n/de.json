@@ -294,7 +294,7 @@
     "COLLECTIONS_TITLE": "4. Gemerkte Jobs und Bewerbungen",
     "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.",
     "STORAGE_TITLE": "5. Cookies und lokaler Speicher",
-    "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\ncollections im localStorage: gemerkte Jobs und Bewerbungen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
+    "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\nsidebar_collapsed: ob du die Seitenleiste eingeklappt hast, 1 Jahr, nur wenn du sie ein- oder ausklappst.\ncollections im localStorage: gemerkte Jobs und Bewerbungen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
     "JOBS_TITLE": "6. Stellenanzeigen",
     "JOBS_BODY": "Die Stellenanzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen. Wir zeigen sie so, wie der Arbeitgeber sie veröffentlicht hat, und verlinken die Originalanzeige. Manche Anzeigen nennen Ansprechpersonen. Rechtsgrundlage ist das berechtigte Interesse der Suchenden und unser Interesse an einer vollständigen Stellenübersicht nach Art. 6 Abs. 1 lit. f DSGVO. Wenn du in einer Anzeige genannt bist und das nicht möchtest, schreib an {{ email }}, dann entfernen wir die Angabe.",
     "EMAIL_TITLE": "7. Kontakt per E-Mail",
@@ -336,6 +336,7 @@
   "SIDEBAR": {
     "COLLAPSE": "Seitenleiste einklappen",
     "EXPAND": "Seitenleiste ausklappen",
+    "MORE": "Mehr",
     "SYNC_TITLE": "Auf jedem Gerät nutzen",
     "SYNC_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen überall.",
     "OPEN_TEXT": "Den Code hinter {{ app }} findest du auf GitHub."

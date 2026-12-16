@@ -100,8 +100,7 @@ export function ApplicationRow(props: { application: Application }) {
         >
           <SelectTrigger
             size="sm"
-            variant="chip"
-            class="w-40"
+            variant="status"
             aria-label={t("APPLICATIONS.STATUS")}
           >
             <SelectValue />
@@ -109,7 +108,9 @@ export function ApplicationRow(props: { application: Application }) {
           <SelectContent>
             <For each={statuses()}>
               {(status) => (
-                <SelectItem value={status.value}>{status.label}</SelectItem>
+                <SelectItem value={status.value} variant="tint">
+                  {status.label}
+                </SelectItem>
               )}
             </For>
           </SelectContent>

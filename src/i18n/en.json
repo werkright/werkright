@@ -294,7 +294,7 @@
     "COLLECTIONS_TITLE": "4. Saved jobs and applications",
     "COLLECTIONS_BODY": "Without an account, saved jobs and your applications with status, dates, follow ups and notes stay in your browser's storage (localStorage) and are never sent to us. When you sign in, we copy this data into your account once and from then on store every change on our server, so it is available on every device. The legal basis is Art. 6 (1) (b) GDPR. The data stays stored until you remove it or ask us to delete your account.",
     "STORAGE_TITLE": "5. Cookies and local storage",
-    "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\ntheme: your chosen color scheme, 1 year, only if you pick one.\ncollections in localStorage: saved jobs and applications without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
+    "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\ntheme: your chosen color scheme, 1 year, only if you pick one.\nsidebar_collapsed: whether you collapsed the side menu, 1 year, only once you collapse or expand it.\ncollections in localStorage: saved jobs and applications without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
     "JOBS_TITLE": "6. Job ads",
     "JOBS_BODY": "The job ads come from publicly accessible sources such as employers' career pages and job boards. We show them as the employer published them and link to the original ad. Some ads name contact persons. The legal basis is the legitimate interest of job seekers and our own in a complete overview of open jobs under Art. 6 (1) (f) GDPR. If an ad names you and you do not want that, write to {{ email }} and we will remove it.",
     "EMAIL_TITLE": "7. Contact by email",
@@ -336,6 +336,7 @@
   "SIDEBAR": {
     "COLLAPSE": "Collapse sidebar",
     "EXPAND": "Expand sidebar",
+    "MORE": "More",
     "SYNC_TITLE": "Use it on every device",
     "SYNC_TEXT": "Sign in to keep saved jobs and applications everywhere.",
     "OPEN_TEXT": "Read the code behind {{ app }} on GitHub."

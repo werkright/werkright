@@ -5,6 +5,12 @@ import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
 export const THEME_COOKIE = "theme";
+export const SIDEBAR_COOKIE = "sidebar_collapsed";
+export const COOKIE_OPTIONS = {
+  path: "/",
+  maxAge: 31536000,
+  sameSite: "Lax",
+} as const;
 export const COLLECTIONS_STORAGE_KEY = "collections";
 
 export const LANGUAGES: { locale: Locale; flag: string; label: MessageKey }[] =

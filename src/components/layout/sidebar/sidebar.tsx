@@ -1,3 +1,4 @@
+import { cookieStorage, makePersisted } from "@solid-primitives/storage";
 import { For, createSignal } from "solid-js";
 import { useMediaQuery } from "@werkright/solid-base-ui/unstable-use-media-query";
 import { env } from "virtual:solid-env/client";
@@ -12,7 +13,9 @@ import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
+  COOKIE_OPTIONS,
   LEGAL_NAV,
+  SIDEBAR_COOKIE,
   SIDEBAR_SECTIONS,
   WIDE_SIDEBAR_QUERY,
 } from "@/lib/config/constants";
@@ -27,7 +30,12 @@ export function Sidebar() {
   const href = useHref();
   const route = useCurrentRoute();
   const wide = useMediaQuery(WIDE_SIDEBAR_QUERY, { defaultMatches: true });
-  const [collapsed, setCollapsed] = createSignal(false);
+  // A cookie, so the server renders the rail too and nothing jumps on load.
+  const [collapsed, setCollapsed] = makePersisted(createSignal(false), {
+    name: SIDEBAR_COOKIE,
+    storage: cookieStorage,
+    storageOptions: COOKIE_OPTIONS,
+  });
   const rail = () => !wide() || collapsed();
   const toggleLabel = () =>
     collapsed() ? t("SIDEBAR.EXPAND") : t("SIDEBAR.COLLAPSE");
@@ -115,7 +123,7 @@ export function Sidebar() {
           {toggleLabel()}
         </TooltipContent>
       </Tooltip>
-      <SidebarFooter rail={rail()} />
+      <SidebarFooter />
     </aside>
   );
 }

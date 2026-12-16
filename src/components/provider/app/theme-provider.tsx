@@ -1,5 +1,5 @@
 import { cookieStorage } from "@solid-primitives/storage";
-import { THEME_COOKIE } from "@/lib/config/constants";
+import { COOKIE_OPTIONS, THEME_COOKIE } from "@/lib/config/constants";
 import { colorScheme, themeCookie } from "@/lib/theme/theme";
 import type { Theme } from "@/lib/types";
 import {
@@ -25,11 +25,7 @@ export function ThemeProvider(props: ParentProps) {
     root.style.setProperty("--reveal-x", `${event.clientX}px`);
     root.style.setProperty("--reveal-y", `${event.clientY}px`);
     setTheme(next);
-    cookieStorage.setItem(THEME_COOKIE, next, {
-      path: "/",
-      maxAge: 31536000,
-      sameSite: "Lax",
-    });
+    cookieStorage.setItem(THEME_COOKIE, next, COOKIE_OPTIONS);
     document.startViewTransition(() => {
       root.style.colorScheme = colorScheme(next);
     });
