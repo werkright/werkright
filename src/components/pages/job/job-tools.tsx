@@ -24,7 +24,7 @@ export function JobTools(props: { job: JobDetail }) {
   const collections = useCollections();
   const words = () => titleWords(props.job.title);
   const country = () => props.job.countries[0] ?? "";
-  const currency = () => props.job.pay?.currency ?? "EUR";
+  const currency = () => props.job.pay?.currency ?? "";
   const salaries = createMemo(() =>
     getSalaries(words(), country(), currency()),
   );
@@ -56,18 +56,18 @@ export function JobTools(props: { job: JobDetail }) {
         />
         {/* A side widget must not take the page down when its read fails. */}
         <Errored fallback={null}>
-          <Show when={salaries().count >= 5 && salaries().median}>
-            {(median) => (
+          <Show when={salaries().range}>
+            {(range) => (
               <ToolCard
                 href={href("/salaries", undefined, {
                   q: words(),
                   country: country() || undefined,
-                  currency: currency(),
+                  currency: salaries().currency,
                 })}
                 icon="icon-[lucide--circle-dollar-sign]"
                 title={t("SALARIES.SIMILAR")}
                 text={t("DETAIL.TOOL_SIMILAR", {
-                  median: money(median(), salaries().currency, locale()),
+                  median: money(range().median, salaries().currency, locale()),
                   n: salaries().count,
                 })}
               />

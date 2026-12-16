@@ -1,6 +1,6 @@
-import type { Locale, MessageKey } from "@/i18n";
+import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
-import { ApplicationStatus, type JobKind } from "@/openapi/model";
+import { ApplicationStatus, JobKind } from "@/openapi/model";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
@@ -13,11 +13,21 @@ export const COOKIE_OPTIONS = {
 } as const;
 export const COLLECTIONS_STORAGE_KEY = "collections";
 
-export const LANGUAGES: { locale: Locale; flag: string; label: MessageKey }[] =
-  [
-    { locale: "en", flag: "icon-[flag--us-4x3]", label: "LANGUAGE.EN" },
-    { locale: "de", flag: "icon-[flag--de-4x3]", label: "LANGUAGE.DE" },
-  ];
+const LANGUAGE_META = {
+  en: { flag: "icon-[flag--us-4x3]", label: "LANGUAGE.EN", intl: "en-GB" },
+  de: { flag: "icon-[flag--de-4x3]", label: "LANGUAGE.DE", intl: "de-DE" },
+} as const satisfies Record<
+  Locale,
+  { flag: string; label: MessageKey; intl: string }
+>;
+
+/** Every served locale with its flag, label and the Intl locale for numbers and dates. */
+export const LANGUAGES = LOCALES.map((locale) => ({
+  locale,
+  ...LANGUAGE_META[locale],
+}));
+
+export const intlLocale = (locale: Locale) => LANGUAGE_META[locale].intl;
 
 export const THEMES = ["light", "dark", "system"] as const;
 
@@ -66,7 +76,9 @@ export const SIGNIN_PROVIDERS: { id: string; icon: string; key: MessageKey }[] =
     },
   ];
 
-export const CURRENCIES = ["EUR", "CHF", "GBP", "USD"];
+export const CURRENCIES = ["EUR", "CHF", "GBP", "USD"] as const;
+/** The currency of our own plans, the free tier shows 0 in it. */
+export const PRICE_CURRENCY = "EUR";
 
 export const PERIOD_LABELS: Record<string, MessageKey> = {
   hour: "PERIOD.HOUR",
@@ -82,13 +94,13 @@ export const KIND_NAV: (NavItem & { kind: JobKind })[] = [
     icon: "icon-[lucide--briefcase]",
     key: "NAV.JOBS",
     path: "/jobs",
-    kind: "job",
+    kind: JobKind.job,
   },
   {
     icon: "icon-[lucide--laptop]",
     key: "NAV.FREELANCE",
     path: "/freelance",
-    kind: "freelance",
+    kind: JobKind.freelance,
   },
 ];
 
@@ -282,9 +294,9 @@ export const LANDING_FEATURES: {
 
 /** Statuses shown on the tracker mockup of the landing page. */
 export const LANDING_TRACKER_STATUSES: ApplicationStatus[] = [
-  "interviewing",
-  "applied",
-  "offer",
+  ApplicationStatus.interviewing,
+  ApplicationStatus.applied,
+  ApplicationStatus.offer,
 ];
 
 /** Scroll distance per feature step on the landing page, Jobright's 916px. */

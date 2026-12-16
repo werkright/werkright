@@ -18,5 +18,6 @@ export * from "./listJobsParams";
 export * from "./me";
 export * from "./page";
 export * from "./pay";
+export * from "./percentiles";
 export * from "./salaries";
 export * from "./savedJob";

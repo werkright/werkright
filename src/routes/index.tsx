@@ -21,7 +21,7 @@ export const route = {
       "",
       1,
     );
-    void getSalaries("", "", "EUR");
+    void getSalaries("", "", "");
   },
 } satisfies RouteDefinition;
 
@@ -29,7 +29,7 @@ export const route = {
 export default function Home() {
   const landing = useLandingKind();
   const jobs = createMemo(() => getJobs(landing.kind(), "", "", 1));
-  const pay = createMemo(() => getSalaries("", "", "EUR"));
+  const pay = createMemo(() => getSalaries("", "", ""));
   const loading = () => isPending(() => jobs());
   return (
     <div

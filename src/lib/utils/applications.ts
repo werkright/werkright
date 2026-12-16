@@ -1,13 +1,13 @@
-import type { ApplicationStatus } from "@/openapi/model";
-import type { Application } from "@/lib/types";
+import { ApplicationStatus, type Application } from "@/openapi/model";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const isOpen = (status: ApplicationStatus) =>
-  status === "applied" || status === "interviewing";
+  status === ApplicationStatus.applied ||
+  status === ApplicationStatus.interviewing;
 
 /** An open application whose follow up date has come. */
 export const isOverdue = (a: Application) =>
-  isOpen(a.status) && a.followUp !== "" && a.followUp <= today();
+  isOpen(a.status) && !!a.follow_up && a.follow_up <= today();
 
 const cell = (value: string) => `"${value.replaceAll('"', '""')}"`;
 
@@ -22,8 +22,8 @@ export function applicationsCsv(
         a.job.title,
         a.job.company ?? "",
         statusLabel(a.status),
-        a.appliedAt,
-        a.followUp,
+        a.applied_at,
+        a.follow_up ?? "",
         a.note,
         a.job.url,
       ]

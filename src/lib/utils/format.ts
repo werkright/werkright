@@ -1,7 +1,6 @@
 import type { Locale } from "@/i18n";
+import { intlLocale } from "@/lib/config/constants";
 import type { Pay } from "@/openapi/model";
-
-const intlLocale = (l: Locale) => (l === "de" ? "de-DE" : "en-GB");
 
 export function ago(iso: string, locale: Locale): string {
   const secs = (new Date(iso).getTime() - Date.now()) / 1000;
@@ -33,15 +32,9 @@ export function payRange(
   const low = pay?.min ?? pay?.max;
   const high = pay?.max ?? pay?.min;
   if (!pay || low == null || high == null) return null;
-  const nf = new Intl.NumberFormat(intlLocale(locale), {
-    style: pay.currency ? "currency" : "decimal",
-    currency: pay.currency ?? undefined,
-    maximumFractionDigits: 0,
-  });
+  const fmt = (amount: number) => money(amount, pay.currency, locale);
   const range =
-    low === high
-      ? nf.format(low)
-      : `${nf.format(low)} ${words.to} ${nf.format(high)}`;
+    low === high ? fmt(low) : `${fmt(low)} ${words.to} ${fmt(high)}`;
   return pay.period ? `${range} ${words.per(pay.period)}` : range;
 }
 
@@ -49,14 +42,15 @@ export function sourceName(source: string): string {
   return source.replace(/^(ats|board|api|feed)\./, "");
 }
 
+/** An amount in its currency, a plain number when the posting names none. */
 export function money(
   amount: number,
-  currency: string,
+  currency: string | null | undefined,
   locale: Locale,
 ): string {
   return new Intl.NumberFormat(intlLocale(locale), {
-    style: "currency",
-    currency,
+    style: currency ? "currency" : "decimal",
+    currency: currency ?? undefined,
     maximumFractionDigits: 0,
   }).format(amount);
 }

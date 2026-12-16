@@ -33,7 +33,7 @@ export default function Applications() {
       .toSorted(
         (a, b) =>
           Number(isOverdue(b)) - Number(isOverdue(a)) ||
-          b.appliedAt.localeCompare(a.appliedAt),
+          b.applied_at.localeCompare(a.applied_at),
       );
   };
 

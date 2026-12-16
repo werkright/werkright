@@ -4,6 +4,7 @@
  * werkright API
  * OpenAPI spec version: 0.1.0
  */
+import type { Percentiles } from "./percentiles";
 
 /**
  * Stated pay of open jobs, normalized to a yearly amount (midpoint of the range).
@@ -12,14 +13,5 @@ export interface Salaries {
   /** Jobs whose posting states pay. */
   count: number;
   currency: string;
-  /** @nullable */
-  median?: number | null;
-  /** @nullable */
-  p10?: number | null;
-  /** @nullable */
-  p25?: number | null;
-  /** @nullable */
-  p75?: number | null;
-  /** @nullable */
-  p90?: number | null;
+  range?: Percentiles | null;
 }

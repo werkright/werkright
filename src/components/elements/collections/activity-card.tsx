@@ -11,10 +11,6 @@ export default function ActivityCard() {
   const t = useT();
   const href = useHref();
   const collections = useCollections();
-  const counts: Record<string, () => number> = {
-    "/saved": collections.counts.saved,
-    "/applications": collections.counts.applications,
-  };
   const overdue = () =>
     Object.values(collections.store.applications).filter(isOverdue).length;
   return (
@@ -31,7 +27,7 @@ export default function ActivityCard() {
             <span class={[item.icon, "size-4"]} aria-hidden="true" />
             <span class="flex-1">{t(item.key)}</span>
             <span class="font-semibold tabular-nums">
-              {counts[item.path]?.()}
+              {collections.count(item.path)}
             </span>
           </a>
         )}

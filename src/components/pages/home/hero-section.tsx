@@ -1,3 +1,4 @@
+import { PRICE_CURRENCY } from "@/lib/config/constants";
 import { For } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
@@ -78,7 +79,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
             icon="icon-[lucide--badge-euro]"
           />
           <Stat
-            value={money(0, "EUR", locale())}
+            value={money(0, PRICE_CURRENCY, locale())}
             label={t("HOME.STAT_FREE")}
             icon="icon-[lucide--circle-check]"
           />

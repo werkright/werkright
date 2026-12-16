@@ -7,8 +7,9 @@ import {
   type ParentProps,
 } from "solid-js";
 
-export type Locale = "de" | "en";
-export const LOCALES: Locale[] = ["de", "en"];
+export const LOCALES = ["de", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
+const DEFAULT_LOCALE: Locale = "en";
 export type Dictionary = i18n.Flatten<typeof en>;
 /** Keys that hold a sentence, not a whole section. */
 export type MessageKey = {
@@ -21,11 +22,21 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   de: async () => i18n.flatten((await import("./de.json")).default),
 };
 
-export const isLocale = (v: string | undefined): v is Locale =>
-  v === "de" || v === "en";
+const isLocale = (v: string | undefined): v is Locale =>
+  LOCALES.some((locale) => locale === v);
 
+/** The locale is the first path segment, so server and browser always agree on it. */
+export function localeOf(pathname: string): Locale {
+  const first = pathname.split("/")[1];
+  return isLocale(first) ? first : DEFAULT_LOCALE;
+}
+
+/** The first language of an Accept-Language header that we serve. */
 export function pickLocale(acceptLanguage: string | null): Locale {
-  return /^\s*de\b/i.test(acceptLanguage ?? "") ? "de" : "en";
+  const tags = (acceptLanguage ?? "")
+    .split(",")
+    .map((part) => part.split(";")[0]?.trim().slice(0, 2).toLowerCase());
+  return tags.find(isLocale) ?? DEFAULT_LOCALE;
 }
 
 type I18n = { locale: () => Locale; t: i18n.Translator<Dictionary> };

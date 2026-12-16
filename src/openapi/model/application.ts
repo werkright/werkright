@@ -4,14 +4,9 @@
  * werkright API
  * OpenAPI spec version: 0.1.0
  */
-import type { ApplicationStatus } from "./applicationStatus";
+import type { ApplicationInput } from "./applicationInput";
 import type { Job } from "./job";
 
-export interface Application {
-  applied_at: string;
-  /** @nullable */
-  follow_up?: string | null;
+export type Application = ApplicationInput & {
   job: Job;
-  note: string;
-  status: ApplicationStatus;
-}
+};

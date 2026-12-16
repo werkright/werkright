@@ -1,6 +1,6 @@
 import { useLocale, useT } from "@/i18n";
 import { PERIOD_LABELS } from "@/lib/config/constants";
-import { payRange } from "@/lib/utils/format";
+import { money, payRange } from "@/lib/utils/format";
 import type { Job } from "@/openapi/model";
 
 /** The posting's own pay as text, null when it states none. */
@@ -22,11 +22,7 @@ export function usePayParts(job: () => Job) {
   const t = useT();
   const locale = useLocale();
   const figure = (amount: number | null | undefined) =>
-    payRange(
-      { min: amount, max: amount, currency: job().pay?.currency },
-      locale(),
-      { to: "", per: () => "" },
-    );
+    amount == null ? null : money(amount, job().pay?.currency, locale());
   return () => {
     const pay = job().pay;
     const low = figure(pay?.min ?? pay?.max);

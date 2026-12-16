@@ -31,19 +31,16 @@ export function FeatureMockup(props: {
         </Match>
         <Match when={props.id === "salaries"}>
           <div class="w-[84%] rounded-2xl bg-card p-4 shadow-sm lg:p-6">
-            <Show
-              when={props.pay.count >= 5 && props.pay.median != null}
-              fallback={<SalarySkeleton />}
-            >
-              <SalaryRange
-                p10={props.pay.p10 ?? 0}
-                p25={props.pay.p25 ?? 0}
-                median={props.pay.median ?? 0}
-                p75={props.pay.p75 ?? 0}
-                p90={props.pay.p90 ?? 0}
-                count={props.pay.count}
-                format={(amount) => money(amount, props.pay.currency, locale())}
-              />
+            <Show when={props.pay.range} fallback={<SalarySkeleton />}>
+              {(range) => (
+                <SalaryRange
+                  range={range()}
+                  count={props.pay.count}
+                  format={(amount) =>
+                    money(amount, props.pay.currency, locale())
+                  }
+                />
+              )}
             </Show>
           </div>
         </Match>

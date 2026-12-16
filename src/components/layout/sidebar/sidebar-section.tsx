@@ -16,10 +16,6 @@ export function SidebarSection(props: {
   const href = useHref();
   const route = useCurrentRoute();
   const collections = useCollections();
-  const counts: Record<string, () => number> = {
-    "/saved": collections.counts.saved,
-    "/applications": collections.counts.applications,
-  };
   return (
     <div class="flex flex-col gap-1">
       <Show when={props.label}>
@@ -37,7 +33,7 @@ export function SidebarSection(props: {
             label={t(item.key)}
             rail={props.rail}
             current={route.isActive(item.path)}
-            count={counts[item.path]?.()}
+            count={collections.count(item.path)}
           />
         )}
       </For>

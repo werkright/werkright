@@ -18,12 +18,12 @@ import type { ApplicationInput, ImportInput, JobKind } from "@/openapi/model";
 import { PAGE_SIZE } from "@/lib/config/constants";
 
 export const getJobs = query(
-  async (kind: JobKind | "", q: string, country: string, page: number) => {
+  async (kind: JobKind, q: string, country: string, page: number) => {
     "use server";
     return listJobs({
-      kind: kind || undefined,
-      q: q || undefined,
-      country: country || undefined,
+      kind,
+      q,
+      country,
       limit: PAGE_SIZE,
       offset: Math.max(0, page - 1) * PAGE_SIZE,
     });
@@ -41,11 +41,7 @@ export const getJob = query(async (id: string) => {
 export const getSalaries = query(
   async (q: string, country: string, currency: string) => {
     "use server";
-    return fetchSalaries({
-      q: q || undefined,
-      country: country || undefined,
-      currency: currency || undefined,
-    });
+    return fetchSalaries({ q, country, currency });
   },
   "salaries",
 );

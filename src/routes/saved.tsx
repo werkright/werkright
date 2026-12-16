@@ -12,7 +12,7 @@ export default function Saved() {
   const collections = useCollections();
   const saved = () =>
     Object.values(collections.store.saved).toSorted((a, b) =>
-      b.savedAt.localeCompare(a.savedAt),
+      b.saved_at.localeCompare(a.saved_at),
     );
   const open = () => saved().filter((s) => !collections.isApplied(s.job.id));
   return (

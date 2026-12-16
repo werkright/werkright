@@ -17,7 +17,7 @@ export const route = {
     void getSalaries(
       p.get("q") ?? "",
       p.get("country") ?? "",
-      p.get("currency") ?? "EUR",
+      p.get("currency") ?? "",
     );
   },
 } satisfies RouteDefinition;
@@ -27,9 +27,8 @@ export default function Salaries() {
   const t = useT();
   const locale = useLocale();
   const search = useSearch();
-  const currency = () => search("currency") || "EUR";
   const result = createMemo(() =>
-    getSalaries(search("q"), search("country"), currency()),
+    getSalaries(search("q"), search("country"), search("currency")),
   );
   const format = (amount: number) => money(amount, result().currency, locale());
 
@@ -47,32 +46,25 @@ export default function Salaries() {
       <SalarySearch
         q={search("q")}
         country={search("country")}
-        currency={currency()}
+        currency={result().currency}
       />
 
       <Card variant="flat" class="p-6">
         <Show
-          when={
-            result().count >= 5 &&
-            result().p10 != null &&
-            result().p90 != null &&
-            result().median != null
-          }
+          when={result().range}
           fallback={
             <p class="py-10 text-center text-muted-foreground">
               {t("SALARIES.TOO_FEW")}
             </p>
           }
         >
-          <SalaryRange
-            p10={result().p10 ?? 0}
-            p25={result().p25 ?? 0}
-            median={result().median ?? 0}
-            p75={result().p75 ?? 0}
-            p90={result().p90 ?? 0}
-            count={result().count}
-            format={format}
-          />
+          {(range) => (
+            <SalaryRange
+              range={range()}
+              count={result().count}
+              format={format}
+            />
+          )}
         </Show>
       </Card>
     </AppPage>

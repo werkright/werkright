@@ -14,6 +14,7 @@ import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
+import { JobKind } from "@/openapi/model";
 import { MenuButton } from "./menu-button";
 import { UserMenu } from "./user-menu";
 
@@ -23,10 +24,6 @@ export function Navbar() {
   const href = useHref();
   const route = useCurrentRoute();
   const collections = useCollections();
-  const counts: Record<string, () => number> = {
-    "/saved": collections.counts.saved,
-    "/applications": collections.counts.applications,
-  };
   // Jobright's header is part of the mint hero at the top and turns white once scrolled.
   const [scrolled, setScrolled] = createSignal(false);
   const onScroll = () => setScrolled(window.scrollY > 40);
@@ -43,7 +40,7 @@ export function Navbar() {
   const segmentHref = (item: (typeof KIND_NAV)[number]) =>
     onLanding()
       ? href("/", undefined, {
-          kind: item.kind === "job" ? undefined : item.kind,
+          kind: item.kind === JobKind.job ? undefined : item.kind,
         })
       : href(item.path);
 
@@ -87,7 +84,7 @@ export function Navbar() {
                   class="flex items-center gap-1.5 text-[13px] leading-4 hover:underline aria-[current=page]:font-semibold"
                 >
                   {t(item.key)}
-                  <Show when={counts[item.path]?.()}>
+                  <Show when={collections.count(item.path)}>
                     {(n) => (
                       <span class="rounded-full bg-brand/20 px-1.5 text-[11px] font-semibold">
                         {n()}

@@ -27,7 +27,7 @@ import {
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
-import type { Application } from "@/lib/types";
+import type { Application } from "@/openapi/model";
 import { isOverdue } from "@/lib/utils/applications";
 import { sourceName } from "@/lib/utils/format";
 
@@ -61,7 +61,7 @@ export function ApplicationRow(props: { application: Application }) {
           </a>
           <div class="truncate text-[13px] text-muted-foreground">
             {a().job.company ?? sourceName(a().job.source)} ·{" "}
-            {t("APPLICATIONS.APPLIED_ON", { date: day(a().appliedAt) })}
+            {t("APPLICATIONS.APPLIED_ON", { date: day(a().applied_at) })}
           </div>
         </div>
         <Show when={isOverdue(a())}>
@@ -82,10 +82,10 @@ export function ApplicationRow(props: { application: Application }) {
             type="date"
             variant="chip"
             class="w-auto"
-            value={a().followUp}
+            value={a().follow_up ?? ""}
             onInput={(event) =>
               collections.update(a().job.id, {
-                followUp: event.currentTarget.value,
+                follow_up: event.currentTarget.value || null,
               })
             }
           />
