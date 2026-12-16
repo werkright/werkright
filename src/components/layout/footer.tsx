@@ -1,41 +1,87 @@
 import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
+import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { ALL_NAV, LEGAL_NAV } from "@/lib/config/constants";
+import { FOOTER_COLUMNS } from "@/lib/config/constants";
+import { Logo } from "@/components/elements/brand/logo";
+import { LanguageToggle } from "@/components/toggle/language-toggle";
+import { ThemeToggle } from "@/components/toggle/theme-toggle";
 
+/** Jobright's footer: logo and icons on one row, four link columns under it, mint under the landing page. */
 export function Footer() {
   const t = useT();
   const href = useHref();
+  const route = useCurrentRoute();
+  const landing = () => route.current() === "/";
   return (
-    <footer class="border-t pb-20 sm:pb-0">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground lg:px-8">
-        <span class="font-display font-bold text-foreground">
-          {env.VITE_APP_NAME}
-        </span>
-        <For each={ALL_NAV}>
-          {(item) => (
-            <a href={href(item.path)} class="hover:text-foreground">
-              {t(item.key)}
+    <footer
+      class={[
+        "pb-24 lg:pb-24",
+        landing()
+          ? "bg-card pt-14 lg:bg-hero lg:pt-20"
+          : "mt-12 border-t pt-10",
+      ]}
+    >
+      <div class="mx-auto w-full max-w-[1232px] px-4">
+        <div class="flex items-center justify-between gap-4">
+          <Logo />
+          <div class="flex items-center gap-1">
+            <LanguageToggle />
+            <ThemeToggle />
+            <a
+              href={env.VITE_GITHUB_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label={t("FOOTER.GITHUB")}
+              class="ml-2 grid size-6 place-items-center rounded-sm bg-foreground text-background"
+            >
+              <span class="icon-[lucide--github] size-4" aria-hidden="true" />
             </a>
-          )}
-        </For>
-        <For each={LEGAL_NAV}>
-          {(item) => (
-            <a href={href(item.path)} class="hover:text-foreground">
-              {t(item.key)}
-            </a>
-          )}
-        </For>
-        <a
-          href={env.VITE_GITHUB_URL}
-          target="_blank"
-          rel="noopener"
-          class="ml-auto flex items-center gap-1.5 hover:text-foreground"
-        >
-          <span class="icon-[lucide--github] size-4" aria-hidden="true" />
-          {t("FOOTER.OPEN_SOURCE")}
-        </a>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-6 lg:grid-cols-4 lg:gap-0">
+          <For each={FOOTER_COLUMNS}>
+            {(column) => (
+              <div>
+                <h3 class="text-base leading-5 font-semibold lg:text-sm">
+                  {t(column.title)}
+                </h3>
+                <ul class="mt-3 flex flex-col gap-1">
+                  <For each={column.links}>
+                    {(link) => (
+                      <li>
+                        <a
+                          href={href(link.path)}
+                          class="block text-[13px] leading-4 hover:underline lg:text-xs"
+                        >
+                          {t(link.key)}
+                        </a>
+                      </li>
+                    )}
+                  </For>
+                </ul>
+              </div>
+            )}
+          </For>
+          <div>
+            <h3 class="text-base leading-5 font-semibold lg:text-sm">
+              {t("FOOTER.OPEN_SOURCE")}
+            </h3>
+            <ul class="mt-3 flex flex-col gap-1">
+              <li>
+                <a
+                  href={env.VITE_GITHUB_URL}
+                  target="_blank"
+                  rel="noopener"
+                  class="block text-[13px] leading-4 hover:underline lg:text-xs"
+                >
+                  {t("FOOTER.GITHUB")}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </footer>
   );

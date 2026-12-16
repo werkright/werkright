@@ -11,21 +11,26 @@ export function JobPager(props: {
 }) {
   const t = useT();
   return (
-    <nav class="flex justify-between py-4 text-sm">
+    <nav class="flex justify-between py-4">
       <Show when={props.page > 1} fallback={<span />}>
         <a
           href={props.link(props.page - 1)}
-          class={cn(buttonVariants({ variant: "outline" }))}
+          class={cn(buttonVariants({ variant: "chip", size: "chip" }))}
         >
+          <span class="icon-[lucide--chevron-left] size-4" aria-hidden="true" />
           {t("PAGER.PREV")}
         </a>
       </Show>
       <Show when={props.page * PAGE_SIZE < props.total}>
         <a
           href={props.link(props.page + 1)}
-          class={cn(buttonVariants({ variant: "outline" }))}
+          class={cn(buttonVariants({ variant: "chip", size: "chip" }))}
         >
           {t("PAGER.NEXT")}
+          <span
+            class="icon-[lucide--chevron-right] size-4"
+            aria-hidden="true"
+          />
         </a>
       </Show>
     </nav>

@@ -1,0 +1,80 @@
+import { Errored, Show, createMemo } from "solid-js";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { getSalaries } from "@/lib/api/queries";
+import { money, sourceName } from "@/lib/utils/format";
+import type { JobDetail } from "@/openapi/model";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { ToolCard } from "./tool-card";
+
+/** First two longer words of the title, the salary search for similar jobs. */
+const titleWords = (title: string) =>
+  title
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word.length > 2)
+    .slice(0, 2)
+    .join(" ");
+
+/** Jobright's "AI Tools" column, ours links to the posting, the tracker and the pay of similar jobs. */
+export function JobTools(props: { job: JobDetail }) {
+  const t = useT();
+  const locale = useLocale();
+  const href = useHref();
+  const collections = useCollections();
+  const words = () => titleWords(props.job.title);
+  const country = () => props.job.countries[0] ?? "";
+  const currency = () => props.job.pay?.currency ?? "EUR";
+  const salaries = createMemo(() =>
+    getSalaries(words(), country(), currency()),
+  );
+  return (
+    <>
+      <h2 class="flex h-8 items-center text-sm font-semibold">
+        {t("DETAIL.TOOLS")}
+      </h2>
+      <div class="flex flex-col gap-3">
+        <ToolCard
+          active
+          external
+          href={props.job.url}
+          icon="icon-[lucide--external-link]"
+          title={t("JOB.ORIGINAL")}
+          text={t("DETAIL.TOOL_ORIGINAL", {
+            source: sourceName(props.job.source),
+          })}
+        />
+        <ToolCard
+          href={href("/applications")}
+          icon="icon-[lucide--list-checks]"
+          title={t("DETAIL.TOOL_TRACK")}
+          text={
+            collections.isApplied(props.job.id)
+              ? t("DETAIL.TOOL_TRACKED")
+              : t("DETAIL.TOOL_TRACK_TEXT")
+          }
+        />
+        {/* A side widget must not take the page down when its read fails. */}
+        <Errored fallback={null}>
+          <Show when={salaries().count >= 5 && salaries().median}>
+            {(median) => (
+              <ToolCard
+                href={href("/salaries", undefined, {
+                  q: words(),
+                  country: country() || undefined,
+                  currency: currency(),
+                })}
+                icon="icon-[lucide--circle-dollar-sign]"
+                title={t("SALARIES.SIMILAR")}
+                text={t("DETAIL.TOOL_SIMILAR", {
+                  median: money(median(), salaries().currency, locale()),
+                  n: salaries().count,
+                })}
+              />
+            )}
+          </Show>
+        </Errored>
+      </div>
+    </>
+  );
+}

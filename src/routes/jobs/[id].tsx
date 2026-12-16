@@ -1,15 +1,12 @@
 import { Title } from "@solidjs/meta";
 import type { RouteDefinition, RouteProps } from "@solidjs/router";
-import { Errored, createMemo } from "solid-js";
+import { createMemo } from "solid-js";
 import { env } from "virtual:solid-env/client";
+import { AppAside, AppMain, AppPage } from "@/components/layout/app/app-page";
 import { JobActionBar } from "@/components/pages/job/job-action-bar";
-import { JobDescription } from "@/components/pages/job/job-description";
-import { JobSummary } from "@/components/pages/job/job-summary";
-import { OriginalCard } from "@/components/pages/job/original-card";
-import { SalaryPanel } from "@/components/pages/job/salary-panel";
-import { SimilarPay } from "@/components/pages/job/similar-pay";
+import { JobDetailCard } from "@/components/pages/job/job-detail-card";
+import { JobTools } from "@/components/pages/job/job-tools";
 import { getJob } from "@/lib/api/queries";
-import { Card } from "@/components/ui/card";
 
 export const route = {
   preload: ({ params }) => {
@@ -17,31 +14,19 @@ export const route = {
   },
 } satisfies RouteDefinition;
 
-/** Jobright's detail layout: action bar, one card with a score panel, tools on the right. */
+/** Jobright's detail inside the shell, action bar, the tabbed card, tools on the right. */
 export default function JobPage(props: RouteProps<"/jobs/:id">) {
   const job = createMemo(() => getJob(props.params.id));
   return (
-    <div class="mx-auto flex max-w-7xl gap-4">
+    <AppPage>
       <Title>{`${job().title} · ${env.VITE_APP_NAME}`}</Title>
-      <div class="flex min-w-0 flex-1 flex-col gap-3">
+      <AppMain>
         <JobActionBar job={job()} />
-        <Card role="article" class="gap-0 p-6">
-          <div class="flex flex-col gap-6 lg:flex-row">
-            <JobSummary job={job()} />
-            <SalaryPanel job={job()} />
-          </div>
-          <JobDescription job={job()} />
-        </Card>
-      </div>
-      <aside class="hidden w-80 shrink-0 xl:block">
-        <div class="sticky top-24 flex flex-col gap-3">
-          <OriginalCard job={job()} />
-          {/* A side widget must not take the page down when its read fails. */}
-          <Errored fallback={null}>
-            <SimilarPay job={job()} />
-          </Errored>
-        </div>
-      </aside>
-    </div>
+        <JobDetailCard job={job()} />
+      </AppMain>
+      <AppAside>
+        <JobTools job={job()} />
+      </AppAside>
+    </AppPage>
   );
 }

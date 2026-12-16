@@ -4,14 +4,26 @@ import { cn } from "@/lib/utils/cn";
 
 type DivProps = Omit<ComponentProps<"div">, "class"> & { class?: string };
 
-function Card(props: DivProps & { size?: "default" | "sm" }) {
-  const rest = omit(props, "class", "size");
+// Jobright's shadowless card with a hairline inset border.
+const cardVariants = {
+  default: "",
+  flat: "rounded-2xl shadow-none ring-border ring-inset",
+};
+
+function Card(
+  props: DivProps & {
+    size?: "default" | "sm";
+    variant?: keyof typeof cardVariants;
+  },
+) {
+  const rest = omit(props, "class", "size", "variant");
   return (
     <div
       data-slot="card"
       data-size={props.size ?? "default"}
       class={cn(
         "ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm shadow-xs ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col",
+        cardVariants[props.variant ?? "default"],
         props.class,
       )}
       {...rest}

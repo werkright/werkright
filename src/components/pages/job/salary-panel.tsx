@@ -1,33 +1,53 @@
 import { Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
-import { useStatedPay } from "@/hooks/jobs/use-stated-pay";
+import { usePayParts, useStatedPay } from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
 import type { JobDetail } from "@/openapi/model";
 
-/** Jobright's score panel shape, filled with the stated pay. */
+/** Jobright's score panel, a big figure with its label, then a white box of rows, filled with the stated pay. */
 export function SalaryPanel(props: { job: JobDetail }) {
   const t = useT();
-  const stated = useStatedPay(() => props.job);
+  const text = useStatedPay(() => props.job);
+  const parts = usePayParts(() => props.job);
   return (
-    <div class="rounded-xl bg-linear-to-r from-info/10 to-brand/15 p-1 lg:w-72">
-      <div class="flex items-baseline justify-between gap-2 px-3 py-3">
-        <span class="text-[13px] font-semibold uppercase">
-          {t("SALARY.TITLE")}
+    <div class="flex shrink-0 flex-col rounded-xl bg-linear-to-r from-info/10 to-brand/10 p-1 lg:min-h-45 lg:w-66">
+      <div class="flex min-h-17 items-center justify-between gap-2 px-2">
+        <span class="text-2xl font-bold tabular-nums">
+          {parts()?.low ?? "?"}
         </span>
-        <span class="text-[13px] text-muted-foreground">
-          {stated() ? t("SALARY.STATED") : t("SALARY.PENDING")}
+        <span class="text-right text-[13px] font-semibold uppercase">
+          {text() ? t("SALARY.TITLE") : t("SALARY.NONE")}
         </span>
       </div>
-      <div class="rounded-lg bg-card p-3 text-sm">
+      <div class="flex flex-1 flex-col gap-4 rounded-lg bg-card p-3 text-[13px]">
         <Show
-          when={stated()}
+          when={parts()}
           fallback={
             <p class="text-muted-foreground">
-              {t("SALARY.PENDING_NOTE", { app: env.VITE_APP_NAME })}
+              {text() ?? t("SALARY.PENDING_NOTE", { app: env.VITE_APP_NAME })}
             </p>
           }
         >
-          {(text) => <p class="text-lg font-semibold">{text()}</p>}
+          {(pay) => (
+            <>
+              <div class="flex justify-between">
+                <span>{t("DETAIL.PAY_FROM")}</span>
+                <span class="font-semibold tabular-nums">{pay().low}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>{t("DETAIL.PAY_TO")}</span>
+                <span class="font-semibold tabular-nums">
+                  {pay().high ?? pay().low}
+                </span>
+              </div>
+              <div class="flex justify-between">
+                <span>{t("DETAIL.PAY_PERIOD")}</span>
+                <span class="font-semibold">
+                  {pay().period ?? t("DETAIL.PAY_UNKNOWN")}
+                </span>
+              </div>
+            </>
+          )}
         </Show>
       </div>
     </div>

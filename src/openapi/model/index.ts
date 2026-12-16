@@ -13,6 +13,7 @@ export * from "./importApplication";
 export * from "./importInput";
 export * from "./job";
 export * from "./jobDetail";
+export * from "./jobKind";
 export * from "./listJobsParams";
 export * from "./me";
 export * from "./page";

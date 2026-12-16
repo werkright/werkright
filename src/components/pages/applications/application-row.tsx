@@ -31,7 +31,7 @@ import type { Application } from "@/lib/types";
 import { isOverdue } from "@/lib/utils/applications";
 import { sourceName } from "@/lib/utils/format";
 
-/** One tracked application: status, follow up date, note and remove. */
+/** One tracked application, status, follow up date, note and remove. */
 export function ApplicationRow(props: { application: Application }) {
   const t = useT();
   const locale = useLocale();
@@ -49,13 +49,13 @@ export function ApplicationRow(props: { application: Application }) {
       dateStyle: "medium",
     });
   return (
-    <Card role="article" class="gap-3 p-4">
+    <Card role="article" variant="flat" class="gap-3 p-4">
       <div class="flex flex-wrap items-center gap-3">
         <CompanyTile job={a().job} size="sm" />
         <div class="min-w-0 flex-1">
           <a
             href={href("/jobs/:id", { id: a().job.id })}
-            class="block truncate font-semibold hover:underline"
+            class="block truncate text-base font-semibold hover:underline"
           >
             {a().job.title}
           </a>
@@ -80,7 +80,8 @@ export function ApplicationRow(props: { application: Application }) {
           <Input
             id={followUpId}
             type="date"
-            class="h-8"
+            variant="chip"
+            class="w-auto"
             value={a().followUp}
             onInput={(event) =>
               collections.update(a().job.id, {
@@ -99,6 +100,7 @@ export function ApplicationRow(props: { application: Application }) {
         >
           <SelectTrigger
             size="sm"
+            variant="chip"
             class="w-40"
             aria-label={t("APPLICATIONS.STATUS")}
           >

@@ -1,26 +1,23 @@
 import { For, Show, createSignal, onSettled } from "solid-js";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
   COLLECTIONS_NAV,
-  EXPLORE_NAV,
-  SETTINGS_NAV,
+  KIND_NAV,
+  SALARIES_NAV,
 } from "@/lib/config/constants";
 import { Logo } from "@/components/elements/brand/logo";
-import { UserMenu } from "./user-menu";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { MenuButton } from "./menu-button";
+import { UserMenu } from "./user-menu";
 
-/** Jobright's landing header: logo, pill nav, sign in and join pills. */
+/** Jobright's landing header: logo, centered pill nav, sign in and join pills. */
 export function Navbar() {
   const t = useT();
   const href = useHref();
@@ -30,7 +27,7 @@ export function Navbar() {
     "/saved": collections.counts.saved,
     "/applications": collections.counts.applications,
   };
-  // Jobright's header is part of the mint hero at the top and turns plain once scrolled.
+  // Jobright's header is part of the mint hero at the top and turns white once scrolled.
   const [scrolled, setScrolled] = createSignal(false);
   const onScroll = () => setScrolled(window.scrollY > 40);
   onSettled(() => {
@@ -38,93 +35,111 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   });
+  const landing = useLandingKind();
+  const onLanding = () => route.current() === "/";
+  // On the landing page the switch picks the category the page shows, elsewhere it navigates.
+  const selected = (item: (typeof KIND_NAV)[number]) =>
+    onLanding() ? landing.kind() === item.kind : route.isActive(item.path);
+  const segmentHref = (item: (typeof KIND_NAV)[number]) =>
+    onLanding()
+      ? href("/", undefined, {
+          kind: item.kind === "job" ? undefined : item.kind,
+        })
+      : href(item.path);
 
   return (
     <header
       class={[
-        "sticky top-0 z-20 backdrop-blur",
+        "sticky top-0 z-20 transition-colors",
         route.current() === "/" && !scrolled()
           ? "bg-hero"
-          : "bg-background/90 shadow-xs",
+          : "bg-card shadow-[inset_0_-0.5px_0_var(--color-border)]",
       ]}
     >
-      <div class="mx-auto flex h-19 max-w-7xl items-center gap-4 px-4 lg:px-8">
-        <Logo />
-        <nav class="mx-auto hidden items-center gap-1 rounded-full bg-card p-1 shadow-xs ring-1 ring-foreground/5 lg:flex">
-          <div class="flex rounded-full bg-foreground p-0.5">
-            <For each={EXPLORE_NAV}>
+      <div class="flex h-15 items-center gap-2 px-4 lg:grid lg:h-19 lg:grid-cols-[1fr_auto_1fr] lg:px-16">
+        <div class="flex min-w-0 items-center gap-2 lg:gap-3">
+          <MenuButton />
+          <span class="max-lg:[zoom:0.7]">
+            <Logo />
+          </span>
+        </div>
+        <nav class="hidden items-center rounded-[60px] bg-card p-1 pr-6 shadow-[0_0_2px_0.5px_rgb(0_10_20/0.04),0_0_8px_0_rgb(0_10_20/0.04)] lg:flex">
+          <div class="flex rounded-[36px] bg-foreground p-0.5">
+            <For each={KIND_NAV}>
               {(item) => (
                 <a
-                  href={href(item.path)}
+                  href={segmentHref(item)}
                   aria-current={route.isActive(item.path) ? "page" : undefined}
-                  class="rounded-full px-5 py-1.5 text-[15px] font-semibold text-background aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:ring-2 aria-[current=page]:ring-foreground"
+                  data-selected={selected(item) ? "true" : undefined}
+                  class="flex h-8 w-30 items-center justify-center rounded-[32px] text-sm font-semibold text-background data-selected:bg-card data-selected:text-foreground"
                 >
                   {t(item.key)}
                 </a>
               )}
             </For>
           </div>
-          <For each={COLLECTIONS_NAV}>
-            {(item) => (
-              <a
-                href={href(item.path)}
-                aria-current={route.isActive(item.path) ? "page" : undefined}
-                class="flex items-center gap-1.5 rounded-full px-5 py-1.5 text-[13px] hover:bg-muted aria-[current=page]:font-semibold"
-              >
-                {t(item.key)}
-                <Show when={counts[item.path]?.()}>
-                  {(n) => (
-                    <span class="rounded-full bg-brand/20 px-1.5 text-[11px] font-semibold">
-                      {n()}
-                    </span>
-                  )}
-                </Show>
-              </a>
-            )}
-          </For>
-        </nav>
-        <div class="ml-auto flex items-center gap-1 lg:ml-0">
-          <LanguageToggle />
-          <ThemeToggle />
-          <Tooltip>
-            <TooltipTrigger
-              aria-label={t(SETTINGS_NAV.key)}
-              render={(trigger) => (
+          <div class="ml-6 flex items-center gap-11">
+            <For each={[SALARIES_NAV, ...COLLECTIONS_NAV]}>
+              {(item) => (
                 <a
-                  {...trigger}
-                  href={href(SETTINGS_NAV.path)}
-                  class={cn(
-                    buttonVariants({ variant: "ghost", size: "icon-sm" }),
-                    "hidden sm:inline-flex",
-                  )}
-                />
+                  href={href(item.path)}
+                  aria-current={route.isActive(item.path) ? "page" : undefined}
+                  class="flex items-center gap-1.5 text-[13px] leading-4 hover:underline aria-[current=page]:font-semibold"
+                >
+                  {t(item.key)}
+                  <Show when={counts[item.path]?.()}>
+                    {(n) => (
+                      <span class="rounded-full bg-brand/20 px-1.5 text-[11px] font-semibold">
+                        {n()}
+                      </span>
+                    )}
+                  </Show>
+                </a>
               )}
-            >
-              <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
-            </TooltipTrigger>
-            <TooltipContent>{t(SETTINGS_NAV.key)}</TooltipContent>
-          </Tooltip>
+            </For>
+          </div>
+        </nav>
+        <div class="ml-auto flex items-center gap-2 lg:ml-0 lg:justify-end lg:gap-3">
+          <div class="hidden items-center lg:flex">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
           <Show
             when={collections.me()}
             fallback={
-              <span class="ml-2 hidden md:block">
+              <>
                 <a
                   href={href("/signin")}
                   class={cn(
-                    buttonVariants({ variant: "secondary", size: "pill-sm" }),
-                    "uppercase",
+                    buttonVariants({ variant: "soft", size: "header" }),
+                    "hidden lg:inline-flex",
                   )}
                 >
                   {t("TOP.SIGN_IN")}
                 </a>
-              </span>
+                <a
+                  href={href("/signin")}
+                  class="hidden text-sm leading-5 font-bold whitespace-nowrap uppercase min-[400px]:inline lg:hidden"
+                >
+                  {t("TOP.SIGN_IN")}
+                </a>
+              </>
             }
           >
             {(me) => <UserMenu me={me()} />}
           </Show>
           <a
-            href={href("/jobs")}
-            class={cn(buttonVariants({ size: "pill-sm" }), "ml-2 uppercase")}
+            href={href(landing.list())}
+            class={cn(
+              buttonVariants({ size: "header" }),
+              "hidden font-bold lg:inline-flex",
+            )}
+          >
+            {t("TOP.START")}
+          </a>
+          <a
+            href={href(landing.list())}
+            class={cn(buttonVariants({ size: "header-sm" }), "lg:hidden")}
           >
             {t("TOP.START")}
           </a>

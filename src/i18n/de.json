@@ -1,5 +1,6 @@
 {
   "NAV": {
+    "FREELANCE": "Projekte",
     "JOBS": "Jobs",
     "SAVED": "Gemerkt",
     "APPLICATIONS": "Bewerbungen",
@@ -13,7 +14,8 @@
     "SIGN_IN": "Anmelden",
     "START": "Jetzt starten",
     "SIGN_OUT": "Abmelden",
-    "ACCOUNT": "Konto"
+    "ACCOUNT": "Konto",
+    "MENU": "Menü"
   },
   "SEARCH": {
     "PLACEHOLDER": "Nach Titel oder Firma suchen",
@@ -23,10 +25,15 @@
     "ALL": "Alle Länder",
     "DE": "Deutschland",
     "AT": "Österreich",
-    "CH": "Schweiz"
+    "CH": "Schweiz",
+    "COUNTRY": "Land",
+    "CLEAR_SEARCH": "Suche löschen"
   },
   "JOBS": {
-    "COUNT": "{{ n }} offene Stellen",
+    "COUNT_ONE": "{{ n }} offene Stelle",
+    "COUNT_OTHER": "{{ n }} offene Stellen",
+    "FREELANCE_COUNT_ONE": "{{ n }} offenes Projekt",
+    "FREELANCE_COUNT_OTHER": "{{ n }} offene Projekte",
     "EMPTY": "Keine offenen Stellen für diese Suche."
   },
   "JOB": {
@@ -45,13 +52,17 @@
     "SAVE": "Merken",
     "UNSAVE": "Nicht mehr merken",
     "MARK_APPLIED": "Als beworben markieren",
-    "APPLIED": "Beworben"
+    "APPLIED": "Beworben",
+    "MORE_LOCATIONS": "+{{ n }} weitere",
+    "ACTIONS": "Weitere Aktionen",
+    "COPY_LINK": "Link kopieren"
   },
   "SALARY": {
     "TITLE": "Gehalt",
     "STATED": "Laut Anzeige",
     "PENDING": "Schätzung folgt",
-    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. {{ app }} schätzt es bald aus vergleichbaren Stellen."
+    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. {{ app }} schätzt es bald aus vergleichbaren Stellen.",
+    "NONE": "Kein Gehalt angegeben"
   },
   "PERIOD": {
     "HOUR": "Stunde",
@@ -65,18 +76,32 @@
     "NEXT": "Weiter"
   },
   "DETAIL": {
-    "BACK": "Zurück zu den Jobs",
     "DESCRIPTION": "Stellenbeschreibung",
     "NO_DESCRIPTION": "Die Quelle zeigt für diese Stelle keine Beschreibung.",
     "CLOSE": "Schließen",
-    "ORIGINAL_TITLE": "Originalanzeige",
     "SOURCE": "Quelle",
     "FIRST_SEEN": "Zuerst gesehen",
-    "POSTED": "Veröffentlicht"
+    "POSTED": "Veröffentlicht",
+    "TAB_OVERVIEW": "Überblick",
+    "TAB_SOURCE": "Quelle",
+    "SHARE": "Teilen",
+    "ORIGINAL_POST": "Originalanzeige",
+    "TOOLS": "Werkzeuge",
+    "TOOL_ORIGINAL": "Bewerbung über {{ source }}",
+    "TOOL_TRACK": "Bewerbungstracker",
+    "TOOL_TRACK_TEXT": "Status, Notizen und Termine zum Nachfassen",
+    "TOOL_TRACKED": "Dieser Job ist schon in deinem Tracker",
+    "TOOL_SIMILAR": "Median {{ median }} im Jahr aus {{ n }} Jobs",
+    "PAY_FROM": "Von",
+    "PAY_TO": "Bis",
+    "PAY_PERIOD": "Zeitraum",
+    "PAY_UNKNOWN": "Nicht angegeben",
+    "LINK": "Link"
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",
-    "BACK": "Zurück zu den Jobs"
+    "BACK": "Zurück zu den Jobs",
+    "TEXT": "Diese Seite gibt es nicht oder der Job ist nicht mehr online."
   },
   "PAY": {
     "TO": "bis",
@@ -108,7 +133,9 @@
   "SAVED": {
     "EMPTY_TITLE": "Noch keine gemerkten Jobs",
     "EMPTY_TEXT": "Tippe bei einem Job auf das Herz, um ihn hier zu behalten.",
-    "BROWSE": "Jobs ansehen"
+    "BROWSE": "Jobs ansehen",
+    "TAB_ALL": "Alle ({{ n }})",
+    "TAB_OPEN": "Noch nicht beworben ({{ n }})"
   },
   "APPLICATIONS": {
     "SEARCH": "Bewerbungen durchsuchen",
@@ -144,9 +171,9 @@
     "NOTE": "Spannen zählen mit ihrer Mitte. Stunden-, Tages- und Monatsgehälter werden auf ein Vollzeitjahr hochgerechnet.",
     "TOO_FEW": "Zu wenige Stellen mit Gehaltsangabe für diese Suche.",
     "SIMILAR": "Gehalt bei ähnlichen Stellen",
-    "SIMILAR_TEXT": "Median aus {{ n }} offenen Stellen mit ähnlichem Titel",
     "CURRENCY": "Währung",
-    "COUNTRY": "Land"
+    "COUNTRY": "Land",
+    "ABOUT": "So entstehen die Zahlen"
   },
   "SETTINGS": {
     "APPEARANCE": "Darstellung",
@@ -157,24 +184,33 @@
     "DATA_TEXT": "{{ saved }} gemerkte Jobs und {{ applications }} Bewerbungen, nur in diesem Browser gespeichert.",
     "EXPORT": "Exportieren",
     "CLEAR": "Alles löschen",
-    "CLEAR_CONFIRM": "Alle gemerkten Jobs und Bewerbungen in diesem Browser löschen?"
+    "CLEAR_CONFIRM": "Alle gemerkten Jobs und Bewerbungen in diesem Browser löschen?",
+    "THEME": "Design",
+    "ACCOUNT": "Konto",
+    "SIGNED_OUT": "Nicht angemeldet",
+    "SIGNED_OUT_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen auf jedem Gerät."
   },
   "SIGNIN": {
-    "TITLE": "Willkommen bei {{ app }}",
+    "TITLE": "Willkommen bei",
     "GOOGLE": "Mit Google fortfahren",
     "GITHUB": "Mit GitHub fortfahren",
     "TEXT": "Melde dich an, damit gemerkte Jobs und Bewerbungen auf jedem Gerät da sind. Was du in diesem Browser gespeichert hast, kommt mit.",
     "BROWSE": "Jobs durchsuchen",
     "DISCORD": "Mit Discord fortfahren",
-    "SIGNED_IN": "Angemeldet als {{ name }}"
+    "SIGNED_IN": "Angemeldet als {{ name }}",
+    "OR": "oder"
   },
   "FOOTER": {
-    "OPEN_SOURCE": "Open Source"
+    "OPEN_SOURCE": "Open Source",
+    "PRODUCT": "Produkt",
+    "ACCOUNT": "Konto",
+    "LEGAL": "Rechtliches",
+    "GITHUB": "GitHub"
   },
   "HOME": {
-    "HERO_TOP": "Nie wieder Jobsuche im Blindflug",
+    "HERO_TOP": "Schluss mit Gehaltsraten",
     "HERO_MAIN": "Gehalt zuerst",
-    "HERO_TEXT": "Frische Jobs direkt von den Karriereseiten der Arbeitgeber, das angegebene Gehalt bei jeder Anzeige und ein Tracker für jede Bewerbung. Kostenlos.",
+    "HERO_TEXT": "Frische Jobs direkt von den Karriereseiten der Arbeitgeber, das angegebene Gehalt, wo die Anzeige eins nennt, und ein Tracker für jede Bewerbung. Kostenlos.",
     "HERO_CTA": "Kostenlos starten",
     "BADGE_OPEN_TOP": "Open Source",
     "BADGE_OPEN": "AGPL",
@@ -202,10 +238,33 @@
     "F3_TEXT": "Verfolge den Stand jeder Bewerbung, halte Notizen fest und setze ein Datum zum Nachfassen, damit nichts versandet.",
     "F3_CTA": "Tracker öffnen",
     "F4_TITLE": "Offen und europäisch",
-    "F4_TEXT": "Der Code ist Open Source unter AGPL und der Dienst läuft in Deutschland. Deine gemerkten Jobs bleiben in deinem Browser.",
+    "F4_TEXT": "Der Code ist Open Source unter AGPL und der Dienst läuft in Deutschland. Ohne Konto bleiben deine gemerkten Jobs in deinem Browser.",
     "F4_CTA": "Auf GitHub ansehen",
-    "CLOSING": "offene Stellen warten auf dich",
-    "CLOSING_CTA": "Finde deinen nächsten Job"
+    "LIVE_LIGHT": "Offene Stellen, ",
+    "LIVE_BOLD": "eine Suche",
+    "STATEMENT": "Jobsuche sollte nicht heißen, das Gehalt zu erraten oder immer wieder an derselben Anzeige vorbeizuscrollen. {{ app }} liest die Karriereseiten der Arbeitgeber direkt, zeigt das Gehalt, wo die Anzeige eins nennt, und hält den Code offen, damit jeder prüfen kann, wie es funktioniert.",
+    "STATEMENT_ROLE": "Open-Source-Jobsuche",
+    "FAQ_TITLE": "Häufige Fragen",
+    "FAQ_SOURCE_Q": "Woher kommen die Jobs?",
+    "FAQ_SOURCE_A": "Aus öffentlichen Quellen wie Karriereseiten der Arbeitgeber, Bewerbermanagementsystemen und Jobbörsen. Jede Anzeige verlinkt auf das Original.",
+    "FAQ_FREE_Q": "Ist die Nutzung kostenlos?",
+    "FAQ_FREE_A": "Ja. Jobs suchen, merken und Bewerbungen verfolgen kostet nichts.",
+    "FAQ_ACCOUNT_Q": "Brauche ich ein Konto?",
+    "FAQ_ACCOUNT_A": "Nein. Ohne Konto bleiben deine gemerkten Jobs und Bewerbungen in diesem Browser. Melde dich mit Google, GitHub oder Discord an, um sie auf jedem Gerät zu haben.",
+    "FAQ_SALARY_Q": "Warum zeigen manche Jobs kein Gehalt?",
+    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Viele Anzeigen nennen keins, und Schätzungen dafür gibt es noch nicht.",
+    "FAQ_REGIONS_Q": "Welche Länder sind abgedeckt?",
+    "FAQ_REGIONS_A": "Vorerst Deutschland, Österreich und die Schweiz.",
+    "FAQ_DATA_Q": "Was passiert mit meinen Daten?",
+    "FAQ_DATA_A": "Es gibt keine Analyse, keine Werbung und kein Tracking. Der Dienst läuft auf Servern in Deutschland. Details stehen in der Datenschutzerklärung.",
+    "FAQ_CODE_Q": "Ist der Code Open Source?",
+    "FAQ_CODE_A": "Ja. Website, API und Crawler sind öffentlich auf GitHub unter der AGPL.",
+    "FAQ_MORE_Q": "Ich habe weitere Fragen",
+    "FAQ_MORE_A": "Schreib uns. Die Adresse steht im Impressum.",
+    "BUBBLE": "Dein nächster Job beginnt bei",
+    "SEARCH_TITLE": "Finde deinen nächsten Job mit einem Klick",
+    "GO": "Los",
+    "STAT_COUNTRIES": "abgedeckte Länder"
   },
   "IMPRINT": {
     "TITLE": "Impressum",
@@ -273,5 +332,16 @@
     "CHANGES_BODY": "Wir können diese Bedingungen ändern, wenn sich der Dienst oder die Rechtslage ändert. Wesentliche Änderungen teilen wir Kontoinhabern vorher per E-Mail oder auf der Website mit. Es gilt die hier veröffentlichte Fassung.",
     "LAW_TITLE": "11. Recht",
     "LAW_BODY": "Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften des Landes, in dem du wohnst, bleiben unberührt. Sollte eine Bestimmung unwirksam sein, bleiben die übrigen wirksam."
+  },
+  "SIDEBAR": {
+    "COLLAPSE": "Seitenleiste einklappen",
+    "EXPAND": "Seitenleiste ausklappen",
+    "SYNC_TITLE": "Auf jedem Gerät nutzen",
+    "SYNC_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen überall.",
+    "OPEN_TEXT": "Den Code hinter {{ app }} findest du auf GitHub."
+  },
+  "USER": {
+    "GUEST": "Gast",
+    "SYNCED": "Synchronisiert"
   }
 }

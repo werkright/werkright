@@ -1,5 +1,6 @@
 {
   "NAV": {
+    "FREELANCE": "Freelance",
     "JOBS": "Jobs",
     "SAVED": "Saved",
     "APPLICATIONS": "Applications",
@@ -13,7 +14,8 @@
     "SIGN_IN": "Sign in",
     "START": "Start free",
     "SIGN_OUT": "Sign out",
-    "ACCOUNT": "Account"
+    "ACCOUNT": "Account",
+    "MENU": "Menu"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search by title or company",
@@ -23,10 +25,15 @@
     "ALL": "All countries",
     "DE": "Germany",
     "AT": "Austria",
-    "CH": "Switzerland"
+    "CH": "Switzerland",
+    "COUNTRY": "Country",
+    "CLEAR_SEARCH": "Clear search"
   },
   "JOBS": {
-    "COUNT": "{{ n }} open jobs",
+    "COUNT_ONE": "{{ n }} open job",
+    "COUNT_OTHER": "{{ n }} open jobs",
+    "FREELANCE_COUNT_ONE": "{{ n }} open project",
+    "FREELANCE_COUNT_OTHER": "{{ n }} open projects",
     "EMPTY": "No open jobs match this search."
   },
   "JOB": {
@@ -45,13 +52,17 @@
     "SAVE": "Save",
     "UNSAVE": "Remove from saved",
     "MARK_APPLIED": "Mark as applied",
-    "APPLIED": "Applied"
+    "APPLIED": "Applied",
+    "MORE_LOCATIONS": "+{{ n }} more",
+    "ACTIONS": "More actions",
+    "COPY_LINK": "Copy link"
   },
   "SALARY": {
     "TITLE": "Salary",
     "STATED": "Stated in the posting",
     "PENDING": "Estimate coming soon",
-    "PENDING_NOTE": "This posting states no pay. {{ app }} will estimate it from comparable jobs."
+    "PENDING_NOTE": "This posting states no pay. {{ app }} will estimate it from comparable jobs.",
+    "NONE": "No pay stated"
   },
   "PERIOD": {
     "HOUR": "hour",
@@ -65,18 +76,32 @@
     "NEXT": "Next"
   },
   "DETAIL": {
-    "BACK": "Back to jobs",
     "DESCRIPTION": "Job description",
     "NO_DESCRIPTION": "The source shows no description for this job.",
     "CLOSE": "Close",
-    "ORIGINAL_TITLE": "Original posting",
     "SOURCE": "Source",
     "FIRST_SEEN": "First seen",
-    "POSTED": "Posted"
+    "POSTED": "Posted",
+    "TAB_OVERVIEW": "Overview",
+    "TAB_SOURCE": "Source",
+    "SHARE": "Share",
+    "ORIGINAL_POST": "Original job post",
+    "TOOLS": "Tools",
+    "TOOL_ORIGINAL": "Apply on {{ source }}",
+    "TOOL_TRACK": "Application tracker",
+    "TOOL_TRACK_TEXT": "Status, notes and follow up dates",
+    "TOOL_TRACKED": "This job is already in your tracker",
+    "TOOL_SIMILAR": "Median {{ median }} a year from {{ n }} jobs",
+    "PAY_FROM": "From",
+    "PAY_TO": "To",
+    "PAY_PERIOD": "Period",
+    "PAY_UNKNOWN": "Not stated",
+    "LINK": "Link"
   },
   "NOT_FOUND": {
     "TITLE": "Page not found",
-    "BACK": "Back to jobs"
+    "BACK": "Back to jobs",
+    "TEXT": "This page does not exist or the job is no longer online."
   },
   "PAY": {
     "TO": "to",
@@ -108,7 +133,9 @@
   "SAVED": {
     "EMPTY_TITLE": "No saved jobs yet",
     "EMPTY_TEXT": "Tap the heart on a job to keep it here.",
-    "BROWSE": "View jobs"
+    "BROWSE": "View jobs",
+    "TAB_ALL": "All ({{ n }})",
+    "TAB_OPEN": "Not applied ({{ n }})"
   },
   "APPLICATIONS": {
     "SEARCH": "Search your applications",
@@ -144,9 +171,9 @@
     "NOTE": "Ranges count by their midpoint. Hourly, daily and monthly pay is scaled to a full time year.",
     "TOO_FEW": "Too few jobs with stated pay for this search.",
     "SIMILAR": "Pay for similar jobs",
-    "SIMILAR_TEXT": "Median of {{ n }} open jobs titled like this one",
     "CURRENCY": "Currency",
-    "COUNTRY": "Country"
+    "COUNTRY": "Country",
+    "ABOUT": "About these numbers"
   },
   "SETTINGS": {
     "APPEARANCE": "Appearance",
@@ -157,24 +184,33 @@
     "DATA_TEXT": "{{ saved }} saved jobs and {{ applications }} applications, stored only in this browser.",
     "EXPORT": "Export",
     "CLEAR": "Delete all",
-    "CLEAR_CONFIRM": "Delete all saved jobs and applications in this browser?"
+    "CLEAR_CONFIRM": "Delete all saved jobs and applications in this browser?",
+    "THEME": "Theme",
+    "ACCOUNT": "Account",
+    "SIGNED_OUT": "Not signed in",
+    "SIGNED_OUT_TEXT": "Sign in to keep saved jobs and applications on every device."
   },
   "SIGNIN": {
-    "TITLE": "Welcome to {{ app }}",
+    "TITLE": "Welcome to",
     "GOOGLE": "Continue with Google",
     "GITHUB": "Continue with GitHub",
     "TEXT": "Sign in to keep your saved jobs and applications on every device. What you saved in this browser comes along.",
     "BROWSE": "Browse jobs",
     "DISCORD": "Continue with Discord",
-    "SIGNED_IN": "Signed in as {{ name }}"
+    "SIGNED_IN": "Signed in as {{ name }}",
+    "OR": "or"
   },
   "FOOTER": {
-    "OPEN_SOURCE": "Open source"
+    "OPEN_SOURCE": "Open source",
+    "PRODUCT": "Product",
+    "ACCOUNT": "Account",
+    "LEGAL": "Legal",
+    "GITHUB": "GitHub"
   },
   "HOME": {
-    "HERO_TOP": "No more job hunting in the dark",
+    "HERO_TOP": "No more guessing the pay",
     "HERO_MAIN": "Pay first",
-    "HERO_TEXT": "Fresh jobs straight from employer career sites, the stated salary on every listing and a tracker for every application. Free.",
+    "HERO_TEXT": "Fresh jobs straight from employer career sites, the stated salary wherever the ad has one and a tracker for every application. Free.",
     "HERO_CTA": "Start for free",
     "BADGE_OPEN_TOP": "Open source",
     "BADGE_OPEN": "AGPL",
@@ -202,10 +238,33 @@
     "F3_TEXT": "Track the status of each application, keep notes and set a date to follow up, so nothing goes quiet.",
     "F3_CTA": "Open tracker",
     "F4_TITLE": "Open and European",
-    "F4_TEXT": "The code is open source under AGPL and the service runs in Germany. Your saved jobs stay in your browser.",
+    "F4_TEXT": "The code is open source under AGPL and the service runs in Germany. Without an account your saved jobs stay in your browser.",
     "F4_CTA": "View on GitHub",
-    "CLOSING": "open jobs waiting for you",
-    "CLOSING_CTA": "Find your next job"
+    "LIVE_LIGHT": "Open jobs, ",
+    "LIVE_BOLD": "one search",
+    "STATEMENT": "Job hunting should not mean guessing the pay or scrolling past the same ad again and again. {{ app }} reads employer career sites directly, shows the salary wherever the ad states one and keeps its code open, so anyone can check how it works.",
+    "STATEMENT_ROLE": "Open source job search",
+    "FAQ_TITLE": "Frequently asked questions",
+    "FAQ_SOURCE_Q": "Where do the jobs come from?",
+    "FAQ_SOURCE_A": "From public sources such as employer career pages, applicant tracking systems and job boards. Every listing links to the original ad.",
+    "FAQ_FREE_Q": "Is it free to use?",
+    "FAQ_FREE_A": "Yes. Searching jobs, saving them and tracking your applications cost nothing.",
+    "FAQ_ACCOUNT_Q": "Do I need an account?",
+    "FAQ_ACCOUNT_A": "No. Without an account your saved jobs and applications stay in this browser. Sign in with Google, GitHub or Discord to keep them on every device.",
+    "FAQ_SALARY_Q": "Why do some jobs show no salary?",
+    "FAQ_SALARY_A": "We show the salary the employer states in the ad. Many ads state none, and estimates for those are not live yet.",
+    "FAQ_REGIONS_Q": "Which countries are covered?",
+    "FAQ_REGIONS_A": "Germany, Austria and Switzerland for now.",
+    "FAQ_DATA_Q": "What happens with my data?",
+    "FAQ_DATA_A": "There is no analytics, no advertising and no tracking. The service runs on servers in Germany. The privacy policy has the details.",
+    "FAQ_CODE_Q": "Is the code open source?",
+    "FAQ_CODE_A": "Yes. The website, the API and the crawler are public on GitHub under the AGPL.",
+    "FAQ_MORE_Q": "I have more questions",
+    "FAQ_MORE_A": "Write to us. The address is in the imprint.",
+    "BUBBLE": "Your next job starts on",
+    "SEARCH_TITLE": "Find your next job in one click",
+    "GO": "Go",
+    "STAT_COUNTRIES": "countries covered"
   },
   "IMPRINT": {
     "TITLE": "Imprint",
@@ -273,5 +332,16 @@
     "CHANGES_BODY": "We may change these terms when the service or the law changes. We tell account holders about material changes in advance by email or on the website. The version published here applies.",
     "LAW_TITLE": "11. Law",
     "LAW_BODY": "German law applies. Mandatory consumer protection rules of the country where you live remain unaffected. If a provision is invalid, the others remain valid."
+  },
+  "SIDEBAR": {
+    "COLLAPSE": "Collapse sidebar",
+    "EXPAND": "Expand sidebar",
+    "SYNC_TITLE": "Use it on every device",
+    "SYNC_TEXT": "Sign in to keep saved jobs and applications everywhere.",
+    "OPEN_TEXT": "Read the code behind {{ app }} on GitHub."
+  },
+  "USER": {
+    "GUEST": "Guest",
+    "SYNCED": "Synced"
   }
 }

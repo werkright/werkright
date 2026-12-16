@@ -1,107 +1,114 @@
 import { env } from "virtual:solid-env/client";
-import { For, Show } from "solid-js";
-import { useLocale, useT } from "@/i18n";
-import { STATUS_LABELS } from "@/lib/config/constants";
-import type { ApplicationStatus } from "@/openapi/model";
-import { money } from "@/lib/utils/format";
+import { For, createSignal, onSettled } from "solid-js";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { LANDING_FEATURES, LANDING_STEP_PX } from "@/lib/config/constants";
 import type { Page, Salaries } from "@/openapi/model";
-import { CompanyTile } from "@/components/elements/job/company-tile";
-import JobCard from "@/components/elements/job/job-card";
-import SalaryRange from "@/components/elements/salary/salary-range";
-import { FeatureRow } from "./feature-row";
+import { Container } from "@/components/layout/container";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
+import { FeatureMockup } from "./feature-mockup";
 
-/** The four feature rows, each mockup built from live data. */
+type Feature = (typeof LANDING_FEATURES)[number];
+
+/** Jobright's pinned feature stage on desktop (text crossfades, panels slide up per scroll step), stacked on phones. */
 export function Features(props: { jobs: Page; pay: Salaries }) {
   const t = useT();
-  const locale = useLocale();
+  const href = useHref();
+  const [step, setStep] = createSignal(0);
+  let track: HTMLDivElement | undefined;
+  const last = LANDING_FEATURES.length - 1;
+  const onScroll = () => {
+    if (!track) return;
+    const passed = -track.getBoundingClientRect().top;
+    const next = Math.floor((passed + LANDING_STEP_PX / 2) / LANDING_STEP_PX);
+    setStep(Math.min(last, Math.max(0, next)));
+  };
+  onSettled(() => {
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  });
+  const link = (feature: Feature) =>
+    feature.path
+      ? { href: href(feature.path) }
+      : { href: env.VITE_GITHUB_URL, target: "_blank", rel: "noopener" };
+  const cta = (feature: Feature) => (
+    <a {...link(feature)} class={cn(buttonVariants({ size: "feature" }))}>
+      {t(feature.cta)}
+    </a>
+  );
+
   return (
     <>
-      <FeatureRow
-        title="HOME.F1_TITLE"
-        text="HOME.F1_TEXT"
-        cta="HOME.F1_CTA"
-        to={{ path: "/jobs" }}
+      <div
+        ref={(el) => (track = el)}
+        class="relative hidden lg:block"
+        style={{ height: `${64 + 836 + last * LANDING_STEP_PX}px` }}
       >
-        <div class="flex w-[86%] [zoom:0.7] flex-col gap-3" inert>
-          <For each={props.jobs.jobs.slice(3, 5)}>
-            {(job) => <JobCard job={job} />}
-          </For>
-        </div>
-      </FeatureRow>
-
-      <FeatureRow
-        title="HOME.F2_TITLE"
-        text="HOME.F2_TEXT"
-        cta="HOME.F2_CTA"
-        to={{ path: "/salaries" }}
-      >
-        <Show when={props.pay.count >= 5 && props.pay.median != null}>
-          <div class="w-[84%] rounded-2xl bg-card p-6 shadow-sm">
-            <SalaryRange
-              p10={props.pay.p10 ?? 0}
-              p25={props.pay.p25 ?? 0}
-              median={props.pay.median ?? 0}
-              p75={props.pay.p75 ?? 0}
-              p90={props.pay.p90 ?? 0}
-              count={props.pay.count}
-              format={(amount) => money(amount, props.pay.currency, locale())}
-            />
-          </div>
-        </Show>
-      </FeatureRow>
-
-      <FeatureRow
-        title="HOME.F3_TITLE"
-        text="HOME.F3_TEXT"
-        cta="HOME.F3_CTA"
-        to={{ path: "/applications" }}
-      >
-        <div class="flex w-[80%] flex-col gap-2">
-          <For
-            each={props.jobs.jobs
-              .slice(5, 8)
-              .map((job, i): [typeof job, ApplicationStatus] => [
-                job,
-                (["interviewing", "applied", "offer"] as const)[i] ?? "applied",
-              ])}
-          >
-            {([job, status]) => (
-              <div class="flex items-center gap-3 rounded-xl bg-card p-3 shadow-sm">
-                <CompanyTile job={job} size="sm" />
-                <div class="min-w-0 flex-1">
-                  <div class="truncate text-sm font-semibold">{job.title}</div>
-                  <div class="truncate text-xs text-muted-foreground">
-                    {job.company}
-                  </div>
+        <Container class="sticky top-16 mt-16 flex h-[836px]">
+          <div class="relative w-96 shrink-0">
+            <For each={LANDING_FEATURES}>
+              {(feature, i) => (
+                <div
+                  class="absolute inset-x-0 top-[202px] flex h-108 flex-col pt-13 transition-opacity duration-550 ease-in-out"
+                  style={{ opacity: step() === i() ? 1 : 0 }}
+                  inert={step() !== i()}
+                >
+                  <h3 class="font-display text-5xl leading-12 font-semibold">
+                    {t(feature.title)}
+                  </h3>
+                  <p class="mt-4 min-h-30 text-base leading-6">
+                    {t(feature.text)}
+                  </p>
+                  <div class="mt-12">{cta(feature)}</div>
                 </div>
-                <span class="rounded-md bg-brand/20 px-2 py-1 text-xs font-medium">
-                  {t(STATUS_LABELS[status])}
-                </span>
-              </div>
-            )}
-          </For>
-        </div>
-      </FeatureRow>
+              )}
+            </For>
+          </div>
+          <div class="ml-auto h-full w-182 overflow-hidden">
+            <div
+              class="transition-transform duration-550 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `translateY(${-836 * step()}px)` }}
+            >
+              <For each={LANDING_FEATURES}>
+                {(feature) => (
+                  <div class="flex h-[836px] items-center">
+                    <div class="h-[546px] w-full overflow-hidden rounded-3xl bg-panel">
+                      <FeatureMockup
+                        id={feature.id}
+                        jobs={props.jobs}
+                        pay={props.pay}
+                      />
+                    </div>
+                  </div>
+                )}
+              </For>
+            </div>
+          </div>
+        </Container>
+      </div>
 
-      <FeatureRow
-        title="HOME.F4_TITLE"
-        text="HOME.F4_TEXT"
-        cta="HOME.F4_CTA"
-        to={{ url: env.VITE_GITHUB_URL }}
-      >
-        <div class="flex w-[70%] flex-col items-center gap-5 rounded-2xl bg-card p-8 text-center shadow-sm">
-          <div class="flex items-center gap-4">
-            <span
-              class="icon-[flag--eu-4x3] h-12 w-16 rounded-md"
-              aria-hidden="true"
-            />
-            <span class="icon-[lucide--github] size-12" aria-hidden="true" />
-          </div>
-          <div class="font-mono text-sm">
-            AGPL-3.0 · {env.VITE_GITHUB_URL.replace(/^https?:\/\//, "")}
-          </div>
-        </div>
-      </FeatureRow>
+      <Container class="flex flex-col gap-14 pt-6 lg:hidden">
+        <For each={LANDING_FEATURES}>
+          {(feature) => (
+            <section class="flex flex-col items-center text-center">
+              <h3 class="font-display text-2xl leading-6 font-semibold">
+                {t(feature.title)}
+              </h3>
+              <p class="mt-3 text-xs leading-4">{t(feature.text)}</p>
+              <div class="-mx-2 mt-6 h-[269px] self-stretch overflow-hidden rounded-xl bg-panel">
+                <FeatureMockup
+                  id={feature.id}
+                  jobs={props.jobs}
+                  pay={props.pay}
+                />
+              </div>
+              <div class="mt-6">{cta(feature)}</div>
+            </section>
+          )}
+        </For>
+      </Container>
     </>
   );
 }

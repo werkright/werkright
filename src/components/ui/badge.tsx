@@ -20,13 +20,19 @@ const badgeVariants = cva(
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
         success: "bg-success/15 text-success",
-        brand: "bg-brand/15 text-foreground",
-        info: "bg-info/15 text-foreground",
+        brand: "bg-brand/10 text-foreground",
+        info: "bg-info/10 text-foreground",
+        mint: "bg-brand/20 text-foreground",
+        // Jobright's black "+2 more" pill.
+        solid: "bg-foreground text-background",
       },
       size: {
         default: "",
         // Jobright's tags in the job detail action bar.
-        lg: "h-8 rounded-lg px-3 text-[13px]",
+        lg: "h-8 rounded-lg px-3 text-sm font-normal",
+        // Jobright's card badges and detail tags.
+        tag: "h-5.5 rounded-sm px-1.5 text-[11px]",
+        "tag-lg": "h-6.5 rounded-sm px-2 text-[13px] font-normal",
       },
     },
     defaultVariants: {

@@ -1,6 +1,7 @@
 import { Title } from "@solidjs/meta";
 import type { RouteDefinition } from "@solidjs/router";
 import { env } from "virtual:solid-env/client";
+import { AppMain, AppPage } from "@/components/layout/app/app-page";
 import { LegalDoc } from "@/components/pages/legal/legal-doc";
 import { useT } from "@/i18n";
 import { getLegal } from "@/lib/api/queries";
@@ -15,11 +16,15 @@ export default function Privacy() {
   return (
     <>
       <Title>{`${t("PRIVACY.TITLE")} · ${env.VITE_APP_NAME}`}</Title>
-      <LegalDoc
-        updated="PRIVACY.UPDATED"
-        intro="PRIVACY.INTRO"
-        sections={PRIVACY_SECTIONS}
-      />
+      <AppPage>
+        <AppMain>
+          <LegalDoc
+            updated="PRIVACY.UPDATED"
+            intro="PRIVACY.INTRO"
+            sections={PRIVACY_SECTIONS}
+          />
+        </AppMain>
+      </AppPage>
     </>
   );
 }

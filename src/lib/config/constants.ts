@@ -1,6 +1,6 @@
 import type { Locale, MessageKey } from "@/i18n";
-import type { Pathname } from "@/i18n/routing";
-import { ApplicationStatus } from "@/openapi/model";
+import type { Pathname, StaticPathname } from "@/i18n/routing";
+import { ApplicationStatus, type JobKind } from "@/openapi/model";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
@@ -70,14 +70,44 @@ export const PERIOD_LABELS: Record<string, MessageKey> = {
   year: "PERIOD.YEAR",
 };
 
-export const EXPLORE_NAV: NavItem[] = [
-  { icon: "icon-[lucide--briefcase]", key: "NAV.JOBS", path: "/jobs" },
+/** The two listing categories, Jobright's segmented switch in the landing header. */
+export const KIND_NAV: (NavItem & { kind: JobKind })[] = [
   {
-    icon: "icon-[lucide--circle-dollar-sign]",
-    key: "NAV.SALARIES",
-    path: "/salaries",
+    icon: "icon-[lucide--briefcase]",
+    key: "NAV.JOBS",
+    path: "/jobs",
+    kind: "job",
+  },
+  {
+    icon: "icon-[lucide--laptop]",
+    key: "NAV.FREELANCE",
+    path: "/freelance",
+    kind: "freelance",
   },
 ];
+
+/** The list page of each category. */
+export const KIND_LIST = {
+  job: "/jobs",
+  freelance: "/freelance",
+} as const satisfies Record<JobKind, StaticPathname>;
+
+export const SALARIES_NAV: NavItem = {
+  icon: "icon-[lucide--circle-dollar-sign]",
+  key: "NAV.SALARIES",
+  path: "/salaries",
+};
+
+export const EXPLORE_NAV: NavItem[] = [...KIND_NAV, SALARIES_NAV];
+
+/** Result count above a list, by category and plural form. */
+export const COUNT_KEYS = {
+  job: { one: "JOBS.COUNT_ONE", other: "JOBS.COUNT_OTHER" },
+  freelance: {
+    one: "JOBS.FREELANCE_COUNT_ONE",
+    other: "JOBS.FREELANCE_COUNT_OTHER",
+  },
+} as const satisfies Record<JobKind, Record<"one" | "other", MessageKey>>;
 
 export const COLLECTIONS_NAV: NavItem[] = [
   { icon: "icon-[lucide--heart]", key: "NAV.SAVED", path: "/saved" },
@@ -94,6 +124,33 @@ export const SETTINGS_NAV: NavItem = {
   path: "/settings",
 };
 
+/** Sidebar sections in Jobright's order, each with its small muted label. */
+export const SIDEBAR_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
+  { label: "NAV.EXPLORE", items: EXPLORE_NAV },
+  { label: "NAV.COLLECTIONS", items: COLLECTIONS_NAV },
+];
+
+/** Pages drawn in Jobright's landing layout instead of the app shell. */
+export const LANDING_ROUTES: Pathname[] = ["/", "/signin"];
+
+/** Jobright forces the icon rail up to 1280px wide. */
+export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
+
+export const SETTINGS_TABS: { value: string; icon: string; key: MessageKey }[] =
+  [
+    {
+      value: "appearance",
+      icon: "icon-[lucide--palette]",
+      key: "SETTINGS.APPEARANCE",
+    },
+    { value: "data", icon: "icon-[lucide--database]", key: "SETTINGS.DATA" },
+    {
+      value: "account",
+      icon: "icon-[lucide--user-round]",
+      key: "SETTINGS.ACCOUNT",
+    },
+  ];
+
 /** Every page link, for the footer and the phone tab bar. */
 export const ALL_NAV: NavItem[] = [
   ...EXPLORE_NAV,
@@ -101,11 +158,12 @@ export const ALL_NAV: NavItem[] = [
   SETTINGS_NAV,
 ];
 
-/** Big display title above app pages, none on the landing page and the job detail. */
+/** Uppercase title in the app header, none on the landing and sign in pages. */
 export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/": null,
   "/jobs": "NAV.JOBS",
-  "/jobs/:id": null,
+  "/jobs/:id": "NAV.JOBS",
+  "/freelance": "NAV.FREELANCE",
   "/saved": "NAV.SAVED",
   "/applications": "NAV.APPLICATIONS",
   "/salaries": "NAV.SALARIES",
@@ -156,4 +214,83 @@ export const TERMS_SECTIONS: LegalSection[] = [
   { title: "TERMS.TAKEDOWN_TITLE", body: "TERMS.TAKEDOWN_BODY" },
   { title: "TERMS.CHANGES_TITLE", body: "TERMS.CHANGES_BODY" },
   { title: "TERMS.LAW_TITLE", body: "TERMS.LAW_BODY" },
+];
+
+export const SIGNIN_NAV: NavItem = {
+  icon: "icon-[lucide--log-in]",
+  key: "TOP.SIGN_IN",
+  path: "/signin",
+};
+
+/** Footer link columns, Jobright's four column layout (the fourth is the GitHub link). */
+export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
+  { title: "FOOTER.PRODUCT", links: [...EXPLORE_NAV, ...COLLECTIONS_NAV] },
+  { title: "FOOTER.ACCOUNT", links: [SIGNIN_NAV, SETTINGS_NAV] },
+  { title: "FOOTER.LEGAL", links: LEGAL_NAV },
+];
+
+/** Laurel badges under the landing hero. */
+export const LANDING_LAURELS: { top: MessageKey; main: MessageKey }[] = [
+  { top: "HOME.BADGE_OPEN_TOP", main: "HOME.BADGE_OPEN" },
+  { top: "HOME.BADGE_EU_TOP", main: "HOME.BADGE_EU" },
+  { top: "HOME.BADGE_FREE_TOP", main: "HOME.BADGE_FREE" },
+];
+
+/** The landing feature steps, the mockup for each is picked by its id. */
+export const LANDING_FEATURES: {
+  id: "jobs" | "salaries" | "tracker" | "open";
+  title: MessageKey;
+  text: MessageKey;
+  cta: MessageKey;
+  path: StaticPathname | null;
+}[] = [
+  {
+    id: "jobs",
+    title: "HOME.F1_TITLE",
+    text: "HOME.F1_TEXT",
+    cta: "HOME.F1_CTA",
+    path: "/jobs",
+  },
+  {
+    id: "salaries",
+    title: "HOME.F2_TITLE",
+    text: "HOME.F2_TEXT",
+    cta: "HOME.F2_CTA",
+    path: "/salaries",
+  },
+  {
+    id: "tracker",
+    title: "HOME.F3_TITLE",
+    text: "HOME.F3_TEXT",
+    cta: "HOME.F3_CTA",
+    path: "/applications",
+  },
+  {
+    id: "open",
+    title: "HOME.F4_TITLE",
+    text: "HOME.F4_TEXT",
+    cta: "HOME.F4_CTA",
+    path: null,
+  },
+];
+
+/** Statuses shown on the tracker mockup of the landing page. */
+export const LANDING_TRACKER_STATUSES: ApplicationStatus[] = [
+  "interviewing",
+  "applied",
+  "offer",
+];
+
+/** Scroll distance per feature step on the landing page, Jobright's 916px. */
+export const LANDING_STEP_PX = 916;
+
+export const LANDING_FAQ: { q: MessageKey; a: MessageKey }[] = [
+  { q: "HOME.FAQ_SOURCE_Q", a: "HOME.FAQ_SOURCE_A" },
+  { q: "HOME.FAQ_FREE_Q", a: "HOME.FAQ_FREE_A" },
+  { q: "HOME.FAQ_ACCOUNT_Q", a: "HOME.FAQ_ACCOUNT_A" },
+  { q: "HOME.FAQ_SALARY_Q", a: "HOME.FAQ_SALARY_A" },
+  { q: "HOME.FAQ_REGIONS_Q", a: "HOME.FAQ_REGIONS_A" },
+  { q: "HOME.FAQ_DATA_Q", a: "HOME.FAQ_DATA_A" },
+  { q: "HOME.FAQ_CODE_Q", a: "HOME.FAQ_CODE_A" },
+  { q: "HOME.FAQ_MORE_Q", a: "HOME.FAQ_MORE_A" },
 ];

@@ -1,6 +1,7 @@
 import { Title } from "@solidjs/meta";
 import type { RouteDefinition } from "@solidjs/router";
 import { env } from "virtual:solid-env/client";
+import { AppMain, AppPage } from "@/components/layout/app/app-page";
 import { LegalDoc } from "@/components/pages/legal/legal-doc";
 import { useT } from "@/i18n";
 import { getLegal } from "@/lib/api/queries";
@@ -15,11 +16,15 @@ export default function Terms() {
   return (
     <>
       <Title>{`${t("TERMS.TITLE")} · ${env.VITE_APP_NAME}`}</Title>
-      <LegalDoc
-        updated="TERMS.UPDATED"
-        intro="TERMS.INTRO"
-        sections={TERMS_SECTIONS}
-      />
+      <AppPage>
+        <AppMain>
+          <LegalDoc
+            updated="TERMS.UPDATED"
+            intro="TERMS.INTRO"
+            sections={TERMS_SECTIONS}
+          />
+        </AppMain>
+      </AppPage>
     </>
   );
 }

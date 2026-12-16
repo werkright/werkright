@@ -14,14 +14,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { SettingsSection } from "./settings-section";
+import { SettingsRow } from "./settings-row";
 
 export function DataSettings() {
   const t = useT();
   const collections = useCollections();
   const [confirming, setConfirming] = createSignal(false);
   return (
-    <SettingsSection
+    <SettingsRow
       title={t("SETTINGS.DATA")}
       text={t("SETTINGS.DATA_TEXT", {
         saved: collections.counts.saved(),
@@ -29,7 +29,8 @@ export function DataSettings() {
       })}
     >
       <Button
-        variant="outline"
+        variant="chip"
+        size="chip"
         onClick={() =>
           downloadFile(
             JSON.stringify(collections.store, null, 2),
@@ -44,7 +45,7 @@ export function DataSettings() {
       <AlertDialog open={confirming()} onOpenChange={setConfirming}>
         <AlertDialogTrigger
           render={(trigger) => (
-            <Button {...trigger} variant="ghost" class="text-destructive" />
+            <Button {...trigger} variant="destructive" size="chip" />
           )}
         >
           <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
@@ -68,6 +69,6 @@ export function DataSettings() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </SettingsSection>
+    </SettingsRow>
   );
 }

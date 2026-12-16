@@ -17,21 +17,22 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-/** Jobright's sticky bar above the detail: close with ESC, badges, save, applied and apply. */
+/** Jobright's bar above the detail, close with ESC, tag pills, save, applied and APPLY NOW. */
 export function JobActionBar(props: { job: JobDetail }) {
   const t = useT();
   const locale = useLocale();
   const href = useHref();
   const navigate = useNavigate();
   const close = (event: KeyboardEvent) => {
-    if (event.key === "Escape") navigate(href("/jobs"));
+    if (event.key === "Escape" && !event.defaultPrevented)
+      navigate(href("/jobs"));
   };
   onSettled(() => {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   });
   return (
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="mb-4 flex flex-wrap items-center gap-1">
       <Tooltip>
         <TooltipTrigger
           aria-label={t("DETAIL.CLOSE")}
@@ -39,26 +40,29 @@ export function JobActionBar(props: { job: JobDetail }) {
             <a
               {...trigger}
               href={href("/jobs")}
-              class={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+              class={cn(
+                buttonVariants({ variant: "chip", size: "chip" }),
+                "mr-1 gap-2.5 px-2.5",
+              )}
             />
           )}
         >
-          <span class="icon-[lucide--x] size-4" aria-hidden="true" />
-          <kbd class="rounded border px-1 text-[10px] text-muted-foreground">
+          <span class="icon-[lucide--x] size-5" aria-hidden="true" />
+          <kbd class="rounded-sm bg-muted px-1 font-sans text-[9px] leading-4 text-muted-foreground">
             ESC
           </kbd>
         </TooltipTrigger>
-        <TooltipContent>{t("DETAIL.CLOSE")}</TooltipContent>
+        <TooltipContent variant="pill">{t("DETAIL.CLOSE")}</TooltipContent>
       </Tooltip>
-      <Badge variant="brand" size="lg">
+      <Badge variant="info" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>
       <Show when={isNew(props.job.posted_at ?? props.job.first_seen)}>
-        <Badge variant="info" size="lg">
+        <Badge variant="secondary" size="lg">
           {t("JOB.NEW")}
         </Badge>
       </Show>
-      <div class="ml-auto flex items-center gap-2">
+      <div class="ml-auto flex items-center gap-3">
         <SaveButton job={props.job} />
         <AppliedButton job={props.job} />
         <a

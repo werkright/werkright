@@ -10,7 +10,7 @@ import { useT } from "@/i18n";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import type { ApplicationStatus } from "@/openapi/model";
 
-/** Search, status filter with counts and CSV export above the tracker. */
+/** Jobright's applied toolbar, search and Export, plus our status chips with counts. */
 export function ApplicationsToolbar(props: {
   query: string;
   onQuery: (value: string) => void;
@@ -24,24 +24,41 @@ export function ApplicationsToolbar(props: {
   const pick = (value: string[]) =>
     props.onFilter(STATUSES.find((s) => s === value[0]) ?? "all");
   return (
-    <div class="flex flex-wrap items-center gap-2">
-      <InputGroup class="h-8 sm:w-64">
-        <InputGroupInput
-          type="search"
-          value={props.query}
-          onInput={(event) => props.onQuery(event.currentTarget.value)}
-          placeholder={t("APPLICATIONS.SEARCH")}
-        />
-        <InputGroupAddon>
-          <span class="icon-[lucide--search] size-4" aria-hidden="true" />
-        </InputGroupAddon>
-      </InputGroup>
+    <div class="mb-4 flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <InputGroup variant="chip" class="w-61">
+          <InputGroupInput
+            type="search"
+            value={props.query}
+            onInput={(event) => props.onQuery(event.currentTarget.value)}
+            placeholder={t("APPLICATIONS.SEARCH")}
+          />
+          <InputGroupAddon>
+            <span
+              class="icon-[lucide--search] size-4 text-foreground"
+              aria-hidden="true"
+            />
+          </InputGroupAddon>
+        </InputGroup>
+        <Button
+          variant="chip"
+          size="chip"
+          class="ml-auto text-muted-foreground"
+          onClick={() => props.onExport()}
+        >
+          <span
+            class="icon-[lucide--download] size-4 text-foreground"
+            aria-hidden="true"
+          />
+          {t("APPLICATIONS.EXPORT")}
+        </Button>
+      </div>
       <ToggleGroup
-        variant="outline"
+        variant="chip"
         size="sm"
         spacing={1}
         class="flex-wrap"
-        value={[props.filter === "all" ? "all" : props.filter]}
+        value={[props.filter]}
         onValueChange={pick}
       >
         <ToggleGroupItem value="all">
@@ -57,15 +74,6 @@ export function ApplicationsToolbar(props: {
           )}
         </For>
       </ToggleGroup>
-      <Button
-        variant="ghost"
-        size="sm"
-        class="ml-auto"
-        onClick={() => props.onExport()}
-      >
-        <span class="icon-[lucide--download] size-4" aria-hidden="true" />
-        {t("APPLICATIONS.EXPORT")}
-      </Button>
     </div>
   );
 }

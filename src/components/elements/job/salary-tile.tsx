@@ -1,46 +1,76 @@
 import { Show } from "solid-js";
-import { useStatedPay } from "@/hooks/jobs/use-stated-pay";
+import { usePayParts, useStatedPay } from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
 import type { Job } from "@/openapi/model";
 
-/** Dark tile on the right of a card, where Jobright shows the match score. Ours leads with pay. */
+/** Jobright's dark match panel on the right of a card, holding the stated pay instead of a score. */
 export function SalaryTile(props: { job: Job }) {
   const t = useT();
-  const stated = useStatedPay(() => props.job);
+  const parts = usePayParts(() => props.job);
+  const text = useStatedPay(() => props.job);
   return (
     <div
       class={[
-        "flex items-center justify-between gap-2 rounded-xl bg-linear-to-r from-tile px-4 py-3 text-white sm:flex-col sm:justify-center sm:bg-linear-to-b sm:p-4 sm:text-center",
-        stated() ? "to-tile-stated" : "to-tile-pending",
+        "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-linear-to-r from-tile px-4 py-3 text-white sm:h-full sm:flex-col sm:flex-nowrap sm:gap-0 sm:bg-linear-to-b sm:pt-6 sm:pb-4 sm:text-center",
+        text() ? "to-tile-stated" : "to-tile-pending",
       ]}
     >
-      <div class="text-[11px] font-medium tracking-wider text-white/70 uppercase">
-        {t("SALARY.TITLE")}
-      </div>
-      <Show
-        when={stated()}
-        fallback={
-          <>
-            <div class="hidden size-16 place-items-center rounded-full border-2 border-dashed border-white/30 text-xl text-white/70 sm:grid">
+      <div class="sm:grid sm:h-20 sm:w-full sm:place-items-center">
+        <Show
+          when={text()}
+          fallback={
+            <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
               ?
-            </div>
-            <div class="text-sm font-semibold uppercase">
-              {t("SALARY.PENDING")}
-            </div>
-          </>
-        }
-      >
-        {(text) => (
-          <>
-            <div class="text-lg leading-snug font-semibold text-brand">
-              {text()}
-            </div>
-            <div class="text-[11px] font-medium text-white/70">
-              {t("SALARY.STATED")}
-            </div>
-          </>
-        )}
-      </Show>
+            </span>
+          }
+        >
+          {(stated) => (
+            <Show
+              when={parts()}
+              fallback={
+                <span class="line-clamp-3 text-sm font-semibold">
+                  {stated()}
+                </span>
+              }
+            >
+              {(pay) => (
+                <span class="flex flex-col leading-tight">
+                  <span class="text-xl font-semibold text-brand tabular-nums">
+                    {pay().low}
+                  </span>
+                  <Show when={pay().high}>
+                    {(high) => (
+                      <span class="text-[13px] font-medium text-white/80 tabular-nums">
+                        {t("PAY.TO")} {high()}
+                      </span>
+                    )}
+                  </Show>
+                </span>
+              )}
+            </Show>
+          )}
+        </Show>
+      </div>
+      <div class="order-first text-sm leading-[22px] font-semibold uppercase sm:order-none sm:mt-3">
+        {text() ? t("SALARY.TITLE") : t("SALARY.NONE")}
+      </div>
+      <div class="my-3 hidden h-px w-full bg-white/15 sm:block" />
+      <ul class="flex w-full flex-col gap-1 text-left text-[11px] leading-4 font-medium text-white/80 sm:text-white">
+        <Show when={text()} fallback={<li>{t("SALARY.PENDING")}</li>}>
+          <li class="flex items-center gap-0.5">
+            <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+            {t("SALARY.STATED")}
+          </li>
+          <Show when={parts()?.period}>
+            {(period) => (
+              <li class="flex items-center gap-0.5">
+                <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+                {period()}
+              </li>
+            )}
+          </Show>
+        </Show>
+      </ul>
     </div>
   );
 }

@@ -6,24 +6,31 @@
 @import "@fontsource/titillium-web/latin-700.css";
 @plugin "@iconify/tailwind4";
 
-/* shadcn semantic tokens with UnoRouter's light and dark palettes. Components
+/* shadcn semantic tokens with Jobright's light and dark palettes. Components
    use only these names. The theme is just `color-scheme` on <html>. */
 @theme {
-  --color-background: light-dark(#fafafa, #050505);
-  --color-foreground: light-dark(#09090b, #f8fafc);
-  --color-card: light-dark(#ffffff, #0a0a0a);
-  --color-card-foreground: light-dark(#09090b, #f8fafc);
-  --color-popover: light-dark(#ffffff, #0a0a0a);
-  --color-popover-foreground: light-dark(#09090b, #f8fafc);
-  --color-primary: light-dark(#18181b, #ffffff);
-  --color-primary-foreground: light-dark(#fafafa, #000000);
-  --color-secondary: light-dark(#f4f4f5, rgb(255 255 255 / 0.05));
-  --color-secondary-foreground: light-dark(#18181b, #f8fafc);
-  --color-muted: light-dark(#f4f4f5, rgb(255 255 255 / 0.05));
-  --color-muted-foreground: light-dark(#71717a, #9ca3af);
-  --color-accent: light-dark(#f4f4f5, rgb(255 255 255 / 0.05));
-  --color-accent-foreground: light-dark(#18181b, #f8fafc);
-  --color-success: #10b981;
+  --color-background: light-dark(#fafafa, #1a1b1b);
+  --color-foreground: light-dark(#000000, #d6d8d8);
+  --color-card: light-dark(#ffffff, #232424);
+  --color-card-foreground: light-dark(#000000, #d6d8d8);
+  --color-popover: light-dark(#ffffff, #232424);
+  --color-popover-foreground: light-dark(#000000, #d6d8d8);
+  --color-primary: light-dark(#000000, #d6d8d8);
+  --color-primary-foreground: light-dark(#ffffff, #1a1b1b);
+  --color-secondary: light-dark(#f3f4f5, rgb(255 255 255 / 0.04));
+  --color-secondary-foreground: light-dark(#000000, #d6d8d8);
+  --color-muted: light-dark(#f3f4f5, rgb(255 255 255 / 0.04));
+  --color-muted-foreground: light-dark(
+    rgb(0 0 0 / 0.45),
+    rgb(214 216 216 / 0.5)
+  );
+  --color-accent: light-dark(#f3f3f3, rgb(255 255 255 / 0.06));
+  --color-accent-foreground: light-dark(#000000, #d6d8d8);
+  /* Selected sidebar and settings rows. */
+  --color-selected: light-dark(#f1f1f1, rgb(255 255 255 / 0.08));
+  /* Settings pane and info boxes, Jobright's second background. */
+  --color-surface: light-dark(#f8f9fa, #1f2020);
+  --color-success: #28c86e;
   /* Jobright's mint, for the primary action and highlights. */
   --color-brand: #00f0a0;
   --color-brand-foreground: #000000;
@@ -35,14 +42,19 @@
   --color-tile: #000000;
   --color-tile-stated: #00503d;
   --color-tile-pending: #425250;
-  --color-destructive: #ef4444;
-  --color-border: light-dark(#e4e4e7, rgb(255 255 255 / 0.1));
-  --color-input: light-dark(#e4e4e7, rgb(255 255 255 / 0.1));
-  --color-ring: light-dark(#a1a1aa, rgb(255 255 255 / 0.2));
+  --color-destructive: #ff465a;
+  --color-border: light-dark(#f3f3f3, rgb(255 255 255 / 0.06));
+  --color-input: light-dark(#f0f1f2, rgb(255 255 255 / 0.1));
+  --color-ring: #00a86b;
+  /* Jobright floats only menus and popovers. */
+  --shadow-md: 0 32px 80px light-dark(rgb(0 10 20 / 0.3), rgb(0 0 0 / 0.8));
+  --shadow-lg: 0 32px 80px light-dark(rgb(0 10 20 / 0.3), rgb(0 0 0 / 0.8));
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.875rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  /* Jobright shows the full sidebar only above 1280px. */
+  --breakpoint-wide: 80.0625rem;
   --animate-marquee: marquee 80s linear infinite;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   /* Jobright's landing headlines. */

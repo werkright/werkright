@@ -34,7 +34,7 @@ export function SaveButton(props: { job: Job }) {
   );
 }
 
-/** Marking is one way, the tracker is where an application gets removed. */
+/** Jobright's grey pill next to APPLY. Marking is one way, the tracker is where an application gets removed. */
 export function AppliedButton(props: { job: Job }) {
   const t = useT();
   const collections = useCollections();
@@ -47,14 +47,21 @@ export function AppliedButton(props: { job: Job }) {
         render={(trigger) => (
           <Toggle
             {...trigger}
-            variant="soft"
-            size="icon-sm"
+            variant="pill"
+            size="cta"
             pressed={applied()}
             onPressedChange={() => collections.markApplied(props.job)}
           />
         )}
       >
-        <span class="icon-[lucide--check-check] size-4" aria-hidden="true" />
+        <span
+          class={[
+            applied() ? "icon-[lucide--check-check]" : "icon-[lucide--plus]",
+            "size-4",
+          ]}
+          aria-hidden="true"
+        />
+        {t("JOB.APPLIED")}
       </TooltipTrigger>
       <TooltipContent>{label()}</TooltipContent>
     </Tooltip>

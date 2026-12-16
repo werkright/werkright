@@ -1,14 +1,18 @@
+/** A big number with a dotted leader to its icon and a light label under it. */
 export function Stat(props: { value: string; label: string; icon: string }) {
   return (
-    <div class="flex items-center gap-4">
-      <div>
-        <div class="font-display text-[44px] leading-none font-semibold">
-          {props.value}
-        </div>
-        <div class="mt-1 text-base">{props.label}</div>
+    <div class="grid grid-cols-[auto_1fr_auto] items-center gap-x-8">
+      <div class="font-display text-2xl leading-6 font-bold lg:text-[44px] lg:leading-12 lg:font-semibold">
+        {props.value}
       </div>
-      <div class="mb-6 flex-1 border-t-2 border-dotted border-foreground/60" />
-      <span class={[props.icon, "size-10"]} aria-hidden="true" />
+      <div class="border-t border-dashed border-foreground lg:mr-8" />
+      <span
+        class={[props.icon, "size-6 self-start lg:size-10"]}
+        aria-hidden="true"
+      />
+      <div class="col-span-3 text-[13px] leading-4 lg:text-base lg:leading-5 lg:font-light">
+        {props.label}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,8 @@
 import { For, Show, createSignal } from "solid-js";
+import ActivityCard from "@/components/elements/collections/activity-card";
+import { UserRow } from "@/components/elements/account/user-row";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
+import { AppAside, AppMain, AppPage } from "@/components/layout/app/app-page";
 import { ApplicationRow } from "@/components/pages/applications/application-row";
 import { ApplicationsToolbar } from "@/components/pages/applications/applications-toolbar";
 import { useCollections } from "@/components/provider/state/collections-provider";
@@ -10,7 +13,7 @@ import type { ApplicationStatus } from "@/openapi/model";
 import { applicationsCsv, isOverdue } from "@/lib/utils/applications";
 import { downloadFile } from "@/lib/utils/download";
 
-/** Jobright's applied list with a status per row, plus notes and follow ups. */
+/** Jobright's Applied page, toolbar, rows with a status select, plus notes and follow ups. */
 export default function Applications() {
   const t = useT();
   const href = useHref();
@@ -35,46 +38,54 @@ export default function Applications() {
   };
 
   return (
-    <div class="mx-auto flex max-w-5xl flex-col gap-3">
-      <Show
-        when={all().length}
-        fallback={
-          <EmptyState
-            icon="icon-[lucide--list-checks]"
-            title={t("APPLICATIONS.EMPTY_TITLE")}
-            text={t("APPLICATIONS.EMPTY_TEXT")}
-            action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
-          />
-        }
-      >
-        <ApplicationsToolbar
-          query={query()}
-          onQuery={setQuery}
-          filter={filter()}
-          onFilter={setFilter}
-          total={all().length}
-          count={(status) => all().filter((a) => a.status === status).length}
-          onExport={() =>
-            downloadFile(
-              applicationsCsv(all(), (status) => t(STATUS_LABELS[status])),
-              "applications.csv",
-              "text/csv",
-            )
-          }
-        />
+    <AppPage>
+      <AppMain>
         <Show
-          when={visible().length}
+          when={all().length}
           fallback={
-            <p class="py-16 text-center text-muted-foreground">
-              {t("APPLICATIONS.NO_MATCH")}
-            </p>
+            <EmptyState
+              icon="icon-[lucide--list-checks]"
+              title={t("APPLICATIONS.EMPTY_TITLE")}
+              text={t("APPLICATIONS.EMPTY_TEXT")}
+              action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
+            />
           }
         >
-          <For each={visible()}>
-            {(application) => <ApplicationRow application={application} />}
-          </For>
+          <ApplicationsToolbar
+            query={query()}
+            onQuery={setQuery}
+            filter={filter()}
+            onFilter={setFilter}
+            total={all().length}
+            count={(status) => all().filter((a) => a.status === status).length}
+            onExport={() =>
+              downloadFile(
+                applicationsCsv(all(), (status) => t(STATUS_LABELS[status])),
+                "applications.csv",
+                "text/csv",
+              )
+            }
+          />
+          <Show
+            when={visible().length}
+            fallback={
+              <p class="py-16 text-center text-muted-foreground">
+                {t("APPLICATIONS.NO_MATCH")}
+              </p>
+            }
+          >
+            <div class="flex flex-col gap-3">
+              <For each={visible()}>
+                {(application) => <ApplicationRow application={application} />}
+              </For>
+            </div>
+          </Show>
         </Show>
-      </Show>
-    </div>
+      </AppMain>
+      <AppAside>
+        <UserRow />
+        <ActivityCard />
+      </AppAside>
+    </AppPage>
   );
 }

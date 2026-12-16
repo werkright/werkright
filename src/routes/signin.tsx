@@ -1,10 +1,10 @@
-import { Card } from "@/components/ui/card";
-import { useSearchParams } from "@solidjs/router";
 import { For, Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils/cn";
+import { useSearch } from "@/hooks/ui/use-search";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { SIGNIN_PROVIDERS } from "@/lib/config/constants";
@@ -14,13 +14,13 @@ export default function SignIn() {
   const t = useT();
   const href = useHref();
   const collections = useCollections();
-  const [params] = useSearchParams<{ return_to: string }>();
-  const back = () => params.return_to ?? href("/jobs");
+  const search = useSearch();
+  const back = () => search("return_to") || href("/jobs");
   return (
-    <div class="grid place-items-center py-10">
-      <Card class="w-full max-w-md gap-4 p-8">
-        <h2 class="mb-2 text-center text-2xl font-light">
-          {t("SIGNIN.TITLE", { app: env.VITE_APP_NAME })}
+    <div class="grid place-items-center py-10 sm:py-16">
+      <Card class="w-full max-w-[488px] gap-3 rounded-3xl p-8 shadow-lg ring-0">
+        <h2 class="mb-5 text-center text-2xl leading-8 font-light">
+          {t("SIGNIN.TITLE")} <b class="font-bold">{env.VITE_APP_NAME}</b>
         </h2>
         <Show
           when={collections.me()}
@@ -31,7 +31,9 @@ export default function SignIn() {
                   // Sign in runs on the server, the router must not handle it.
                   rel="external"
                   href={`/auth/${provider.id}/login?return_to=${encodeURIComponent(back())}`}
-                  class={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+                  class={cn(
+                    buttonVariants({ variant: "outline", size: "provider" }),
+                  )}
                 >
                   <span class={[provider.icon, "size-5"]} aria-hidden="true" />
                   {t(provider.key)}
@@ -46,15 +48,21 @@ export default function SignIn() {
             </p>
           )}
         </Show>
-        <p class="mt-2 text-center text-sm text-muted-foreground">
-          {t("SIGNIN.TEXT")}
-        </p>
+        <div class="my-2 text-center text-xs text-muted-foreground uppercase">
+          {t("SIGNIN.OR")}
+        </div>
         <a
           href={href("/jobs")}
-          class={cn(buttonVariants({ size: "lg" }), "uppercase")}
+          class={cn(
+            buttonVariants({ size: "provider" }),
+            "font-bold uppercase",
+          )}
         >
           {t("SIGNIN.BROWSE")}
         </a>
+        <p class="mt-4 rounded-lg px-4 py-3 text-center text-sm leading-5 shadow-[inset_0_0_0_1px_var(--color-input)]">
+          {t("SIGNIN.TEXT")}
+        </p>
       </Card>
     </div>
   );

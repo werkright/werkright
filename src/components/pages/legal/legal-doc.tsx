@@ -22,18 +22,18 @@ export function LegalDoc(props: {
     email: legal().email,
   });
   return (
-    <Card role="article" class="mx-auto block max-w-3xl p-6 sm:p-10">
-      <p class="text-muted-foreground">{t(props.updated)}</p>
-      <p class="mt-4 leading-relaxed whitespace-pre-line">
+    <Card role="article" variant="flat" class="block max-w-[833px] px-6 py-6">
+      <p class="text-[13px] text-muted-foreground">{t(props.updated)}</p>
+      <p class="mt-4 text-sm leading-[21px] whitespace-pre-line">
         {t(props.intro, values())}
       </p>
       <For each={props.sections}>
         {(section) => (
           <section class="mt-8">
-            <h2 class="mb-2 text-lg font-semibold">
+            <h2 class="mb-2 text-base leading-5 font-extrabold">
               {t(section.title, values())}
             </h2>
-            <p class="leading-relaxed whitespace-pre-line text-muted-foreground">
+            <p class="text-sm leading-[21px] whitespace-pre-line">
               {t(section.body, values())}
             </p>
           </section>

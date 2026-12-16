@@ -5,14 +5,14 @@ import { switchLocaleHref } from "@/i18n/routing";
 import { LANGUAGES } from "@/lib/config/constants";
 import { toggleVariants } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils/cn";
-import { SettingsSection } from "./settings-section";
+import { SettingsRow } from "./settings-row";
 
 export function LanguageSettings() {
   const t = useT();
   const locale = useLocale();
   const location = useLocation();
   return (
-    <SettingsSection
+    <SettingsRow
       title={t("SETTINGS.LANGUAGE")}
       text={t("SETTINGS.LANGUAGE_TEXT")}
     >
@@ -26,20 +26,17 @@ export function LanguageSettings() {
               language.locale,
             )}
             hreflang={language.locale}
-            class={cn(
-              toggleVariants({ variant: "outline" }),
-              "aria-[current=true]:bg-muted",
-            )}
+            class={cn(toggleVariants({ variant: "chip", size: "sm" }))}
             aria-current={locale() === language.locale ? "true" : undefined}
           >
             <span
-              class={[language.flag, "h-3.5 w-5 rounded-sm"]}
+              class={[language.flag, "h-3 w-4 rounded-xs"]}
               aria-hidden="true"
             />
             {t(language.label)}
           </a>
         )}
       </For>
-    </SettingsSection>
+    </SettingsRow>
   );
 }

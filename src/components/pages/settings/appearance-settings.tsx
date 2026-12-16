@@ -3,18 +3,19 @@ import { useTheme } from "@/components/provider/app/theme-provider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useT } from "@/i18n";
 import { THEME_OPTIONS, THEMES } from "@/lib/config/constants";
-import { SettingsSection } from "./settings-section";
+import { SettingsRow } from "./settings-row";
 
 export function AppearanceSettings() {
   const t = useT();
   const theme = useTheme();
   return (
-    <SettingsSection
-      title={t("SETTINGS.APPEARANCE")}
+    <SettingsRow
+      title={t("SETTINGS.THEME")}
       text={t("SETTINGS.APPEARANCE_TEXT")}
     >
       <ToggleGroup
-        variant="outline"
+        variant="chip"
+        size="sm"
         spacing={1}
         class="flex-wrap"
         value={[theme.theme()]}
@@ -33,6 +34,6 @@ export function AppearanceSettings() {
           )}
         </For>
       </ToggleGroup>
-    </SettingsSection>
+    </SettingsRow>
   );
 }

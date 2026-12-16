@@ -4,12 +4,15 @@
  * werkright API
  * OpenAPI spec version: 0.1.0
  */
+import type { JobKind } from "./jobKind";
 
 export type ListJobsParams = {
   /** Words that must all appear in title or company. */
   q?: string;
   /** ISO country code, upper case. */
   country?: string;
+  /** Freelance projects or employment, both when empty. */
+  kind?: JobKind;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

@@ -1,7 +1,8 @@
 import { env } from "virtual:solid-env/client";
 import { useHref } from "@/i18n/routing";
+import { BrandMark } from "./logo-mark";
 
-export function Logo() {
+export function Logo(props: { nameClass?: string }) {
   const href = useHref();
   return (
     <a
@@ -9,10 +10,13 @@ export function Logo() {
       class="flex items-center gap-2"
       aria-label={env.VITE_APP_NAME}
     >
-      <span class="grid size-9 place-items-center rounded-xl bg-brand font-display text-xl font-bold text-brand-foreground">
-        {env.VITE_APP_NAME.charAt(0)}
-      </span>
-      <span class="font-display text-[26px] leading-none font-bold tracking-tight">
+      <BrandMark />
+      <span
+        class={[
+          "font-display text-[26px] leading-none font-bold tracking-tight",
+          props.nameClass,
+        ]}
+      >
         {env.VITE_APP_NAME}
       </span>
     </a>

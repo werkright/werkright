@@ -9,20 +9,23 @@ export function JobTicker(props: { jobs: Page }) {
   const locale = useLocale();
   return (
     <section
-      class="overflow-hidden bg-black py-9 text-white"
+      class="overflow-hidden bg-tile py-8 text-white lg:py-12"
       aria-hidden="true"
     >
-      <div class="flex w-max animate-marquee gap-16 motion-reduce:animate-none">
+      <div class="flex w-max animate-[marquee_150s_linear_infinite] gap-12 pl-4 motion-reduce:animate-none lg:gap-16 lg:pl-5">
         <For each={[...props.jobs.jobs, ...props.jobs.jobs]}>
           {(job) => (
-            <div class="flex items-center gap-3">
-              <CompanyTile job={job} size="sm" />
-              <div>
-                <div class="text-[13px] text-white/70">
-                  <b class="text-white">{job.company}</b> ·{" "}
+            <div class="flex items-center gap-2 lg:gap-3">
+              <CompanyTile job={job} size="ticker" />
+              <div class="w-45 lg:w-auto lg:max-w-180">
+                <div class="flex items-center gap-1 text-[11px] leading-4 whitespace-nowrap lg:text-[13px] lg:leading-6">
+                  <b class="truncate font-semibold">{job.company}</b>
+                  <span class="size-0.5 shrink-0 rounded-full bg-current" />
                   {ago(job.posted_at ?? job.first_seen, locale())}
                 </div>
-                <div class="max-w-80 truncate text-lg">{job.title}</div>
+                <div class="truncate text-[13px] leading-4 font-semibold lg:text-lg lg:leading-6 lg:font-medium">
+                  {job.title}
+                </div>
               </div>
             </div>
           )}

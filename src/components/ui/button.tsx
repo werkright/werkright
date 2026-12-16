@@ -21,6 +21,22 @@ const buttonVariants = cva(
         // Jobright's mint action with an uppercase label.
         brand:
           "bg-brand font-bold text-brand-foreground uppercase hover:bg-brand/80",
+        // Jobright's landing variants: the grey sign in pill, the outlined second hero action and the framed mint closing button.
+        soft: "bg-foreground/4 text-foreground hover:bg-foreground/8",
+        framed:
+          "border-foreground bg-transparent text-foreground hover:bg-foreground/5",
+        "brand-framed":
+          "border-foreground bg-brand text-brand-foreground hover:bg-brand/80",
+        // Jobright's white filter chip with a hairline inset border.
+        chip: "bg-card font-normal ring-1 ring-border ring-inset hover:bg-accent aria-expanded:bg-accent",
+        "chip-active":
+          "bg-brand/10 font-normal ring-1 ring-brand/40 ring-inset hover:bg-brand/15",
+        // Jobright's AI tool cards in the detail page's right column.
+        tool: "bg-card text-left font-normal ring-1 ring-border ring-inset hover:bg-accent",
+        "tool-active":
+          "bg-linear-to-r from-brand/40 via-info/10 to-brand/40 text-left font-normal hover:from-brand/50",
+        // Jobright's sidebar and settings rows.
+        nav: "justify-start font-[420] hover:bg-accent aria-[current=page]:bg-selected",
       },
       size: {
         default:
@@ -34,11 +50,23 @@ const buttonVariants = cva(
         "icon-sm":
           "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-10",
-        // Jobright's pills for the landing call to action, feature links, header buttons and APPLY.
-        xl: "h-14 min-w-70 gap-2 rounded-full px-10 text-xl",
-        pill: "h-12 min-w-64 gap-2 rounded-full px-10 text-xl",
+        // Jobright's pills for the landing header, hero, feature links, closing call to action, search and APPLY.
         "pill-sm": "h-9 gap-1.5 rounded-full px-6 text-[15px]",
-        cta: "h-8 gap-1 rounded-full px-5",
+        header: "h-9 w-30 rounded-[22px] px-4 text-sm uppercase",
+        "header-sm": "h-7 rounded-2xl px-3 text-sm font-bold uppercase",
+        hero: "h-9 min-w-42 rounded-[28px] px-5 text-sm font-semibold lg:h-14 lg:w-70 lg:px-16 lg:font-display lg:text-2xl lg:font-bold lg:uppercase",
+        feature:
+          "h-10 w-50 rounded-[28px] px-3 text-sm lg:h-12 lg:w-64 lg:text-xl",
+        closing:
+          "h-12 min-w-60 rounded-[36px] px-8 font-display text-2xl font-bold uppercase lg:h-16 lg:min-w-70 lg:px-12 lg:text-[32px] lg:leading-10",
+        go: "h-12 w-20 rounded-[12px] px-4 text-base font-semibold uppercase",
+        provider: "h-12 w-full gap-2 rounded-lg text-base",
+        cta: "h-8 min-w-30 gap-1 rounded-full px-5 text-[13px]",
+        chip: "h-8 gap-1.5 rounded-lg px-2.5 text-[13px]",
+        row: "h-8 w-full gap-1.5 rounded-lg px-2 text-[13px]",
+        "row-lg": "h-10 w-full gap-2 rounded-lg px-3 text-[13px] font-medium",
+        block: "h-10 w-70 rounded-full text-[15px] font-semibold",
+        tool: "h-auto w-full flex-col items-stretch gap-0.5 rounded-xl p-3 whitespace-normal",
         avatar: "size-9 overflow-hidden rounded-full p-0",
       },
     },
