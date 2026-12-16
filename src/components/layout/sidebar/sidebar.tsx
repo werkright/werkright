@@ -66,7 +66,7 @@ export function Sidebar() {
           </TooltipContent>
         </Tooltip>
       </div>
-      <nav class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <nav class="group/nav flex min-h-0 flex-1 flex-col overflow-y-auto">
         <div class="flex flex-col gap-1 p-4 wide:group-data-[collapsed=false]/sidebar:gap-2">
           <For each={SIDEBAR_SECTIONS}>
             {(section) => (

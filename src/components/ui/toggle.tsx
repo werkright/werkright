@@ -1,5 +1,5 @@
 import { Toggle as TogglePrimitive } from "@werkright/solid-base-ui/toggle";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva, type VariantProps } from "@/lib/utils/cva";
 import { omit } from "solid-js";
 import { cn } from "@/lib/utils/cn";
 

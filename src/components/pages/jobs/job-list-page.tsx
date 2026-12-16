@@ -2,7 +2,7 @@ import { For, Show, createMemo, isPending } from "solid-js";
 import ActivityCard from "@/components/elements/collections/activity-card";
 import { UserRow } from "@/components/elements/account/user-row";
 import JobCard from "@/components/elements/job/job-card";
-import { AppAside, AppMain, AppPage } from "@/components/layout/app/app-page";
+import { AppPage } from "@/components/layout/app/app-page";
 import { JobFilters } from "@/components/pages/jobs/job-filters";
 import { JobPager } from "@/components/pages/jobs/job-pager";
 import { useSearch } from "@/hooks/ui/use-search";
@@ -51,43 +51,44 @@ export function JobListPage(props: {
     });
   };
   return (
-    <AppPage>
-      <AppMain>
-        <JobFilters
-          kind={props.kind}
-          q={search("q")}
-          country={search("country")}
-          total={result().total}
-          link={(over) => link({ ...over, page: "1" })}
-        />
-        <Show
-          when={result().jobs.length}
-          fallback={
-            <p class="py-16 text-center text-muted-foreground">
-              {t("JOBS.EMPTY")}
-            </p>
-          }
+    <AppPage
+      aside={
+        <>
+          <UserRow />
+          <ActivityCard />
+        </>
+      }
+    >
+      <JobFilters
+        kind={props.kind}
+        q={search("q")}
+        country={search("country")}
+        total={result().total}
+        link={(over) => link({ ...over, page: "1" })}
+      />
+      <Show
+        when={result().jobs.length}
+        fallback={
+          <p class="py-16 text-center text-muted-foreground">
+            {t("JOBS.EMPTY")}
+          </p>
+        }
+      >
+        <div
+          aria-busy={loading() ? "true" : undefined}
+          class={[
+            "flex flex-col gap-3 transition-opacity",
+            loading() && "opacity-50 delay-150",
+          ]}
         >
-          <div
-            aria-busy={loading() ? "true" : undefined}
-            class={[
-              "flex flex-col gap-3 transition-opacity",
-              loading() && "opacity-50",
-            ]}
-          >
-            <For each={result().jobs}>{(job) => <JobCard job={job} />}</For>
-          </div>
-        </Show>
-        <JobPager
-          page={page()}
-          total={result().total}
-          link={(n) => link({ page: String(n) })}
-        />
-      </AppMain>
-      <AppAside>
-        <UserRow />
-        <ActivityCard />
-      </AppAside>
+          <For each={result().jobs}>{(job) => <JobCard job={job} />}</For>
+        </div>
+      </Show>
+      <JobPager
+        page={page()}
+        total={result().total}
+        link={(n) => link({ page: String(n) })}
+      />
     </AppPage>
   );
 }

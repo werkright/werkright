@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX } from "@solidjs/web";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva, type VariantProps } from "@/lib/utils/cva";
 import { For, Show, createMemo, omit } from "solid-js";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";

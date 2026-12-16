@@ -1,5 +1,5 @@
 import { Button as ButtonPrimitive } from "@werkright/solid-base-ui/button";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva, type VariantProps } from "@/lib/utils/cva";
 import { omit } from "solid-js";
 import { cn } from "@/lib/utils/cn";
 
@@ -36,7 +36,7 @@ const buttonVariants = cva(
         "tool-active":
           "bg-linear-to-r from-brand/40 via-info/10 to-brand/40 text-left font-normal hover:from-brand/50",
         // Jobright's sidebar and settings rows.
-        nav: "justify-start font-[420] hover:bg-accent aria-[current=page]:bg-selected",
+        nav: "justify-start font-[420] hover:bg-accent aria-[current=page]:bg-selected group-has-data-pending/nav:aria-[current=page]:bg-transparent data-pending:bg-selected",
       },
       size: {
         default:

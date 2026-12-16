@@ -1,6 +1,6 @@
 import ActivityCard from "@/components/elements/collections/activity-card";
 import { UserRow } from "@/components/elements/account/user-row";
-import { AppAside, AppMain, AppPage } from "@/components/layout/app/app-page";
+import { AppPage } from "@/components/layout/app/app-page";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
@@ -16,29 +16,30 @@ export default function Saved() {
     );
   const open = () => saved().filter((s) => !collections.isApplied(s.job.id));
   return (
-    <AppPage>
-      <AppMain>
-        <Tabs defaultValue="all" class="flex-1 gap-4">
-          <TabsList variant="line" size="text">
-            <TabsTrigger value="all">
-              {t("SAVED.TAB_ALL", { n: saved().length })}
-            </TabsTrigger>
-            <TabsTrigger value="open">
-              {t("SAVED.TAB_OPEN", { n: open().length })}
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="all" class="flex flex-col">
-            <SavedList jobs={saved()} />
-          </TabsContent>
-          <TabsContent value="open" class="flex flex-col">
-            <SavedList jobs={open()} />
-          </TabsContent>
-        </Tabs>
-      </AppMain>
-      <AppAside>
-        <UserRow />
-        <ActivityCard />
-      </AppAside>
+    <AppPage
+      aside={
+        <>
+          <UserRow />
+          <ActivityCard />
+        </>
+      }
+    >
+      <Tabs defaultValue="all" class="flex-1 gap-4">
+        <TabsList variant="line" size="text">
+          <TabsTrigger value="all">
+            {t("SAVED.TAB_ALL", { n: saved().length })}
+          </TabsTrigger>
+          <TabsTrigger value="open">
+            {t("SAVED.TAB_OPEN", { n: open().length })}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="all" class="flex flex-col">
+          <SavedList jobs={saved()} />
+        </TabsContent>
+        <TabsContent value="open" class="flex flex-col">
+          <SavedList jobs={open()} />
+        </TabsContent>
+      </Tabs>
     </AppPage>
   );
 }

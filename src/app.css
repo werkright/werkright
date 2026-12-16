@@ -1,9 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource/titillium-web/latin-400.css";
-@import "@fontsource/titillium-web/latin-600.css";
-@import "@fontsource/titillium-web/latin-700.css";
 @plugin "@iconify/tailwind4";
 
 /* shadcn semantic tokens with Jobright's light and dark palettes. Components
@@ -131,6 +127,15 @@
     &:where(:root:not([style*="color-scheme"]) *) {
       @slot;
     }
+  }
+}
+
+@keyframes route-progress {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(0.9);
   }
 }
 

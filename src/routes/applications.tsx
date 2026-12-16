@@ -2,7 +2,7 @@ import { For, Show, createSignal } from "solid-js";
 import ActivityCard from "@/components/elements/collections/activity-card";
 import { UserRow } from "@/components/elements/account/user-row";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
-import { AppAside, AppMain, AppPage } from "@/components/layout/app/app-page";
+import { AppPage } from "@/components/layout/app/app-page";
 import { ApplicationRow } from "@/components/pages/applications/application-row";
 import { ApplicationsToolbar } from "@/components/pages/applications/applications-toolbar";
 import { useCollections } from "@/components/provider/state/collections-provider";
@@ -38,54 +38,55 @@ export default function Applications() {
   };
 
   return (
-    <AppPage>
-      <AppMain>
+    <AppPage
+      aside={
+        <>
+          <UserRow />
+          <ActivityCard />
+        </>
+      }
+    >
+      <Show
+        when={all().length}
+        fallback={
+          <EmptyState
+            icon="icon-[lucide--list-checks]"
+            title={t("APPLICATIONS.EMPTY_TITLE")}
+            text={t("APPLICATIONS.EMPTY_TEXT")}
+            action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
+          />
+        }
+      >
+        <ApplicationsToolbar
+          query={query()}
+          onQuery={setQuery}
+          filter={filter()}
+          onFilter={setFilter}
+          total={all().length}
+          count={(status) => all().filter((a) => a.status === status).length}
+          onExport={() =>
+            downloadFile(
+              applicationsCsv(all(), (status) => t(STATUS_LABELS[status])),
+              "applications.csv",
+              "text/csv",
+            )
+          }
+        />
         <Show
-          when={all().length}
+          when={visible().length}
           fallback={
-            <EmptyState
-              icon="icon-[lucide--list-checks]"
-              title={t("APPLICATIONS.EMPTY_TITLE")}
-              text={t("APPLICATIONS.EMPTY_TEXT")}
-              action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
-            />
+            <p class="py-16 text-center text-muted-foreground">
+              {t("APPLICATIONS.NO_MATCH")}
+            </p>
           }
         >
-          <ApplicationsToolbar
-            query={query()}
-            onQuery={setQuery}
-            filter={filter()}
-            onFilter={setFilter}
-            total={all().length}
-            count={(status) => all().filter((a) => a.status === status).length}
-            onExport={() =>
-              downloadFile(
-                applicationsCsv(all(), (status) => t(STATUS_LABELS[status])),
-                "applications.csv",
-                "text/csv",
-              )
-            }
-          />
-          <Show
-            when={visible().length}
-            fallback={
-              <p class="py-16 text-center text-muted-foreground">
-                {t("APPLICATIONS.NO_MATCH")}
-              </p>
-            }
-          >
-            <div class="flex flex-col gap-3">
-              <For each={visible()}>
-                {(application) => <ApplicationRow application={application} />}
-              </For>
-            </div>
-          </Show>
+          <div class="flex flex-col gap-3">
+            <For each={visible()}>
+              {(application) => <ApplicationRow application={application} />}
+            </For>
+          </div>
         </Show>
-      </AppMain>
-      <AppAside>
-        <UserRow />
-        <ActivityCard />
-      </AppAside>
+      </Show>
     </AppPage>
   );
 }

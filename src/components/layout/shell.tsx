@@ -8,6 +8,7 @@ import { switchLocaleHref } from "@/i18n/routing";
 import { LANDING_ROUTES } from "@/lib/config/constants";
 import { requestOrigin } from "@/lib/utils/origin";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { RouteProgress } from "@/components/elements/feedback/route-progress";
 import { AppShell } from "./app/app-shell";
 import { Footer } from "./footer";
 import { MobileNav } from "./nav/mobile-nav";
@@ -27,6 +28,7 @@ export default function Shell(props: ParentProps) {
 
   return (
     <TooltipProvider>
+      <RouteProgress />
       <Title>{env.VITE_APP_NAME}</Title>
       <Meta name="description" content={t("META.DESCRIPTION")} />
       <For each={LOCALES}>

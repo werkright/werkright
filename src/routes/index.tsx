@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <div
       aria-busy={loading() ? "true" : undefined}
-      class={["transition-opacity", loading() && "opacity-60"]}
+      class={["transition-opacity", loading() && "opacity-60 delay-150"]}
     >
       <HeroSection jobs={jobs()} pay={pay()} />
       <HubSection jobs={jobs()} pay={pay()} />
