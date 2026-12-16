@@ -1,6 +1,6 @@
 import { Show, type ParentProps } from "solid-js";
 import { useLocale, useT } from "@/i18n";
-import { sourceName } from "@/lib/utils/format";
+import { sourceName, formatDay } from "@/lib/utils/format";
 import { workplaceKey } from "@/lib/utils/job";
 import type { Job } from "@/openapi/model";
 import { Badge } from "@/components/ui/badge";
@@ -32,8 +32,6 @@ export function JobFacts(props: {
       ? key
       : null;
   };
-  const day = (iso: string) =>
-    new Date(iso).toLocaleDateString(locale(), { dateStyle: "medium" });
   return (
     <dl
       class={[
@@ -70,13 +68,15 @@ export function JobFacts(props: {
         when={props.job.posted_at}
         fallback={
           <Fact icon="icon-[lucide--calendar]">
-            {t("JOB.FOUND", { when: day(props.job.first_seen) })}
+            {t("JOB.FOUND", {
+              when: formatDay(props.job.first_seen, locale()),
+            })}
           </Fact>
         }
       >
         {(posted) => (
           <Fact icon="icon-[lucide--calendar]">
-            {t("JOB.POSTED", { when: day(posted()) })}
+            {t("JOB.POSTED", { when: formatDay(posted(), locale()) })}
           </Fact>
         )}
       </Show>

@@ -2,8 +2,24 @@ import type { Locale } from "@/i18n";
 import { intlLocale } from "@/lib/config/constants";
 import type { Pay } from "@/openapi/model";
 
+/** Today in the visitor's time zone, in the API's date format ("2026-12-17"). */
+export const today = () => Temporal.Now.plainDateISO().toString();
+
+/** A date ("2026-12-17") or a timestamp as a medium date in the visitor's time zone. */
+export function formatDay(value: string, locale: Locale): string {
+  const date =
+    value.length === 10
+      ? Temporal.PlainDate.from(value)
+      : Temporal.Instant.from(value)
+          .toZonedDateTimeISO(Temporal.Now.timeZoneId())
+          .toPlainDate();
+  return date.toLocaleString(intlLocale(locale), { dateStyle: "medium" });
+}
+
 export function ago(iso: string, locale: Locale): string {
-  const secs = (new Date(iso).getTime() - Date.now()) / 1000;
+  const secs = Temporal.Instant.from(iso)
+    .since(Temporal.Now.instant())
+    .total("seconds");
   const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), {
     numeric: "auto",
   });
@@ -20,7 +36,9 @@ export function ago(iso: string, locale: Locale): string {
 }
 
 export function isNew(iso: string): boolean {
-  return Date.now() - new Date(iso).getTime() < 3 * 86400 * 1000;
+  return (
+    Temporal.Now.instant().since(Temporal.Instant.from(iso)).total("hours") < 72
+  );
 }
 
 /** "65.000 € to 80.000 € per year". Returns null when the posting states no figure. */

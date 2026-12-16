@@ -29,7 +29,7 @@ import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import type { Application } from "@/openapi/model";
 import { isOverdue } from "@/lib/utils/applications";
-import { sourceName } from "@/lib/utils/format";
+import { sourceName, formatDay } from "@/lib/utils/format";
 
 /** One tracked application, status, follow up date, note and remove. */
 export function ApplicationRow(props: { application: Application }) {
@@ -44,10 +44,6 @@ export function ApplicationRow(props: { application: Application }) {
       value: status,
       label: t(STATUS_LABELS[status]),
     }));
-  const day = (date: string) =>
-    new Date(`${date}T00:00:00`).toLocaleDateString(locale(), {
-      dateStyle: "medium",
-    });
   return (
     <Card role="article" variant="flat" class="gap-3 p-4">
       <div class="flex flex-wrap items-center gap-3">
@@ -61,7 +57,9 @@ export function ApplicationRow(props: { application: Application }) {
           </a>
           <div class="truncate text-[13px] text-muted-foreground">
             {a().job.company ?? sourceName(a().job.source)} ·{" "}
-            {t("APPLICATIONS.APPLIED_ON", { date: day(a().applied_at) })}
+            {t("APPLICATIONS.APPLIED_ON", {
+              date: formatDay(a().applied_at, locale()),
+            })}
           </div>
         </div>
         <Show when={isOverdue(a())}>

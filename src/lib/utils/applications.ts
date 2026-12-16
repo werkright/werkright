@@ -1,6 +1,6 @@
 import { ApplicationStatus, type Application } from "@/openapi/model";
+import { today } from "@/lib/utils/format";
 
-const today = () => new Date().toISOString().slice(0, 10);
 const isOpen = (status: ApplicationStatus) =>
   status === ApplicationStatus.applied ||
   status === ApplicationStatus.interviewing;

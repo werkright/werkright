@@ -17,6 +17,7 @@ import {
 } from "@/lib/api/queries";
 import type { StaticPathname } from "@/i18n/routing";
 import { COLLECTIONS_STORAGE_KEY } from "@/lib/config/constants";
+import { today } from "@/lib/utils/format";
 import {
   ApplicationStatus,
   type Application,
@@ -166,7 +167,10 @@ export function CollectionsProvider(props: ParentProps) {
       const next = store.saved[key] === undefined;
       setStore((draft) => {
         if (next)
-          draft.saved[key] = { job, saved_at: new Date().toISOString() };
+          draft.saved[key] = {
+            job,
+            saved_at: Temporal.Now.instant().toString(),
+          };
         else delete draft.saved[key];
       });
       if (signedIn()) void setSaved(job.id, next);
@@ -178,7 +182,7 @@ export function CollectionsProvider(props: ParentProps) {
       const entry: Application = {
         job,
         status: ApplicationStatus.applied,
-        applied_at: new Date().toISOString().slice(0, 10),
+        applied_at: today(),
         follow_up: null,
         note: "",
       };
