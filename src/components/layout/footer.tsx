@@ -2,7 +2,7 @@ import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { ALL_NAV } from "@/lib/config/constants";
+import { ALL_NAV, LEGAL_NAV } from "@/lib/config/constants";
 
 export function Footer() {
   const t = useT();
@@ -14,6 +14,13 @@ export function Footer() {
           {env.VITE_APP_NAME}
         </span>
         <For each={ALL_NAV}>
+          {(item) => (
+            <a href={href(item.path)} class="hover:text-foreground">
+              {t(item.key)}
+            </a>
+          )}
+        </For>
+        <For each={LEGAL_NAV}>
           {(item) => (
             <a href={href(item.path)} class="hover:text-foreground">
               {t(item.key)}

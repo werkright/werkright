@@ -1,7 +1,7 @@
 import type { Locale, MessageKey } from "@/i18n";
 import type { Pathname } from "@/i18n/routing";
 import { ApplicationStatus } from "@/openapi/model";
-import type { NavItem, Theme } from "@/lib/types";
+import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
 export const THEME_COOKIE = "theme";
@@ -111,4 +111,33 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/salaries": "NAV.SALARIES",
   "/settings": "NAV.SETTINGS",
   "/signin": null,
+  "/privacy": "PRIVACY.TITLE",
+  "/imprint": "IMPRINT.TITLE",
 };
+
+/** Footer links every page must carry, the imprint by law. */
+export const LEGAL_NAV: NavItem[] = [
+  { icon: "icon-[lucide--shield]", key: "PRIVACY.TITLE", path: "/privacy" },
+  { icon: "icon-[lucide--scale]", key: "IMPRINT.TITLE", path: "/imprint" },
+];
+
+export const IMPRINT_SECTIONS: LegalSection[] = [
+  { title: "IMPRINT.PROVIDER_TITLE", body: "IMPRINT.PROVIDER_BODY" },
+  { title: "IMPRINT.CONTACT_TITLE", body: "IMPRINT.CONTACT_BODY" },
+  { title: "IMPRINT.VAT_TITLE", body: "IMPRINT.VAT_BODY" },
+  { title: "IMPRINT.RESPONSIBLE_TITLE", body: "IMPRINT.RESPONSIBLE_BODY" },
+  { title: "IMPRINT.DISPUTE_TITLE", body: "IMPRINT.DISPUTE_BODY" },
+];
+
+export const PRIVACY_SECTIONS: LegalSection[] = [
+  { title: "PRIVACY.CONTROLLER_TITLE", body: "PRIVACY.CONTROLLER_BODY" },
+  { title: "PRIVACY.HOSTING_TITLE", body: "PRIVACY.HOSTING_BODY" },
+  { title: "PRIVACY.ACCOUNT_TITLE", body: "PRIVACY.ACCOUNT_BODY" },
+  { title: "PRIVACY.COLLECTIONS_TITLE", body: "PRIVACY.COLLECTIONS_BODY" },
+  { title: "PRIVACY.STORAGE_TITLE", body: "PRIVACY.STORAGE_BODY" },
+  { title: "PRIVACY.JOBS_TITLE", body: "PRIVACY.JOBS_BODY" },
+  { title: "PRIVACY.EMAIL_TITLE", body: "PRIVACY.EMAIL_BODY" },
+  { title: "PRIVACY.RECIPIENTS_TITLE", body: "PRIVACY.RECIPIENTS_BODY" },
+  { title: "PRIVACY.RIGHTS_TITLE", body: "PRIVACY.RIGHTS_BODY" },
+  { title: "PRIVACY.CHANGES_TITLE", body: "PRIVACY.CHANGES_BODY" },
+];

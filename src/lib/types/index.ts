@@ -21,3 +21,6 @@ export type NavItem = {
   key: MessageKey;
   path: StaticPathname;
 };
+
+/** One heading and its text on a legal page. Bodies may hold line breaks. */
+export type LegalSection = { title: MessageKey; body: MessageKey };

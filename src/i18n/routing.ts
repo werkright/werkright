@@ -13,6 +13,8 @@ export const pathnames = {
   "/salaries": { en: "/salaries", de: "/gehaelter" },
   "/settings": { en: "/settings", de: "/einstellungen" },
   "/signin": { en: "/signin", de: "/anmelden" },
+  "/privacy": { en: "/privacy", de: "/datenschutz" },
+  "/imprint": { en: "/imprint", de: "/impressum" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Pathname = keyof typeof pathnames;

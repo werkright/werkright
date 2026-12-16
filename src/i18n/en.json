@@ -87,7 +87,8 @@
   },
   "COMMON": {
     "TOGGLE_THEME": "Toggle theme",
-    "SWITCH_LANGUAGE": "Switch language"
+    "SWITCH_LANGUAGE": "Switch language",
+    "PENDING": "[to be added]"
   },
   "THEME": {
     "LIGHT": "Light",
@@ -204,5 +205,45 @@
     "F4_CTA": "View on GitHub",
     "CLOSING": "open jobs waiting for you",
     "CLOSING_CTA": "Find your next job"
+  },
+  "IMPRINT": {
+    "TITLE": "Imprint",
+    "UPDATED": "Last updated: 16 December 2026",
+    "INTRO": "This imprint names the provider of {{ app }}. The provider is a sole proprietorship and not entered in the commercial register.",
+    "PROVIDER_TITLE": "Information according to § 5 DDG",
+    "PROVIDER_BODY": "{{ name }}, trading as {{ app }} (sole proprietorship)\n{{ address }}\nGermany",
+    "CONTACT_TITLE": "Contact",
+    "CONTACT_BODY": "Email: {{ email }}",
+    "VAT_TITLE": "VAT ID",
+    "VAT_BODY": "VAT identification number according to § 27a of the German VAT Act: {{ vatId }}",
+    "RESPONSIBLE_TITLE": "Responsible for content according to § 18 (2) MStV",
+    "RESPONSIBLE_BODY": "{{ name }}\n{{ address }}\nGermany",
+    "DISPUTE_TITLE": "Consumer dispute resolution",
+    "DISPUTE_BODY": "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+  },
+  "PRIVACY": {
+    "TITLE": "Privacy",
+    "UPDATED": "Last updated: 16 December 2026",
+    "INTRO": "This policy explains which personal data {{ app }} processes when you use the website, for what purpose and on which legal basis. {{ app }} runs without analytics, advertising or tracking.",
+    "CONTROLLER_TITLE": "1. Controller",
+    "CONTROLLER_BODY": "{{ name }}, trading as {{ app }}\n{{ address }}\nGermany\nEmail: {{ email }}",
+    "HOSTING_TITLE": "2. Hosting and delivery",
+    "HOSTING_BODY": "The website runs on a server of netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Germany. Every request reaches the server through the network of Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, which handles DNS, encryption and protection against attacks. In doing so Cloudflare processes your IP address, the requested address, the time and technical details of your browser. We have a data processing agreement under Art. 28 GDPR with both providers. Cloudflare is certified under the EU-US Data Privacy Framework, and the European Commission's standard contractual clauses apply as well. The legal basis is our legitimate interest in delivering the website securely and quickly under Art. 6 (1) (f) GDPR.\nOur own server keeps no access logs with IP addresses for this website.",
+    "ACCOUNT_TITLE": "3. Account and sign in",
+    "ACCOUNT_BODY": "An account is optional. You sign in with Google, GitHub or Discord. We send you to that provider, whose privacy policy applies there. Once you agree, the provider gives us your user ID, your name, your profile picture and your email address, the latter only if the provider reports it as verified. A verified email address lets us link sign ins through different providers to the same account. For the session we set a cookie holding a random key, and our server stores only its hash. The legal basis is the performance of the user agreement under Art. 6 (1) (b) GDPR. Sessions expire after 30 days or end when you sign out. We keep account data until you ask us to delete it, an email to {{ email }} is enough.",
+    "COLLECTIONS_TITLE": "4. Saved jobs and applications",
+    "COLLECTIONS_BODY": "Without an account, saved jobs and your applications with status, dates, follow ups and notes stay in your browser's storage (localStorage) and are never sent to us. When you sign in, we copy this data into your account once and from then on store every change on our server, so it is available on every device. The legal basis is Art. 6 (1) (b) GDPR. The data stays stored until you remove it or ask us to delete your account.",
+    "STORAGE_TITLE": "5. Cookies and local storage",
+    "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\ntheme: your chosen color scheme, 1 year, only if you pick one.\ncollections in localStorage: saved jobs and applications without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
+    "JOBS_TITLE": "6. Job ads",
+    "JOBS_BODY": "The job ads come from publicly accessible sources such as employers' career pages and job boards. We show them as the employer published them and link to the original ad. Some ads name contact persons. The legal basis is the legitimate interest of job seekers and our own in a complete overview of open jobs under Art. 6 (1) (f) GDPR. If an ad names you and you do not want that, write to {{ email }} and we will remove it.",
+    "EMAIL_TITLE": "7. Contact by email",
+    "EMAIL_BODY": "When you write to us, we process your email address and your message to reply. The mailbox is hosted by netcup GmbH in Germany, also under a data processing agreement. The legal basis is Art. 6 (1) (f) GDPR, for questions about your account Art. 6 (1) (b) GDPR. We delete messages once they are settled and no legal retention duty applies.",
+    "RECIPIENTS_TITLE": "8. Recipients",
+    "RECIPIENTS_BODY": "Only the service providers named above receive personal data, netcup for the server and email and Cloudflare for delivery. When you sign in with Google, GitHub or Discord, we exchange only what the sign in needs with that provider. We do not sell data or share it for advertising.",
+    "RIGHTS_TITLE": "9. Your rights",
+    "RIGHTS_BODY": "You have the right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR) and to object to processing based on legitimate interests (Art. 21 GDPR). Write to {{ email }} to use them. You can also complain to a data protection supervisory authority, for example in the country where you live.",
+    "CHANGES_TITLE": "10. Changes",
+    "CHANGES_BODY": "When the website or the law changes, we update this policy. The version published here applies."
   }
 }

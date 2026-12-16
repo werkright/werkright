@@ -1,4 +1,5 @@
 import { query } from "@solidjs/router";
+import { env } from "virtual:solid-env/server";
 import { ApiError } from "@/server/fetch";
 import {
   deleteApplication,
@@ -88,3 +89,14 @@ export async function importLocal(input: ImportInput) {
   "use server";
   await importCollections(input);
 }
+
+/** Who runs the site, for the imprint and the privacy policy. */
+export const getLegal = query(async () => {
+  "use server";
+  return {
+    name: env.WR_LEGAL_NAME,
+    address: env.WR_LEGAL_ADDRESS.replaceAll("\\n", "\n"),
+    vatId: env.WR_LEGAL_VAT_ID,
+    email: env.WR_CONTACT_EMAIL,
+  };
+}, "legal");
