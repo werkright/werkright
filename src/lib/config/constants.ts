@@ -113,11 +113,13 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/signin": null,
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",
+  "/terms": "TERMS.TITLE",
 };
 
 /** Footer links every page must carry, the imprint by law. */
 export const LEGAL_NAV: NavItem[] = [
   { icon: "icon-[lucide--shield]", key: "PRIVACY.TITLE", path: "/privacy" },
+  { icon: "icon-[lucide--file-text]", key: "TERMS.TITLE", path: "/terms" },
   { icon: "icon-[lucide--scale]", key: "IMPRINT.TITLE", path: "/imprint" },
 ];
 
@@ -140,4 +142,18 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   { title: "PRIVACY.RECIPIENTS_TITLE", body: "PRIVACY.RECIPIENTS_BODY" },
   { title: "PRIVACY.RIGHTS_TITLE", body: "PRIVACY.RIGHTS_BODY" },
   { title: "PRIVACY.CHANGES_TITLE", body: "PRIVACY.CHANGES_BODY" },
+];
+
+export const TERMS_SECTIONS: LegalSection[] = [
+  { title: "TERMS.SERVICE_TITLE", body: "TERMS.SERVICE_BODY" },
+  { title: "TERMS.NEUTRAL_TITLE", body: "TERMS.NEUTRAL_BODY" },
+  { title: "TERMS.SOURCES_TITLE", body: "TERMS.SOURCES_BODY" },
+  { title: "TERMS.THIRD_TITLE", body: "TERMS.THIRD_BODY" },
+  { title: "TERMS.ACCOUNT_TITLE", body: "TERMS.ACCOUNT_BODY" },
+  { title: "TERMS.FAIR_TITLE", body: "TERMS.FAIR_BODY" },
+  { title: "TERMS.AVAILABILITY_TITLE", body: "TERMS.AVAILABILITY_BODY" },
+  { title: "TERMS.LIABILITY_TITLE", body: "TERMS.LIABILITY_BODY" },
+  { title: "TERMS.TAKEDOWN_TITLE", body: "TERMS.TAKEDOWN_BODY" },
+  { title: "TERMS.CHANGES_TITLE", body: "TERMS.CHANGES_BODY" },
+  { title: "TERMS.LAW_TITLE", body: "TERMS.LAW_BODY" },
 ];

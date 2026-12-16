@@ -245,5 +245,32 @@
     "RIGHTS_BODY": "You have the right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR) and to object to processing based on legitimate interests (Art. 21 GDPR). Write to {{ email }} to use them. You can also complain to a data protection supervisory authority, for example in the country where you live.",
     "CHANGES_TITLE": "10. Changes",
     "CHANGES_BODY": "When the website or the law changes, we update this policy. The version published here applies."
+  },
+  "TERMS": {
+    "TITLE": "Terms",
+    "UPDATED": "Last updated: 16 December 2026",
+    "INTRO": "These terms apply to using {{ app }}. The provider is the operator named in the imprint. By using the website or an account you agree to them.",
+    "SERVICE_TITLE": "1. What {{ app }} is",
+    "SERVICE_BODY": "{{ app }} is software for searching, saving and tracking job ads. We are not an employment agency, we place no one, we make no contracts with employers on your behalf, and we owe neither an interview nor a job. The basic features are free.",
+    "NEUTRAL_TITLE": "2. Neutrality",
+    "NEUTRAL_BODY": "We act only for you. Employers cannot buy visibility, ranking or access to users from us, and we do not pass your data to employers.",
+    "SOURCES_TITLE": "3. Job ads and sources",
+    "SOURCES_BODY": "The ads come from publicly accessible sources such as employers' career pages and job boards and link to the original. The original ad always prevails. We do not adopt third party content as our own and do not check it for accuracy, currency or whether the job is still open. Pay comes from the ad, and analyses such as salary ranges are non binding guidance. We may add, change or remove sources for legal, technical, economic or contractual reasons, and this is not a defect.",
+    "THIRD_TITLE": "4. Third party sites",
+    "THIRD_BODY": "When you follow a link to another site or apply there, that site's terms and privacy policy apply. We remain responsible for the data collected on {{ app }}.",
+    "ACCOUNT_TITLE": "5. Account",
+    "ACCOUNT_BODY": "An account is optional and free. You sign in with Google, GitHub or Discord and make sure nobody else uses your account. You can ask us to delete your account at any time by email to {{ email }}. We may suspend or delete an account that breaks these terms.",
+    "FAIR_TITLE": "6. Fair use",
+    "FAIR_BODY": "Use {{ app }} the way a person uses a website. Not allowed are automated or bulk requests, extracting our data beyond normal use, interfering with operation, and any unlawful use. The source code is published under the AGPL, the license covers the code, not the database of this website.",
+    "AVAILABILITY_TITLE": "7. Availability",
+    "AVAILABILITY_BODY": "We aim for uninterrupted operation but do not owe any particular availability. Maintenance, updates and faults can interrupt the service at times. Features may change or be removed.",
+    "LIABILITY_TITLE": "8. Liability",
+    "LIABILITY_BODY": "We are liable without limitation for intent and gross negligence, for injury to life, body or health and under the Product Liability Act. For simple negligence we are liable only for breaching essential duties, those whose fulfilment makes use possible in the first place and on which you may rely, limited to the typical foreseeable damage. Otherwise liability is excluded.",
+    "TAKEDOWN_TITLE": "9. Removal of content",
+    "TAKEDOWN_BODY": "Source operators, employers and people named in ads can ask for content to be removed by email to {{ email }}. We act on justified requests from sources within 24 hours.",
+    "CHANGES_TITLE": "10. Changes",
+    "CHANGES_BODY": "We may change these terms when the service or the law changes. We tell account holders about material changes in advance by email or on the website. The version published here applies.",
+    "LAW_TITLE": "11. Law",
+    "LAW_BODY": "German law applies. Mandatory consumer protection rules of the country where you live remain unaffected. If a provision is invalid, the others remain valid."
   }
 }

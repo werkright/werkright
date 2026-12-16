@@ -245,5 +245,32 @@
     "RIGHTS_BODY": "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO). Schreib dafür an {{ email }}. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel in dem Land, in dem du wohnst.",
     "CHANGES_TITLE": "10. Änderungen",
     "CHANGES_BODY": "Wenn sich die Website oder die Rechtslage ändert, passen wir diese Erklärung an. Es gilt die hier veröffentlichte Fassung."
+  },
+  "TERMS": {
+    "TITLE": "Nutzungsbedingungen",
+    "UPDATED": "Stand: 16. Dezember 2026",
+    "INTRO": "Diese Bedingungen gelten für die Nutzung von {{ app }}. Anbieter ist der im Impressum genannte Betreiber. Mit der Nutzung der Website oder eines Kontos stimmst du ihnen zu.",
+    "SERVICE_TITLE": "1. Was {{ app }} ist",
+    "SERVICE_BODY": "{{ app }} ist eine Software zum Suchen, Merken und Verfolgen von Stellenangeboten. Wir sind keine Arbeitsvermittlung, vermitteln niemanden, schließen keine Verträge mit Arbeitgebern in deinem Namen und schulden weder ein Vorstellungsgespräch noch eine Stelle. Die Grundfunktionen sind kostenlos.",
+    "NEUTRAL_TITLE": "2. Neutralität",
+    "NEUTRAL_BODY": "Wir handeln nur für dich. Arbeitgeber können bei uns weder Sichtbarkeit noch Platzierung oder Zugriff auf Nutzer kaufen, und wir geben deine Daten nicht an Arbeitgeber weiter.",
+    "SOURCES_TITLE": "3. Stellenanzeigen und Quellen",
+    "SOURCES_BODY": "Die Anzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen und verlinken auf das Original. Maßgeblich ist immer die Originalanzeige. Wir machen uns fremde Inhalte nicht zu eigen und prüfen sie nicht auf Richtigkeit, Aktualität oder Verfügbarkeit der Stelle. Gehaltsangaben stammen aus der Anzeige, Auswertungen wie Gehaltsspannen sind unverbindliche Orientierung. Wir können Quellen aus rechtlichen, technischen, wirtschaftlichen oder vertraglichen Gründen hinzufügen, ändern oder entfernen, ohne dass darin ein Mangel liegt.",
+    "THIRD_TITLE": "4. Seiten Dritter",
+    "THIRD_BODY": "Wenn du über einen Link eine fremde Seite besuchst oder dich dort bewirbst, gelten deren Bedingungen und Datenschutzbestimmungen. Für die Datenerhebung auf {{ app }} bleiben wir verantwortlich.",
+    "ACCOUNT_TITLE": "5. Konto",
+    "ACCOUNT_BODY": "Ein Konto ist freiwillig und kostenlos. Du meldest dich über Google, GitHub oder Discord an und sorgst dafür, dass niemand anderes dein Konto nutzt. Du kannst die Löschung deines Kontos jederzeit per E-Mail an {{ email }} verlangen. Wir können ein Konto sperren oder löschen, wenn es gegen diese Bedingungen verstößt.",
+    "FAIR_TITLE": "6. Faire Nutzung",
+    "FAIR_BODY": "Nutze {{ app }} so, wie ein Mensch eine Website nutzt. Nicht erlaubt sind automatisierte oder massenhafte Abfragen, das Auslesen unserer Daten über die normale Nutzung hinaus, Eingriffe in den Betrieb und jede rechtswidrige Nutzung. Der Quellcode ist unter der AGPL veröffentlicht, die Lizenz gilt für den Code, nicht für die Datenbank dieser Website.",
+    "AVAILABILITY_TITLE": "7. Verfügbarkeit",
+    "AVAILABILITY_BODY": "Wir bemühen uns um einen störungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit. Wartung, Updates und Störungen können den Dienst zeitweise unterbrechen. Funktionen können sich ändern oder wegfallen.",
+    "LIABILITY_TITLE": "8. Haftung",
+    "LIABILITY_BODY": "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Pflichten, deren Erfüllung die Nutzung erst ermöglicht und auf die du vertrauen darfst, begrenzt auf den typischen, vorhersehbaren Schaden. Im Übrigen ist die Haftung ausgeschlossen.",
+    "TAKEDOWN_TITLE": "9. Entfernung von Inhalten",
+    "TAKEDOWN_BODY": "Betreiber einer Quelle, Arbeitgeber und in Anzeigen genannte Personen können die Entfernung von Inhalten per E-Mail an {{ email }} verlangen. Berechtigte Anfragen von Quellen setzen wir innerhalb von 24 Stunden um.",
+    "CHANGES_TITLE": "10. Änderungen",
+    "CHANGES_BODY": "Wir können diese Bedingungen ändern, wenn sich der Dienst oder die Rechtslage ändert. Wesentliche Änderungen teilen wir Kontoinhabern vorher per E-Mail oder auf der Website mit. Es gilt die hier veröffentlichte Fassung.",
+    "LAW_TITLE": "11. Recht",
+    "LAW_BODY": "Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften des Landes, in dem du wohnst, bleiben unberührt. Sollte eine Bestimmung unwirksam sein, bleiben die übrigen wirksam."
   }
 }

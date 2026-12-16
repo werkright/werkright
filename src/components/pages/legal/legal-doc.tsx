@@ -30,7 +30,9 @@ export function LegalDoc(props: {
       <For each={props.sections}>
         {(section) => (
           <section class="mt-8">
-            <h2 class="mb-2 text-lg font-semibold">{t(section.title)}</h2>
+            <h2 class="mb-2 text-lg font-semibold">
+              {t(section.title, values())}
+            </h2>
             <p class="leading-relaxed whitespace-pre-line text-muted-foreground">
               {t(section.body, values())}
             </p>
