@@ -7,6 +7,11 @@
 import type { Job } from "./job";
 
 export type JobDetail = Job & {
-  /** @nullable */
+  /** Whether contact details were masked in `description`. */
+  contact_hidden: boolean;
+  /**
+   * The employer's text with mail addresses and phone numbers masked, the stored text keeps them.
+   * @nullable
+   */
   description?: string | null;
 };
