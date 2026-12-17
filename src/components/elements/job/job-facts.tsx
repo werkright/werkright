@@ -1,7 +1,7 @@
 import { Show, type ParentProps } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { sourceName, formatDay } from "@/lib/utils/format";
-import { workplaceKey } from "@/lib/utils/job";
+import { WORKPLACE_LABELS } from "@/lib/config/constants";
 import type { Job } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
@@ -27,7 +27,7 @@ export function JobFacts(props: {
   const places = () => props.job.locations.filter(Boolean);
   // "Remote" often stands in the location already.
   const workplace = () => {
-    const key = workplaceKey(props.job.workplace);
+    const key = props.job.workplace && WORKPLACE_LABELS[props.job.workplace];
     return key && t(key).toLowerCase() !== places()[0]?.toLowerCase()
       ? key
       : null;

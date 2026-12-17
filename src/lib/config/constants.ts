@@ -1,6 +1,11 @@
 import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
-import { ApplicationStatus, JobKind } from "@/openapi";
+import {
+  ApplicationStatus,
+  JobKind,
+  type PayPeriod,
+  type Workplace,
+} from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 export const PAGE_SIZE = 20;
@@ -80,13 +85,19 @@ export const CURRENCIES = ["EUR", "CHF", "GBP", "USD"] as const;
 /** The currency of our own plans, the free tier shows 0 in it. */
 export const PRICE_CURRENCY = "EUR";
 
-export const PERIOD_LABELS: Record<string, MessageKey> = {
+export const PERIOD_LABELS = {
   hour: "PERIOD.HOUR",
   day: "PERIOD.DAY",
   week: "PERIOD.WEEK",
   month: "PERIOD.MONTH",
   year: "PERIOD.YEAR",
-};
+} satisfies Record<PayPeriod, MessageKey>;
+
+export const WORKPLACE_LABELS = {
+  onsite: "JOB.WORKPLACE.ONSITE",
+  hybrid: "JOB.WORKPLACE.HYBRID",
+  remote: "JOB.WORKPLACE.REMOTE",
+} satisfies Record<Workplace, MessageKey>;
 
 /** The two listing categories, Jobright's segmented switch in the landing header. */
 export const KIND_NAV: (NavItem & { kind: JobKind })[] = [

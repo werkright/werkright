@@ -31,6 +31,19 @@ export interface ApplicationInput {
 }
 
 /**
+ * The time span a pay amount covers.
+ */
+export type PayPeriod = (typeof PayPeriod)[keyof typeof PayPeriod];
+
+export const PayPeriod = {
+  hour: "hour",
+  day: "day",
+  week: "week",
+  month: "month",
+  year: "year",
+} as const;
+
+/**
  * Pay as the posting states it.
  */
 export interface Pay {
@@ -40,12 +53,19 @@ export interface Pay {
   max?: number | null;
   /** @nullable */
   min?: number | null;
-  /**
-   * hour, day, week, month or year
-   * @nullable
-   */
-  period?: string | null;
+  period?: PayPeriod | null;
 }
+
+/**
+ * Where the work happens.
+ */
+export type Workplace = (typeof Workplace)[keyof typeof Workplace];
+
+export const Workplace = {
+  onsite: "onsite",
+  hybrid: "hybrid",
+  remote: "remote",
+} as const;
 
 /**
  * One listing as the website shows it.
@@ -67,8 +87,7 @@ export interface Job {
   source: string;
   title: string;
   url: string;
-  /** @nullable */
-  workplace?: string | null;
+  workplace?: Workplace | null;
 }
 
 export type Application = ApplicationInput & {

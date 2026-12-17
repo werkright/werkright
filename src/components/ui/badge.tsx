@@ -1,6 +1,6 @@
 import { mergeProps } from "@werkright/solid-base-ui/merge-props";
 import { useRender } from "@werkright/solid-base-ui/use-render";
-import { cva, type VariantProps } from "@/lib/utils/cva";
+import { cva, type VariantProps } from "@/lib/utils/cn";
 import { omit } from "solid-js";
 import { cn } from "@/lib/utils/cn";
 

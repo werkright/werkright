@@ -1,6 +1,6 @@
 import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
-import { workplaceKey } from "@/lib/utils/job";
+import { WORKPLACE_LABELS } from "@/lib/config/constants";
 import type { JobDetail } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
@@ -16,10 +16,10 @@ export function JobTags(props: { job: JobDetail }) {
           </Badge>
         )}
       </Show>
-      <Show when={workplaceKey(props.job.workplace)}>
-        {(key) => (
+      <Show when={props.job.workplace}>
+        {(workplace) => (
           <Badge variant="mint" size="tag-lg">
-            {t(key())}
+            {t(WORKPLACE_LABELS[workplace()])}
           </Badge>
         )}
       </Show>

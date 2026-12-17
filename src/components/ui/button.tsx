@@ -1,5 +1,5 @@
 import { Button as ButtonPrimitive } from "@werkright/solid-base-ui/button";
-import { cva, type VariantProps } from "@/lib/utils/cva";
+import { cva, type VariantProps } from "@/lib/utils/cn";
 import { omit } from "solid-js";
 import { cn } from "@/lib/utils/cn";
 

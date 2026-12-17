@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n";
 import { intlLocale } from "@/lib/config/constants";
-import type { Pay } from "@/openapi";
+import type { Pay, PayPeriod } from "@/openapi";
 
 /** Today in the visitor's time zone, in the API's date format ("2026-12-17"). */
 export const today = () => Temporal.Now.plainDateISO().toString();
@@ -45,7 +45,7 @@ export function isNew(iso: string): boolean {
 export function payRange(
   pay: Pay | null | undefined,
   locale: Locale,
-  words: { to: string; per: (period: string) => string },
+  words: { to: string; per: (period: PayPeriod) => string },
 ): string | null {
   const low = pay?.min ?? pay?.max;
   const high = pay?.max ?? pay?.min;

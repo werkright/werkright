@@ -1,6 +1,6 @@
 import { Toggle as TogglePrimitive } from "@werkright/solid-base-ui/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@werkright/solid-base-ui/toggle-group";
-import type { VariantProps } from "@/lib/utils/cva";
+import type { VariantProps } from "@/lib/utils/cn";
 import { createContext, omit, useContext } from "solid-js";
 import { toggleVariants } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils/cn";

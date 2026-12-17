@@ -1,5 +1,5 @@
 import type { ComponentProps } from "@solidjs/web";
-import { cva, type VariantProps } from "@/lib/utils/cva";
+import { cva, type VariantProps } from "@/lib/utils/cn";
 import { omit } from "solid-js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

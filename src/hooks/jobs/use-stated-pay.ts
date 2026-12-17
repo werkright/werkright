@@ -10,8 +10,7 @@ export function useStatedPay(job: () => Job) {
   return () =>
     payRange(job().pay, locale(), {
       to: t("PAY.TO"),
-      per: (p) =>
-        t("PAY.PER", { period: PERIOD_LABELS[p] ? t(PERIOD_LABELS[p]) : p }),
+      per: (period) => t("PAY.PER", { period: t(PERIOD_LABELS[period]) }),
     }) ??
     job().pay_text ??
     null;
@@ -33,9 +32,7 @@ export function usePayParts(job: () => Job) {
       low,
       high: high === low ? null : high,
       period: period
-        ? t("PAY.PER", {
-            period: PERIOD_LABELS[period] ? t(PERIOD_LABELS[period]) : period,
-          })
+        ? t("PAY.PER", { period: t(PERIOD_LABELS[period]) })
         : null,
     };
   };
