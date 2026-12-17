@@ -46,11 +46,11 @@ export default function JobCard(props: { job: Job }) {
             </div>
             <a
               href={href("/jobs/:id", { id: props.job.id })}
-              class="mt-1.5 block truncate text-xl leading-6 font-semibold after:absolute after:inset-0 after:content-['']"
+              class="mt-1.5 block truncate text-xl/6 font-semibold after:absolute after:inset-0 after:content-['']"
             >
               {props.job.title}
             </a>
-            <div class="mt-1 truncate text-[13px] leading-4">
+            <div class="mt-1 truncate text-[13px]/4">
               {props.job.company ?? sourceName(props.job.source)}
               <span class="text-muted-foreground">
                 {" / "}

@@ -29,7 +29,7 @@ export function AppHeader() {
       <LogoMark class="md:hidden" />
       <Show when={title()}>
         {(key) => (
-          <h1 class="shrink-0 text-2xl leading-6 font-extrabold uppercase">
+          <h1 class="shrink-0 text-2xl/6 font-extrabold uppercase">
             {t(key())}
           </h1>
         )}

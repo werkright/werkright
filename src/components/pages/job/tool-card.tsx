@@ -29,9 +29,7 @@ export function ToolCard(props: {
       <span class="mt-2.5 text-sm leading-[18px] font-semibold">
         {props.title}
       </span>
-      <span class="text-[13px] leading-4 text-muted-foreground">
-        {props.text}
-      </span>
+      <span class="text-[13px]/4 text-muted-foreground">{props.text}</span>
     </a>
   );
 }

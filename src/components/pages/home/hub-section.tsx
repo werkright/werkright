@@ -20,7 +20,7 @@ export function HubSection(props: { jobs: Page; pay: Salaries }) {
           class="row-span-2 icon-[lucide--briefcase-business] size-14 self-center lg:hidden"
           aria-hidden="true"
         />
-        <h2 class="font-display text-2xl leading-7 uppercase lg:text-[44px] lg:leading-12">
+        <h2 class="font-display text-2xl/7 uppercase lg:text-[44px]/12">
           {t("HOME.HUB_LIGHT")}
           <b>{t("HOME.HUB_BOLD")}</b>
         </h2>
@@ -33,7 +33,7 @@ export function HubSection(props: { jobs: Page; pay: Salaries }) {
             <HubRow
               label={t("HOME.HUB_TOTAL")}
               value={`${number(props.jobs.total)}+`}
-              class="pb-2 lg:pt-4 lg:pb-4"
+              class="pb-2 lg:py-4"
             />
             <div class="border-t border-foreground" />
             <HubRow
@@ -56,10 +56,10 @@ function HubRow(props: { label: string; value: string; class: string }) {
         props.class,
       ]}
     >
-      <dt class="font-display text-[13px] leading-4 lg:col-start-2 lg:row-start-1 lg:text-2xl lg:leading-6">
+      <dt class="font-display text-[13px]/4 lg:col-start-2 lg:row-start-1 lg:text-2xl/6">
         {props.label}
       </dt>
-      <dd class="font-display text-2xl leading-6 font-bold lg:col-start-2 lg:row-start-1 lg:text-right lg:text-6xl lg:leading-15">
+      <dd class="font-display text-2xl/6 font-bold lg:col-start-2 lg:row-start-1 lg:text-right lg:text-6xl/15">
         {props.value}
       </dd>
     </div>

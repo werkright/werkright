@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "import"],
-  "jsPlugins": ["eslint-plugin-solid"],
+  "jsPlugins": ["eslint-plugin-solid", "eslint-plugin-better-tailwindcss"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -32,12 +32,26 @@
       {
         "allow": ["**/*.css"]
       }
-    ]
+    ],
+    "better-tailwindcss/enforce-canonical-classes": "error"
   },
   "ignorePatterns": [
     "dist/**",
     "file-routes.d.ts",
     "solid-env.d.ts",
     "src/openapi.ts"
+  ],
+  "settings": {
+    "better-tailwindcss": {
+      "entryPoint": "src/app.css"
+    }
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "better-tailwindcss/enforce-canonical-classes": "off"
+      }
+    }
   ]
 }

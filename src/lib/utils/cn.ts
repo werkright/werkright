@@ -47,7 +47,8 @@ const RULES: Record<string, Rule[]> = {
     ["text-align", is(ALIGN)],
     ["text-wrap", is(/^(wrap|nowrap|balance|pretty)$/)],
     ["text-overflow", is(/^(ellipsis|clip)$/)],
-    ["font-size", is(TEXT_SIZE)],
+    // `text-xl/8` is a font size with its line height.
+    ["font-size", (v) => TEXT_SIZE.test(v.replace(/\/[^/\]]+$/, ""))],
     ["text-color", any],
   ],
   bg: [

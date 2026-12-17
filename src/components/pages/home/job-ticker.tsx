@@ -18,12 +18,12 @@ export function JobTicker(props: { jobs: Page }) {
             <div class="flex items-center gap-2 lg:gap-3">
               <CompanyTile job={job} size="ticker" />
               <div class="w-45 lg:w-auto lg:max-w-180">
-                <div class="flex items-center gap-1 text-[11px] leading-4 whitespace-nowrap lg:text-[13px] lg:leading-6">
+                <div class="flex items-center gap-1 text-[11px]/4 whitespace-nowrap lg:text-[13px]/6">
                   <b class="truncate font-semibold">{job.company}</b>
                   <span class="size-0.5 shrink-0 rounded-full bg-current" />
                   {ago(job.posted_at ?? job.first_seen, locale())}
                 </div>
-                <div class="truncate text-[13px] leading-4 font-semibold lg:text-lg lg:leading-6 lg:font-medium">
+                <div class="truncate text-[13px]/4 font-semibold lg:text-lg/6 lg:font-medium">
                   {job.title}
                 </div>
               </div>

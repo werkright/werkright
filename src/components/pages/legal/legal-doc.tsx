@@ -22,7 +22,7 @@ export function LegalDoc(props: {
     email: legal().email,
   });
   return (
-    <Card role="article" variant="flat" class="block max-w-[833px] px-6 py-6">
+    <Card role="article" variant="flat" class="block max-w-[833px] p-6">
       <p class="text-[13px] text-muted-foreground">{t(props.updated)}</p>
       <p class="mt-4 text-sm leading-[21px] whitespace-pre-line">
         {t(props.intro, values())}
@@ -30,7 +30,7 @@ export function LegalDoc(props: {
       <For each={props.sections}>
         {(section) => (
           <section class="mt-8">
-            <h2 class="mb-2 text-base leading-5 font-extrabold">
+            <h2 class="mb-2 text-base/5 font-extrabold">
               {t(section.title, values())}
             </h2>
             <p class="text-sm leading-[21px] whitespace-pre-line">

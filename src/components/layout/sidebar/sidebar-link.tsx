@@ -48,7 +48,7 @@ export function SidebarLink(props: {
         </Show>
         <Show when={props.count}>
           {(n) => (
-            <span class="hidden rounded-md bg-brand/20 px-1.5 text-[11px] leading-4 font-medium tabular-nums wide:group-data-[collapsed=false]/sidebar:inline">
+            <span class="hidden rounded-md bg-brand/20 px-1.5 text-[11px]/4 font-medium tabular-nums wide:group-data-[collapsed=false]/sidebar:inline">
               {n()}
             </span>
           )}

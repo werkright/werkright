@@ -23,7 +23,7 @@ export function FeatureMockup(props: {
     <div class="grid size-full place-items-center" inert>
       <Switch>
         <Match when={props.id === "jobs"}>
-          <div class="flex w-[86%] [zoom:0.45] flex-col gap-3 lg:[zoom:0.7]">
+          <div class="flex w-[86%] zoom-[0.45] flex-col gap-3 lg:zoom-[0.7]">
             <For each={props.jobs.jobs.slice(3, 5)}>
               {(job) => <JobCard job={job} />}
             </For>

@@ -22,17 +22,17 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
   const landing = useLandingKind();
   const number = (n: number) => n.toLocaleString(locale());
   return (
-    <section class="rounded-br-[48px] bg-hero pt-11 pb-11 lg:rounded-br-[120px] lg:pt-21 lg:pb-24">
+    <section class="rounded-br-[48px] bg-hero py-11 lg:rounded-br-[120px] lg:pt-21 lg:pb-24">
       <Container class="grid items-center gap-11 lg:grid-cols-[642px_1fr] lg:gap-12">
         <BrowserFrame jobs={props.jobs} />
-        <div class="order-first min-w-0 text-center lg:order-none lg:self-end lg:text-left">
-          <p class="font-display text-4xl leading-[0.9] uppercase lg:text-[46px] lg:leading-12 lg:normal-case">
+        <div class="order-first min-w-0 text-center lg:order-0 lg:self-end lg:text-left">
+          <p class="font-display text-4xl leading-[0.9] uppercase lg:text-[46px]/12 lg:normal-case">
             {t("HOME.HERO_TOP")}
           </p>
-          <p class="mt-2 font-display text-6xl leading-[0.93] font-semibold lg:text-[88px] lg:leading-20">
+          <p class="mt-2 font-display text-6xl leading-[0.93] font-semibold lg:text-[88px]/20">
             {t("HOME.HERO_MAIN")}
           </p>
-          <p class="mx-auto mt-2 text-[13px] leading-4 lg:mt-4 lg:max-w-lg lg:text-base lg:leading-5">
+          <p class="mx-auto mt-2 text-[13px]/4 lg:mt-4 lg:max-w-lg lg:text-base/5">
             {t("HOME.HERO_TEXT")}
           </p>
           <div class="mt-4 flex justify-center gap-2 lg:mt-21 lg:justify-start">
@@ -62,7 +62,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
               {(laurel) => <Laurel top={t(laurel.top)} main={t(laurel.main)} />}
             </For>
           </div>
-          <h2 class="mt-11 px-4 text-center font-display text-[32px] leading-8 font-bold uppercase lg:mt-14.5 lg:max-w-133 lg:px-0 lg:text-left lg:text-[52px] lg:leading-13">
+          <h2 class="mt-11 px-4 text-center font-display text-[32px]/8 font-bold uppercase lg:mt-14.5 lg:max-w-133 lg:px-0 lg:text-left lg:text-[52px]/13">
             {t("HOME.RESULTS")}
           </h2>
           <Connector />

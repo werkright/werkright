@@ -17,7 +17,7 @@ export function JobSummary(props: { job: JobDetail }) {
           {ago(props.job.posted_at ?? props.job.first_seen, locale())}
         </span>
       </div>
-      <h2 class="mt-3 text-xl leading-6 font-bold">{props.job.title}</h2>
+      <h2 class="mt-3 text-xl/6 font-bold">{props.job.title}</h2>
       <div class="mt-10">
         <JobFacts job={props.job} columns={2} withSource />
       </div>

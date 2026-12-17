@@ -48,7 +48,7 @@ export function JobActionBar(props: { job: JobDetail }) {
           )}
         >
           <span class="icon-[lucide--x] size-5" aria-hidden="true" />
-          <kbd class="rounded-sm bg-muted px-1 font-sans text-[9px] leading-4 text-muted-foreground">
+          <kbd class="rounded-sm bg-muted px-1 font-sans text-[9px]/4 text-muted-foreground">
             ESC
           </kbd>
         </TooltipTrigger>

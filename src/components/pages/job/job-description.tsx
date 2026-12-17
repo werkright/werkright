@@ -7,7 +7,7 @@ export function JobDescription(props: { job: JobDetail }) {
   const t = useT();
   return (
     <section>
-      <h3 class="mb-3 flex items-center gap-2 text-xl leading-8 font-bold">
+      <h3 class="mb-3 flex items-center gap-2 text-xl/8 font-bold">
         <span class="grid size-8 place-items-center rounded-lg bg-brand/25">
           <span class="icon-[lucide--file-text] size-5" aria-hidden="true" />
         </span>

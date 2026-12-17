@@ -7,8 +7,8 @@ export function SettingsRow(
   return (
     <div class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:gap-8">
       <div class="flex-1">
-        <h3 class="text-[13px] leading-5 font-semibold">{props.title}</h3>
-        <p class="text-[13px] leading-5 text-muted-foreground">{props.text}</p>
+        <h3 class="text-[13px]/5 font-semibold">{props.title}</h3>
+        <p class="text-[13px]/5 text-muted-foreground">{props.text}</p>
       </div>
       <div class="flex flex-wrap gap-2">{props.children}</div>
     </div>
@@ -17,9 +17,5 @@ export function SettingsRow(
 
 /** A pane heading with Jobright's divider under it. */
 export function SettingsHeading(props: { title: string }) {
-  return (
-    <h2 class="mb-4 border-b pb-5 text-xl leading-7 font-bold">
-      {props.title}
-    </h2>
-  );
+  return <h2 class="mb-4 border-b pb-5 text-xl/7 font-bold">{props.title}</h2>;
 }

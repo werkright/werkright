@@ -44,7 +44,7 @@ export function Footer() {
           <For each={FOOTER_COLUMNS}>
             {(column) => (
               <div>
-                <h3 class="text-base leading-5 font-semibold lg:text-sm">
+                <h3 class="text-base/5 font-semibold lg:text-sm">
                   {t(column.title)}
                 </h3>
                 <ul class="mt-3 flex flex-col gap-1">
@@ -53,7 +53,7 @@ export function Footer() {
                       <li>
                         <a
                           href={href(link.path)}
-                          class="block text-[13px] leading-4 hover:underline lg:text-xs"
+                          class="block text-[13px]/4 hover:underline lg:text-xs"
                         >
                           {t(link.key)}
                         </a>
@@ -65,7 +65,7 @@ export function Footer() {
             )}
           </For>
           <div>
-            <h3 class="text-base leading-5 font-semibold lg:text-sm">
+            <h3 class="text-base/5 font-semibold lg:text-sm">
               {t("FOOTER.OPEN_SOURCE")}
             </h3>
             <ul class="mt-3 flex flex-col gap-1">
@@ -74,7 +74,7 @@ export function Footer() {
                   href={env.VITE_GITHUB_URL}
                   target="_blank"
                   rel="noopener"
-                  class="block text-[13px] leading-4 hover:underline lg:text-xs"
+                  class="block text-[13px]/4 hover:underline lg:text-xs"
                 >
                   {t("FOOTER.GITHUB")}
                 </a>

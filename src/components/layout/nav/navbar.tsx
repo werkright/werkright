@@ -56,7 +56,7 @@ export function Navbar() {
       <div class="flex h-15 items-center gap-2 px-4 lg:grid lg:h-19 lg:grid-cols-[1fr_auto_1fr] lg:px-16">
         <div class="flex min-w-0 items-center gap-2 lg:gap-3">
           <MenuButton />
-          <span class="max-lg:[zoom:0.7]">
+          <span class="max-lg:zoom-[0.7]">
             <Logo />
           </span>
         </div>
@@ -81,7 +81,7 @@ export function Navbar() {
                 <a
                   href={href(item.path)}
                   aria-current={route.isActive(item.path) ? "page" : undefined}
-                  class="flex items-center gap-1.5 text-[13px] leading-4 hover:underline aria-[current=page]:font-semibold"
+                  class="flex items-center gap-1.5 text-[13px]/4 hover:underline aria-[current=page]:font-semibold"
                 >
                   {t(item.key)}
                   <Show when={collections.count(item.path)}>
@@ -116,7 +116,7 @@ export function Navbar() {
                 </a>
                 <a
                   href={href("/signin")}
-                  class="hidden text-sm leading-5 font-bold whitespace-nowrap uppercase min-[400px]:inline lg:hidden"
+                  class="hidden text-sm/5 font-bold whitespace-nowrap uppercase min-[400px]:inline lg:hidden"
                 >
                   {t("TOP.SIGN_IN")}
                 </a>

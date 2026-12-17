@@ -51,11 +51,11 @@ export function SalaryTile(props: { job: Job }) {
           )}
         </Show>
       </div>
-      <div class="order-first text-sm leading-[22px] font-semibold uppercase sm:order-none sm:mt-3">
+      <div class="order-first text-sm leading-[22px] font-semibold uppercase sm:order-0 sm:mt-3">
         {text() ? t("SALARY.TITLE") : t("SALARY.NONE")}
       </div>
       <div class="my-3 hidden h-px w-full bg-white/15 sm:block" />
-      <ul class="flex w-full flex-col gap-1 text-left text-[11px] leading-4 font-medium text-white/80 sm:text-white">
+      <ul class="flex w-full flex-col gap-1 text-left text-[11px]/4 font-medium text-white/80 sm:text-white">
         <Show when={text()} fallback={<li>{t("SALARY.PENDING")}</li>}>
           <li class="flex items-center gap-0.5">
             <span class="icon-[lucide--check] size-3" aria-hidden="true" />

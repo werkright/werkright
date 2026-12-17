@@ -36,7 +36,7 @@ export function ClosingSection(props: { jobs: Page }) {
           class="absolute inset-x-0 bottom-0 border-t border-foreground"
           aria-hidden="true"
         />
-        <p class="absolute top-0 left-[589px] flex h-[110px] w-[404px] items-center rounded-[32px] bg-foreground px-6 font-display text-4xl leading-9 text-background">
+        <p class="absolute top-0 left-[589px] flex h-[110px] w-[404px] items-center rounded-[32px] bg-foreground px-6 font-display text-4xl/9 text-background">
           <span>
             {t("HOME.BUBBLE")} <b>{env.VITE_APP_NAME}</b>
           </span>
@@ -53,7 +53,7 @@ export function ClosingSection(props: { jobs: Page }) {
       </div>
 
       <section class="pt-6 lg:mt-12">
-        <h2 class="text-center font-display text-2xl leading-8 font-bold uppercase lg:text-[32px]">
+        <h2 class="text-center font-display text-2xl/8 font-bold uppercase lg:text-[32px]">
           {t("HOME.SEARCH_TITLE")}
         </h2>
         <form

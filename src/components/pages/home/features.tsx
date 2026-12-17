@@ -55,12 +55,10 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
                   style={{ opacity: step() === i() ? 1 : 0 }}
                   inert={step() !== i()}
                 >
-                  <h3 class="font-display text-5xl leading-12 font-semibold">
+                  <h3 class="font-display text-5xl/12 font-semibold">
                     {t(feature.title)}
                   </h3>
-                  <p class="mt-4 min-h-30 text-base leading-6">
-                    {t(feature.text)}
-                  </p>
+                  <p class="mt-4 min-h-30 text-base/6">{t(feature.text)}</p>
                   <div class="mt-12">{cta(feature)}</div>
                 </div>
               )}
@@ -93,10 +91,10 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
         <For each={LANDING_FEATURES}>
           {(feature) => (
             <section class="flex flex-col items-center text-center">
-              <h3 class="font-display text-2xl leading-6 font-semibold">
+              <h3 class="font-display text-2xl/6 font-semibold">
                 {t(feature.title)}
               </h3>
-              <p class="mt-3 text-xs leading-4">{t(feature.text)}</p>
+              <p class="mt-3 text-xs/4">{t(feature.text)}</p>
               <div class="-mx-2 mt-6 h-[269px] self-stretch overflow-hidden rounded-xl bg-panel">
                 <FeatureMockup
                   id={feature.id}

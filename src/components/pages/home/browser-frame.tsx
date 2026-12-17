@@ -12,7 +12,7 @@ export function BrowserFrame(props: { jobs: Page }) {
         </For>
       </div>
       <div class="h-48 overflow-hidden bg-background p-2 lg:h-90 lg:p-4" inert>
-        <div class="flex [zoom:0.33] flex-col gap-3 lg:[zoom:0.62]">
+        <div class="flex zoom-[0.33] flex-col gap-3 lg:zoom-[0.62]">
           <For each={props.jobs.jobs.slice(0, 3)}>
             {(job) => <JobCard job={job} />}
           </For>

@@ -46,7 +46,7 @@ export default function ActivityCard() {
           </a>
         )}
       </Show>
-      <p class="mt-1 border-t pt-2 text-[11px] leading-4 text-muted-foreground">
+      <p class="mt-1 border-t pt-2 text-[11px]/4 text-muted-foreground">
         {collections.me() ? t("SIDE.SYNCED_NOTE") : t("SIDE.LOCAL_NOTE")}
       </p>
     </SideCard>

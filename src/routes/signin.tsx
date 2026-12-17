@@ -17,8 +17,8 @@ export default function SignIn() {
   const back = () => search().return_to || href("/jobs");
   return (
     <div class="grid place-items-center py-10 sm:py-16">
-      <Card class="w-full max-w-[488px] gap-3 rounded-3xl p-8 shadow-lg ring-0">
-        <h2 class="mb-5 text-center text-2xl leading-8 font-light">
+      <Card class="w-full max-w-122 gap-3 rounded-3xl p-8 shadow-lg ring-0">
+        <h2 class="mb-5 text-center text-2xl/8 font-light">
           {t("SIGNIN.TITLE")} <b class="font-bold">{env.VITE_APP_NAME}</b>
         </h2>
         <Show
@@ -59,7 +59,7 @@ export default function SignIn() {
         >
           {t("SIGNIN.BROWSE")}
         </a>
-        <p class="mt-4 rounded-lg px-4 py-3 text-center text-sm leading-5 shadow-[inset_0_0_0_1px_var(--color-input)]">
+        <p class="mt-4 rounded-lg px-4 py-3 text-center text-sm/5 shadow-[inset_0_0_0_1px_var(--color-input)]">
           {t("SIGNIN.TEXT")}
         </p>
       </Card>

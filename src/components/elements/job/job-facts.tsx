@@ -35,7 +35,7 @@ export function JobFacts(props: {
   return (
     <dl
       class={[
-        "grid gap-x-1.5 gap-y-2 text-[13px] leading-4",
+        "grid gap-x-1.5 gap-y-2 text-[13px]/4",
         props.columns === 3
           ? "sm:grid-flow-col sm:grid-cols-3 sm:grid-rows-2"
           : "sm:grid-cols-2",

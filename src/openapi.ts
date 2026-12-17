@@ -59,8 +59,6 @@ export interface Job {
   first_seen: string;
   id: number;
   locations: string[];
-  /** The company logo, generated from the name until a source gives a real one. */
-  logo: string;
   pay?: Pay | null;
   /** @nullable */
   pay_text?: string | null;
@@ -264,24 +262,6 @@ export const getJob = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<JobDetail> => {
   return apiFetch<JobDetail>(getGetJobUrl(id), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getGetLogoUrl = (initials: string, hue: number) => {
-  return `/v1/logos/${initials}/${hue}`;
-};
-
-/**
- * @summary A generated company logo. The URL holds everything the image depends on, so it never changes.
- */
-export const getLogo = async (
-  initials: string,
-  hue: number,
-  options?: Parameters<typeof apiFetch>[1],
-): Promise<Blob> => {
-  return apiFetch<Blob>(getGetLogoUrl(initials, hue), {
     ...options,
     method: "GET",
   });
