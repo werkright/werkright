@@ -68,7 +68,7 @@ export function Navbar() {
                   href={segmentHref(item)}
                   aria-current={route.isActive(item.path) ? "page" : undefined}
                   data-selected={selected(item) ? "true" : undefined}
-                  class="flex h-8 w-30 items-center justify-center rounded-[32px] text-sm font-semibold text-background data-selected:bg-card data-selected:text-foreground"
+                  class="flex h-8 w-30 items-center justify-center rounded-4xl text-sm font-semibold text-background data-selected:bg-card data-selected:text-foreground"
                 >
                   {t(item.key)}
                 </a>

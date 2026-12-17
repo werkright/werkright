@@ -1,10 +1,3 @@
-import { env } from "virtual:solid-env/client";
-import { For } from "solid-js";
-import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
-import { useLandingKind } from "@/hooks/ui/use-landing-kind";
-import { COUNTRY_FILTERS } from "@/lib/config/constants";
-import type { Page } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +8,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useLandingKind } from "@/hooks/ui/use-landing-kind";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { COUNTRY_FILTERS } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
+import type { Page } from "@/openapi";
+import { For } from "solid-js";
+import { env } from "virtual:solid-env/client";
 
 /** Line frame with the black speech bubble and the mint call to action, then the one line job search. */
 export function ClosingSection(props: { jobs: Page }) {
@@ -29,14 +29,14 @@ export function ClosingSection(props: { jobs: Page }) {
     <Container class="pt-14 lg:pt-20">
       <div class="relative hidden h-93 lg:block">
         <div
-          class="absolute inset-x-5 top-[85px] bottom-0 rounded-t-3xl border border-b-0 border-foreground"
+          class="absolute inset-x-5 top-21.25 bottom-0 rounded-t-3xl border border-b-0 border-foreground"
           aria-hidden="true"
         />
         <div
           class="absolute inset-x-0 bottom-0 border-t border-foreground"
           aria-hidden="true"
         />
-        <p class="absolute top-0 left-[589px] flex h-[110px] w-[404px] items-center rounded-[32px] bg-foreground px-6 font-display text-4xl/9 text-background">
+        <p class="absolute top-0 left-147.25 flex h-27.5 w-101 items-center rounded-4xl bg-foreground px-6 font-display text-4xl/9 text-background">
           <span>
             {t("HOME.BUBBLE")} <b>{env.VITE_APP_NAME}</b>
           </span>

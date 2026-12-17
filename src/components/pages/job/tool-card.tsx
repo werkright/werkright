@@ -26,9 +26,7 @@ export function ToolCard(props: {
         <span class={[props.icon, "size-4"]} aria-hidden="true" />
         <span class="icon-[lucide--chevron-right] size-4" aria-hidden="true" />
       </span>
-      <span class="mt-2.5 text-sm leading-[18px] font-semibold">
-        {props.title}
-      </span>
+      <span class="mt-2.5 text-sm/4.5 font-semibold">{props.title}</span>
       <span class="text-[13px]/4 text-muted-foreground">{props.text}</span>
     </a>
   );

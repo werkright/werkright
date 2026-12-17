@@ -11,7 +11,7 @@ export function Container(
     <Dynamic
       component={props.as ?? "div"}
       {...rest}
-      class={cn("mx-auto w-full max-w-[1232px] px-4", props.class)}
+      class={cn("mx-auto w-full max-w-308 px-4", props.class)}
     />
   );
 }

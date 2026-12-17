@@ -10,7 +10,7 @@ export function HubSection(props: { jobs: Page; pay: Salaries }) {
   return (
     <>
       <Container aria-hidden="true">
-        <div class="ml-12 h-12 w-24 bg-hero [clip-path:polygon(0_0,100%_0,0_100%)] lg:ml-[145px] lg:h-18 lg:w-[158px]" />
+        <div class="ml-12 h-12 w-24 bg-hero [clip-path:polygon(0_0,100%_0,0_100%)] lg:ml-36.25 lg:h-18 lg:w-39.5" />
       </Container>
       <Container
         as="section"

@@ -23,7 +23,7 @@ export function Footer() {
           : "mt-12 border-t pt-10",
       ]}
     >
-      <div class="mx-auto w-full max-w-[1232px] px-4">
+      <div class="mx-auto w-full max-w-308 px-4">
         <div class="flex items-center justify-between gap-4">
           <Logo />
           <div class="flex items-center gap-1">

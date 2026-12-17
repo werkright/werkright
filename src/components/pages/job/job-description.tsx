@@ -21,9 +21,7 @@ export function JobDescription(props: { job: JobDetail }) {
           </p>
         }
       >
-        {(text) => (
-          <p class="text-sm leading-[21px] whitespace-pre-line">{text()}</p>
-        )}
+        {(text) => <p class="text-sm/5.25 whitespace-pre-line">{text()}</p>}
       </Show>
     </section>
   );

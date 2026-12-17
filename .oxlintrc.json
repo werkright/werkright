@@ -33,7 +33,10 @@
         "allow": ["**/*.css"]
       }
     ],
-    "better-tailwindcss/enforce-canonical-classes": "error"
+    "better-tailwindcss/enforce-canonical-classes": [
+      "error",
+      { "rootFontSize": 16 }
+    ]
   },
   "ignorePatterns": [
     "dist/**",

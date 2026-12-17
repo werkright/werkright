@@ -46,12 +46,12 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
         class="relative hidden lg:block"
         style={{ height: `${64 + 836 + last * LANDING_STEP_PX}px` }}
       >
-        <Container class="sticky top-16 mt-16 flex h-[836px]">
+        <Container class="sticky top-16 mt-16 flex h-209">
           <div class="relative w-96 shrink-0">
             <For each={LANDING_FEATURES}>
               {(feature, i) => (
                 <div
-                  class="absolute inset-x-0 top-[202px] flex h-108 flex-col pt-13 transition-opacity duration-550 ease-in-out"
+                  class="absolute inset-x-0 top-50.5 flex h-108 flex-col pt-13 transition-opacity duration-550 ease-in-out"
                   style={{ opacity: step() === i() ? 1 : 0 }}
                   inert={step() !== i()}
                 >
@@ -71,8 +71,8 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
             >
               <For each={LANDING_FEATURES}>
                 {(feature) => (
-                  <div class="flex h-[836px] items-center">
-                    <div class="h-[546px] w-full overflow-hidden rounded-3xl bg-panel">
+                  <div class="flex h-209 items-center">
+                    <div class="h-136.5 w-full overflow-hidden rounded-3xl bg-panel">
                       <FeatureMockup
                         id={feature.id}
                         jobs={props.jobs}
@@ -95,7 +95,7 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
                 {t(feature.title)}
               </h3>
               <p class="mt-3 text-xs/4">{t(feature.text)}</p>
-              <div class="-mx-2 mt-6 h-[269px] self-stretch overflow-hidden rounded-xl bg-panel">
+              <div class="-mx-2 mt-6 h-67.25 self-stretch overflow-hidden rounded-xl bg-panel">
                 <FeatureMockup
                   id={feature.id}
                   jobs={props.jobs}

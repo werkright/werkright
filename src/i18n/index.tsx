@@ -1,15 +1,16 @@
 import * as i18n from "@solid-primitives/i18n";
-import en from "./en.json";
 import {
   createContext,
   createMemo,
   useContext,
   type ParentProps,
 } from "solid-js";
+import en from "./en.json";
 
 export const LOCALES = ["de", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
-const DEFAULT_LOCALE: Locale = "en";
+const DEFAULT_LOCALE: Locale = LOCALES[0];
+
 export type Dictionary = i18n.Flatten<typeof en>;
 /** Keys that hold a sentence, not a whole section. */
 export type MessageKey = {

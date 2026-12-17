@@ -12,7 +12,7 @@ import {
 export function FaqSection() {
   const t = useT();
   return (
-    <Container class="max-w-[832px] pt-14 lg:pt-24">
+    <Container class="max-w-208 pt-14 lg:pt-24">
       <h2 class="mx-auto max-w-120 text-center font-display text-[32px]/8 font-bold text-balance uppercase lg:text-5xl/12">
         {t("HOME.FAQ_TITLE")}
       </h2>

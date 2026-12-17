@@ -1,12 +1,12 @@
-import { For, Show } from "solid-js";
-import { env } from "virtual:solid-env/client";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils/cn";
 import { useT } from "@/i18n";
 import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { SIGNIN_PROVIDERS } from "@/lib/config/constants";
+import { cn } from "@/lib/utils/cn";
+import { For, Show } from "solid-js";
+import { env } from "virtual:solid-env/client";
 
 /** Jobright's sign in modal as a page, each button starts that provider's flow in the API. */
 export default function SignIn() {

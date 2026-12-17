@@ -1,10 +1,10 @@
-import { For, Show } from "solid-js";
+import { SideCard } from "@/components/elements/feedback/side-card";
+import { useCollections } from "@/components/provider/state/collections-provider";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { COLLECTIONS_NAV } from "@/lib/config/constants";
 import { isOverdue } from "@/lib/utils/applications";
-import { SideCard } from "@/components/elements/feedback/side-card";
-import { useCollections } from "@/components/provider/state/collections-provider";
+import { For, Show } from "solid-js";
 
 /** Jobright's mint checklist card in the right column, ours lists what you saved and tracked. */
 export default function ActivityCard() {

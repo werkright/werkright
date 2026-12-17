@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/container";
 export function PlatformTitle() {
   const t = useT();
   return (
-    <Container as="section" class="pt-12 lg:pt-[123px]">
+    <Container as="section" class="pt-12 lg:pt-30.75">
       <h2 class="text-center font-display text-[32px]/8 uppercase lg:text-left lg:text-[80px]/20 lg:font-bold">
         {t("HOME.PLATFORM_TOP")}
         <span

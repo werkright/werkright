@@ -51,7 +51,7 @@ export function SalaryTile(props: { job: Job }) {
           )}
         </Show>
       </div>
-      <div class="order-first text-sm leading-[22px] font-semibold uppercase sm:order-0 sm:mt-3">
+      <div class="order-first text-sm/5.5 font-semibold uppercase sm:order-0 sm:mt-3">
         {text() ? t("SALARY.TITLE") : t("SALARY.NONE")}
       </div>
       <div class="my-3 hidden h-px w-full bg-white/15 sm:block" />
