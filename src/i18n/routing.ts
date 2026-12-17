@@ -1,7 +1,7 @@
 import { useLocation } from "@solidjs/router";
 import { SETTINGS_TAB_VALUES } from "@/lib/config/constants";
 import { searchReader, type SearchReader } from "@/lib/utils/search";
-import { JobKind } from "@/openapi";
+import { ContractKind, JobKind } from "@/openapi";
 import { LOCALES, useLocale, type Locale } from ".";
 
 /**
@@ -39,6 +39,7 @@ export type StaticPathname = {
 const LIST_SEARCH = (r: SearchReader) => ({
   q: r.str("q"),
   country: r.str("country"),
+  contract: r.oneOf("contract", Object.values(ContractKind), ""),
   page: r.int("page", 1),
 });
 

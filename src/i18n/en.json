@@ -27,7 +27,9 @@
     "AT": "Austria",
     "CH": "Switzerland",
     "COUNTRY": "Country",
-    "CLEAR_SEARCH": "Clear search"
+    "CLEAR_SEARCH": "Clear search",
+    "CONTRACT": "Contract type",
+    "ANY_CONTRACT": "Any contract"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",
@@ -344,5 +346,16 @@
   "USER": {
     "GUEST": "Guest",
     "SYNCED": "Synced"
+  },
+  "CONTRACT": {
+    "PERMANENT": "Permanent",
+    "FIXED_TERM": "Fixed term",
+    "TEMP_AGENCY": "Temp agency",
+    "FREELANCE": "Freelance",
+    "INTERNSHIP": "Internship",
+    "WORKING_STUDENT": "Working student",
+    "APPRENTICESHIP": "Apprenticeship",
+    "FULL_TIME": "Full time",
+    "PART_TIME": "Part time"
   }
 }

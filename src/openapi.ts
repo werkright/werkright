@@ -213,6 +213,8 @@ export type ListJobsParams = {
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
+  /** One contract kind, as the job rules read it from the stated type and the title. */
+  contract?: ContractKind;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

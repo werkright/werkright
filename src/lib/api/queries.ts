@@ -14,16 +14,28 @@ import {
   saveJob,
   unsaveJob,
 } from "@/openapi";
-import type { ApplicationInput, ImportInput, JobKind } from "@/openapi";
+import type {
+  ApplicationInput,
+  ContractKind,
+  ImportInput,
+  JobKind,
+} from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
 
 export const getJobs = query(
-  async (kind: JobKind, q: string, country: string, page: number) => {
+  async (
+    kind: JobKind,
+    q: string,
+    country: string,
+    contract: ContractKind | "",
+    page: number,
+  ) => {
     "use server";
     return listJobs({
       kind,
       q,
       country,
+      contract: contract || undefined,
       limit: PAGE_SIZE,
       offset: Math.max(0, page - 1) * PAGE_SIZE,
     });

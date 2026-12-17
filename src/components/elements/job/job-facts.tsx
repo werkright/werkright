@@ -1,7 +1,11 @@
 import { Show, type ParentProps } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { sourceName, formatDay } from "@/lib/utils/format";
-import { WORKPLACE_LABELS } from "@/lib/config/constants";
+import {
+  CONTRACT_LABELS,
+  WORKING_TIME_LABELS,
+  WORKPLACE_LABELS,
+} from "@/lib/config/constants";
 import type { Job } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
@@ -32,6 +36,13 @@ export function JobFacts(props: {
       ? key
       : null;
   };
+  const contract = () =>
+    [
+      props.job.contract && t(CONTRACT_LABELS[props.job.contract]),
+      props.job.working_time && t(WORKING_TIME_LABELS[props.job.working_time]),
+    ]
+      .filter(Boolean)
+      .join(", ");
   return (
     <dl
       class={[
@@ -56,8 +67,8 @@ export function JobFacts(props: {
       <Show when={workplace()} fallback={gap()}>
         {(key) => <Fact icon="icon-[lucide--house]">{t(key())}</Fact>}
       </Show>
-      <Show when={props.job.employment_type} fallback={gap()}>
-        {(type) => <Fact icon="icon-[lucide--clock]">{type()}</Fact>}
+      <Show when={contract()} fallback={gap()}>
+        {(text) => <Fact icon="icon-[lucide--clock]">{text()}</Fact>}
       </Show>
       <Show when={props.withSource} fallback={gap()}>
         <Fact icon="icon-[lucide--database]">

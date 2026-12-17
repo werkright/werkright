@@ -2,7 +2,9 @@ import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
 import {
   ApplicationStatus,
+  ContractKind,
   JobKind,
+  type WorkingTime,
   type PayPeriod,
   type Workplace,
 } from "@/openapi";
@@ -92,6 +94,26 @@ export const PERIOD_LABELS = {
   month: "PERIOD.MONTH",
   year: "PERIOD.YEAR",
 } satisfies Record<PayPeriod, MessageKey>;
+
+export const CONTRACT_LABELS = {
+  permanent: "CONTRACT.PERMANENT",
+  fixed_term: "CONTRACT.FIXED_TERM",
+  temp_agency: "CONTRACT.TEMP_AGENCY",
+  freelance: "CONTRACT.FREELANCE",
+  internship: "CONTRACT.INTERNSHIP",
+  working_student: "CONTRACT.WORKING_STUDENT",
+  apprenticeship: "CONTRACT.APPRENTICESHIP",
+} satisfies Record<ContractKind, MessageKey>;
+
+/** The contract chip of the jobs list, freelance has its own tab. */
+export const CONTRACT_FILTERS = Object.values(ContractKind).filter(
+  (k) => k !== ContractKind.freelance,
+);
+
+export const WORKING_TIME_LABELS = {
+  full_time: "CONTRACT.FULL_TIME",
+  part_time: "CONTRACT.PART_TIME",
+} satisfies Record<WorkingTime, MessageKey>;
 
 export const WORKPLACE_LABELS = {
   onsite: "JOB.WORKPLACE.ONSITE",

@@ -14,7 +14,13 @@ import { getJobs, getSalaries } from "@/lib/api/queries";
 
 export const route = {
   preload: ({ location }) => {
-    void getJobs(readSearch(searches["/"], location.search).kind, "", "", 1);
+    void getJobs(
+      readSearch(searches["/"], location.search).kind,
+      "",
+      "",
+      "",
+      1,
+    );
     void getSalaries("", "", "");
   },
 } satisfies RouteDefinition;
@@ -22,7 +28,7 @@ export const route = {
 /** Jobright's landing page section by section, with our copy and live numbers. */
 export default function Home() {
   const landing = useLandingKind();
-  const jobs = createMemo(() => getJobs(landing.kind(), "", "", 1));
+  const jobs = createMemo(() => getJobs(landing.kind(), "", "", "", 1));
   const pay = createMemo(() => getSalaries("", "", ""));
   const loading = () => isPending(() => jobs());
   return (

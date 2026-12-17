@@ -27,7 +27,9 @@
     "AT": "Österreich",
     "CH": "Schweiz",
     "COUNTRY": "Land",
-    "CLEAR_SEARCH": "Suche löschen"
+    "CLEAR_SEARCH": "Suche löschen",
+    "CONTRACT": "Vertragsart",
+    "ANY_CONTRACT": "Jede Vertragsart"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} offene Stelle",
@@ -344,5 +346,16 @@
   "USER": {
     "GUEST": "Gast",
     "SYNCED": "Synchronisiert"
+  },
+  "CONTRACT": {
+    "PERMANENT": "Festanstellung",
+    "FIXED_TERM": "Befristet",
+    "TEMP_AGENCY": "Arbeitnehmerüberlassung",
+    "FREELANCE": "Freiberuflich",
+    "INTERNSHIP": "Praktikum",
+    "WORKING_STUDENT": "Werkstudent",
+    "APPRENTICESHIP": "Ausbildung",
+    "FULL_TIME": "Vollzeit",
+    "PART_TIME": "Teilzeit"
   }
 }

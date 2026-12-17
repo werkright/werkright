@@ -1,6 +1,10 @@
 import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
-import { WORKPLACE_LABELS } from "@/lib/config/constants";
+import {
+  CONTRACT_LABELS,
+  WORKING_TIME_LABELS,
+  WORKPLACE_LABELS,
+} from "@/lib/config/constants";
 import type { JobDetail } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
@@ -9,10 +13,17 @@ export function JobTags(props: { job: JobDetail }) {
   const t = useT();
   return (
     <div class="flex flex-wrap gap-1">
-      <Show when={props.job.employment_type}>
-        {(type) => (
+      <Show when={props.job.contract}>
+        {(contract) => (
           <Badge variant="mint" size="tag-lg">
-            {type()}
+            {t(CONTRACT_LABELS[contract()])}
+          </Badge>
+        )}
+      </Show>
+      <Show when={props.job.working_time}>
+        {(time) => (
+          <Badge variant="mint" size="tag-lg">
+            {t(WORKING_TIME_LABELS[time()])}
           </Badge>
         )}
       </Show>

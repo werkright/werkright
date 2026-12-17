@@ -3,7 +3,8 @@ import { useLocale, useT } from "@/i18n";
 import { buttonVariants } from "@/components/ui/button";
 import { COUNT_KEYS } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
-import type { JobKind } from "@/openapi";
+import { JobKind, type ContractKind } from "@/openapi";
+import { ContractFilter } from "./contract-filter";
 import { CountryFilter } from "./country-filter";
 
 /** Jobright's chip row above the list, the filters, a chip for the search words and the result count. */
@@ -11,8 +12,13 @@ export function JobFilters(props: {
   kind: JobKind;
   q: string;
   country: string;
+  contract: ContractKind | "";
   total: number;
-  link: (over: { q?: string; country?: string }) => string;
+  link: (over: {
+    q?: string;
+    country?: string;
+    contract?: ContractKind | "";
+  }) => string;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -28,6 +34,12 @@ export function JobFilters(props: {
         country={props.country}
         link={(country) => props.link({ country })}
       />
+      <Show when={props.kind === JobKind.job}>
+        <ContractFilter
+          contract={props.contract}
+          link={(contract) => props.link({ contract })}
+        />
+      </Show>
       <Show when={props.q}>
         {(q) => (
           <a
