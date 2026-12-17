@@ -31,6 +31,21 @@ export interface ApplicationInput {
 }
 
 /**
+ * The kind of contract a job offers.
+ */
+export type ContractKind = (typeof ContractKind)[keyof typeof ContractKind];
+
+export const ContractKind = {
+  permanent: "permanent",
+  fixed_term: "fixed_term",
+  temp_agency: "temp_agency",
+  freelance: "freelance",
+  internship: "internship",
+  working_student: "working_student",
+  apprenticeship: "apprenticeship",
+} as const;
+
+/**
  * The time span a pay amount covers.
  */
 export type PayPeriod = (typeof PayPeriod)[keyof typeof PayPeriod];
@@ -49,12 +64,31 @@ export const PayPeriod = {
 export interface Pay {
   /** @nullable */
   currency?: string | null;
+  /**
+   * What was read from the amount's size rather than stated: `period` when none was stated or it did not fit,
+   * `thousands` when a yearly amount was written in thousands.
+   * @nullable
+   */
+  inferred?: string | null;
   /** @nullable */
   max?: number | null;
   /** @nullable */
   min?: number | null;
   period?: PayPeriod | null;
+  /**
+   * Full time yearly equivalent in `currency`, by the country's weekly hours and salaries a year, a freelance
+   * rate over billable days.
+   * @nullable
+   */
+  yearly?: number | null;
 }
+
+export type WorkingTime = (typeof WorkingTime)[keyof typeof WorkingTime];
+
+export const WorkingTime = {
+  full_time: "full_time",
+  part_time: "part_time",
+} as const;
 
 /**
  * Where the work happens.
@@ -73,6 +107,7 @@ export const Workplace = {
 export interface Job {
   /** @nullable */
   company?: string | null;
+  contract?: ContractKind | null;
   countries: string[];
   /** @nullable */
   employment_type?: string | null;
@@ -87,6 +122,7 @@ export interface Job {
   source: string;
   title: string;
   url: string;
+  working_time?: WorkingTime | null;
   workplace?: Workplace | null;
 }
 
