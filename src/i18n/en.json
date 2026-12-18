@@ -33,7 +33,8 @@
     "WORKING_TIME": "Working time",
     "ANY_WORKING_TIME": "Any working time",
     "SENIORITY": "Level",
-    "ANY_SENIORITY": "Any level"
+    "ANY_SENIORITY": "Any level",
+    "GB": "United Kingdom"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",

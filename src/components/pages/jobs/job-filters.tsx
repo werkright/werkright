@@ -4,6 +4,8 @@ import type { RouteSearch } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
 import {
   CONTRACT_FILTERS,
+  COUNTRY_FILTERS,
+  MARKET_CODES,
   CONTRACT_LABELS,
   COUNT_KEYS,
   SENIORITY_FILTERS,
@@ -14,7 +16,9 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { JobKind, type Facets } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
-import { CountryFilter } from "./country-filter";
+
+const countryOf = (code: string) =>
+  COUNTRY_FILTERS.find((c) => c.code === code) ?? COUNTRY_FILTERS[0];
 
 /** Jobright's chip row above the list, the filters, a chip for the search words and the result count. */
 export function JobFilters(props: {
@@ -37,9 +41,14 @@ export function JobFilters(props: {
   };
   return (
     <div class="sticky top-16 z-10 -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-1 bg-background px-4 pt-4">
-      <CountryFilter
-        country={props.search.country}
-        link={(country) => props.link({ country })}
+      <ChoiceFilter
+        value={props.search.country}
+        options={MARKET_CODES}
+        label={(v) => t(countryOf(v).key)}
+        name={t("FILTER.COUNTRY")}
+        icon="icon-[lucide--globe]"
+        optionIcon={(v) => countryOf(v).icon}
+        link={(code) => props.link({ country: code })}
         count={(c) => props.facets().country[c] ?? 0}
       />
       <Show when={props.kind === JobKind.job}>

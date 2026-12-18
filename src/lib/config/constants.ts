@@ -70,7 +70,11 @@ export const COUNTRY_FILTERS: {
   { code: "DE", key: "FILTER.DE", icon: "icon-[flag--de-4x3]" },
   { code: "AT", key: "FILTER.AT", icon: "icon-[flag--at-4x3]" },
   { code: "CH", key: "FILTER.CH", icon: "icon-[flag--ch-4x3]" },
+  { code: "GB", key: "FILTER.GB", icon: "icon-[flag--gb-4x3]" },
 ];
+
+/** The countries the jobs list filters by, the codes of COUNTRY_FILTERS. */
+export const MARKET_CODES = COUNTRY_FILTERS.map((c) => c.code).filter(Boolean);
 
 /** Social sign in, each id matches the API route /auth/{id}/login. */
 export const SIGNIN_PROVIDERS: { id: string; icon: string; key: MessageKey }[] =

@@ -33,7 +33,8 @@
     "WORKING_TIME": "Arbeitszeit",
     "ANY_WORKING_TIME": "Jede Arbeitszeit",
     "SENIORITY": "Level",
-    "ANY_SENIORITY": "Jedes Level"
+    "ANY_SENIORITY": "Jedes Level",
+    "GB": "Vereinigtes Königreich"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} offene Stelle",
