@@ -330,7 +330,7 @@
     "NEUTRAL_TITLE": "2. Neutrality",
     "NEUTRAL_BODY": "We act only for you. Employers cannot buy visibility, ranking or access to users from us, and we do not pass your data to employers.",
     "SOURCES_TITLE": "3. Job ads and sources",
-    "SOURCES_BODY": "The ads come from publicly accessible sources such as employers' career pages and job boards and link to the original. The original ad always prevails. We do not adopt third party content as our own and do not check it for accuracy, currency or whether the job is still open. Pay comes from the ad, and analyses such as salary ranges are non binding guidance. We may add, change or remove sources for legal, technical, economic or contractual reasons, and this is not a defect.",
+    "SOURCES_BODY": "The ads come from publicly accessible sources such as employers' career pages and job boards and link to the original. The original ad always prevails. We do not adopt third party content as our own and do not check it for accuracy, currency or whether the job is still open. Pay comes from the ad, and analyses such as salary ranges are non binding guidance. We may add, change or remove sources for legal, technical, economic or contractual reasons, and this is not a defect. Some ads from the United Kingdom come from public sector sources. Contains public sector information licensed under the Open Government Licence v3.0.",
     "THIRD_TITLE": "4. Third party sites",
     "THIRD_BODY": "When you follow a link to another site or apply there, that site's terms and privacy policy apply. We remain responsible for the data collected on {{ app }}.",
     "ACCOUNT_TITLE": "5. Account",
@@ -379,5 +379,8 @@
     "HEAD": "Head",
     "EXECUTIVE": "Executive",
     "EXPERIENCE": "{{ n }}+ years experience"
+  },
+  "LICENCE": {
+    "OGL": "Contains public sector information licensed under the Open Government Licence v3.0."
   }
 }

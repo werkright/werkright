@@ -273,6 +273,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   { title: "PRIVACY.CHANGES_TITLE", body: "PRIVACY.CHANGES_BODY" },
 ];
 
+/** Notices a source's licence requires wherever its ads are shown. */
+export const SOURCE_LICENCES: Record<string, MessageKey> = {
+  "teaching-vacancies.service.gov.uk": "LICENCE.OGL",
+};
+
 export const TERMS_SECTIONS: LegalSection[] = [
   { title: "TERMS.SERVICE_TITLE", body: "TERMS.SERVICE_BODY" },
   { title: "TERMS.NEUTRAL_TITLE", body: "TERMS.NEUTRAL_BODY" },

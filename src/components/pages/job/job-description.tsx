@@ -1,5 +1,6 @@
 import { For, Match, Show, Switch } from "solid-js";
 import { useT } from "@/i18n";
+import { SOURCE_LICENCES } from "@/lib/config/constants";
 import {
   parseDescription,
   type Block,
@@ -95,6 +96,9 @@ export function JobDescription(props: { job: JobDetail }) {
             </For>
           </div>
         )}
+      </Show>
+      <Show when={SOURCE_LICENCES[props.job.source]}>
+        {(key) => <p class="mt-6 text-xs text-muted-foreground">{t(key())}</p>}
       </Show>
     </section>
   );
