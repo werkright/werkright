@@ -55,6 +55,14 @@ export default function JobCard(props: { job: Job }) {
               <span class="text-muted-foreground">
                 {" / "}
                 {t("JOB.VIA", { source: sourceName(props.job.source) })}
+                <Show when={props.job.also_on.length}>
+                  {(n) => (
+                    <>
+                      {", "}
+                      {t("JOB.MORE_SOURCES", { n: n() })}
+                    </>
+                  )}
+                </Show>
               </span>
             </div>
           </div>

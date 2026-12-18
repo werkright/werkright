@@ -61,7 +61,8 @@
     "APPLIED": "Beworben",
     "MORE_LOCATIONS": "+{{ n }} weitere",
     "ACTIONS": "Weitere Aktionen",
-    "COPY_LINK": "Link kopieren"
+    "COPY_LINK": "Link kopieren",
+    "MORE_SOURCES": "+{{ n }} weitere Quellen"
   },
   "SALARY": {
     "TITLE": "Gehalt",
@@ -106,7 +107,11 @@
     "PAY_TO": "Bis",
     "PAY_PERIOD": "Zeitraum",
     "PAY_UNKNOWN": "Nicht angegeben",
-    "LINK": "Link"
+    "LINK": "Link",
+    "APPLY_VIA": "Wo du dich bewerben kannst",
+    "APPLY_VIA_NOTE": "{{ n }} Quellen listen diese Stelle. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt.",
+    "LEAD_SOURCE": "Hauptanzeige",
+    "OPEN_SOURCE": "Öffnen"
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",

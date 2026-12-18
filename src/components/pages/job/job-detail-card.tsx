@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils/cn";
 import { JobDescription } from "./job-description";
 import { JobSummary } from "./job-summary";
+import { JobSources } from "./job-sources";
 import { JobTags } from "./job-tags";
 import { SalaryPanel } from "./salary-panel";
 import { SourceDetails } from "./source-details";
@@ -62,6 +63,7 @@ export function JobDetailCard(props: { job: JobDetail }) {
           </div>
           <Separator />
           <JobTags job={props.job} />
+          <JobSources job={props.job} />
           <Separator />
           <JobDescription job={props.job} />
         </TabsContent>

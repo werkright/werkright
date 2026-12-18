@@ -134,6 +134,8 @@ export const Workplace = {
  * One listing as the website shows it.
  */
 export interface Job {
+  /** The other sources that list the same job (services::dedup), their ads are on the job page. */
+  also_on: string[];
   /** @nullable */
   company?: string | null;
   contract?: ContractKind | null;
@@ -196,6 +198,20 @@ export interface ImportInput {
   saved: number[];
 }
 
+/**
+ * One source's ad of a job, for the job page's list of where to apply.
+ */
+export interface JobSource {
+  id: number;
+  /** The group's lead ad, the employer's own when there is one. */
+  lead: boolean;
+  pay?: Pay | null;
+  /** @nullable */
+  posted_at?: string | null;
+  source: string;
+  url: string;
+}
+
 export type JobDetail = Job & {
   /** Whether contact details were masked in `description`. */
   contact_hidden: boolean;
@@ -204,6 +220,8 @@ export type JobDetail = Job & {
    * @nullable
    */
   description?: string | null;
+  /** Every source's ad of this job, the lead first. Only this ad when no other source lists it. */
+  sources: JobSource[];
 };
 
 /**
