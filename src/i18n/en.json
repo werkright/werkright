@@ -113,9 +113,10 @@
     "PAY_UNKNOWN": "Not stated",
     "LINK": "Link",
     "APPLY_VIA": "Where you can apply",
-    "APPLY_VIA_NOTE": "{{ n }} sources list this job. The main listing comes first, the employer's own when there is one.",
+    "APPLY_VIA_NOTE": "{{ n }} sources list this job. The main listing comes first, the employer's own when there is one. Pick a source to read its ad here.",
     "LEAD_SOURCE": "Main listing",
-    "OPEN_SOURCE": "Open"
+    "OPEN_SOURCE": "Open",
+    "SHOWN_SOURCE": "Shown here"
   },
   "NOT_FOUND": {
     "TITLE": "Page not found",

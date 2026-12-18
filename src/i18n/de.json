@@ -113,9 +113,10 @@
     "PAY_UNKNOWN": "Nicht angegeben",
     "LINK": "Link",
     "APPLY_VIA": "Wo du dich bewerben kannst",
-    "APPLY_VIA_NOTE": "{{ n }} Quellen listen diese Stelle. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt.",
+    "APPLY_VIA_NOTE": "{{ n }} Quellen listen diese Stelle. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt. Wähle eine Quelle, um ihre Anzeige hier zu lesen.",
     "LEAD_SOURCE": "Hauptanzeige",
-    "OPEN_SOURCE": "Öffnen"
+    "OPEN_SOURCE": "Öffnen",
+    "SHOWN_SOURCE": "Hier angezeigt"
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",
