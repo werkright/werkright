@@ -48,6 +48,8 @@ export function useEstimateParts(job: () => Job) {
       low: money(estimate.low, estimate.currency, locale()),
       mid: money(estimate.mid, estimate.currency, locale()),
       high: money(estimate.high, estimate.currency, locale()),
+      // Freelance projects get a day rate, employee jobs a full time yearly salary.
+      day: estimate.period === "day",
     };
   };
 }

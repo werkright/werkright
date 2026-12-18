@@ -24,7 +24,7 @@ export function SalaryPanel(props: { job: JobDetail }) {
           {text()
             ? t("SALARY.TITLE")
             : estimate()
-              ? t("SALARY.ESTIMATED")
+              ? t(estimate()?.day ? "SALARY.ESTIMATED_DAY" : "SALARY.ESTIMATED")
               : t("SALARY.NONE")}
         </span>
       </div>
@@ -58,11 +58,20 @@ export function SalaryPanel(props: { job: JobDetail }) {
                   <div class="flex justify-between">
                     <span>{t("DETAIL.PAY_PERIOD")}</span>
                     <span class="font-semibold">
-                      {t("SALARY.FULL_TIME_YEAR")}
+                      {t(
+                        range().day
+                          ? "SALARY.PER_DAY"
+                          : "SALARY.FULL_TIME_YEAR",
+                      )}
                     </span>
                   </div>
                   <p class="text-muted-foreground">
-                    {t("SALARY.ESTIMATE_NOTE", { app: env.VITE_APP_NAME })}
+                    {t(
+                      range().day
+                        ? "SALARY.ESTIMATE_NOTE_DAY"
+                        : "SALARY.ESTIMATE_NOTE",
+                      { app: env.VITE_APP_NAME },
+                    )}
                   </p>
                 </>
               )}

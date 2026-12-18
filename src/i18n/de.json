@@ -73,7 +73,10 @@
     "ESTIMATED": "Geschätztes Gehalt",
     "ESTIMATE_BY": "Schätzung von {{ app }}",
     "FULL_TIME_YEAR": "Vollzeit, pro Jahr",
-    "ESTIMATE_NOTE": "Die Anzeige nennt kein Gehalt. {{ app }} schätzt diese Spanne aus vergleichbaren Stellen. Acht von zehn davon zahlen innerhalb dieser Spanne."
+    "ESTIMATE_NOTE": "Die Anzeige nennt kein Gehalt. {{ app }} schätzt diese Spanne aus vergleichbaren Stellen. Acht von zehn davon zahlen innerhalb dieser Spanne.",
+    "ESTIMATED_DAY": "Geschätzter Tagessatz",
+    "PER_DAY": "Tagessatz, pro Tag",
+    "ESTIMATE_NOTE_DAY": "Die Anzeige nennt keinen Satz. {{ app }} schätzt diese Tagessatz-Spanne aus vergleichbaren Projekten. Acht von zehn davon zahlen innerhalb dieser Spanne."
   },
   "PERIOD": {
     "HOUR": "Stunde",
@@ -267,7 +270,7 @@
     "FAQ_ACCOUNT_Q": "Brauche ich ein Konto?",
     "FAQ_ACCOUNT_A": "Nein. Ohne Konto bleiben deine gemerkten Jobs und Bewerbungen in diesem Browser. Melde dich mit Google, GitHub oder Discord an, um sie auf jedem Gerät zu haben.",
     "FAQ_SALARY_Q": "Warum zeigen manche Jobs kein Gehalt?",
-    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Nennt eine Anzeige keins, zeigen wir unsere eigene Schätzung aus vergleichbaren Stellen, als Schätzung gekennzeichnet. Sätze für Freelancer schätzen wir noch nicht.",
+    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Nennt eine Anzeige keins, zeigen wir unsere eigene Schätzung aus vergleichbaren Stellen, als Schätzung gekennzeichnet. Bei Freelance-Projekten ist die Schätzung ein Tagessatz.",
     "FAQ_REGIONS_Q": "Welche Länder sind abgedeckt?",
     "FAQ_REGIONS_A": "Vorerst Deutschland, Österreich und die Schweiz.",
     "FAQ_DATA_Q": "Was passiert mit meinen Daten?",

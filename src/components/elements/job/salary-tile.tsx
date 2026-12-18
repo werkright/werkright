@@ -75,7 +75,7 @@ export function SalaryTile(props: { job: Job }) {
         {text()
           ? t("SALARY.TITLE")
           : estimate()
-            ? t("SALARY.ESTIMATED")
+            ? t(estimate()?.day ? "SALARY.ESTIMATED_DAY" : "SALARY.ESTIMATED")
             : t("SALARY.NONE")}
       </div>
       <div class="my-3 hidden h-px w-full bg-white/15 sm:block" />
@@ -93,7 +93,9 @@ export function SalaryTile(props: { job: Job }) {
               </li>
               <li class="flex items-center gap-0.5">
                 <span class="icon-[lucide--check] size-3" aria-hidden="true" />
-                {t("SALARY.FULL_TIME_YEAR")}
+                {t(
+                  estimate()?.day ? "SALARY.PER_DAY" : "SALARY.FULL_TIME_YEAR",
+                )}
               </li>
             </Show>
           }
