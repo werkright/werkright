@@ -1,13 +1,24 @@
 import { Show } from "solid-js";
-import { usePayParts, useStatedPay } from "@/hooks/jobs/use-stated-pay";
+import { env } from "virtual:solid-env/client";
+import {
+  useEstimateParts,
+  usePayParts,
+  useStatedPay,
+} from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
 import type { Job } from "@/openapi";
 
-/** Jobright's dark match panel on the right of a card, holding the stated pay instead of a score. */
+/** Jobright's dark match panel on the right of a card, holding the stated pay, else our estimate, instead of a score. */
 export function SalaryTile(props: { job: Job }) {
   const t = useT();
   const parts = usePayParts(() => props.job);
   const text = useStatedPay(() => props.job);
+  const estimate = useEstimateParts(() => props.job);
+  const unknown = (
+    <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
+      ?
+    </span>
+  );
   return (
     <div
       class={[
@@ -19,9 +30,18 @@ export function SalaryTile(props: { job: Job }) {
         <Show
           when={text()}
           fallback={
-            <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
-              ?
-            </span>
+            <Show when={estimate()} fallback={unknown}>
+              {(range) => (
+                <span class="flex flex-col leading-tight">
+                  <span class="text-xl font-semibold text-brand tabular-nums">
+                    {range().low}
+                  </span>
+                  <span class="text-[13px] font-medium text-white/80 tabular-nums">
+                    {t("PAY.TO")} {range().high}
+                  </span>
+                </span>
+              )}
+            </Show>
           }
         >
           {(stated) => (
@@ -52,11 +72,32 @@ export function SalaryTile(props: { job: Job }) {
         </Show>
       </div>
       <div class="order-first text-sm/5.5 font-semibold uppercase sm:order-0 sm:mt-3">
-        {text() ? t("SALARY.TITLE") : t("SALARY.NONE")}
+        {text()
+          ? t("SALARY.TITLE")
+          : estimate()
+            ? t("SALARY.ESTIMATED")
+            : t("SALARY.NONE")}
       </div>
       <div class="my-3 hidden h-px w-full bg-white/15 sm:block" />
       <ul class="flex w-full flex-col gap-1 text-left text-[11px]/4 font-medium text-white/80 sm:text-white">
-        <Show when={text()} fallback={<li>{t("SALARY.PENDING")}</li>}>
+        <Show
+          when={text()}
+          fallback={
+            <Show when={estimate()} fallback={<li>{t("SALARY.PENDING")}</li>}>
+              <li class="flex items-center gap-0.5">
+                <span
+                  class="icon-[lucide--sparkles] size-3"
+                  aria-hidden="true"
+                />
+                {t("SALARY.ESTIMATE_BY", { app: env.VITE_APP_NAME })}
+              </li>
+              <li class="flex items-center gap-0.5">
+                <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+                {t("SALARY.FULL_TIME_YEAR")}
+              </li>
+            </Show>
+          }
+        >
           <li class="flex items-center gap-0.5">
             <span class="icon-[lucide--check] size-3" aria-hidden="true" />
             {t("SALARY.STATED")}

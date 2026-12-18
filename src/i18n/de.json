@@ -68,7 +68,11 @@
     "STATED": "Laut Anzeige",
     "PENDING": "Schätzung folgt",
     "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. {{ app }} schätzt es bald aus vergleichbaren Stellen.",
-    "NONE": "Kein Gehalt angegeben"
+    "NONE": "Kein Gehalt angegeben",
+    "ESTIMATED": "Geschätztes Gehalt",
+    "ESTIMATE_BY": "Schätzung von {{ app }}",
+    "FULL_TIME_YEAR": "Vollzeit, pro Jahr",
+    "ESTIMATE_NOTE": "Die Anzeige nennt kein Gehalt. {{ app }} schätzt diese Spanne aus vergleichbaren Stellen. Acht von zehn davon zahlen innerhalb dieser Spanne."
   },
   "PERIOD": {
     "HOUR": "Stunde",
@@ -258,7 +262,7 @@
     "FAQ_ACCOUNT_Q": "Brauche ich ein Konto?",
     "FAQ_ACCOUNT_A": "Nein. Ohne Konto bleiben deine gemerkten Jobs und Bewerbungen in diesem Browser. Melde dich mit Google, GitHub oder Discord an, um sie auf jedem Gerät zu haben.",
     "FAQ_SALARY_Q": "Warum zeigen manche Jobs kein Gehalt?",
-    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Viele Anzeigen nennen keins, und Schätzungen dafür gibt es noch nicht.",
+    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Nennt eine Anzeige keins, zeigen wir unsere eigene Schätzung aus vergleichbaren Stellen, als Schätzung gekennzeichnet. Sätze für Freelancer schätzen wir noch nicht.",
     "FAQ_REGIONS_Q": "Welche Länder sind abgedeckt?",
     "FAQ_REGIONS_A": "Vorerst Deutschland, Österreich und die Schweiz.",
     "FAQ_DATA_Q": "Was passiert mit meinen Daten?",

@@ -84,6 +84,21 @@ export interface Pay {
 }
 
 /**
+ * A job's estimated yearly gross pay for full time.
+ */
+export interface PayEstimate {
+  currency: string;
+  high: number;
+  /** Lower end of the range that holds 80 percent of comparable stated pay. */
+  low: number;
+  mid: number;
+  /** Release of the model that made it. */
+  model: string;
+  /** Always `year`, full time. */
+  period: string;
+}
+
+/**
  * The level of a job, from lowest to highest.
  */
 export type Seniority = (typeof Seniority)[keyof typeof Seniority];
@@ -134,6 +149,7 @@ export interface Job {
   id: number;
   locations: string[];
   pay?: Pay | null;
+  pay_estimate?: PayEstimate | null;
   /** @nullable */
   pay_text?: string | null;
   /** @nullable */

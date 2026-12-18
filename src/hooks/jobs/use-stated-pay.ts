@@ -37,3 +37,17 @@ export function usePayParts(job: () => Job) {
     };
   };
 }
+
+/** werkright's estimate for the salary tile when the posting states no pay, null without one. */
+export function useEstimateParts(job: () => Job) {
+  const locale = useLocale();
+  return () => {
+    const estimate = job().pay_estimate;
+    if (!estimate) return null;
+    return {
+      low: money(estimate.low, estimate.currency, locale()),
+      mid: money(estimate.mid, estimate.currency, locale()),
+      high: money(estimate.high, estimate.currency, locale()),
+    };
+  };
+}

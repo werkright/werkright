@@ -68,7 +68,11 @@
     "STATED": "Stated in the posting",
     "PENDING": "Estimate coming soon",
     "PENDING_NOTE": "This posting states no pay. {{ app }} will estimate it from comparable jobs.",
-    "NONE": "No pay stated"
+    "NONE": "No pay stated",
+    "ESTIMATED": "Estimated salary",
+    "ESTIMATE_BY": "{{ app }} estimate",
+    "FULL_TIME_YEAR": "Full time, per year",
+    "ESTIMATE_NOTE": "The posting states no pay. {{ app }} estimates this range from comparable jobs. Eight in ten of them pay within it."
   },
   "PERIOD": {
     "HOUR": "hour",
@@ -258,7 +262,7 @@
     "FAQ_ACCOUNT_Q": "Do I need an account?",
     "FAQ_ACCOUNT_A": "No. Without an account your saved jobs and applications stay in this browser. Sign in with Google, GitHub or Discord to keep them on every device.",
     "FAQ_SALARY_Q": "Why do some jobs show no salary?",
-    "FAQ_SALARY_A": "We show the salary the employer states in the ad. Many ads state none, and estimates for those are not live yet.",
+    "FAQ_SALARY_A": "We show the salary the employer states in the ad. When an ad states none, we show our own estimate from comparable jobs, marked as an estimate. Freelance rates are not estimated yet.",
     "FAQ_REGIONS_Q": "Which countries are covered?",
     "FAQ_REGIONS_A": "Germany, Austria and Switzerland for now.",
     "FAQ_DATA_Q": "What happens with my data?",
