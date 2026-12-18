@@ -229,6 +229,8 @@ export interface Me {
 }
 
 export interface Page {
+  /** `total` is a lower bound: a search by words counts at most `COUNT_CAP` jobs. */
+  capped: boolean;
   jobs: Job[];
   /** @minimum 0 */
   total: number;

@@ -21,6 +21,8 @@ export function JobFilters(props: {
   kind: JobKind;
   search: RouteSearch<"/jobs">;
   total: number;
+  /** The total stopped counting, more jobs match. */
+  capped: boolean;
   /** Counts per chip option, read lazily so the chips render before they arrive. */
   facets: () => Facets;
   link: (over: Partial<RouteSearch<"/jobs">>) => string;
@@ -30,7 +32,7 @@ export function JobFilters(props: {
   const count = () => {
     const form = new Intl.PluralRules(locale()).select(props.total);
     return t(COUNT_KEYS[props.kind][form === "one" ? "one" : "other"], {
-      n: props.total.toLocaleString(locale()),
+      n: `${props.total.toLocaleString(locale())}${props.capped ? "+" : ""}`,
     });
   };
   return (
