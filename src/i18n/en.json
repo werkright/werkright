@@ -66,8 +66,8 @@
   "SALARY": {
     "TITLE": "Salary",
     "STATED": "Stated in the posting",
-    "PENDING": "Estimate coming soon",
-    "PENDING_NOTE": "This posting states no pay. {{ app }} will estimate it from comparable jobs.",
+    "PENDING": "No estimate",
+    "PENDING_NOTE": "This posting states no pay, and {{ app }} has no estimate for this job.",
     "NONE": "No pay stated",
     "ESTIMATED": "Estimated salary",
     "ESTIMATE_BY": "{{ app }} estimate",

@@ -66,8 +66,8 @@
   "SALARY": {
     "TITLE": "Gehalt",
     "STATED": "Laut Anzeige",
-    "PENDING": "Schätzung folgt",
-    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt. {{ app }} schätzt es bald aus vergleichbaren Stellen.",
+    "PENDING": "Keine Schätzung",
+    "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt, und für diese Stelle gibt es keine Schätzung von {{ app }}.",
     "NONE": "Kein Gehalt angegeben",
     "ESTIMATED": "Geschätztes Gehalt",
     "ESTIMATE_BY": "Schätzung von {{ app }}",
