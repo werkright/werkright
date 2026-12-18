@@ -6,6 +6,7 @@ import {
   JobKind,
   type WorkingTime,
   type PayPeriod,
+  type Seniority,
   type Workplace,
 } from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
@@ -114,6 +115,15 @@ export const WORKING_TIME_LABELS = {
   full_time: "CONTRACT.FULL_TIME",
   part_time: "CONTRACT.PART_TIME",
 } satisfies Record<WorkingTime, MessageKey>;
+
+export const SENIORITY_LABELS = {
+  junior: "SENIORITY.JUNIOR",
+  mid: "SENIORITY.MID",
+  senior: "SENIORITY.SENIOR",
+  lead: "SENIORITY.LEAD",
+  head: "SENIORITY.HEAD",
+  executive: "SENIORITY.EXECUTIVE",
+} satisfies Record<Seniority, MessageKey>;
 
 export const WORKPLACE_LABELS = {
   onsite: "JOB.WORKPLACE.ONSITE",

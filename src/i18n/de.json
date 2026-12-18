@@ -357,5 +357,14 @@
     "APPRENTICESHIP": "Ausbildung",
     "FULL_TIME": "Vollzeit",
     "PART_TIME": "Teilzeit"
+  },
+  "SENIORITY": {
+    "JUNIOR": "Junior",
+    "MID": "Berufserfahren",
+    "SENIOR": "Senior",
+    "LEAD": "Lead",
+    "HEAD": "Leitung",
+    "EXECUTIVE": "Geschäftsführung",
+    "EXPERIENCE": "Ab {{ n }} Jahren Erfahrung"
   }
 }

@@ -2,13 +2,14 @@ import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
 import {
   CONTRACT_LABELS,
+  SENIORITY_LABELS,
   WORKING_TIME_LABELS,
   WORKPLACE_LABELS,
 } from "@/lib/config/constants";
 import type { JobDetail } from "@/openapi";
 import { Badge } from "@/components/ui/badge";
 
-/** Jobright's green tags under the summary, ours from the job type, work model and countries. */
+/** Jobright's green tags under the summary, ours from the job type, level, work model and countries. */
 export function JobTags(props: { job: JobDetail }) {
   const t = useT();
   return (
@@ -24,6 +25,20 @@ export function JobTags(props: { job: JobDetail }) {
         {(time) => (
           <Badge variant="mint" size="tag-lg">
             {t(WORKING_TIME_LABELS[time()])}
+          </Badge>
+        )}
+      </Show>
+      <Show when={props.job.seniority}>
+        {(level) => (
+          <Badge variant="mint" size="tag-lg">
+            {t(SENIORITY_LABELS[level()])}
+          </Badge>
+        )}
+      </Show>
+      <Show when={props.job.experience_years}>
+        {(n) => (
+          <Badge variant="mint" size="tag-lg">
+            {t("SENIORITY.EXPERIENCE", { n: n() })}
           </Badge>
         )}
       </Show>

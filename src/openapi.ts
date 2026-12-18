@@ -83,6 +83,20 @@ export interface Pay {
   yearly?: number | null;
 }
 
+/**
+ * The level of a job, from lowest to highest.
+ */
+export type Seniority = (typeof Seniority)[keyof typeof Seniority];
+
+export const Seniority = {
+  junior: "junior",
+  mid: "mid",
+  senior: "senior",
+  lead: "lead",
+  head: "head",
+  executive: "executive",
+} as const;
+
 export type WorkingTime = (typeof WorkingTime)[keyof typeof WorkingTime];
 
 export const WorkingTime = {
@@ -111,6 +125,11 @@ export interface Job {
   countries: string[];
   /** @nullable */
   employment_type?: string | null;
+  /**
+   * @minimum 0
+   * @nullable
+   */
+  experience_years?: number | null;
   first_seen: string;
   id: number;
   locations: string[];
@@ -119,6 +138,7 @@ export interface Job {
   pay_text?: string | null;
   /** @nullable */
   posted_at?: string | null;
+  seniority?: Seniority | null;
   source: string;
   title: string;
   url: string;

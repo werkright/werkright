@@ -357,5 +357,14 @@
     "APPRENTICESHIP": "Apprenticeship",
     "FULL_TIME": "Full time",
     "PART_TIME": "Part time"
+  },
+  "SENIORITY": {
+    "JUNIOR": "Junior",
+    "MID": "Mid level",
+    "SENIOR": "Senior",
+    "LEAD": "Lead",
+    "HEAD": "Head",
+    "EXECUTIVE": "Executive",
+    "EXPERIENCE": "{{ n }}+ years experience"
   }
 }
