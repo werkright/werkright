@@ -12,7 +12,7 @@ import {
   WORKING_TIME_LABELS,
 } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
-import { JobKind, type Facets } from "@/openapi";
+import { JobKind } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
 import { CountryFilter } from "./country-filter";
 
@@ -21,8 +21,6 @@ export function JobFilters(props: {
   kind: JobKind;
   search: RouteSearch<"/jobs">;
   total: number;
-  /** Counts per chip option, read lazily so the chips render before they arrive. */
-  facets: () => Facets;
   link: (over: Partial<RouteSearch<"/jobs">>) => string;
 }) {
   const t = useT();
@@ -38,7 +36,6 @@ export function JobFilters(props: {
       <CountryFilter
         country={props.search.country}
         link={(country) => props.link({ country })}
-        count={(c) => props.facets().country[c] ?? 0}
       />
       <Show when={props.kind === JobKind.job}>
         <ChoiceFilter
@@ -48,7 +45,6 @@ export function JobFilters(props: {
           name={t("FILTER.CONTRACT")}
           icon="icon-[lucide--file-signature]"
           link={(contract) => props.link({ contract })}
-          count={(v) => props.facets().contract[v] ?? 0}
         />
         <ChoiceFilter
           value={props.search.time}
@@ -59,7 +55,6 @@ export function JobFilters(props: {
           name={t("FILTER.WORKING_TIME")}
           icon="icon-[lucide--clock]"
           link={(time) => props.link({ time })}
-          count={(v) => props.facets().working_time[v] ?? 0}
         />
       </Show>
       <ChoiceFilter
@@ -69,7 +64,6 @@ export function JobFilters(props: {
         name={t("FILTER.SENIORITY")}
         icon="icon-[lucide--signal]"
         link={(level) => props.link({ level })}
-        count={(v) => props.facets().seniority[v] ?? 0}
       />
       <Show when={props.search.q}>
         {(q) => (

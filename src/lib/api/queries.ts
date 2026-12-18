@@ -7,7 +7,6 @@ import {
   getMe as fetchMe,
   getSalaries as fetchSalaries,
   importCollections,
-  jobFacets,
   listApplications,
   listJobs,
   listSaved,
@@ -19,36 +18,21 @@ import type { ApplicationInput, ImportInput, JobKind } from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
 import type { RouteSearch } from "@/i18n/routing";
 
-/** The filters of the list routes as the API reads them, for the list and its chip counts alike. */
-function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
-  return {
-    kind,
-    q: search.q,
-    country: search.country,
-    contract: search.contract || undefined,
-    working_time: search.time || undefined,
-    seniority: search.level || undefined,
-  };
-}
-
 export const getJobs = query(
   async (kind: JobKind, search: RouteSearch<"/jobs">) => {
     "use server";
     return listJobs({
-      ...listFilter(kind, search),
+      kind,
+      q: search.q,
+      country: search.country,
+      contract: search.contract || undefined,
+      working_time: search.time || undefined,
+      seniority: search.level || undefined,
       limit: PAGE_SIZE,
       offset: Math.max(0, search.page - 1) * PAGE_SIZE,
     });
   },
   "jobs",
-);
-
-export const getJobFacets = query(
-  async (kind: JobKind, search: RouteSearch<"/jobs">) => {
-    "use server";
-    return jobFacets(listFilter(kind, search));
-  },
-  "jobFacets",
 );
 
 export const getJob = query(async (id: string) => {
