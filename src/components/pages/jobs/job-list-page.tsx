@@ -13,7 +13,7 @@ import {
   useHref,
   type RouteSearch,
 } from "@/i18n/routing";
-import { getJobs } from "@/lib/api/queries";
+import { getJobFacets, getJobs } from "@/lib/api/queries";
 import type { JobKind } from "@/openapi";
 
 /** Preload of a list route, the same arguments the page reads. */
@@ -36,6 +36,7 @@ export function JobListPage(props: {
   const location = useLocation();
   const search = () => readSearch(searches[props.path], location.search);
   const result = createMemo(() => getJobs(props.kind, search()));
+  const facets = createMemo(() => getJobFacets(props.kind, search()));
   const loading = () => isPending(() => result());
   const link = (over: Partial<RouteSearch<"/jobs">>) => {
     const next = { ...search(), ...over };
@@ -61,6 +62,7 @@ export function JobListPage(props: {
         kind={props.kind}
         search={search()}
         total={result().total}
+        facets={facets}
         link={(over) => link({ ...over, page: 1 })}
       />
       <Show

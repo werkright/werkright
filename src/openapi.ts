@@ -166,6 +166,24 @@ export type Application = ApplicationInput & {
   job: Job;
 };
 
+export type FacetsContract = { [key: string]: number };
+
+export type FacetsCountry = { [key: string]: number };
+
+export type FacetsSeniority = { [key: string]: number };
+
+export type FacetsWorkingTime = { [key: string]: number };
+
+/**
+ * How many open jobs each option of the list's filters would give, every other filter applied.
+ */
+export interface Facets {
+  contract: FacetsContract;
+  country: FacetsCountry;
+  seniority: FacetsSeniority;
+  working_time: FacetsWorkingTime;
+}
+
 export type ImportApplication = ApplicationInput & {
   job_id: number;
 };
@@ -243,6 +261,25 @@ export interface SavedJob {
 }
 
 export type ListJobsParams = {
+  /** Words that must all appear in title or company. */
+  q?: string;
+  /** ISO country code, upper case. */
+  country?: string;
+  /** Freelance projects or employment, both when empty. */
+  kind?: JobKind;
+  /** One contract kind, as the job rules read it from the stated type and the title. */
+  contract?: ContractKind;
+  /** Full or part time, as the job rules read it from the stated type and the title. */
+  working_time?: WorkingTime;
+  /** One seniority level, as the job rules read it from the stated level and the title. */
+  seniority?: Seniority;
+  /** @minimum 0 */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type JobFacetsParams = {
   /** Words that must all appear in title or company. */
   q?: string;
   /** ISO country code, upper case. */
@@ -342,6 +379,35 @@ export const listJobs = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<Page> => {
   return apiFetch<Page>(getListJobsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getJobFacetsUrl = (params?: JobFacetsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/jobs/facets?${stringifiedParams}`
+    : `/v1/jobs/facets`;
+};
+
+/**
+ * @summary How many open jobs each filter option gives under the other filters, for the counts on the list's chips.
+ */
+export const jobFacets = async (
+  params?: JobFacetsParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Facets> => {
+  return apiFetch<Facets>(getJobFacetsUrl(params), {
     ...options,
     method: "GET",
   });
