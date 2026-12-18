@@ -29,7 +29,11 @@
     "COUNTRY": "Land",
     "CLEAR_SEARCH": "Suche löschen",
     "CONTRACT": "Vertragsart",
-    "ANY_CONTRACT": "Jede Vertragsart"
+    "ANY_CONTRACT": "Jede Vertragsart",
+    "WORKING_TIME": "Arbeitszeit",
+    "ANY_WORKING_TIME": "Jede Arbeitszeit",
+    "SENIORITY": "Level",
+    "ANY_SENIORITY": "Jedes Level"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} offene Stelle",

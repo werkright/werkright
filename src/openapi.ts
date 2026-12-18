@@ -235,6 +235,10 @@ export type ListJobsParams = {
   kind?: JobKind;
   /** One contract kind, as the job rules read it from the stated type and the title. */
   contract?: ContractKind;
+  /** Full or part time, as the job rules read it from the stated type and the title. */
+  working_time?: WorkingTime;
+  /** One seniority level, as the job rules read it from the stated level and the title. */
+  seniority?: Seniority;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

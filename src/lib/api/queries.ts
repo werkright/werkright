@@ -14,30 +14,22 @@ import {
   saveJob,
   unsaveJob,
 } from "@/openapi";
-import type {
-  ApplicationInput,
-  ContractKind,
-  ImportInput,
-  JobKind,
-} from "@/openapi";
+import type { ApplicationInput, ImportInput, JobKind } from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
+import type { RouteSearch } from "@/i18n/routing";
 
 export const getJobs = query(
-  async (
-    kind: JobKind,
-    q: string,
-    country: string,
-    contract: ContractKind | "",
-    page: number,
-  ) => {
+  async (kind: JobKind, search: RouteSearch<"/jobs">) => {
     "use server";
     return listJobs({
       kind,
-      q,
-      country,
-      contract: contract || undefined,
+      q: search.q,
+      country: search.country,
+      contract: search.contract || undefined,
+      working_time: search.time || undefined,
+      seniority: search.level || undefined,
       limit: PAGE_SIZE,
-      offset: Math.max(0, page - 1) * PAGE_SIZE,
+      offset: Math.max(0, search.page - 1) * PAGE_SIZE,
     });
   },
   "jobs",

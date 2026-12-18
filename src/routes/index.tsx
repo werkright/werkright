@@ -16,10 +16,7 @@ export const route = {
   preload: ({ location }) => {
     void getJobs(
       readSearch(searches["/"], location.search).kind,
-      "",
-      "",
-      "",
-      1,
+      readSearch(searches["/jobs"], ""),
     );
     void getSalaries("", "", "");
   },
@@ -28,7 +25,9 @@ export const route = {
 /** Jobright's landing page section by section, with our copy and live numbers. */
 export default function Home() {
   const landing = useLandingKind();
-  const jobs = createMemo(() => getJobs(landing.kind(), "", "", "", 1));
+  const jobs = createMemo(() =>
+    getJobs(landing.kind(), readSearch(searches["/jobs"], "")),
+  );
   const pay = createMemo(() => getSalaries("", "", ""));
   const loading = () => isPending(() => jobs());
   return (

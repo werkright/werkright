@@ -4,9 +4,9 @@ import {
   ApplicationStatus,
   ContractKind,
   JobKind,
-  type WorkingTime,
+  WorkingTime,
   type PayPeriod,
-  type Seniority,
+  Seniority,
   type Workplace,
 } from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
@@ -111,10 +111,14 @@ export const CONTRACT_FILTERS = Object.values(ContractKind).filter(
   (k) => k !== ContractKind.freelance,
 );
 
+export const WORKING_TIME_FILTERS = Object.values(WorkingTime);
+
 export const WORKING_TIME_LABELS = {
   full_time: "CONTRACT.FULL_TIME",
   part_time: "CONTRACT.PART_TIME",
 } satisfies Record<WorkingTime, MessageKey>;
+
+export const SENIORITY_FILTERS = Object.values(Seniority);
 
 export const SENIORITY_LABELS = {
   junior: "SENIORITY.JUNIOR",

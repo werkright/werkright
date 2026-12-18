@@ -29,7 +29,11 @@
     "COUNTRY": "Country",
     "CLEAR_SEARCH": "Clear search",
     "CONTRACT": "Contract type",
-    "ANY_CONTRACT": "Any contract"
+    "ANY_CONTRACT": "Any contract",
+    "WORKING_TIME": "Working time",
+    "ANY_WORKING_TIME": "Any working time",
+    "SENIORITY": "Level",
+    "ANY_SENIORITY": "Any level"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",

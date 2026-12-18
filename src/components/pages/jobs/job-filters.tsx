@@ -1,24 +1,27 @@
 import { Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
+import type { RouteSearch } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
-import { COUNT_KEYS } from "@/lib/config/constants";
+import {
+  CONTRACT_FILTERS,
+  CONTRACT_LABELS,
+  COUNT_KEYS,
+  SENIORITY_FILTERS,
+  SENIORITY_LABELS,
+  WORKING_TIME_FILTERS,
+  WORKING_TIME_LABELS,
+} from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
-import { JobKind, type ContractKind } from "@/openapi";
-import { ContractFilter } from "./contract-filter";
+import { JobKind } from "@/openapi";
+import { ChoiceFilter } from "./choice-filter";
 import { CountryFilter } from "./country-filter";
 
 /** Jobright's chip row above the list, the filters, a chip for the search words and the result count. */
 export function JobFilters(props: {
   kind: JobKind;
-  q: string;
-  country: string;
-  contract: ContractKind | "";
+  search: RouteSearch<"/jobs">;
   total: number;
-  link: (over: {
-    q?: string;
-    country?: string;
-    contract?: ContractKind | "";
-  }) => string;
+  link: (over: Partial<RouteSearch<"/jobs">>) => string;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -31,16 +34,38 @@ export function JobFilters(props: {
   return (
     <div class="sticky top-16 z-10 -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-1 bg-background px-4 pt-4">
       <CountryFilter
-        country={props.country}
+        country={props.search.country}
         link={(country) => props.link({ country })}
       />
       <Show when={props.kind === JobKind.job}>
-        <ContractFilter
-          contract={props.contract}
+        <ChoiceFilter
+          value={props.search.contract}
+          options={CONTRACT_FILTERS}
+          label={(v) => (v ? t(CONTRACT_LABELS[v]) : t("FILTER.ANY_CONTRACT"))}
+          name={t("FILTER.CONTRACT")}
+          icon="icon-[lucide--file-signature]"
           link={(contract) => props.link({ contract })}
         />
+        <ChoiceFilter
+          value={props.search.time}
+          options={WORKING_TIME_FILTERS}
+          label={(v) =>
+            v ? t(WORKING_TIME_LABELS[v]) : t("FILTER.ANY_WORKING_TIME")
+          }
+          name={t("FILTER.WORKING_TIME")}
+          icon="icon-[lucide--clock]"
+          link={(time) => props.link({ time })}
+        />
       </Show>
-      <Show when={props.q}>
+      <ChoiceFilter
+        value={props.search.level}
+        options={SENIORITY_FILTERS}
+        label={(v) => (v ? t(SENIORITY_LABELS[v]) : t("FILTER.ANY_SENIORITY"))}
+        name={t("FILTER.SENIORITY")}
+        icon="icon-[lucide--signal]"
+        link={(level) => props.link({ level })}
+      />
+      <Show when={props.search.q}>
         {(q) => (
           <a
             href={props.link({ q: "" })}

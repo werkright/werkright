@@ -23,7 +23,7 @@ export function preloadJobs(
   search: string,
 ) {
   const s = readSearch(searches[path], search);
-  void getJobs(kind, s.q, s.country, s.contract, s.page);
+  void getJobs(kind, s);
 }
 
 /** Jobright's recommended jobs, chip row, cards, and the right column, for one listing category. */
@@ -35,15 +35,7 @@ export function JobListPage(props: {
   const href = useHref();
   const location = useLocation();
   const search = () => readSearch(searches[props.path], location.search);
-  const result = createMemo(() =>
-    getJobs(
-      props.kind,
-      search().q,
-      search().country,
-      search().contract,
-      search().page,
-    ),
-  );
+  const result = createMemo(() => getJobs(props.kind, search()));
   const loading = () => isPending(() => result());
   const link = (over: Partial<RouteSearch<"/jobs">>) => {
     const next = { ...search(), ...over };
@@ -51,6 +43,8 @@ export function JobListPage(props: {
       q: next.q || undefined,
       country: next.country || undefined,
       contract: next.contract || undefined,
+      time: next.time || undefined,
+      level: next.level || undefined,
       page: next.page === 1 ? undefined : next.page,
     });
   };
@@ -65,9 +59,7 @@ export function JobListPage(props: {
     >
       <JobFilters
         kind={props.kind}
-        q={search().q}
-        country={search().country}
-        contract={search().contract}
+        search={search()}
         total={result().total}
         link={(over) => link({ ...over, page: 1 })}
       />
