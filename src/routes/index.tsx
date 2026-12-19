@@ -12,11 +12,14 @@ import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { readSearch, searches } from "@/i18n/routing";
 import { getJobs, getSalaries } from "@/lib/api/queries";
 
+// The landing counts every field, the job list itself opens on IT.
+const ALL_FIELDS = "?field=all";
+
 export const route = {
   preload: ({ location }) => {
     void getJobs(
       readSearch(searches["/"], location.search).kind,
-      readSearch(searches["/jobs"], ""),
+      readSearch(searches["/jobs"], ALL_FIELDS),
     );
     void getSalaries("", "", "");
   },
@@ -26,7 +29,7 @@ export const route = {
 export default function Home() {
   const landing = useLandingKind();
   const jobs = createMemo(() =>
-    getJobs(landing.kind(), readSearch(searches["/jobs"], "")),
+    getJobs(landing.kind(), readSearch(searches["/jobs"], ALL_FIELDS)),
   );
   const pay = createMemo(() => getSalaries("", "", ""));
   const loading = () => isPending(() => jobs());
