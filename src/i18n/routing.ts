@@ -39,6 +39,7 @@ export type StaticPathname = {
 const LIST_SEARCH = (r: SearchReader) => ({
   q: r.str("q"),
   country: r.str("country"),
+  region: r.str("region"),
   contract: r.oneOf("contract", Object.values(ContractKind), ""),
   time: r.oneOf("time", Object.values(WorkingTime), ""),
   level: r.oneOf("level", Object.values(Seniority), ""),

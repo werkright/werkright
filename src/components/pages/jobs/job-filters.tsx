@@ -9,6 +9,9 @@ import {
   CONTRACT_LABELS,
   COUNT_KEYS,
   FIELD_FILTERS,
+  REGION_CODES,
+  REGION_LABELS,
+  type RegionCode,
   SENIORITY_FILTERS,
   SENIORITY_LABELS,
   WORKING_TIME_FILTERS,
@@ -17,6 +20,14 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { JobKind, type Facets } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
+
+function isRegion(code: string): code is RegionCode {
+  return Object.hasOwn(REGION_LABELS, code);
+}
+
+/** A region code from the URL, empty when it names none the chip knows. */
+const regionOf = (code: string): RegionCode | "" =>
+  isRegion(code) ? code : "";
 
 const countryOf = (code: string) =>
   COUNTRY_FILTERS.find((c) => c.code === code) ?? COUNTRY_FILTERS[0];
@@ -57,9 +68,22 @@ export function JobFilters(props: {
         name={t("FILTER.COUNTRY")}
         icon="icon-[lucide--globe]"
         optionIcon={(v) => countryOf(v).icon}
-        link={(code) => props.link({ country: code })}
+        link={(code) => props.link({ country: code, region: "" })}
         count={(c) => props.facets().country[c] ?? 0}
       />
+      <Show when={REGION_CODES[props.search.country]}>
+        {(codes) => (
+          <ChoiceFilter
+            value={regionOf(props.search.region)}
+            options={codes()}
+            label={(v) => (v ? t(REGION_LABELS[v]) : t("FILTER.ANY_REGION"))}
+            name={t("FILTER.REGION")}
+            icon="icon-[lucide--map]"
+            link={(region) => props.link({ region })}
+            count={(v) => props.facets().region[v] ?? 0}
+          />
+        )}
+      </Show>
       <Show when={props.kind === JobKind.job}>
         <ChoiceFilter
           value={props.search.contract}

@@ -182,6 +182,8 @@ export type FacetsContract = { [key: string]: number };
 
 export type FacetsCountry = { [key: string]: number };
 
+export type FacetsRegion = { [key: string]: number };
+
 export type FacetsSeniority = { [key: string]: number };
 
 export type FacetsWorkingTime = { [key: string]: number };
@@ -197,6 +199,7 @@ export interface Facets {
    * @minimum 0
    */
   it: number;
+  region: FacetsRegion;
   seniority: FacetsSeniority;
   working_time: FacetsWorkingTime;
 }
@@ -319,6 +322,8 @@ export type ListJobsParams = {
   seniority?: Seniority;
   /** IT jobs only, or only the others. */
   it?: boolean;
+  /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  region?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -340,6 +345,8 @@ export type JobFacetsParams = {
   seniority?: Seniority;
   /** IT jobs only, or only the others. */
   it?: boolean;
+  /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  region?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

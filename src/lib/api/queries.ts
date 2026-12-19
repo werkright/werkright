@@ -29,6 +29,7 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     working_time: search.time || undefined,
     seniority: search.level || undefined,
     it: search.field === "all" ? undefined : true,
+    region: search.region || undefined,
   };
 }
 
