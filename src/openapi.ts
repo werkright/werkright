@@ -219,11 +219,27 @@ export type ImportApplication = ApplicationInput & {
 };
 
 /**
+ * A job list search the user kept. `key` is the list path plus its query, so one search is kept once.
+ */
+export interface SavedSearch {
+  created_at: string;
+  key: string;
+  label: string;
+  /** `/jobs` or `/freelance`. */
+  path: string;
+  /** The list's search parameters as the website writes them, without a leading `?`. */
+  query: string;
+  /** When the user last opened the search, jobs first found after it are new. */
+  seen_at: string;
+}
+
+/**
  * What a browser collected before signing in, merged into the account once.
  */
 export interface ImportInput {
   applications: ImportApplication[];
   saved: number[];
+  searches?: SavedSearch[];
 }
 
 /**
@@ -337,10 +353,12 @@ export type ListJobsParams = {
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
   /**
-   * First seen within this many days: 1, 7 or 30.
+   * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0
    */
   posted?: number;
+  /** First found after this time, for the new jobs of a saved search. */
+  since?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -367,14 +385,20 @@ export type JobFacetsParams = {
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
   /**
-   * First seen within this many days: 1, 7 or 30.
+   * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0
    */
   posted?: number;
+  /** First found after this time, for the new jobs of a saved search. */
+  since?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+};
+
+export type DeleteSearchParams = {
+  key: string;
 };
 
 export type GetSalariesParams = {
@@ -629,6 +653,65 @@ export const unsaveJob = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<void> => {
   return apiFetch<void>(getUnsaveJobUrl(jobId), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getListSearchesUrl = () => {
+  return `/v1/me/searches`;
+};
+
+/**
+ * @summary Saved searches, newest first.
+ */
+export const listSearches = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<SavedSearch[]> => {
+  return apiFetch<SavedSearch[]>(getListSearchesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getPutSearchUrl = () => {
+  return `/v1/me/searches`;
+};
+
+/**
+ * @summary Creates a saved search or updates its label and the time it was last opened.
+ */
+export const putSearch = async (
+  savedSearch: SavedSearch,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getPutSearchUrl(), {
+    ...options,
+    ...jsonRequestOptions("PUT", savedSearch, options?.headers),
+  });
+};
+
+export const getDeleteSearchUrl = (params: DeleteSearchParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/me/searches?${stringifiedParams}`
+    : `/v1/me/searches`;
+};
+
+export const deleteSearch = async (
+  params: DeleteSearchParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteSearchUrl(params), {
     ...options,
     method: "DELETE",
   });

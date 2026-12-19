@@ -19,7 +19,9 @@
   },
   "SEARCH": {
     "PLACEHOLDER": "Nach Titel oder Firma suchen",
-    "SUBMIT": "Suchen"
+    "SUBMIT": "Suchen",
+    "SAVE": "Suche speichern",
+    "SAVED": "Suche gespeichert"
   },
   "FILTER": {
     "ALL": "Alle Länder",
@@ -169,7 +171,13 @@
     "EMPTY_TEXT": "Tippe bei einem Job auf das Herz, um ihn hier zu behalten.",
     "BROWSE": "Jobs ansehen",
     "TAB_ALL": "Alle ({{ n }})",
-    "TAB_OPEN": "Noch nicht beworben ({{ n }})"
+    "TAB_OPEN": "Noch nicht beworben ({{ n }})",
+    "TAB_SEARCHES": "Suchen ({{ n }})",
+    "NEW": "{{ n }} neu",
+    "OPEN_SEARCH": "Öffnen",
+    "REMOVE_SEARCH": "Suche entfernen",
+    "NO_SEARCHES_TITLE": "Noch keine gespeicherten Suchen",
+    "NO_SEARCHES_TEXT": "Speichere eine Suche über die Filterleiste der Jobliste. Hier siehst du dann, wie viele Jobs seit deinem letzten Besuch neu sind."
   },
   "APPLICATIONS": {
     "SEARCH": "Bewerbungen durchsuchen",

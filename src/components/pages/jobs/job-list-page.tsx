@@ -1,4 +1,4 @@
-import { For, Show, createMemo, isPending } from "solid-js";
+import { For, Show, createEffect, createMemo, isPending } from "solid-js";
 import ActivityCard from "@/components/elements/collections/activity-card";
 import { UserRow } from "@/components/elements/account/user-row";
 import JobCard from "@/components/elements/job/job-card";
@@ -14,6 +14,11 @@ import {
   type RouteSearch,
 } from "@/i18n/routing";
 import { getJobFacets, getJobs } from "@/lib/api/queries";
+import {
+  searchKeyOf,
+  useCollections,
+} from "@/components/provider/state/collections-provider";
+import { canonicalQuery } from "@/lib/utils/search";
 import type { JobKind } from "@/openapi";
 
 /** Preload of a list route, the same arguments the page reads. */
@@ -38,6 +43,15 @@ export function JobListPage(props: {
   const result = createMemo(() => getJobs(props.kind, search()));
   const facets = createMemo(() => getJobFacets(props.kind, search()));
   const loading = () => isPending(() => result());
+  const collections = useCollections();
+  const query = () => canonicalQuery(location.search);
+  // Opening a saved search counts its new jobs from now on.
+  createEffect(
+    () => searchKeyOf(props.path, query()),
+    (key) => {
+      if (collections.isSearchSaved(key)) collections.markSeen(key);
+    },
+  );
   const link = (over: Partial<RouteSearch<"/jobs">>) => {
     const next = { ...search(), ...over };
     return href(props.path, undefined, {
@@ -69,6 +83,8 @@ export function JobListPage(props: {
         capped={result().capped}
         facets={facets}
         link={(over) => link({ ...over, page: 1 })}
+        path={props.path}
+        query={query()}
       />
       <Show
         when={result().jobs.length}

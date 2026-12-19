@@ -11,13 +11,21 @@ import {
   listApplications,
   listJobs,
   listSaved,
+  listSearches,
   putApplication,
+  putSearch,
+  deleteSearch,
   saveJob,
   unsaveJob,
 } from "@/openapi";
-import type { ApplicationInput, ImportInput, JobKind } from "@/openapi";
+import type {
+  ApplicationInput,
+  ImportInput,
+  JobKind,
+  SavedSearch,
+} from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
-import type { RouteSearch } from "@/i18n/routing";
+import { readSearch, searches, type RouteSearch } from "@/i18n/routing";
 
 /** The filters of the list routes as the API reads them, for the list and its chip counts alike. */
 function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
@@ -85,6 +93,35 @@ export const getSaved = query(async () => {
   "use server";
   return listSaved();
 }, "saved");
+
+export const getSearches = query(async () => {
+  "use server";
+  return listSearches();
+}, "searches");
+
+export async function setSearch(search: SavedSearch | null, key: string) {
+  "use server";
+  await (search ? putSearch(search) : deleteSearch({ key }));
+}
+
+/** Jobs of a saved search first found after `since`, a lower bound when `capped`. */
+export const getNewJobs = query(
+  async (
+    kind: JobKind,
+    path: "/jobs" | "/freelance",
+    search: string,
+    since: string,
+  ) => {
+    "use server";
+    const page = await listJobs({
+      ...listFilter(kind, readSearch(searches[path], `?${search}`)),
+      since,
+      limit: 1,
+    });
+    return { total: page.total, capped: page.capped };
+  },
+  "newJobs",
+);
 
 export const getApplications = query(async () => {
   "use server";

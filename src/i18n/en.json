@@ -19,7 +19,9 @@
   },
   "SEARCH": {
     "PLACEHOLDER": "Search by title or company",
-    "SUBMIT": "Search"
+    "SUBMIT": "Search",
+    "SAVE": "Save search",
+    "SAVED": "Search saved"
   },
   "FILTER": {
     "ALL": "All countries",
@@ -169,7 +171,13 @@
     "EMPTY_TEXT": "Tap the heart on a job to keep it here.",
     "BROWSE": "View jobs",
     "TAB_ALL": "All ({{ n }})",
-    "TAB_OPEN": "Not applied ({{ n }})"
+    "TAB_OPEN": "Not applied ({{ n }})",
+    "TAB_SEARCHES": "Searches ({{ n }})",
+    "NEW": "{{ n }} new",
+    "OPEN_SEARCH": "Open",
+    "REMOVE_SEARCH": "Remove search",
+    "NO_SEARCHES_TITLE": "No saved searches yet",
+    "NO_SEARCHES_TEXT": "Save a search from the job list's filter bar. Here you then see how many jobs are new since your last visit."
   },
   "APPLICATIONS": {
     "SEARCH": "Search your applications",

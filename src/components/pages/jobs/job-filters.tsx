@@ -24,6 +24,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { JobKind, type Facets } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
+import { SaveSearchButton } from "./save-search-button";
 
 function isRegion(code: string): code is RegionCode {
   return Object.hasOwn(REGION_LABELS, code);
@@ -46,6 +47,9 @@ export function JobFilters(props: {
   /** Counts per chip option, read lazily so the chips render before they arrive. */
   facets: () => Facets;
   link: (over: Partial<RouteSearch<"/jobs">>) => string;
+  path: "/jobs" | "/freelance";
+  /** The list's filters as a canonical query, the key of a saved search. */
+  query: string;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -54,6 +58,24 @@ export function JobFilters(props: {
     return t(COUNT_KEYS[props.kind][form === "one" ? "one" : "other"], {
       n: `${props.total.toLocaleString(locale())}${props.capped ? "+" : ""}`,
     });
+  };
+  // A saved search is named after its filters, as the chips show them.
+  const label = () => {
+    const s = props.search;
+    const region = regionOf(s.region);
+    return [
+      s.q,
+      s.field === "all" ? t("FILTER.FIELD_ALL") : t("FILTER.FIELD_IT"),
+      s.country && t(countryOf(s.country).key),
+      region && t(REGION_LABELS[region]),
+      s.contract && t(CONTRACT_LABELS[s.contract]),
+      s.time && t(WORKING_TIME_LABELS[s.time]),
+      s.level && t(SENIORITY_LABELS[s.level]),
+      s.workplace && t(WORKPLACE_LABELS[s.workplace]),
+      s.posted && t(POSTED_LABELS[s.posted]),
+    ]
+      .filter(Boolean)
+      .join(", ");
   };
   return (
     <div class="sticky top-16 z-10 -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-1 bg-background px-4 pt-4">
@@ -150,6 +172,7 @@ export function JobFilters(props: {
           </a>
         )}
       </Show>
+      <SaveSearchButton path={props.path} query={props.query} label={label()} />
       <span class="ml-auto text-[13px] text-muted-foreground">{count()}</span>
     </div>
   );

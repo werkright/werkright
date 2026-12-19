@@ -16,3 +16,12 @@ export function searchReader(search: string) {
 }
 
 export type SearchReader = ReturnType<typeof searchReader>;
+
+/** A list search as saved searches keep it: the params sorted, empty ones and the page left out, so the same filters give one key. */
+export function canonicalQuery(search: string) {
+  const params = [...new URLSearchParams(search)].filter(
+    ([key, value]) => value !== "" && key !== "page",
+  );
+  params.sort(([a], [b]) => a.localeCompare(b));
+  return new URLSearchParams(params).toString();
+}
