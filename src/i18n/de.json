@@ -49,6 +49,12 @@
     "POSTED_1": "Letzte 24 Stunden",
     "POSTED_7": "Letzte 7 Tage",
     "POSTED_30": "Letzte 30 Tage",
+    "PAY": "Gehalt",
+    "RATE": "Tagessatz",
+    "ANY_PAY": "Jedes Gehalt",
+    "ANY_RATE": "Jeder Tagessatz",
+    "PAY_AT_LEAST": "ab {{ amount }}",
+    "RATE_AT_LEAST": "ab {{ amount }} am Tag",
     "CLOSE": "Schließen",
     "SHOW": "Ergebnisse anzeigen",
     "RESET": "Zurücksetzen"

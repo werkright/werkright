@@ -49,6 +49,12 @@
     "POSTED_1": "Last 24 hours",
     "POSTED_7": "Last 7 days",
     "POSTED_30": "Last 30 days",
+    "PAY": "Salary",
+    "RATE": "Day rate",
+    "ANY_PAY": "Any salary",
+    "ANY_RATE": "Any day rate",
+    "PAY_AT_LEAST": "{{ amount }}+",
+    "RATE_AT_LEAST": "{{ amount }}+ a day",
     "CLOSE": "Close",
     "SHOW": "Show results",
     "RESET": "Reset"

@@ -139,7 +139,7 @@ export const Workplace = {
  * One listing as the website shows it.
  */
 export interface Job {
-  /** The other sources that list the same job (services::dedup), their ads are on the job page. */
+  /** The other sources that list the same job (services::jobs::dedup), their ads are on the job page. */
   also_on: string[];
   /** @nullable */
   company?: string | null;
@@ -156,7 +156,7 @@ export interface Job {
   id: number;
   locations: string[];
   /**
-   * Other places the same employer job is posted for (services::dedup), counted by their first location.
+   * Other places the same employer job is posted for (services::jobs::dedup), counted by their first location.
    * @minimum 0
    */
   more_places: number;
@@ -197,6 +197,23 @@ export type FacetsWorkingTime = { [key: string]: number };
 
 export type FacetsWorkplace = { [key: string]: number };
 
+export interface PayStep {
+  /** @minimum 0 */
+  jobs: number;
+  /** @minimum 0 */
+  min: number;
+}
+
+/**
+ * The steps of the pay chip with the jobs stating at least that much.
+ */
+export interface PayFacet {
+  currency: string;
+  /** Day rates for freelance, yearly salaries otherwise. */
+  per_day: boolean;
+  steps: PayStep[];
+}
+
 /**
  * How many open jobs each option of the list's filters would give, every other filter applied.
  */
@@ -209,6 +226,7 @@ export interface Facets {
    * @minimum 0
    */
   it: number;
+  pay?: PayFacet | null;
   /** Jobs first seen within 1, 7 and 30 days, keyed by the days. */
   posted: FacetsPosted;
   region: FacetsRegion;
@@ -355,17 +373,23 @@ export type ListJobsParams = {
   seniority?: Seniority;
   /** IT jobs only, or only the others. */
   it?: boolean;
-  /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::job_field::FIELDS`). */
+  /** One of the 16 job fields (`services::jobs::field::FIELDS`). */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0
    */
   posted?: number;
+  /**
+   * Stated pay at least this much in the market's currency (CHF in CH, GBP in GB, else EUR): a day rate for freelance,
+   * a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * @minimum 0
+   */
+  pay_min?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
   /** @minimum 0 */
@@ -389,17 +413,23 @@ export type JobFacetsParams = {
   seniority?: Seniority;
   /** IT jobs only, or only the others. */
   it?: boolean;
-  /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::job_field::FIELDS`). */
+  /** One of the 16 job fields (`services::jobs::field::FIELDS`). */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0
    */
   posted?: number;
+  /**
+   * Stated pay at least this much in the market's currency (CHF in CH, GBP in GB, else EUR): a day rate for freelance,
+   * a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * @minimum 0
+   */
+  pay_min?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
   /** @minimum 0 */

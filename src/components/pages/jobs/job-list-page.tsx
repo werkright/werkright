@@ -64,6 +64,7 @@ export function JobListPage(props: {
       level: next.level || undefined,
       workplace: next.workplace || undefined,
       posted: next.posted || undefined,
+      pay: next.pay || undefined,
       page: next.page === 1 ? undefined : next.page,
     });
   };

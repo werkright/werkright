@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils/cn";
 import { JobKind, type Facets } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
 import { SaveSearchButton } from "./save-search-button";
+import { PayFilter } from "./pay-filter";
 import { AllFilters, type FilterGroup } from "./all-filters";
 
 function isRegion(code: string): code is RegionCode {
@@ -99,6 +100,15 @@ export function JobFilters(props: {
       s.level && t(SENIORITY_LABELS[s.level]),
       s.workplace && t(WORKPLACE_LABELS[s.workplace]),
       s.posted && t(POSTED_LABELS[s.posted]),
+      s.pay > 0 &&
+        t(
+          props.kind === JobKind.freelance
+            ? "FILTER.RATE_AT_LEAST"
+            : "FILTER.PAY_AT_LEAST",
+          {
+            amount: s.pay.toLocaleString(locale()),
+          },
+        ),
     ]
       .filter(Boolean)
       .join(", ");
@@ -129,7 +139,7 @@ export function JobFilters(props: {
         name={t("FILTER.COUNTRY")}
         icon="icon-[lucide--globe]"
         optionIcon={(v) => countryOf(v).icon}
-        link={(code) => props.link({ country: code, region: "" })}
+        link={(code) => props.link({ country: code, region: "", pay: 0 })}
         count={(c) => props.facets().country[c] ?? 0}
       />
       <Show when={REGION_CODES[props.search.country]}>
@@ -145,6 +155,11 @@ export function JobFilters(props: {
           />
         )}
       </Show>
+      <PayFilter
+        value={props.search.pay}
+        facet={() => props.facets().pay}
+        link={(pay) => props.link({ pay })}
+      />
       <AllFilters
         title={t("FILTER.ALL")}
         closeLabel={t("FILTER.CLOSE")}

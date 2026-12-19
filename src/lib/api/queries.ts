@@ -41,6 +41,7 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     region: search.region || undefined,
     workplace: search.workplace || undefined,
     posted: search.posted ? Number(search.posted) : undefined,
+    pay_min: search.pay || undefined,
   };
 }
 
