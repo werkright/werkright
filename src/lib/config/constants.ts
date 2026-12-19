@@ -269,8 +269,8 @@ export const POSTED_LABELS = {
 
 export const WORKPLACE_FILTERS = Object.values(Workplace);
 
-/** The field chip: IT by default (no value), or every field. */
-export const FIELD_FILTERS = ["all"] as const;
+/** The field chip: every field by default (no value, owner decision 2026-12-19), or IT only. */
+export const FIELD_FILTERS = ["it"] as const;
 
 export const SENIORITY_LABELS = {
   junior: "SENIORITY.JUNIOR",

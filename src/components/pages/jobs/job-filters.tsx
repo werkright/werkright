@@ -88,7 +88,7 @@ export function JobFilters(props: {
     const region = regionOf(s.region);
     return [
       s.q,
-      s.field === "all" ? t("FILTER.FIELD_ALL") : t("FILTER.FIELD_IT"),
+      s.field === "it" && t("FILTER.FIELD_IT"),
       s.country && t(countryOf(s.country).key),
       region && t(REGION_LABELS[region]),
       s.contract && t(CONTRACT_LABELS[s.contract]),
@@ -105,7 +105,7 @@ export function JobFilters(props: {
       <ChoiceFilter
         value={props.search.field}
         options={FIELD_FILTERS}
-        label={(v) => (v ? t("FILTER.FIELD_ALL") : t("FILTER.FIELD_IT"))}
+        label={(v) => (v ? t("FILTER.FIELD_IT") : t("FILTER.FIELD_ALL"))}
         name={t("FILTER.FIELD")}
         icon="icon-[lucide--code-xml]"
         link={(field) => props.link({ field })}

@@ -36,7 +36,7 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     contract: search.contract || undefined,
     working_time: search.time || undefined,
     seniority: search.level || undefined,
-    it: search.field === "all" ? undefined : true,
+    it: search.field === "it" ? true : undefined,
     region: search.region || undefined,
     workplace: search.workplace || undefined,
     posted: search.posted ? Number(search.posted) : undefined,
