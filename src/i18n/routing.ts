@@ -55,7 +55,7 @@ const LIST_SEARCH = (r: SearchReader) => ({
   level: r.oneOf("level", Object.values(Seniority), ""),
   workplace: r.oneOf("workplace", Object.values(Workplace), ""),
   posted: r.oneOf("posted", POSTED_FILTERS, ""),
-  // IT jobs unless the visitor picks every field.
+  // Every field unless the visitor picks the IT group or one field.
   field: r.oneOf("field", FIELD_FILTERS, ""),
   page: r.int("page", 1),
 });

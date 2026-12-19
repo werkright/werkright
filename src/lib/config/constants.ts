@@ -269,8 +269,37 @@ export const POSTED_LABELS = {
 
 export const WORKPLACE_FILTERS = Object.values(Workplace);
 
-/** The field chip: every field by default (no value, owner decision 2026-12-19), or IT only. */
-export const FIELD_FILTERS = ["it"] as const;
+/** The 16 job fields (API `services::job_field`, `backup/research/job-fields.md`), the first five are the IT group. */
+export const JOB_FIELD_LABELS = {
+  software: "JOB_FIELD.SOFTWARE",
+  it_ops: "JOB_FIELD.IT_OPS",
+  data_ai: "JOB_FIELD.DATA_AI",
+  it_consulting: "JOB_FIELD.IT_CONSULTING",
+  product_ux: "JOB_FIELD.PRODUCT_UX",
+  design_media: "JOB_FIELD.DESIGN_MEDIA",
+  marketing: "JOB_FIELD.MARKETING",
+  sales_service: "JOB_FIELD.SALES_SERVICE",
+  finance_legal: "JOB_FIELD.FINANCE_LEGAL",
+  hr_admin: "JOB_FIELD.HR_ADMIN",
+  management: "JOB_FIELD.MANAGEMENT",
+  engineering: "JOB_FIELD.ENGINEERING",
+  production_logistics: "JOB_FIELD.PRODUCTION_LOGISTICS",
+  health_social: "JOB_FIELD.HEALTH_SOCIAL",
+  education_research: "JOB_FIELD.EDUCATION_RESEARCH",
+  retail_hospitality: "JOB_FIELD.RETAIL_HOSPITALITY",
+} as const satisfies Record<string, MessageKey>;
+
+export type JobField = keyof typeof JOB_FIELD_LABELS;
+
+/** The field chip: every field by default (no value, owner decision 2026-12-19), the IT group, or one field. */
+export const FIELD_FILTERS = [
+  "it",
+  ...Object.keys(JOB_FIELD_LABELS).filter(isJobField),
+] as const;
+
+function isJobField(key: string): key is JobField {
+  return Object.hasOwn(JOB_FIELD_LABELS, key);
+}
 
 export const SENIORITY_LABELS = {
   junior: "SENIORITY.JUNIOR",

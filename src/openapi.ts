@@ -182,6 +182,8 @@ export type FacetsContract = { [key: string]: number };
 
 export type FacetsCountry = { [key: string]: number };
 
+export type FacetsField = { [key: string]: number };
+
 /**
  * Jobs first seen within 1, 7 and 30 days, keyed by the days.
  */
@@ -201,6 +203,7 @@ export type FacetsWorkplace = { [key: string]: number };
 export interface Facets {
   contract: FacetsContract;
   country: FacetsCountry;
+  field: FacetsField;
   /**
    * IT jobs under the other filters.
    * @minimum 0
@@ -352,6 +355,8 @@ export type ListJobsParams = {
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
+  /** One of the 16 job fields (`services::job_field::FIELDS`). */
+  field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0
@@ -384,6 +389,8 @@ export type JobFacetsParams = {
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
+  /** One of the 16 job fields (`services::job_field::FIELDS`). */
+  field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
    * @minimum 0

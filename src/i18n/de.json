@@ -38,7 +38,7 @@
     "ANY_SENIORITY": "Jedes Level",
     "GB": "Vereinigtes Königreich",
     "FIELD": "Bereich",
-    "FIELD_IT": "IT",
+    "FIELD_IT": "IT (alle IT-Bereiche)",
     "FIELD_ALL": "Alle Bereiche",
     "REGION": "Region",
     "ANY_REGION": "Alle Regionen",
@@ -477,5 +477,23 @@
     "TLL": "Wales",
     "TLM": "Schottland",
     "TLN": "Nordirland"
+  },
+  "JOB_FIELD": {
+    "SOFTWARE": "Softwareentwicklung",
+    "IT_OPS": "IT-Betrieb, Cloud und Sicherheit",
+    "DATA_AI": "Daten und KI",
+    "IT_CONSULTING": "IT-Beratung und ERP",
+    "PRODUCT_UX": "Produkt, Projekt und UX",
+    "DESIGN_MEDIA": "Design und Medien",
+    "MARKETING": "Marketing und Kommunikation",
+    "SALES_SERVICE": "Vertrieb und Kundenbetreuung",
+    "FINANCE_LEGAL": "Finanzen und Recht",
+    "HR_ADMIN": "Personal und Verwaltung",
+    "MANAGEMENT": "Management und Unternehmensberatung",
+    "ENGINEERING": "Ingenieurwesen und Technik",
+    "PRODUCTION_LOGISTICS": "Produktion, Handwerk und Logistik",
+    "HEALTH_SOCIAL": "Gesundheit, Pflege und Soziales",
+    "EDUCATION_RESEARCH": "Bildung und Forschung",
+    "RETAIL_HOSPITALITY": "Handel, Gastronomie und Tourismus"
   }
 }
