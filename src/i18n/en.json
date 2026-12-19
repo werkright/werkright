@@ -24,7 +24,7 @@
     "SAVED": "Search saved"
   },
   "FILTER": {
-    "ALL": "All countries",
+    "ALL": "All filters",
     "DE": "Germany",
     "AT": "Austria",
     "CH": "Switzerland",
@@ -48,7 +48,10 @@
     "ANY_POSTED": "Any time",
     "POSTED_1": "Last 24 hours",
     "POSTED_7": "Last 7 days",
-    "POSTED_30": "Last 30 days"
+    "POSTED_30": "Last 30 days",
+    "CLOSE": "Close",
+    "SHOW": "Show results",
+    "RESET": "Reset"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",

@@ -25,9 +25,32 @@ import { cn } from "@/lib/utils/cn";
 import { JobKind, type Facets } from "@/openapi";
 import { ChoiceFilter } from "./choice-filter";
 import { SaveSearchButton } from "./save-search-button";
+import { AllFilters, type FilterGroup } from "./all-filters";
 
 function isRegion(code: string): code is RegionCode {
   return Object.hasOwn(REGION_LABELS, code);
+}
+
+/** One drawer group, typed by its options so labels and links stay checked, then widened for the drawer. */
+function group<T extends string>(
+  name: string,
+  any: string,
+  value: T | "",
+  options: readonly T[],
+  label: (v: T) => string,
+  link: (v: T | "") => string,
+  count: (v: T) => number,
+): FilterGroup {
+  const known = (v: string): v is T => options.some((o) => o === v);
+  return {
+    name,
+    any,
+    value,
+    options,
+    label: (v) => (known(v) ? label(v) : any),
+    link: (v) => link(known(v) ? v : ""),
+    count: (v) => (known(v) ? count(v) : 0),
+  };
 }
 
 /** A region code from the URL, empty when it names none the chip knows. */
@@ -110,54 +133,71 @@ export function JobFilters(props: {
           />
         )}
       </Show>
-      <Show when={props.kind === JobKind.job}>
-        <ChoiceFilter
-          value={props.search.contract}
-          options={CONTRACT_FILTERS}
-          label={(v) => (v ? t(CONTRACT_LABELS[v]) : t("FILTER.ANY_CONTRACT"))}
-          name={t("FILTER.CONTRACT")}
-          icon="icon-[lucide--file-signature]"
-          link={(contract) => props.link({ contract })}
-          count={(v) => props.facets().contract[v] ?? 0}
-        />
-        <ChoiceFilter
-          value={props.search.time}
-          options={WORKING_TIME_FILTERS}
-          label={(v) =>
-            v ? t(WORKING_TIME_LABELS[v]) : t("FILTER.ANY_WORKING_TIME")
-          }
-          name={t("FILTER.WORKING_TIME")}
-          icon="icon-[lucide--clock]"
-          link={(time) => props.link({ time })}
-          count={(v) => props.facets().working_time[v] ?? 0}
-        />
-      </Show>
-      <ChoiceFilter
-        value={props.search.level}
-        options={SENIORITY_FILTERS}
-        label={(v) => (v ? t(SENIORITY_LABELS[v]) : t("FILTER.ANY_SENIORITY"))}
-        name={t("FILTER.SENIORITY")}
-        icon="icon-[lucide--signal]"
-        link={(level) => props.link({ level })}
-        count={(v) => props.facets().seniority[v] ?? 0}
-      />
-      <ChoiceFilter
-        value={props.search.workplace}
-        options={WORKPLACE_FILTERS}
-        label={(v) => (v ? t(WORKPLACE_LABELS[v]) : t("FILTER.ANY_WORKPLACE"))}
-        name={t("FILTER.WORKPLACE")}
-        icon="icon-[lucide--house]"
-        link={(workplace) => props.link({ workplace })}
-        count={(v) => props.facets().workplace[v] ?? 0}
-      />
-      <ChoiceFilter
-        value={props.search.posted}
-        options={POSTED_FILTERS}
-        label={(v) => (v ? t(POSTED_LABELS[v]) : t("FILTER.ANY_POSTED"))}
-        name={t("FILTER.POSTED")}
-        icon="icon-[lucide--calendar]"
-        link={(posted) => props.link({ posted })}
-        count={(v) => props.facets().posted[v] ?? 0}
+      <AllFilters
+        title={t("FILTER.ALL")}
+        closeLabel={t("FILTER.CLOSE")}
+        done={t("FILTER.SHOW")}
+        reset={{
+          href: props.link({
+            contract: "",
+            time: "",
+            level: "",
+            workplace: "",
+            posted: "",
+          }),
+          label: t("FILTER.RESET"),
+        }}
+        groups={[
+          ...(props.kind === JobKind.job
+            ? [
+                group(
+                  t("FILTER.CONTRACT"),
+                  t("FILTER.ANY_CONTRACT"),
+                  props.search.contract,
+                  CONTRACT_FILTERS,
+                  (v) => t(CONTRACT_LABELS[v]),
+                  (contract) => props.link({ contract }),
+                  (v) => props.facets().contract[v] ?? 0,
+                ),
+                group(
+                  t("FILTER.WORKING_TIME"),
+                  t("FILTER.ANY_WORKING_TIME"),
+                  props.search.time,
+                  WORKING_TIME_FILTERS,
+                  (v) => t(WORKING_TIME_LABELS[v]),
+                  (time) => props.link({ time }),
+                  (v) => props.facets().working_time[v] ?? 0,
+                ),
+              ]
+            : []),
+          group(
+            t("FILTER.SENIORITY"),
+            t("FILTER.ANY_SENIORITY"),
+            props.search.level,
+            SENIORITY_FILTERS,
+            (v) => t(SENIORITY_LABELS[v]),
+            (level) => props.link({ level }),
+            (v) => props.facets().seniority[v] ?? 0,
+          ),
+          group(
+            t("FILTER.WORKPLACE"),
+            t("FILTER.ANY_WORKPLACE"),
+            props.search.workplace,
+            WORKPLACE_FILTERS,
+            (v) => t(WORKPLACE_LABELS[v]),
+            (workplace) => props.link({ workplace }),
+            (v) => props.facets().workplace[v] ?? 0,
+          ),
+          group(
+            t("FILTER.POSTED"),
+            t("FILTER.ANY_POSTED"),
+            props.search.posted,
+            POSTED_FILTERS,
+            (v) => t(POSTED_LABELS[v]),
+            (posted) => props.link({ posted }),
+            (v) => props.facets().posted[v] ?? 0,
+          ),
+        ]}
       />
       <Show when={props.search.q}>
         {(q) => (
