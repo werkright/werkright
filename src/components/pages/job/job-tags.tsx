@@ -1,3 +1,4 @@
+import { payFromText } from "@/lib/utils/format";
 import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
 import {
@@ -62,11 +63,7 @@ export function JobTags(props: { job: JobDetail }) {
             class="icon-[lucide--circle-check] size-4 text-success"
             aria-hidden="true"
           />
-          {t(
-            props.job.pay?.from === "description"
-              ? "SALARY.FROM_TEXT"
-              : "SALARY.STATED",
-          )}
+          {t(payFromText(props.job.pay) ? "SALARY.FROM_TEXT" : "SALARY.STATED")}
         </Badge>
       </Show>
     </div>

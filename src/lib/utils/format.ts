@@ -42,6 +42,10 @@ export function isNew(iso: string): boolean {
 }
 
 /** "65.000 € to 80.000 € per year". Returns null when the posting states no figure. */
+/** Pay the source does not state in a field: read from the ad text by a rule or the pay model. */
+export const payFromText = (pay: Pay | null | undefined) =>
+  pay?.from === "description" || pay?.from === "model";
+
 export function payRange(
   pay: Pay | null | undefined,
   locale: Locale,
