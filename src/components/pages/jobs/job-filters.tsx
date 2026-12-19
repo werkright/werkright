@@ -8,6 +8,7 @@ import {
   MARKET_CODES,
   CONTRACT_LABELS,
   COUNT_KEYS,
+  FIELD_FILTERS,
   SENIORITY_FILTERS,
   SENIORITY_LABELS,
   WORKING_TIME_FILTERS,
@@ -41,6 +42,14 @@ export function JobFilters(props: {
   };
   return (
     <div class="sticky top-16 z-10 -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-1 bg-background px-4 pt-4">
+      <ChoiceFilter
+        value={props.search.field}
+        options={FIELD_FILTERS}
+        label={(v) => (v ? t("FILTER.FIELD_ALL") : t("FILTER.FIELD_IT"))}
+        name={t("FILTER.FIELD")}
+        icon="icon-[lucide--code-xml]"
+        link={(field) => props.link({ field })}
+      />
       <ChoiceFilter
         value={props.search.country}
         options={MARKET_CODES}

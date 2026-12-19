@@ -65,6 +65,11 @@ export interface Pay {
   /** @nullable */
   currency?: string | null;
   /**
+   * `description` when the source states no pay and the amount was read from the job's text (`text_pay::read`).
+   * @nullable
+   */
+  from?: string | null;
+  /**
    * What was read from the amount's size rather than stated: `period` when none was stated or it did not fit,
    * `thousands` when a yearly amount was written in thousands.
    * @nullable
@@ -94,7 +99,7 @@ export interface PayEstimate {
   mid: number;
   /** Release of the model that made it. */
   model: string;
-  /** Always `year`, full time. */
+  /** `year` (full time) for employee jobs, `day` for freelance projects. */
   period: string;
 }
 
@@ -150,6 +155,11 @@ export interface Job {
   first_seen: string;
   id: number;
   locations: string[];
+  /**
+   * Other places the same employer job is posted for (services::dedup), counted by their first location.
+   * @minimum 0
+   */
+  more_places: number;
   pay?: Pay | null;
   pay_estimate?: PayEstimate | null;
   /** @nullable */
@@ -182,6 +192,11 @@ export type FacetsWorkingTime = { [key: string]: number };
 export interface Facets {
   contract: FacetsContract;
   country: FacetsCountry;
+  /**
+   * IT jobs under the other filters.
+   * @minimum 0
+   */
+  it: number;
   seniority: FacetsSeniority;
   working_time: FacetsWorkingTime;
 }
@@ -205,6 +220,7 @@ export interface JobSource {
   id: number;
   /** The group's lead ad, the employer's own when there is one. */
   lead: boolean;
+  locations: string[];
   pay?: Pay | null;
   /** @nullable */
   posted_at?: string | null;
@@ -220,8 +236,16 @@ export type JobDetail = Job & {
    * @nullable
    */
   description?: string | null;
-  /** Every source's ad of this job, the lead first. Only this ad when no other source lists it. */
+  /**
+   * Every source's ad of this job and of the same job in other places, the lead first, at most `SOURCES_SHOWN`.
+   * Only this ad when nothing else lists it.
+   */
   sources: JobSource[];
+  /**
+   * All ads of the group, also those beyond `sources`.
+   * @minimum 0
+   */
+  sources_total: number;
 };
 
 /**
@@ -293,6 +317,8 @@ export type ListJobsParams = {
   working_time?: WorkingTime;
   /** One seniority level, as the job rules read it from the stated level and the title. */
   seniority?: Seniority;
+  /** IT jobs only, or only the others. */
+  it?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -312,6 +338,8 @@ export type JobFacetsParams = {
   working_time?: WorkingTime;
   /** One seniority level, as the job rules read it from the stated level and the title. */
   seniority?: Seniority;
+  /** IT jobs only, or only the others. */
+  it?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

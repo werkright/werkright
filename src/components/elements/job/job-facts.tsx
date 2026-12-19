@@ -29,6 +29,9 @@ export function JobFacts(props: {
   // The card fills its grid column by column, an empty cell keeps the columns aligned.
   const gap = () => (props.columns === 3 ? <div /> : null);
   const places = () => props.job.locations.filter(Boolean);
+  // Its own extra places plus the places of the same job's other ads (one card per employer job).
+  const morePlaces = () =>
+    Math.max(places().length - 1, 0) + props.job.more_places;
   // "Remote" often stands in the location already.
   const workplace = () => {
     const key = props.job.workplace && WORKPLACE_LABELS[props.job.workplace];
@@ -58,9 +61,9 @@ export function JobFacts(props: {
           aria-hidden="true"
         />
         <span class="truncate">{places()[0] ?? t("JOB.LOCATION_UNKNOWN")}</span>
-        <Show when={places().length > 1}>
+        <Show when={morePlaces()}>
           <Badge variant="solid" size="tag" class="h-4 shrink-0 rounded-full">
-            {t("JOB.MORE_LOCATIONS", { n: places().length - 1 })}
+            {t("JOB.MORE_LOCATIONS", { n: morePlaces() })}
           </Badge>
         </Show>
       </div>

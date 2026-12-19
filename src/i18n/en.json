@@ -34,7 +34,10 @@
     "ANY_WORKING_TIME": "Any working time",
     "SENIORITY": "Level",
     "ANY_SENIORITY": "Any level",
-    "GB": "United Kingdom"
+    "GB": "United Kingdom",
+    "FIELD": "Field",
+    "FIELD_IT": "IT",
+    "FIELD_ALL": "All fields"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",
@@ -68,6 +71,7 @@
   "SALARY": {
     "TITLE": "Salary",
     "STATED": "Stated in the posting",
+    "FROM_TEXT": "Read from the ad text",
     "PENDING": "No estimate",
     "PENDING_NOTE": "This posting states no pay, and {{ app }} has no estimate for this job.",
     "NONE": "No pay stated",
@@ -113,10 +117,11 @@
     "PAY_UNKNOWN": "Not stated",
     "LINK": "Link",
     "APPLY_VIA": "Where you can apply",
-    "APPLY_VIA_NOTE": "{{ n }} sources list this job. The main listing comes first, the employer's own when there is one. Pick a source to read its ad here.",
+    "APPLY_VIA_NOTE": "{{ n }} ads list this job, at other sources or for other places. The main listing comes first, the employer's own when there is one. Pick one to read its ad here.",
     "LEAD_SOURCE": "Main listing",
     "OPEN_SOURCE": "Open",
-    "SHOWN_SOURCE": "Shown here"
+    "SHOWN_SOURCE": "Shown here",
+    "MORE_ADS": "{{ n }} more ads for other places are not listed."
   },
   "NOT_FOUND": {
     "TITLE": "Page not found",

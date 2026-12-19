@@ -124,6 +124,9 @@ export const WORKING_TIME_LABELS = {
 
 export const SENIORITY_FILTERS = Object.values(Seniority);
 
+/** The field chip: IT by default (no value), or every field. */
+export const FIELD_FILTERS = ["all"] as const;
+
 export const SENIORITY_LABELS = {
   junior: "SENIORITY.JUNIOR",
   mid: "SENIORITY.MID",

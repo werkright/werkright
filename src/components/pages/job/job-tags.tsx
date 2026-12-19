@@ -62,7 +62,11 @@ export function JobTags(props: { job: JobDetail }) {
             class="icon-[lucide--circle-check] size-4 text-success"
             aria-hidden="true"
           />
-          {t("SALARY.STATED")}
+          {t(
+            props.job.pay?.from === "description"
+              ? "SALARY.FROM_TEXT"
+              : "SALARY.STATED",
+          )}
         </Badge>
       </Show>
     </div>

@@ -34,7 +34,10 @@
     "ANY_WORKING_TIME": "Jede Arbeitszeit",
     "SENIORITY": "Level",
     "ANY_SENIORITY": "Jedes Level",
-    "GB": "Vereinigtes Königreich"
+    "GB": "Vereinigtes Königreich",
+    "FIELD": "Bereich",
+    "FIELD_IT": "IT",
+    "FIELD_ALL": "Alle Bereiche"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} offene Stelle",
@@ -68,6 +71,7 @@
   "SALARY": {
     "TITLE": "Gehalt",
     "STATED": "Laut Anzeige",
+    "FROM_TEXT": "Aus dem Anzeigentext",
     "PENDING": "Keine Schätzung",
     "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt, und für diese Stelle gibt es keine Schätzung von {{ app }}.",
     "NONE": "Kein Gehalt angegeben",
@@ -113,10 +117,11 @@
     "PAY_UNKNOWN": "Nicht angegeben",
     "LINK": "Link",
     "APPLY_VIA": "Wo du dich bewerben kannst",
-    "APPLY_VIA_NOTE": "{{ n }} Quellen listen diese Stelle. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt. Wähle eine Quelle, um ihre Anzeige hier zu lesen.",
+    "APPLY_VIA_NOTE": "{{ n }} Anzeigen listen diese Stelle, bei anderen Quellen oder für andere Orte. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt. Wähle eine, um ihre Anzeige hier zu lesen.",
     "LEAD_SOURCE": "Hauptanzeige",
     "OPEN_SOURCE": "Öffnen",
-    "SHOWN_SOURCE": "Hier angezeigt"
+    "SHOWN_SOURCE": "Hier angezeigt",
+    "MORE_ADS": "{{ n }} weitere Anzeigen für andere Orte sind nicht aufgeführt."
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",

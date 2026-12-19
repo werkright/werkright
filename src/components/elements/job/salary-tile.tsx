@@ -102,7 +102,11 @@ export function SalaryTile(props: { job: Job }) {
         >
           <li class="flex items-center gap-0.5">
             <span class="icon-[lucide--check] size-3" aria-hidden="true" />
-            {t("SALARY.STATED")}
+            {t(
+              props.job.pay?.from === "description"
+                ? "SALARY.FROM_TEXT"
+                : "SALARY.STATED",
+            )}
           </li>
           <Show when={parts()?.period}>
             {(period) => (

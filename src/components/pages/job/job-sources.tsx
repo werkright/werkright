@@ -18,7 +18,7 @@ export function JobSources(props: { job: JobDetail }) {
       <section class="flex flex-col gap-3">
         <h2 class="text-base font-semibold">{t("DETAIL.APPLY_VIA")}</h2>
         <p class="text-sm text-muted-foreground">
-          {t("DETAIL.APPLY_VIA_NOTE", { n: props.job.sources.length })}
+          {t("DETAIL.APPLY_VIA_NOTE", { n: props.job.sources_total })}
         </p>
         <ul class="flex flex-col divide-y divide-border rounded-xl bg-surface">
           <For each={props.job.sources}>
@@ -53,6 +53,7 @@ export function JobSources(props: { job: JobDetail }) {
                     </div>
                     <div class="truncate text-xs text-muted-foreground">
                       {[
+                        s.locations[0],
                         s.posted_at && formatDay(s.posted_at, locale()),
                         payRange(s.pay, locale(), {
                           to: t("PAY.TO"),
@@ -77,6 +78,13 @@ export function JobSources(props: { job: JobDetail }) {
             )}
           </For>
         </ul>
+        <Show when={props.job.sources_total > props.job.sources.length}>
+          <p class="text-xs text-muted-foreground">
+            {t("DETAIL.MORE_ADS", {
+              n: props.job.sources_total - props.job.sources.length,
+            })}
+          </p>
+        </Show>
       </section>
     </Show>
   );

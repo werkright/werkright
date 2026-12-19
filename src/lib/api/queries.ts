@@ -28,6 +28,7 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     contract: search.contract || undefined,
     working_time: search.time || undefined,
     seniority: search.level || undefined,
+    it: search.field === "all" ? undefined : true,
   };
 }
 
