@@ -9,6 +9,10 @@ import {
   CONTRACT_LABELS,
   COUNT_KEYS,
   FIELD_FILTERS,
+  POSTED_FILTERS,
+  POSTED_LABELS,
+  WORKPLACE_FILTERS,
+  WORKPLACE_LABELS,
   REGION_CODES,
   REGION_LABELS,
   type RegionCode,
@@ -114,6 +118,24 @@ export function JobFilters(props: {
         icon="icon-[lucide--signal]"
         link={(level) => props.link({ level })}
         count={(v) => props.facets().seniority[v] ?? 0}
+      />
+      <ChoiceFilter
+        value={props.search.workplace}
+        options={WORKPLACE_FILTERS}
+        label={(v) => (v ? t(WORKPLACE_LABELS[v]) : t("FILTER.ANY_WORKPLACE"))}
+        name={t("FILTER.WORKPLACE")}
+        icon="icon-[lucide--house]"
+        link={(workplace) => props.link({ workplace })}
+        count={(v) => props.facets().workplace[v] ?? 0}
+      />
+      <ChoiceFilter
+        value={props.search.posted}
+        options={POSTED_FILTERS}
+        label={(v) => (v ? t(POSTED_LABELS[v]) : t("FILTER.ANY_POSTED"))}
+        name={t("FILTER.POSTED")}
+        icon="icon-[lucide--calendar]"
+        link={(posted) => props.link({ posted })}
+        count={(v) => props.facets().posted[v] ?? 0}
       />
       <Show when={props.search.q}>
         {(q) => (

@@ -30,6 +30,8 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     seniority: search.level || undefined,
     it: search.field === "all" ? undefined : true,
     region: search.region || undefined,
+    workplace: search.workplace || undefined,
+    posted: search.posted ? Number(search.posted) : undefined,
   };
 }
 

@@ -182,11 +182,18 @@ export type FacetsContract = { [key: string]: number };
 
 export type FacetsCountry = { [key: string]: number };
 
+/**
+ * Jobs first seen within 1, 7 and 30 days, keyed by the days.
+ */
+export type FacetsPosted = { [key: string]: number };
+
 export type FacetsRegion = { [key: string]: number };
 
 export type FacetsSeniority = { [key: string]: number };
 
 export type FacetsWorkingTime = { [key: string]: number };
+
+export type FacetsWorkplace = { [key: string]: number };
 
 /**
  * How many open jobs each option of the list's filters would give, every other filter applied.
@@ -199,9 +206,12 @@ export interface Facets {
    * @minimum 0
    */
   it: number;
+  /** Jobs first seen within 1, 7 and 30 days, keyed by the days. */
+  posted: FacetsPosted;
   region: FacetsRegion;
   seniority: FacetsSeniority;
   working_time: FacetsWorkingTime;
+  workplace: FacetsWorkplace;
 }
 
 export type ImportApplication = ApplicationInput & {
@@ -324,6 +334,13 @@ export type ListJobsParams = {
   it?: boolean;
   /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
+  /** Remote, hybrid or on site, as the job rules read it. */
+  workplace?: Workplace;
+  /**
+   * First seen within this many days: 1, 7 or 30.
+   * @minimum 0
+   */
+  posted?: number;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -347,6 +364,13 @@ export type JobFacetsParams = {
   it?: boolean;
   /** A region code (`services::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
+  /** Remote, hybrid or on site, as the job rules read it. */
+  workplace?: Workplace;
+  /**
+   * First seen within this many days: 1, 7 or 30.
+   * @minimum 0
+   */
+  posted?: number;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

@@ -39,7 +39,14 @@
     "FIELD_IT": "IT",
     "FIELD_ALL": "Alle Bereiche",
     "REGION": "Region",
-    "ANY_REGION": "Alle Regionen"
+    "ANY_REGION": "Alle Regionen",
+    "WORKPLACE": "Arbeitsort",
+    "ANY_WORKPLACE": "Jeder Arbeitsort",
+    "POSTED": "Veröffentlicht",
+    "ANY_POSTED": "Jederzeit",
+    "POSTED_1": "Letzte 24 Stunden",
+    "POSTED_7": "Letzte 7 Tage",
+    "POSTED_30": "Letzte 30 Tage"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} offene Stelle",

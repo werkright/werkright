@@ -39,7 +39,14 @@
     "FIELD_IT": "IT",
     "FIELD_ALL": "All fields",
     "REGION": "Region",
-    "ANY_REGION": "All regions"
+    "ANY_REGION": "All regions",
+    "WORKPLACE": "Workplace",
+    "ANY_WORKPLACE": "Any workplace",
+    "POSTED": "Posted",
+    "ANY_POSTED": "Any time",
+    "POSTED_1": "Last 24 hours",
+    "POSTED_7": "Last 7 days",
+    "POSTED_30": "Last 30 days"
   },
   "JOBS": {
     "COUNT_ONE": "{{ n }} open job",

@@ -7,7 +7,7 @@ import {
   WorkingTime,
   type PayPeriod,
   Seniority,
-  type Workplace,
+  Workplace,
 } from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
@@ -257,6 +257,17 @@ export const REGION_CODES: Record<string, readonly RegionCode[]> = {
     "TLN",
   ],
 };
+
+/** The posted chip: first seen within this many days. */
+export const POSTED_FILTERS = ["1", "7", "30"] as const;
+
+export const POSTED_LABELS = {
+  "1": "FILTER.POSTED_1",
+  "7": "FILTER.POSTED_7",
+  "30": "FILTER.POSTED_30",
+} satisfies Record<(typeof POSTED_FILTERS)[number], MessageKey>;
+
+export const WORKPLACE_FILTERS = Object.values(Workplace);
 
 /** The field chip: IT by default (no value), or every field. */
 export const FIELD_FILTERS = ["all"] as const;

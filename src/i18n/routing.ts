@@ -1,7 +1,17 @@
 import { useLocation } from "@solidjs/router";
-import { FIELD_FILTERS, SETTINGS_TAB_VALUES } from "@/lib/config/constants";
+import {
+  FIELD_FILTERS,
+  POSTED_FILTERS,
+  SETTINGS_TAB_VALUES,
+} from "@/lib/config/constants";
 import { searchReader, type SearchReader } from "@/lib/utils/search";
-import { ContractKind, JobKind, Seniority, WorkingTime } from "@/openapi";
+import {
+  ContractKind,
+  JobKind,
+  Seniority,
+  WorkingTime,
+  Workplace,
+} from "@/openapi";
 import { LOCALES, useLocale, type Locale } from ".";
 
 /**
@@ -43,6 +53,8 @@ const LIST_SEARCH = (r: SearchReader) => ({
   contract: r.oneOf("contract", Object.values(ContractKind), ""),
   time: r.oneOf("time", Object.values(WorkingTime), ""),
   level: r.oneOf("level", Object.values(Seniority), ""),
+  workplace: r.oneOf("workplace", Object.values(Workplace), ""),
+  posted: r.oneOf("posted", POSTED_FILTERS, ""),
   // IT jobs unless the visitor picks every field.
   field: r.oneOf("field", FIELD_FILTERS, ""),
   page: r.int("page", 1),
