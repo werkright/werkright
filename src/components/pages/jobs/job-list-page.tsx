@@ -42,10 +42,14 @@ export function JobListPage(props: {
     const next = { ...search(), ...over };
     return href(props.path, undefined, {
       q: next.q || undefined,
+      field: next.field || undefined,
       country: next.country || undefined,
+      region: next.region || undefined,
       contract: next.contract || undefined,
       time: next.time || undefined,
       level: next.level || undefined,
+      workplace: next.workplace || undefined,
+      posted: next.posted || undefined,
       page: next.page === 1 ? undefined : next.page,
     });
   };
