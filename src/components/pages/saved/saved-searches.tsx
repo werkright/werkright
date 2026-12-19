@@ -2,6 +2,7 @@ import { For, Show, createMemo } from "solid-js";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
@@ -43,6 +44,17 @@ function SearchRow(props: { search: SavedSearch }) {
           })}
         </Badge>
       </Show>
+      <Toggle
+        variant="chip"
+        size="sm"
+        pressed={props.search.notify}
+        disabled={!collections.me()}
+        title={t(collections.me() ? "SAVED.NOTIFY_ON" : "SAVED.NOTIFY_SIGNIN")}
+        onPressedChange={(on) => collections.setNotify(props.search.key, on)}
+      >
+        <span class="icon-[lucide--mail] size-4" aria-hidden="true" />
+        {t("SAVED.NOTIFY")}
+      </Toggle>
       <a
         href={link()}
         class={cn(buttonVariants({ variant: "outline", size: "sm" }))}

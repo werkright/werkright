@@ -17,6 +17,7 @@ import {
   setSaved,
   setSearch,
 } from "@/lib/api/queries";
+import { useLocale } from "@/i18n";
 import type { StaticPathname } from "@/i18n/routing";
 import { COLLECTIONS_STORAGE_KEY } from "@/lib/config/constants";
 import { today } from "@/lib/utils/format";
@@ -68,6 +69,8 @@ type CollectionsState = {
   /** The user opened the search now, its new jobs count from here. */
   markSeen: (key: string) => void;
   removeSearch: (key: string) => void;
+  /** Mails the search's new jobs once a day, for signed in users. */
+  setNotify: (key: string, on: boolean) => void;
   clear: () => void;
   /** Ends the session, then forgets this browser's copy (the account keeps its data). */
   signOut: () => Promise<void>;
@@ -148,6 +151,7 @@ export function CollectionsProvider(props: ParentProps) {
     },
   );
   const me = createMemo(() => getMe());
+  const locale = useLocale();
 
   // Reads the raw stored value, the delayed restore of makePersisted may not have run yet.
   const local = (): Collections | null =>
@@ -263,6 +267,8 @@ export function CollectionsProvider(props: ParentProps) {
         ...search,
         created_at: now,
         seen_at: now,
+        notify: false,
+        locale: locale(),
       };
       setStore((draft) => {
         draft.searches[key] = entry;
@@ -277,6 +283,15 @@ export function CollectionsProvider(props: ParentProps) {
         draft.searches[key] = entry;
       });
       if (signedIn()) void setSearch(entry, key);
+    },
+    setNotify: (key, on) => {
+      const current = store.searches[key];
+      if (!current || !signedIn()) return;
+      const entry = { ...current, notify: on };
+      setStore((draft) => {
+        draft.searches[key] = entry;
+      });
+      void setSearch(entry, key);
     },
     removeSearch: (key) => {
       setStore((draft) => {

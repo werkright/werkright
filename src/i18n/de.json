@@ -180,7 +180,10 @@
     "OPEN_SEARCH": "Öffnen",
     "REMOVE_SEARCH": "Suche entfernen",
     "NO_SEARCHES_TITLE": "Noch keine gespeicherten Suchen",
-    "NO_SEARCHES_TEXT": "Speichere eine Suche über die Filterleiste der Jobliste. Hier siehst du dann, wie viele Jobs seit deinem letzten Besuch neu sind."
+    "NO_SEARCHES_TEXT": "Speichere eine Suche über die Filterleiste der Jobliste. Hier siehst du dann, wie viele Jobs seit deinem letzten Besuch neu sind.",
+    "NOTIFY": "E-Mail",
+    "NOTIFY_ON": "Neue Jobs dieser Suche einmal am Tag per E-Mail",
+    "NOTIFY_SIGNIN": "Melde dich an, um neue Jobs per E-Mail zu bekommen"
   },
   "APPLICATIONS": {
     "SEARCH": "Bewerbungen durchsuchen",
@@ -328,7 +331,7 @@
   },
   "PRIVACY": {
     "TITLE": "Datenschutz",
-    "UPDATED": "Stand: 16. Dezember 2026",
+    "UPDATED": "Stand: 20. Dezember 2026",
     "INTRO": "Diese Erklärung beschreibt, welche personenbezogenen Daten {{ app }} verarbeitet, wenn du die Website nutzt, wofür und auf welcher Rechtsgrundlage. {{ app }} kommt ohne Analyse, Werbung und Tracking aus.",
     "CONTROLLER_TITLE": "1. Verantwortlicher",
     "CONTROLLER_BODY": "{{ name }}, handelnd unter {{ app }}\n{{ address }}\nDeutschland\nE-Mail: {{ email }}",
@@ -337,13 +340,13 @@
     "ACCOUNT_TITLE": "3. Konto und Anmeldung",
     "ACCOUNT_BODY": "Ein Konto ist freiwillig. Du meldest dich über Google, GitHub oder Discord an. Dazu leiten wir dich zum jeweiligen Anbieter weiter, dort gilt dessen Datenschutzerklärung. Nach deiner Zustimmung erhalten wir vom Anbieter deine Nutzerkennung, deinen Namen, dein Profilbild und deine E-Mail-Adresse, Letztere nur, wenn der Anbieter sie als bestätigt meldet. Über eine bestätigte E-Mail-Adresse verbinden wir Anmeldungen über verschiedene Anbieter mit demselben Konto. Für die Sitzung setzen wir ein Cookie mit einem zufälligen Schlüssel, auf dem Server speichern wir nur dessen Hashwert. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags nach Art. 6 Abs. 1 lit. b DSGVO. Sitzungen laufen nach 30 Tagen ab oder enden mit der Abmeldung. Kontodaten speichern wir, bis du die Löschung verlangst, eine E-Mail an {{ email }} genügt.",
     "COLLECTIONS_TITLE": "4. Gemerkte Jobs und Bewerbungen",
-    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.",
+    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Das gilt genauso für gespeicherte Suchen mit ihren Filtern. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.",
     "STORAGE_TITLE": "5. Cookies und lokaler Speicher",
     "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\nsidebar_collapsed: ob du die Seitenleiste eingeklappt hast, 1 Jahr, nur wenn du sie ein- oder ausklappst.\ncollections im localStorage: gemerkte Jobs und Bewerbungen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
     "JOBS_TITLE": "6. Stellenanzeigen",
     "JOBS_BODY": "Die Stellenanzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen. Wir zeigen sie so, wie der Arbeitgeber sie veröffentlicht hat, und verlinken die Originalanzeige. Manche Anzeigen nennen Ansprechpersonen. Rechtsgrundlage ist das berechtigte Interesse der Suchenden und unser Interesse an einer vollständigen Stellenübersicht nach Art. 6 Abs. 1 lit. f DSGVO. Wenn du in einer Anzeige genannt bist und das nicht möchtest, schreib an {{ email }}, dann entfernen wir die Angabe.",
     "EMAIL_TITLE": "7. Kontakt per E-Mail",
-    "EMAIL_BODY": "Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und deine Nachricht, um zu antworten. Das Postfach liegt bei der netcup GmbH in Deutschland, ebenfalls mit Vertrag zur Auftragsverarbeitung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zu deinem Konto Art. 6 Abs. 1 lit. b DSGVO. Wir löschen Nachrichten, wenn sie erledigt sind und keine gesetzliche Aufbewahrungspflicht besteht.",
+    "EMAIL_BODY": "Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und deine Nachricht, um zu antworten. Das Postfach liegt bei der netcup GmbH in Deutschland, ebenfalls mit Vertrag zur Auftragsverarbeitung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zu deinem Konto Art. 6 Abs. 1 lit. b DSGVO. Wir löschen Nachrichten, wenn sie erledigt sind und keine gesetzliche Aufbewahrungspflicht besteht.\nGespeicherte Suchen per E-Mail: Wenn du angemeldet bist und bei einer gespeicherten Suche die E-Mail einschaltest, schicken wir dir höchstens einmal am Tag eine E-Mail mit den neuen Jobs dieser Suche an die E-Mail-Adresse deines Kontos. Dafür speichern wir die Suche, ihre Sprache und den Zeitpunkt der letzten E-Mail. Versendet wird über das Postfach bei der netcup GmbH. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst die E-Mail jederzeit auf der Seite Gespeichert abschalten, danach schicken wir keine mehr.",
     "RECIPIENTS_TITLE": "8. Empfänger",
     "RECIPIENTS_BODY": "Personenbezogene Daten erhalten nur die genannten Dienstleister, netcup für Server und E-Mail und Cloudflare für die Auslieferung. Bei der Anmeldung über Google, GitHub oder Discord tauschen wir mit dem Anbieter nur die für die Anmeldung nötigen Angaben aus. Wir verkaufen keine Daten und geben sie nicht für Werbung weiter.",
     "RIGHTS_TITLE": "9. Deine Rechte",

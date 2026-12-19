@@ -228,6 +228,10 @@ export interface SavedSearch {
   created_at: string;
   key: string;
   label: string;
+  /** Language of the site it was saved on, the mail's language. */
+  locale?: string;
+  /** Mail the new jobs once a day. */
+  notify?: boolean;
   /** `/jobs` or `/freelance`. */
   path: string;
   /** The list's search parameters as the website writes them, without a leading `?`. */
