@@ -161,7 +161,7 @@ export function JobFilters(props: {
         link={(pay) => props.link({ pay })}
       />
       <AllFilters
-        title={t("FILTER.ALL")}
+        title={t("FILTER.ALL_FILTERS")}
         closeLabel={t("FILTER.CLOSE")}
         done={t("FILTER.SHOW")}
         reset={{

@@ -24,7 +24,8 @@
     "SAVED": "Suche gespeichert"
   },
   "FILTER": {
-    "ALL": "Alle Filter",
+    "ALL": "Alle Länder",
+    "ALL_FILTERS": "Alle Filter",
     "DE": "Deutschland",
     "AT": "Österreich",
     "CH": "Schweiz",

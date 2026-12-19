@@ -24,7 +24,8 @@
     "SAVED": "Search saved"
   },
   "FILTER": {
-    "ALL": "All filters",
+    "ALL": "All countries",
+    "ALL_FILTERS": "All filters",
     "DE": "Germany",
     "AT": "Austria",
     "CH": "Switzerland",
