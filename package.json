@@ -22,7 +22,7 @@
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
-    "@werkright/solid-base-ui": "^0.1.3",
+    "@werkright/solid-base-ui": "^0.1.6",
     "solid-js": "^2.0.5",
     "valibot": "^1.6.0"
   },
