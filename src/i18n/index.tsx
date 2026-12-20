@@ -11,7 +11,7 @@ export const LOCALES = ["de", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 const DEFAULT_LOCALE: Locale = LOCALES[0];
 
-export type Dictionary = i18n.Flatten<typeof en>;
+type Dictionary = i18n.Flatten<typeof en>;
 /** Keys that hold a sentence, not a whole section. */
 export type MessageKey = {
   [K in keyof Dictionary]: Dictionary[K] extends string ? K : never;

@@ -289,7 +289,7 @@ export const JOB_FIELD_LABELS = {
   retail_hospitality: "JOB_FIELD.RETAIL_HOSPITALITY",
 } as const satisfies Record<string, MessageKey>;
 
-export type JobField = keyof typeof JOB_FIELD_LABELS;
+type JobField = keyof typeof JOB_FIELD_LABELS;
 
 /** The field chip: every field by default (no value, owner decision 2026-12-19), the IT group, or one field. */
 export const FIELD_FILTERS = [
@@ -344,7 +344,7 @@ export const SALARIES_NAV: NavItem = {
   path: "/salaries",
 };
 
-export const EXPLORE_NAV: NavItem[] = [...KIND_NAV, SALARIES_NAV];
+const EXPLORE_NAV: NavItem[] = [...KIND_NAV, SALARIES_NAV];
 
 /** Result count above a list, by category and plural form. */
 export const COUNT_KEYS = {
@@ -383,7 +383,7 @@ export const LANDING_ROUTES: Pathname[] = ["/", "/signin"];
 export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
 
 export const SETTINGS_TAB_VALUES = ["appearance", "data", "account"] as const;
-export type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
+type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
 
 export const SETTINGS_TABS: {
   value: SettingsTab;

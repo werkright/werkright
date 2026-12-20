@@ -18,7 +18,7 @@ import { LOCALES, useLocale, type Locale } from ".";
  * Canonical route path (the file route) to its URL per locale, like next-intl's
  * `pathnames` in UnoRouter. Every page route needs an entry.
  */
-export const pathnames = {
+const pathnames = {
   "/": { en: "/", de: "/" },
   "/jobs": { en: "/jobs", de: "/stellen" },
   "/jobs/:id": { en: "/jobs/:id", de: "/stellen/:id" },
@@ -91,7 +91,7 @@ type Search<P extends Pathname> = P extends Searchable
   ? { [K in keyof RouteSearch<P>]?: RouteSearch<P>[K] | undefined }
   : never;
 
-export type HrefArgs<P extends Pathname> = [ParamNames<P>] extends [never]
+type HrefArgs<P extends Pathname> = [ParamNames<P>] extends [never]
   ? [params?: undefined, search?: Search<P>]
   : [params: Record<ParamNames<P>, string | number>, search?: Search<P>];
 
@@ -121,7 +121,7 @@ function build(
 }
 
 /** The localized URL of a route, with params encoded and unset search values ("", 0) dropped. */
-export function localizedHref<P extends Pathname>(
+function localizedHref<P extends Pathname>(
   locale: Locale,
   path: P,
   ...args: HrefArgs<P>

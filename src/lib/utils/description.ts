@@ -1,7 +1,7 @@
 /** A run of text, bold when the source marked it with `**`. */
 export type Span = { text: string; bold: boolean };
 
-export type ListItem = { depth: number; spans: Span[] };
+type ListItem = { depth: number; spans: Span[] };
 
 export type Block =
   | { kind: "heading"; spans: Span[] }
