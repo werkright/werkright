@@ -120,7 +120,7 @@ function build(
   return `/${locale}${pathname === "/" ? "" : pathname}${query}`;
 }
 
-/** The localized URL of a route, with params encoded and empty search values dropped. */
+/** The localized URL of a route, with params encoded and unset search values ("", 0) dropped. */
 export function localizedHref<P extends Pathname>(
   locale: Locale,
   path: P,
@@ -128,7 +128,8 @@ export function localizedHref<P extends Pathname>(
 ): string {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(args[1] ?? {}))
-    if (value !== undefined && value !== "") search.set(key, String(value));
+    if (value !== undefined && value !== "" && value !== 0)
+      search.set(key, String(value));
   return build(locale, path, args[0] ?? {}, search.size ? `?${search}` : "");
 }
 

@@ -55,17 +55,8 @@ export function JobListPage(props: {
   const link = (over: Partial<RouteSearch<"/jobs">>) => {
     const next = { ...search(), ...over };
     return href(props.path, undefined, {
-      q: next.q || undefined,
-      field: next.field || undefined,
-      country: next.country || undefined,
-      region: next.region || undefined,
-      contract: next.contract || undefined,
-      time: next.time || undefined,
-      level: next.level || undefined,
-      workplace: next.workplace || undefined,
-      posted: next.posted || undefined,
-      pay: next.pay || undefined,
-      page: next.page === 1 ? undefined : next.page,
+      ...next,
+      page: next.page > 1 ? next.page : undefined,
     });
   };
   return (

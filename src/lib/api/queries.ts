@@ -34,14 +34,13 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
     q: search.q,
     country: search.country,
     contract: search.contract || undefined,
-    working_time: search.time || undefined,
-    seniority: search.level || undefined,
-    it: search.field === "it" ? true : undefined,
-    field: search.field && search.field !== "it" ? search.field : undefined,
+    time: search.time || undefined,
+    level: search.level || undefined,
+    field: search.field || undefined,
     region: search.region || undefined,
     workplace: search.workplace || undefined,
     posted: search.posted ? Number(search.posted) : undefined,
-    pay_min: search.pay || undefined,
+    pay: search.pay || undefined,
   };
 }
 

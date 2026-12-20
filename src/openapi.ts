@@ -368,16 +368,14 @@ export type ListJobsParams = {
   /** One contract kind, as the job rules read it from the stated type and the title. */
   contract?: ContractKind;
   /** Full or part time, as the job rules read it from the stated type and the title. */
-  working_time?: WorkingTime;
+  time?: WorkingTime;
   /** One seniority level, as the job rules read it from the stated level and the title. */
-  seniority?: Seniority;
-  /** IT jobs only, or only the others. */
-  it?: boolean;
+  level?: Seniority;
   /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::jobs::field::FIELDS`). */
+  /** One of the 16 job fields (`services::jobs::field::FIELDS`), or `it` for the IT group of fields. */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
@@ -385,11 +383,11 @@ export type ListJobsParams = {
    */
   posted?: number;
   /**
-   * Stated pay at least this much in the market's currency (CHF in CH, GBP in GB, else EUR): a day rate for freelance,
-   * a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR): a
+   * day rate for freelance, a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
    * @minimum 0
    */
-  pay_min?: number;
+  pay?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
   /** @minimum 0 */
@@ -408,16 +406,14 @@ export type JobFacetsParams = {
   /** One contract kind, as the job rules read it from the stated type and the title. */
   contract?: ContractKind;
   /** Full or part time, as the job rules read it from the stated type and the title. */
-  working_time?: WorkingTime;
+  time?: WorkingTime;
   /** One seniority level, as the job rules read it from the stated level and the title. */
-  seniority?: Seniority;
-  /** IT jobs only, or only the others. */
-  it?: boolean;
+  level?: Seniority;
   /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::jobs::field::FIELDS`). */
+  /** One of the 16 job fields (`services::jobs::field::FIELDS`), or `it` for the IT group of fields. */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
@@ -425,11 +421,11 @@ export type JobFacetsParams = {
    */
   posted?: number;
   /**
-   * Stated pay at least this much in the market's currency (CHF in CH, GBP in GB, else EUR): a day rate for freelance,
-   * a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR): a
+   * day rate for freelance, a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
    * @minimum 0
    */
-  pay_min?: number;
+  pay?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
   /** @minimum 0 */
