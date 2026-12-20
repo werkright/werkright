@@ -121,7 +121,7 @@ function build(
 }
 
 /** The localized URL of a route, with params encoded and unset search values ("", 0) dropped. */
-function localizedHref<P extends Pathname>(
+export function localizedHref<P extends Pathname>(
   locale: Locale,
   path: P,
   ...args: HrefArgs<P>

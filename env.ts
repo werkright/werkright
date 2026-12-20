@@ -18,5 +18,7 @@ export default {
   client: {
     VITE_APP_NAME: v.pipe(v.string(), v.minLength(1)),
     VITE_GITHUB_URL: v.pipe(v.string(), v.url()),
+    // The public origin, for links that leave the site (mails), where no request tells it.
+    VITE_SITE_URL: v.pipe(v.string(), v.url()),
   },
 };

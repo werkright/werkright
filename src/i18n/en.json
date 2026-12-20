@@ -504,5 +504,12 @@
     "HEALTH_SOCIAL": "Health, care and social",
     "EDUCATION_RESEARCH": "Education and research",
     "RETAIL_HOSPITALITY": "Retail, hospitality and tourism"
+  },
+  "MAIL": {
+    "SUBJECT_ONE": "{{ app }}: {{ n }} new job for your saved searches",
+    "SUBJECT_OTHER": "{{ app }}: {{ n }} new jobs for your saved searches",
+    "SEARCH_ONE": "{{ label }}: {{ n }} new job",
+    "SEARCH_OTHER": "{{ label }}: {{ n }} new jobs",
+    "FOOTER": "This mail comes at most once a day. Turn it off for each search at {{ link }}."
   }
 }
