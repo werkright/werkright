@@ -3,6 +3,7 @@ import { useLocale, useT } from "@/i18n";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import {
   CONTRACT_LABELS,
+  IR35_LABELS,
   WORKING_TIME_LABELS,
   WORKPLACE_LABELS,
 } from "@/lib/config/constants";
@@ -42,6 +43,7 @@ export function JobFacts(props: {
   const contract = () =>
     [
       props.job.contract && t(CONTRACT_LABELS[props.job.contract]),
+      props.job.ir35 && t(IR35_LABELS[props.job.ir35]),
       props.job.working_time && t(WORKING_TIME_LABELS[props.job.working_time]),
     ]
       .filter(Boolean)

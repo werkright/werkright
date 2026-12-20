@@ -5,6 +5,7 @@ import {
   ContractKind,
   JobKind,
   WorkingTime,
+  type Ir35,
   type PayPeriod,
   Seniority,
   Workplace,
@@ -109,6 +110,12 @@ export const CONTRACT_LABELS = {
   working_student: "CONTRACT.WORKING_STUDENT",
   apprenticeship: "CONTRACT.APPRENTICESHIP",
 } satisfies Record<ContractKind, MessageKey>;
+
+/** A UK contract's IR35 status as the ad states it. */
+export const IR35_LABELS = {
+  inside: "CONTRACT.IR35_INSIDE",
+  outside: "CONTRACT.IR35_OUTSIDE",
+} satisfies Record<Ir35, MessageKey>;
 
 /** The contract chip of the jobs list, freelance has its own tab. */
 export const CONTRACT_FILTERS = Object.values(ContractKind).filter(

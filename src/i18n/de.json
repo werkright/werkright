@@ -408,7 +408,9 @@
     "WORKING_STUDENT": "Werkstudent",
     "APPRENTICESHIP": "Ausbildung",
     "FULL_TIME": "Vollzeit",
-    "PART_TIME": "Teilzeit"
+    "PART_TIME": "Teilzeit",
+    "IR35_INSIDE": "Innerhalb IR35",
+    "IR35_OUTSIDE": "Außerhalb IR35"
   },
   "SENIORITY": {
     "JUNIOR": "Junior",

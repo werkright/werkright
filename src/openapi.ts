@@ -46,6 +46,16 @@ export const ContractKind = {
 } as const;
 
 /**
+ * A UK contract's status under the off-payroll rules, as the ad states it.
+ */
+export type Ir35 = (typeof Ir35)[keyof typeof Ir35];
+
+export const Ir35 = {
+  inside: "inside",
+  outside: "outside",
+} as const;
+
+/**
  * The time span a pay amount covers.
  */
 export type PayPeriod = (typeof PayPeriod)[keyof typeof PayPeriod];
@@ -154,6 +164,7 @@ export interface Job {
   experience_years?: number | null;
   first_seen: string;
   id: number;
+  ir35?: Ir35 | null;
   locations: string[];
   /**
    * Other places the same employer job is posted for (services::jobs::dedup), counted by their first location.

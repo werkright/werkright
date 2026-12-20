@@ -3,6 +3,7 @@ import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
 import {
   CONTRACT_LABELS,
+  IR35_LABELS,
   SENIORITY_LABELS,
   WORKING_TIME_LABELS,
   WORKPLACE_LABELS,
@@ -19,6 +20,13 @@ export function JobTags(props: { job: JobDetail }) {
         {(contract) => (
           <Badge variant="mint" size="tag-lg">
             {t(CONTRACT_LABELS[contract()])}
+          </Badge>
+        )}
+      </Show>
+      <Show when={props.job.ir35}>
+        {(ir35) => (
+          <Badge variant="mint" size="tag-lg">
+            {t(IR35_LABELS[ir35()])}
           </Badge>
         )}
       </Show>
