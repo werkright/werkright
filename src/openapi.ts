@@ -178,6 +178,46 @@ export type Application = ApplicationInput & {
   job: Job;
 };
 
+export interface MailJob {
+  /** @nullable */
+  company?: string | null;
+  id: number;
+  title: string;
+}
+
+/**
+ * One saved search with jobs found since its last mail or visit.
+ */
+export interface SavedSearchNews {
+  /** `total` is a lower bound. */
+  capped: boolean;
+  /** The newest of them. */
+  jobs: MailJob[];
+  label: string;
+  /** The list it searches, `/jobs` or `/freelance`. */
+  path: string;
+  /** Its filters as the site's URL query. */
+  query: string;
+  /** @minimum 0 */
+  total: number;
+}
+
+/**
+ * What the website needs to write one user's saved search mail.
+ */
+export interface SavedSearchMail {
+  /** `de` or `en`, the language the user saved the searches in. */
+  locale: string;
+  searches: SavedSearchNews[];
+}
+
+/**
+ * One mail the website writes, by kind.
+ */
+export type Email = SavedSearchMail & {
+  kind: "saved_search";
+};
+
 export type FacetsContract = { [key: string]: number };
 
 export type FacetsCountry = { [key: string]: number };
@@ -312,13 +352,6 @@ export const JobKind = {
   freelance: "freelance",
 } as const;
 
-export interface MailJob {
-  /** @nullable */
-  company?: string | null;
-  id: number;
-  title: string;
-}
-
 export interface Me {
   /** @nullable */
   avatar_url?: string | null;
@@ -351,7 +384,7 @@ export interface Percentiles {
 }
 
 /**
- * The rendered mail.
+ * A mail as the website wrote it.
  */
 export interface RenderedMail {
   html: string;
@@ -371,32 +404,6 @@ export interface Salaries {
 export interface SavedJob {
   job: Job;
   saved_at: string;
-}
-
-/**
- * One saved search with jobs found since its last mail or visit.
- */
-export interface SavedSearchNews {
-  /** `total` is a lower bound. */
-  capped: boolean;
-  /** The newest of them. */
-  jobs: MailJob[];
-  label: string;
-  /** The list it searches, `/jobs` or `/freelance`. */
-  path: string;
-  /** Its filters as the site's URL query. */
-  query: string;
-  /** @minimum 0 */
-  total: number;
-}
-
-/**
- * What the website needs to write one user's saved search mail.
- */
-export interface SavedSearchMail {
-  /** `de` or `en`, the language the user saved the searches in. */
-  locale: string;
-  searches: SavedSearchNews[];
 }
 
 export type ListJobsParams = {

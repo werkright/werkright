@@ -1,0 +1,8 @@
+/* Mail styles: Tailwind's theme and utilities without preflight, compiled with the site and inlined by
+   @werkright/solid-email's render. Mails are always light. */
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
+
+@theme {
+  --color-brand: #00f0a0;
+}
