@@ -1,8 +1,8 @@
 import type { StartMiddleware } from "@solidjs/vite-plugin";
 import { env } from "virtual:solid-env/server";
-import * as v from "valibot";
 import { pickLocale } from "./i18n";
-import { MailInput, savedSearchMail } from "./server/saved-search-mail";
+import { createAPIHandler } from "filesystem-routing/api";
+import routes from "virtual:file-routes";
 
 // Every page lives under /de or /en, the bare root goes to the browser's language.
 const localeRedirect: StartMiddleware = (event, next) => {
@@ -28,21 +28,8 @@ const authProxy: StartMiddleware = (event, next) => {
   });
 };
 
-// The API sends the saved search mails and asks the site for their text, so wording and links stay the site's. Every
-// request through Traefik carries X-Forwarded-For, so this answers only calls from inside the stack.
-const savedSearchMailRender: StartMiddleware = async (event, next) => {
-  const request = event.request;
-  if (new URL(request.url).pathname !== "/internal/saved-search-mail")
-    return next();
-  if (request.method !== "POST" || request.headers.has("x-forwarded-for"))
-    return new Response(null, { status: 404 });
-  const input = v.safeParse(MailInput, await request.json().catch(() => null));
-  if (!input.success) return new Response(null, { status: 400 });
-  return Response.json(savedSearchMail(input.output));
-};
-
 export default [
-  savedSearchMailRender,
+  createAPIHandler(routes),
   authProxy,
   localeRedirect,
 ] satisfies StartMiddleware[];

@@ -23,7 +23,8 @@ export default defineConfig({
       // Also compile the `?pick=` route modules fileRoutes emits.
       extensions: [".jsx", ".tsx"],
     }),
-    fileRoutes({ types: true }),
+    // Route modules may export POST and friends, the server answers them (src/routes/api).
+    fileRoutes({ types: true, httpMethods: true }),
     tailwindcss(),
     // next/font for Vite: serves the installed fontsource files, preloads the latin faces and adds
     // metric matched fallback faces so the swap to the web font moves nothing. No network at build.

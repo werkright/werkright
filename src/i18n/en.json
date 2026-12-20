@@ -510,6 +510,7 @@
     "SUBJECT_OTHER": "{{ app }}: {{ n }} new jobs for your saved searches",
     "SEARCH_ONE": "{{ label }}: {{ n }} new job",
     "SEARCH_OTHER": "{{ label }}: {{ n }} new jobs",
-    "FOOTER": "This mail comes at most once a day. Turn it off for each search at {{ link }}."
+    "FOOTER": "This mail comes at most once a day. Turn it off for each search at {{ link }}.",
+    "ALL": "See all matches"
   }
 }
