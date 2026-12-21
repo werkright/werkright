@@ -1,4 +1,4 @@
-import { Link, Title } from "@solidjs/meta";
+import { Link, Meta, Title } from "@solidjs/meta";
 import type { RoutePreloadFuncArgs } from "@solidjs/router";
 import { createMemo } from "solid-js";
 import { env } from "virtual:solid-env/client";
@@ -23,9 +23,14 @@ export function preloadJob(path: DetailPath, args: RoutePreloadFuncArgs) {
 export function JobPage(props: { param: string; path: DetailPath }) {
   const locale = useLocale();
   const job = createMemo(() => getJob(props.param, locale(), props.path));
+  const summary = () =>
+    [job().company, ...job().locations.slice(0, 3)].filter(Boolean).join(" · ");
   return (
     <AppPage aside={<JobTools job={job()} />}>
       <Title>{`${job().title} · ${env.VITE_APP_NAME}`}</Title>
+      <Meta property="og:title" content={job().title} />
+      <Meta name="description" content={summary()} />
+      <Meta property="og:description" content={summary()} />
       {/* Every ad of a group points search engines at its lead ad. */}
       <Link
         rel="canonical"

@@ -31,6 +31,16 @@ export default function Shell(props: ParentProps) {
       <RouteProgress />
       <Title>{env.VITE_APP_NAME}</Title>
       <Meta name="description" content={t("META.DESCRIPTION")} />
+      <Meta property="og:site_name" content={env.VITE_APP_NAME} />
+      <Meta property="og:type" content="website" />
+      <Meta property="og:title" content={env.VITE_APP_NAME} />
+      <Meta property="og:description" content={t("META.DESCRIPTION")} />
+      <Meta property="og:url" content={`${origin}${location.pathname}`} />
+      <Meta
+        property="og:locale"
+        content={locale() === "de" ? "de_DE" : "en_GB"}
+      />
+      <Meta name="twitter:card" content="summary" />
       <For each={LOCALES}>
         {(alternate) => (
           <Link
