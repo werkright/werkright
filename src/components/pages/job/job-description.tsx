@@ -1,74 +1,17 @@
-import { For, Match, Show, Switch } from "solid-js";
+import { Show } from "solid-js";
+import { micromark } from "micromark";
 import { useT } from "@/i18n";
 import { SOURCE_LICENCES } from "@/lib/config/constants";
-import {
-  parseDescription,
-  type Block,
-  type Span,
-} from "@/lib/utils/description";
 import type { JobDetail } from "@/openapi";
 
-function Spans(props: { spans: Span[] }) {
-  return (
-    <For each={props.spans}>
-      {(span) => (
-        <Show when={span.bold} fallback={span.text}>
-          <strong class="font-semibold">{span.text}</strong>
-        </Show>
-      )}
-    </For>
-  );
-}
+// The posting's CommonMark as html, raw html in it escaped (micromark's default). Every heading level looks the same,
+// line breaks inside a paragraph stay (plain text sources carry their structure in them).
+// Plain text sources mark items with `•`, older text has the bullet alone on the line before its item.
+const bullets = (text: string) =>
+  text.replace(/^([ \t]*)•[ \t]*\n?[ \t]*/gm, "$1- ");
 
-function DescriptionBlock(props: { block: Block }) {
-  return (
-    <Switch>
-      <Match when={props.block.kind === "heading" && props.block}>
-        {(block) => (
-          <h4 class="pt-2 text-base/6 font-semibold">
-            <Spans spans={block().spans} />
-          </h4>
-        )}
-      </Match>
-      <Match when={props.block.kind === "list" && props.block}>
-        {(block) => (
-          <ul
-            class={[
-              "space-y-1 pl-5",
-              block().ordered ? "list-decimal" : "list-disc",
-            ]}
-          >
-            <For each={block().items}>
-              {(item) => (
-                <li
-                  style={{ "margin-inline-start": `${item.depth * 1.25}rem` }}
-                >
-                  <Spans spans={item.spans} />
-                </li>
-              )}
-            </For>
-          </ul>
-        )}
-      </Match>
-      <Match when={props.block.kind === "paragraph" && props.block}>
-        {(block) => (
-          <p>
-            <For each={block().lines}>
-              {(line, i) => (
-                <>
-                  <Show when={i() > 0}>
-                    <br />
-                  </Show>
-                  <Spans spans={line} />
-                </>
-              )}
-            </For>
-          </p>
-        )}
-      </Match>
-    </Switch>
-  );
-}
+const PROSE =
+  "space-y-3 text-sm/5.25 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:pt-2 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-base/6 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:font-semibold [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:whitespace-pre-line [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5";
 
 /** Jobright's section heading with its colored 32px icon, then the posting's own text with its headings and lists. */
 export function JobDescription(props: { job: JobDetail }) {
@@ -90,11 +33,8 @@ export function JobDescription(props: { job: JobDetail }) {
         }
       >
         {(text) => (
-          <div class="space-y-3 text-sm/5.25">
-            <For each={parseDescription(text())}>
-              {(block) => <DescriptionBlock block={block} />}
-            </For>
-          </div>
+          // oxlint-disable-next-line solid/no-innerhtml -- micromark escapes the raw html of the source text
+          <div class={PROSE} innerHTML={micromark(bullets(text()))} />
         )}
       </Show>
       <Show when={SOURCE_LICENCES[props.job.source]}>
