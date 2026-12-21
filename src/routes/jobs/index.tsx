@@ -6,7 +6,7 @@ import {
 import { JobKind } from "@/openapi";
 
 export const route = {
-  preload: ({ location }) => preloadJobs(JobKind.job, "/jobs", location.search),
+  preload: ({ location }) => preloadJobs(JobKind.job, "/jobs", location),
 } satisfies RouteDefinition;
 
 export default function Jobs() {

@@ -7,7 +7,7 @@ import { JobKind } from "@/openapi";
 
 export const route = {
   preload: ({ location }) =>
-    preloadJobs(JobKind.freelance, "/freelance", location.search),
+    preloadJobs(JobKind.freelance, "/freelance", location),
 } satisfies RouteDefinition;
 
 export default function Freelance() {

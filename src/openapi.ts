@@ -676,7 +676,7 @@ export interface Synced {
 export type ListJobsParams = {
   /** Words that must all appear in title or company, a word written `-word` must not. */
   q?: string;
-  /** ISO country codes, comma separated (`DE,AT`), any of them. */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
@@ -715,6 +715,8 @@ export type ListJobsParams = {
   pay?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
+  /** The visitor's language. `en` lists UK and English language ads first, each part newest first. */
+  lang?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -724,7 +726,7 @@ export type ListJobsParams = {
 export type JobFacetsParams = {
   /** Words that must all appear in title or company, a word written `-word` must not. */
   q?: string;
-  /** ISO country codes, comma separated (`DE,AT`), any of them. */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
@@ -763,6 +765,8 @@ export type JobFacetsParams = {
   pay?: number;
   /** First found after this time, for the new jobs of a saved search. */
   since?: string;
+  /** The visitor's language. `en` lists UK and English language ads first, each part newest first. */
+  lang?: string;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

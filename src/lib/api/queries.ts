@@ -60,11 +60,13 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
   };
 }
 
+/** English visitors get UK and English language ads first. */
 export const getJobs = query(
-  async (kind: JobKind, search: RouteSearch<"/jobs">) => {
+  async (kind: JobKind, search: RouteSearch<"/jobs">, locale: Locale) => {
     "use server";
     return listJobs({
       ...listFilter(kind, search),
+      lang: locale,
       limit: PAGE_SIZE,
       offset: Math.max(0, search.page - 1) * PAGE_SIZE,
     });

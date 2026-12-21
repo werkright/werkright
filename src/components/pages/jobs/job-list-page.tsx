@@ -6,7 +6,7 @@ import { AppPage } from "@/components/layout/app/app-page";
 import { JobFilters } from "@/components/pages/jobs/job-filters";
 import { JobPager } from "@/components/pages/jobs/job-pager";
 import { useLocation } from "@solidjs/router";
-import { useT } from "@/i18n";
+import { localeOf, useLocale, useT } from "@/i18n";
 import { useRateNote } from "@/hooks/jobs/use-stated-pay";
 import { setLastList } from "@/hooks/jobs/use-back-to-list";
 import {
@@ -27,10 +27,10 @@ import type { JobKind } from "@/openapi";
 export function preloadJobs(
   kind: JobKind,
   path: "/jobs" | "/freelance",
-  search: string,
+  location: { pathname: string; search: string },
 ) {
-  const s = readSearch(searches[path], search);
-  void getJobs(kind, s);
+  const s = readSearch(searches[path], location.search);
+  void getJobs(kind, s, localeOf(location.pathname));
 }
 
 /** Jobright's recommended jobs, chip row, cards, and the right column, for one listing category. */
@@ -42,7 +42,8 @@ export function JobListPage(props: {
   const href = useHref();
   const location = useLocation();
   const search = () => readSearch(searches[props.path], location.search);
-  const result = createMemo(() => getJobs(props.kind, search()));
+  const locale = useLocale();
+  const result = createMemo(() => getJobs(props.kind, search(), locale()));
   const rateNote = useRateNote(() => result().rate_date);
   const facets = createMemo(() => getJobFacets(props.kind, search()));
   const loading = () => isPending(() => result());
