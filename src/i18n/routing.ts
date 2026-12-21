@@ -72,7 +72,7 @@ export const searches = {
   "/salaries": (r) => ({
     q: r.str("q"),
     country: r.str("country"),
-    // Any ISO code, the API validates it and falls back to EUR.
+    // Any ISO code, the API validates it. Empty means the country's own currency.
     currency: r.str("currency"),
   }),
   "/settings": (r) => ({

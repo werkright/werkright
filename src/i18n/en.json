@@ -227,7 +227,8 @@
     "SIMILAR": "Pay for similar jobs",
     "CURRENCY": "Currency",
     "COUNTRY": "Country",
-    "ABOUT": "About these numbers"
+    "ABOUT": "About these numbers",
+    "LOCAL_CURRENCY": "Local currency"
   },
   "SETTINGS": {
     "APPEARANCE": "Appearance",

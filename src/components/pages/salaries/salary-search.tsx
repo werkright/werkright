@@ -22,6 +22,11 @@ export function SalarySearch(props: {
   const href = useHref();
   const countries = () =>
     COUNTRY_FILTERS.map((c) => ({ value: c.code, label: t(c.key) }));
+  // Empty asks for the country's own currency, so a new country brings its currency along.
+  const currencies = () => [
+    { value: "", label: t("SALARIES.LOCAL_CURRENCY") },
+    ...CURRENCIES.map((code) => ({ value: code, label: code })),
+  ];
   return (
     <form
       action={href("/salaries")}
@@ -52,7 +57,11 @@ export function SalarySearch(props: {
           </For>
         </SelectContent>
       </Select>
-      <Select name="currency" defaultValue={props.currency}>
+      <Select
+        name="currency"
+        defaultValue={props.currency}
+        items={currencies()}
+      >
         <SelectTrigger
           size="sm"
           variant="chip"
@@ -61,8 +70,10 @@ export function SalarySearch(props: {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <For each={CURRENCIES}>
-            {(code) => <SelectItem value={code}>{code}</SelectItem>}
+          <For each={currencies()}>
+            {(currency) => (
+              <SelectItem value={currency.value}>{currency.label}</SelectItem>
+            )}
           </For>
         </SelectContent>
       </Select>

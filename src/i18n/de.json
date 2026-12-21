@@ -227,7 +227,8 @@
     "SIMILAR": "Gehalt bei ähnlichen Stellen",
     "CURRENCY": "Währung",
     "COUNTRY": "Land",
-    "ABOUT": "So entstehen die Zahlen"
+    "ABOUT": "So entstehen die Zahlen",
+    "LOCAL_CURRENCY": "Landeswährung"
   },
   "SETTINGS": {
     "APPEARANCE": "Darstellung",
