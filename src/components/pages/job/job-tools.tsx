@@ -4,6 +4,7 @@ import { useHref } from "@/i18n/routing";
 import { getSalaries } from "@/lib/api/queries";
 import { money, sourceName } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi";
+import { marketsFirst } from "@/lib/config/constants";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { ToolCard } from "./tool-card";
 
@@ -23,7 +24,7 @@ export function JobTools(props: { job: JobDetail }) {
   const href = useHref();
   const collections = useCollections();
   const words = () => titleWords(props.job.title);
-  const country = () => props.job.countries[0] ?? "";
+  const country = () => marketsFirst(props.job.countries)[0] ?? "";
   const currency = () => props.job.pay?.currency ?? "";
   const salaries = createMemo(() =>
     getSalaries(words(), country(), currency()),

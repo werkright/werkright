@@ -1,4 +1,6 @@
+import { Title } from "@solidjs/meta";
 import { Show } from "solid-js";
+import { env } from "virtual:solid-env/client";
 import { useIsRouting } from "@solidjs/router";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
@@ -31,9 +33,12 @@ export function AppHeader() {
       <LogoMark class="md:hidden" />
       <Show when={title()}>
         {(key) => (
-          <h1 class="shrink-0 text-2xl/6 font-extrabold uppercase">
-            {t(key())}
-          </h1>
+          <>
+            <Title>{`${t(key())} · ${env.VITE_APP_NAME}`}</Title>
+            <h1 class="shrink-0 text-2xl/6 font-extrabold uppercase">
+              {t(key())}
+            </h1>
+          </>
         )}
       </Show>
       <form

@@ -5,6 +5,7 @@ import { useT } from "@/i18n";
 import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { SIGNIN_PROVIDERS } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
+import { Title } from "@solidjs/meta";
 import { For, Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 
@@ -17,6 +18,7 @@ export default function SignIn() {
   const back = () => search().return_to || href("/jobs");
   return (
     <div class="grid place-items-center py-10 sm:py-16">
+      <Title>{`${t("TOP.SIGN_IN")} · ${env.VITE_APP_NAME}`}</Title>
       <Card class="w-full max-w-122 gap-3 rounded-3xl p-8 shadow-lg ring-0">
         <h2 class="mb-5 text-center text-2xl/8 font-light">
           {t("SIGNIN.TITLE")} <b class="font-bold">{env.VITE_APP_NAME}</b>

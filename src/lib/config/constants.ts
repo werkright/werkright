@@ -121,6 +121,13 @@ export const COUNTRY_FILTERS: {
 /** The countries the jobs list filters by, the codes of COUNTRY_FILTERS. */
 export const MARKET_CODES = COUNTRY_FILTERS.map((c) => c.code).filter(Boolean);
 
+/** A job's countries with the markets first, a remote job lists dozens. */
+export const marketsFirst = (countries: readonly string[]) =>
+  countries.toSorted(
+    (a, b) =>
+      Number(MARKET_CODES.includes(b)) - Number(MARKET_CODES.includes(a)),
+  );
+
 /** Social sign in, each id matches the API route /auth/{id}/login. */
 export const SIGNIN_PROVIDERS: { id: string; icon: string; key: MessageKey }[] =
   [

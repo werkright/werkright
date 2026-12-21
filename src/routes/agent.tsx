@@ -1,4 +1,6 @@
+import { Title } from "@solidjs/meta";
 import { Show, createSignal } from "solid-js";
+import { env } from "virtual:solid-env/client";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -53,6 +55,7 @@ export default function Agent() {
 
   return (
     <div class="grid place-items-center py-10 sm:py-16">
+      <Title>{`${t("AGENT.CONNECT_TITLE")} · ${env.VITE_APP_NAME}`}</Title>
       <Card class="w-full max-w-122 gap-4 rounded-3xl p-8 shadow-lg ring-0">
         <h2 class="text-center text-2xl/8 font-light">
           {t("AGENT.CONNECT_TITLE")}

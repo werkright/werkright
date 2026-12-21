@@ -3,7 +3,8 @@ import { Show, onSettled } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { ago, isNew } from "@/lib/utils/format";
-import type { JobDetail } from "@/openapi";
+import { ContractKind, type JobDetail } from "@/openapi";
+import { lastList } from "@/hooks/jobs/use-back-to-list";
 import {
   AppliedButton,
   SaveButton,
@@ -23,9 +24,13 @@ export function JobActionBar(props: { job: JobDetail }) {
   const locale = useLocale();
   const href = useHref();
   const navigate = useNavigate();
+  const back = () =>
+    lastList() ||
+    href(
+      props.job.contract === ContractKind.freelance ? "/freelance" : "/jobs",
+    );
   const close = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && !event.defaultPrevented)
-      navigate(href("/jobs"));
+    if (event.key === "Escape" && !event.defaultPrevented) navigate(back());
   };
   onSettled(() => {
     window.addEventListener("keydown", close);
@@ -39,7 +44,7 @@ export function JobActionBar(props: { job: JobDetail }) {
           render={(trigger) => (
             <a
               {...trigger}
-              href={href("/jobs")}
+              href={back()}
               class={cn(
                 buttonVariants({ variant: "chip", size: "chip" }),
                 "mr-1 gap-2.5 px-2.5",

@@ -40,16 +40,17 @@ function PaySlider(props: {
   const t = useT();
   const locale = useLocale();
   const steps = () => props.facet.steps;
-  const applied = () => steps().findIndex((s) => s.min === props.value) + 1;
+  // An amount from an older link that is no step puts the thumb on the step below it, the chip names the amount.
+  const applied = () => steps().filter((s) => s.min <= props.value).length;
   const [at, setAt] = createSignal(() => applied());
   const min = (i: number) => (i === 0 ? 0 : (steps()[i - 1]?.min ?? 0));
-  const label = (i: number) =>
-    i === 0
+  const label = (i: number, amount = min(i)) =>
+    amount === 0
       ? t(props.facet.per_day ? "FILTER.ANY_RATE" : "FILTER.ANY_PAY")
       : t(
           props.facet.per_day ? "FILTER.RATE_AT_LEAST" : "FILTER.PAY_AT_LEAST",
           {
-            amount: money(min(i), props.facet.currency, locale()),
+            amount: money(amount, props.facet.currency, locale()),
           },
         );
   // Jobs between a step and the next, the last step holds everything above it.
@@ -65,13 +66,13 @@ function PaySlider(props: {
         render={(trigger) => (
           <Button
             {...trigger}
-            variant={applied() ? "chip-active" : "chip"}
+            variant={props.value > 0 ? "chip-active" : "chip"}
             size="chip"
           />
         )}
       >
         <span class="icon-[lucide--banknote] size-3.5" aria-hidden="true" />
-        {label(applied())}
+        {label(applied(), props.value)}
         <Caret />
       </PopoverTrigger>
       <PopoverContent align="start" class="w-80">

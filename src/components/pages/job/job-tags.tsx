@@ -9,11 +9,16 @@ import {
   WORKPLACE_LABELS,
 } from "@/lib/config/constants";
 import type { JobDetail } from "@/openapi";
+import { marketsFirst } from "@/lib/config/constants";
+
+/** Country tags shown, the rest are counted. */
+const COUNTRY_TAGS = 4;
 import { Badge } from "@/components/ui/badge";
 
 /** Jobright's green tags under the summary, ours from the job type, level, work model and countries. */
 export function JobTags(props: { job: JobDetail }) {
   const t = useT();
+  const countries = () => marketsFirst(props.job.countries);
   return (
     <div class="flex flex-wrap gap-1">
       <Show when={props.job.contract}>
@@ -58,13 +63,18 @@ export function JobTags(props: { job: JobDetail }) {
           </Badge>
         )}
       </Show>
-      <For each={props.job.countries}>
+      <For each={countries().slice(0, COUNTRY_TAGS)}>
         {(country) => (
           <Badge variant="mint" size="tag-lg">
             {country}
           </Badge>
         )}
       </For>
+      <Show when={countries().length > COUNTRY_TAGS}>
+        <Badge variant="mint" size="tag-lg">
+          {t("JOB.MORE_LOCATIONS", { n: countries().length - COUNTRY_TAGS })}
+        </Badge>
+      </Show>
       <Show when={props.job.pay}>
         <Badge variant="secondary" size="tag-lg">
           <span

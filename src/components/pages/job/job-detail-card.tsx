@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import type { JobDetail } from "@/openapi";
@@ -17,10 +18,16 @@ import { SourceDetails } from "./source-details";
 export function JobDetailCard(props: { job: JobDetail }) {
   const t = useT();
   const href = useHref();
+  const [copied, setCopied] = createSignal(false);
   const share = () =>
-    void navigator.clipboard.writeText(
-      new URL(href("/jobs/:id", { id: props.job.id }), location.origin).href,
-    );
+    void navigator.clipboard
+      .writeText(
+        new URL(href("/jobs/:id", { id: props.job.id }), location.origin).href,
+      )
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
   return (
     <Card role="article" variant="flat" class="gap-0 px-6 pt-0 pb-6">
       <Tabs defaultValue="overview" class="gap-0">
@@ -38,8 +45,16 @@ export function JobDetailCard(props: { job: JobDetail }) {
               aria-label={t("DETAIL.SHARE")}
               onClick={share}
             >
-              <span class="icon-[lucide--share-2] size-4" aria-hidden="true" />
-              <span class="hidden sm:inline">{t("DETAIL.SHARE")}</span>
+              <span
+                class={[
+                  copied() ? "icon-[lucide--check]" : "icon-[lucide--share-2]",
+                  "size-4",
+                ]}
+                aria-hidden="true"
+              />
+              <span class="hidden sm:inline" aria-live="polite">
+                {copied() ? t("DETAIL.COPIED") : t("DETAIL.SHARE")}
+              </span>
             </Button>
             <a
               href={props.job.url}

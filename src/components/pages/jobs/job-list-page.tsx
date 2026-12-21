@@ -8,6 +8,7 @@ import { JobPager } from "@/components/pages/jobs/job-pager";
 import { useLocation } from "@solidjs/router";
 import { useT } from "@/i18n";
 import { useRateNote } from "@/hooks/jobs/use-stated-pay";
+import { setLastList } from "@/hooks/jobs/use-back-to-list";
 import {
   readSearch,
   searches,
@@ -47,6 +48,12 @@ export function JobListPage(props: {
   const loading = () => isPending(() => result());
   const collections = useCollections();
   const query = () => canonicalQuery(location.search);
+  createEffect(
+    () => location.pathname + location.search,
+    (list) => {
+      setLastList(list);
+    },
+  );
   // Opening a saved search counts its new jobs from now on.
   createEffect(
     () => searchKeyOf(props.path, query()),
