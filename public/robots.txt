@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /agent
+
+Sitemap: https://werkright.com/sitemap.xml

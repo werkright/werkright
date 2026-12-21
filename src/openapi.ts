@@ -531,6 +531,11 @@ export interface JobSource {
 }
 
 export type JobDetail = Job & {
+  /**
+   * When the job went offline, none while it is open.
+   * @nullable
+   */
+  closed_at?: string | null;
   /** Whether contact details were masked in `description`. */
   contact_hidden: boolean;
   /**
@@ -538,6 +543,8 @@ export type JobDetail = Job & {
    * @nullable
    */
   description?: string | null;
+  /** The group's lead ad, the page search engines should index for this job. */
+  lead_id: number;
   /**
    * Every source's ad of this job and of the same job in other places, the lead first, at most `SOURCES_SHOWN`.
    * Only this ad when nothing else lists it.
@@ -626,6 +633,15 @@ export interface Salaries {
 export interface SavedJob {
   job: Job;
   saved_at: string;
+}
+
+/**
+ * One page of the open lead jobs' ids for the sitemap, ascending, with how many pages there are.
+ */
+export interface SitemapPage {
+  ids: number[];
+  /** @minimum 0 */
+  pages: number;
 }
 
 /**
@@ -742,6 +758,14 @@ export type JobFacetsParams = {
   offset?: number;
 };
 
+export type JobSitemapParams = {
+  /**
+   * From 0.
+   * @minimum 0
+   */
+  page?: number;
+};
+
 export type DeleteSearchParams = {
   key: string;
 };
@@ -856,6 +880,35 @@ export const jobFacets = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<Facets> => {
   return apiFetch<Facets>(getJobFacetsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getJobSitemapUrl = (params?: JobSitemapParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/jobs/sitemap?${stringifiedParams}`
+    : `/v1/jobs/sitemap`;
+};
+
+/**
+ * @summary The open jobs' ids for the website's sitemap, one page of them.
+ */
+export const jobSitemap = async (
+  params?: JobSitemapParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<SitemapPage> => {
+  return apiFetch<SitemapPage>(getJobSitemapUrl(params), {
     ...options,
     method: "GET",
   });
@@ -1030,7 +1083,7 @@ export const getPatchApplicationUrl = (id: number) => {
 };
 
 /**
- * @summary Changes the fields given, the others keep their value.
+ * @summary Changes the fields given, the others keep their value. A new stage is also recorded as a step.
  */
 export const patchApplication = async (
   id: number,

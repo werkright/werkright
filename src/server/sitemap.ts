@@ -1,0 +1,78 @@
+import { env } from "virtual:solid-env/client";
+import { LOCALES } from "@/i18n";
+import { localizedHref, type StaticPathname } from "@/i18n/routing";
+
+/** The pages worth indexing besides the jobs, in every language. */
+const PAGES: StaticPathname[] = [
+  "/",
+  "/jobs",
+  "/freelance",
+  "/salaries",
+  "/privacy",
+  "/terms",
+  "/imprint",
+];
+
+const xml = (body: string) =>
+  new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}`, {
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=3600",
+    },
+  });
+
+/** One address per language, each naming the others as its alternates. */
+function entries(hrefs: Record<(typeof LOCALES)[number], string>) {
+  const links = LOCALES.map(
+    (l) =>
+      `<xhtml:link rel="alternate" hreflang="${l}" href="${env.VITE_SITE_URL}${hrefs[l]}"/>`,
+  ).join("");
+  return LOCALES.map(
+    (l) => `<url><loc>${env.VITE_SITE_URL}${hrefs[l]}</loc>${links}</url>`,
+  ).join("\n");
+}
+
+const urlset = (body: string) =>
+  xml(
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>`,
+  );
+
+/** The sitemap index, the static pages' file and one file per page of jobs. */
+export function sitemapIndex(pages: number) {
+  const files = [
+    "pages",
+    ...Array.from({ length: pages }, (_, i) => `jobs-${i}`),
+  ];
+  return xml(
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files
+      .map(
+        (f) =>
+          `<sitemap><loc>${env.VITE_SITE_URL}/sitemaps/${f}.xml</loc></sitemap>`,
+      )
+      .join("\n")}\n</sitemapindex>`,
+  );
+}
+
+export function pagesSitemap() {
+  return urlset(
+    PAGES.map((path) =>
+      entries({
+        de: localizedHref("de", path),
+        en: localizedHref("en", path),
+      }),
+    ).join("\n"),
+  );
+}
+
+export function jobsSitemap(ids: readonly number[]) {
+  return urlset(
+    ids
+      .map((id) =>
+        entries({
+          de: localizedHref("de", "/jobs/:id", { id }),
+          en: localizedHref("en", "/jobs/:id", { id }),
+        }),
+      )
+      .join("\n"),
+  );
+}

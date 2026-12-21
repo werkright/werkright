@@ -1,0 +1,12 @@
+import { jobSitemap } from "@/openapi";
+import { jobsSitemap, pagesSitemap } from "@/server/sitemap";
+
+export async function GET(event: { params: { file?: string } }) {
+  const file = event.params.file ?? "";
+  if (file === "pages.xml") return pagesSitemap();
+  const page = /^jobs-(\d+)\.xml$/.exec(file)?.[1];
+  if (page === undefined) return new Response(null, { status: 404 });
+  const { ids } = await jobSitemap({ page: Number(page) });
+  if (!ids.length) return new Response(null, { status: 404 });
+  return jobsSitemap(ids);
+}
