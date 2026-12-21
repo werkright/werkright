@@ -6,9 +6,12 @@ import type { JobDetail } from "@/openapi";
 
 // The posting's CommonMark as html, raw html in it escaped (micromark's default). Every heading level looks the same,
 // line breaks inside a paragraph stay (plain text sources carry their structure in them).
-// Plain text sources mark items with `•`, older text has the bullet alone on the line before its item.
-const bullets = (text: string) =>
-  text.replace(/^([ \t]*)•[ \t]*\n?[ \t]*/gm, "$1- ");
+// A gender star between letters (Kund*innen) is text, not emphasis. Plain text sources mark items with `•`, older
+// text has the bullet alone on the line before its item.
+const source = (text: string) =>
+  text
+    .replace(/(\p{L})\*(?=\p{L})/gu, "$1\\*")
+    .replace(/^([ \t]*)•[ \t]*\n?[ \t]*/gm, "$1- ");
 
 const PROSE =
   "space-y-3 text-sm/5.25 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:pt-2 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-base/6 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:font-semibold [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:whitespace-pre-line [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5";
@@ -34,7 +37,7 @@ export function JobDescription(props: { job: JobDetail }) {
       >
         {(text) => (
           // oxlint-disable-next-line solid/no-innerhtml -- micromark escapes the raw html of the source text
-          <div class={PROSE} innerHTML={micromark(bullets(text()))} />
+          <div class={PROSE} innerHTML={micromark(source(text()))} />
         )}
       </Show>
       <Show when={SOURCE_LICENCES[props.job.source]}>
