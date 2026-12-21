@@ -13,6 +13,7 @@ import { JobCardMenu } from "./job-card-menu";
 import { JobFacts } from "./job-facts";
 import { SalaryTile } from "./salary-tile";
 import { jobParam, jobPath } from "@/lib/utils/slug";
+import { titles } from "@/lib/utils/translation";
 
 /** Jobright's job card, logo, badges, title and facts on the left, actions below, the dark pay tile on the right. */
 export default function JobCard(props: { job: Job }) {
@@ -49,8 +50,18 @@ export default function JobCard(props: { job: Job }) {
               href={href(jobPath(props.job), { id: jobParam(props.job) })}
               class="mt-1.5 block truncate text-xl/6 font-semibold after:absolute after:inset-0 after:content-['']"
             >
-              {props.job.title}
+              {titles(props.job, locale()).shown}
             </a>
+            <Show when={titles(props.job, locale()).original}>
+              {(original) => (
+                <div
+                  lang="de"
+                  class="mt-0.5 truncate text-xs text-muted-foreground"
+                >
+                  {original()}
+                </div>
+              )}
+            </Show>
             <div class="mt-1 truncate text-[13px]/4">
               {props.job.company ?? sourceName(props.job.source)}
               <span class="text-muted-foreground">

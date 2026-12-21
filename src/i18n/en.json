@@ -117,6 +117,10 @@
   "DETAIL": {
     "DESCRIPTION": "Job description",
     "NO_DESCRIPTION": "The source shows no description for this job.",
+    "MACHINE_TRANSLATED": "Machine translated from German.",
+    "ORIGINAL_SHOWN": "The original German text.",
+    "SHOW_ORIGINAL": "Show original",
+    "SHOW_TRANSLATION": "Show translation",
     "CLOSE": "Close",
     "SOURCE": "Source",
     "FIRST_SEEN": "First seen",

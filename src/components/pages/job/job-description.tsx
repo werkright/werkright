@@ -1,6 +1,6 @@
-import { Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { micromark } from "micromark";
-import { useT } from "@/i18n";
+import { useLocale, useT } from "@/i18n";
 import { SOURCE_LICENCES } from "@/lib/config/constants";
 import type { JobDetail } from "@/openapi";
 
@@ -19,6 +19,15 @@ const PROSE =
 /** Jobright's section heading with its colored 32px icon, then the posting's own text with its headings and lists. */
 export function JobDescription(props: { job: JobDetail }) {
   const t = useT();
+  const locale = useLocale();
+  const [original, setOriginal] = createSignal(false);
+  const translated = () =>
+    locale() === "en" && props.job.description_en
+      ? props.job.description_en
+      : undefined;
+  const body = () =>
+    (original() ? undefined : translated()) ?? props.job.description;
+  const lang = () => (translated() && !original() ? "en" : undefined);
   return (
     <section>
       <h3 class="mb-3 flex items-center gap-2 text-xl/8 font-bold">
@@ -27,8 +36,25 @@ export function JobDescription(props: { job: JobDetail }) {
         </span>
         {t("DETAIL.DESCRIPTION")}
       </h3>
+      <Show when={translated()}>
+        <p class="mb-3 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+          <span class="icon-[lucide--languages] size-3.5" aria-hidden="true" />
+          {original()
+            ? t("DETAIL.ORIGINAL_SHOWN")
+            : t("DETAIL.MACHINE_TRANSLATED")}
+          <button
+            type="button"
+            class="font-medium text-foreground underline underline-offset-2"
+            onClick={() => setOriginal((v) => !v)}
+          >
+            {original()
+              ? t("DETAIL.SHOW_TRANSLATION")
+              : t("DETAIL.SHOW_ORIGINAL")}
+          </button>
+        </p>
+      </Show>
       <Show
-        when={props.job.description}
+        when={body()}
         fallback={
           <p class="text-sm text-muted-foreground">
             {t("DETAIL.NO_DESCRIPTION")}
@@ -36,8 +62,12 @@ export function JobDescription(props: { job: JobDetail }) {
         }
       >
         {(text) => (
-          // oxlint-disable-next-line solid/no-innerhtml -- micromark escapes the raw html of the source text
-          <div class={PROSE} innerHTML={micromark(source(text()))} />
+          <div
+            lang={lang()}
+            class={PROSE}
+            // oxlint-disable-next-line solid/no-innerhtml -- micromark escapes the raw html of the source text
+            innerHTML={micromark(source(text()))}
+          />
         )}
       </Show>
       <Show when={SOURCE_LICENCES[props.job.source]}>

@@ -3,6 +3,8 @@ import { ago } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { JobFacts } from "@/components/elements/job/job-facts";
+import { titles } from "@/lib/utils/translation";
+import { Show } from "solid-js";
 
 /** Company, title and the two column facts at the top of the detail card. */
 export function JobSummary(props: { job: JobDetail }) {
@@ -17,7 +19,16 @@ export function JobSummary(props: { job: JobDetail }) {
           {ago(props.job.posted_at ?? props.job.first_seen, locale())}
         </span>
       </div>
-      <h2 class="mt-3 text-xl/6 font-bold">{props.job.title}</h2>
+      <h2 class="mt-3 text-xl/6 font-bold">
+        {titles(props.job, locale()).shown}
+      </h2>
+      <Show when={titles(props.job, locale()).original}>
+        {(original) => (
+          <p lang="de" class="mt-1 text-sm text-muted-foreground">
+            {original()}
+          </p>
+        )}
+      </Show>
       <div class="mt-10">
         <JobFacts job={props.job} columns={2} withSource />
       </div>

@@ -186,6 +186,11 @@ export interface Job {
   seniority?: Seniority | null;
   source: string;
   title: string;
+  /**
+   * The title in English when the ad is German, a machine translation.
+   * @nullable
+   */
+  title_en?: string | null;
   url: string;
   working_time?: WorkingTime | null;
   workplace?: Workplace | null;
@@ -545,6 +550,11 @@ export type JobDetail = Job & {
    * @nullable
    */
   description?: string | null;
+  /**
+   * `description` in English when the ad is German, a machine translation, masked the same way.
+   * @nullable
+   */
+  description_en?: string | null;
   /** The group's lead ad, the page search engines should index for this job. */
   lead_id: number;
   /**

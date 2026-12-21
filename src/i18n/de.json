@@ -117,6 +117,10 @@
   "DETAIL": {
     "DESCRIPTION": "Stellenbeschreibung",
     "NO_DESCRIPTION": "Die Quelle zeigt für diese Stelle keine Beschreibung.",
+    "MACHINE_TRANSLATED": "Maschinell aus dem Deutschen übersetzt.",
+    "ORIGINAL_SHOWN": "Der deutsche Originaltext.",
+    "SHOW_ORIGINAL": "Original anzeigen",
+    "SHOW_TRANSLATION": "Übersetzung anzeigen",
     "CLOSE": "Schließen",
     "SOURCE": "Quelle",
     "FIRST_SEEN": "Zuerst gesehen",
