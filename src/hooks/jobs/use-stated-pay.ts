@@ -34,6 +34,11 @@ export function usePayParts(job: () => Job) {
       period: period
         ? t("PAY.PER", { period: t(PERIOD_LABELS[period]) })
         : null,
+      // Hourly to monthly pay also as the full time year it is filtered and compared by.
+      yearly:
+        period && period !== "year" && period !== "day" && pay?.yearly
+          ? `${t("FX.ABOUT", { amount: figure(pay.yearly) ?? "" })} ${t("PAY.PER", { period: t(PERIOD_LABELS.year) })}`
+          : null,
     };
   };
 }

@@ -61,7 +61,18 @@ export function SalaryTile(props: { job: Job }) {
                   <span class="text-xl font-semibold text-brand tabular-nums">
                     {pay().low}
                   </span>
-                  <Show when={pay().high}>
+                  <Show
+                    when={pay().high}
+                    fallback={
+                      <Show when={pay().period}>
+                        {(period) => (
+                          <span class="text-[13px] font-medium text-white/80">
+                            {period()}
+                          </span>
+                        )}
+                      </Show>
+                    }
+                  >
                     {(high) => (
                       <span class="text-[13px] font-medium text-white/80 tabular-nums">
                         {t("PAY.TO")} {high()}
@@ -117,6 +128,14 @@ export function SalaryTile(props: { job: Job }) {
               </li>
             )}
           </Show>
+        </Show>
+        <Show when={parts()?.yearly}>
+          {(yearly) => (
+            <li class="flex items-center gap-0.5">
+              <span class="icon-[lucide--calendar] size-3" aria-hidden="true" />
+              {yearly()}
+            </li>
+          )}
         </Show>
         <Show when={converted()}>
           {(about) => (
