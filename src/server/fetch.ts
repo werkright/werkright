@@ -2,6 +2,9 @@ import { getRequestEvent } from "@solidjs/web";
 import * as v from "valibot";
 import schema from "../../env";
 
+/** The message of a read the API answered 404, the one failure that is the not found page. */
+export const NOT_FOUND = "not found";
+
 export class ApiError extends Error {
   constructor(readonly status: number) {
     super(`api ${status}`);
@@ -26,7 +29,7 @@ export async function apiFetch<T>(url: string, init: RequestInit): Promise<T> {
       ...init.headers,
     },
   });
-  if (res.status === 404) throw new Error("not found");
+  if (res.status === 404) throw new Error(NOT_FOUND);
   if (!res.ok) throw new ApiError(res.status);
   // 204 answers have no body.
   return JSON.parse((await res.text()) || "null");

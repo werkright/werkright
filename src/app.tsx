@@ -7,6 +7,11 @@ import { ThemeProvider } from "./components/provider/app/theme-provider";
 import { CollectionsProvider } from "./components/provider/state/collections-provider";
 import { Router } from "./router";
 import NotFound from "./routes/[...404]";
+import { Unavailable } from "./components/elements/feedback/unavailable";
+import { NOT_FOUND } from "./server/fetch";
+
+const isNotFound = (error: unknown) =>
+  error instanceof Error && error.message === NOT_FOUND;
 
 export default function App() {
   return (
@@ -17,8 +22,12 @@ export default function App() {
             <ThemeProvider>
               <CollectionsProvider>
                 <Shell>
-                  {/* A failed API read (missing job, API down) shows the not found page instead of halting the app. */}
-                  <Errored fallback={() => <NotFound />}>
+                  {/* A failed API read shows the not found page for a missing job, else a retry, instead of halting the app. */}
+                  <Errored
+                    fallback={(error) =>
+                      isNotFound(error()) ? <NotFound /> : <Unavailable />
+                    }
+                  >
                     <Loading fallback={<Spinner />}>{props.children}</Loading>
                   </Errored>
                 </Shell>

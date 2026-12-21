@@ -148,6 +148,11 @@
     "BACK": "Zurück zu den Jobs",
     "TEXT": "Diese Seite gibt es nicht oder der Job ist nicht mehr online."
   },
+  "UNAVAILABLE": {
+    "TITLE": "Gerade nicht erreichbar",
+    "TEXT": "Diese Seite konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
+    "RETRY": "Erneut versuchen"
+  },
   "PAY": {
     "TO": "bis",
     "PER": "pro {{ period }}"
