@@ -96,12 +96,14 @@ export function SalaryPanel(props: { job: JobDetail }) {
               <>
                 <div class="flex justify-between">
                   <span>{t("DETAIL.PAY_FROM")}</span>
-                  <span class="font-semibold tabular-nums">{pay().low}</span>
+                  <span class="font-semibold tabular-nums">
+                    {pay().from ?? t("DETAIL.PAY_UNKNOWN")}
+                  </span>
                 </div>
                 <div class="flex justify-between">
                   <span>{t("DETAIL.PAY_TO")}</span>
                   <span class="font-semibold tabular-nums">
-                    {pay().high ?? pay().low}
+                    {pay().to ?? t("DETAIL.PAY_UNKNOWN")}
                   </span>
                 </div>
                 <div class="flex justify-between">

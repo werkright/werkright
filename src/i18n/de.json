@@ -160,6 +160,8 @@
   },
   "PAY": {
     "TO": "bis",
+    "FROM": "ab {{ amount }}",
+    "UP_TO": "bis {{ amount }}",
     "PER": "pro {{ period }}"
   },
   "META": {

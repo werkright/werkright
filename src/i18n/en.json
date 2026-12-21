@@ -160,6 +160,8 @@
   },
   "PAY": {
     "TO": "to",
+    "FROM": "from {{ amount }}",
+    "UP_TO": "up to {{ amount }}",
     "PER": "per {{ period }}"
   },
   "META": {

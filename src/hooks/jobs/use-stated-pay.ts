@@ -10,6 +10,8 @@ export function useStatedPay(job: () => Job) {
   return () =>
     payRange(job().pay, locale(), {
       to: t("PAY.TO"),
+      from: (amount) => t("PAY.FROM", { amount }),
+      upTo: (amount) => t("PAY.UP_TO", { amount }),
       per: (period) => t("PAY.PER", { period: t(PERIOD_LABELS[period]) }),
     }) ??
     job().pay_text ??
@@ -24,13 +26,21 @@ export function usePayParts(job: () => Job) {
     amount == null ? null : money(amount, job().pay?.currency, locale());
   return () => {
     const pay = job().pay;
-    const low = figure(pay?.min ?? pay?.max);
-    const high = figure(pay?.max ?? pay?.min);
-    if (!low || !high) return null;
+    const from = figure(pay?.min);
+    const to = figure(pay?.max);
+    if (!from && !to) return null;
     const period = pay?.period;
     return {
-      low,
-      high: high === low ? null : high,
+      from,
+      to,
+      // The figure to show large, an open end named ("from", "up to").
+      low:
+        from && to
+          ? from
+          : from
+            ? t("PAY.FROM", { amount: from })
+            : t("PAY.UP_TO", { amount: to ?? "" }),
+      high: from && to && to !== from ? to : null,
       period: period
         ? t("PAY.PER", { period: t(PERIOD_LABELS[period]) })
         : null,

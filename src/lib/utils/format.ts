@@ -49,14 +49,21 @@ export const payFromText = (pay: Pay | null | undefined) =>
 export function payRange(
   pay: Pay | null | undefined,
   locale: Locale,
-  words: { to: string; per: (period: PayPeriod) => string },
+  words: {
+    to: string;
+    from: (amount: string) => string;
+    upTo: (amount: string) => string;
+    per: (period: PayPeriod) => string;
+  },
 ): string | null {
-  const low = pay?.min ?? pay?.max;
-  const high = pay?.max ?? pay?.min;
-  if (!pay || low == null || high == null) return null;
-  const fmt = (amount: number) => money(amount, pay.currency, locale);
-  const range =
-    low === high ? fmt(low) : `${fmt(low)} ${words.to} ${fmt(high)}`;
+  if (!pay) return null;
+  const low = pay.min == null ? null : money(pay.min, pay.currency, locale);
+  const high = pay.max == null ? null : money(pay.max, pay.currency, locale);
+  let range: string;
+  if (low && high) range = low === high ? low : `${low} ${words.to} ${high}`;
+  else if (low) range = words.from(low);
+  else if (high) range = words.upTo(high);
+  else return null;
   return pay.period ? `${range} ${words.per(pay.period)}` : range;
 }
 

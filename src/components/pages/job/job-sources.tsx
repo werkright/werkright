@@ -61,6 +61,8 @@ export function JobSources(props: { job: JobDetail }) {
                         s.posted_at && formatDay(s.posted_at, locale()),
                         payRange(s.pay, locale(), {
                           to: t("PAY.TO"),
+                          from: (amount) => t("PAY.FROM", { amount }),
+                          upTo: (amount) => t("PAY.UP_TO", { amount }),
                           per: (period) =>
                             t("PAY.PER", { period: t(PERIOD_LABELS[period]) }),
                         }),
