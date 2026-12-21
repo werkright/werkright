@@ -1,7 +1,16 @@
-import { Errored, Loading, Show } from "solid-js";
+import { Errored, For, Loading, Show, createSignal } from "solid-js";
+import { Caret } from "@/components/elements/feedback/caret";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Slider } from "@/components/ui/slider";
 import { useLocale, useT } from "@/i18n";
+import { money } from "@/lib/utils/format";
 import type { PayFacet } from "@/openapi";
-import { ChoiceFilter } from "./choice-filter";
 
 /** The pay chip, its steps and currency come with the counts, so it appears once they arrived. */
 export function PayFilter(props: {
@@ -9,45 +18,112 @@ export function PayFilter(props: {
   facet: () => PayFacet | null | undefined;
   link: (min: number) => string;
 }) {
-  const t = useT();
-  const locale = useLocale();
   return (
     <Errored fallback={null}>
       <Loading fallback={null}>
-        <Show when={props.facet()}>
-          {(facet) => {
-            const money = (v: string) =>
-              new Intl.NumberFormat(locale(), {
-                style: "currency",
-                currency: facet().currency,
-                maximumFractionDigits: 0,
-              }).format(Number(v));
-            const options = () => facet().steps.map((s) => String(s.min));
-            return (
-              <ChoiceFilter
-                value={options().find((o) => o === String(props.value)) ?? ""}
-                options={options()}
-                label={(v) =>
-                  v
-                    ? t(
-                        facet().per_day
-                          ? "FILTER.RATE_AT_LEAST"
-                          : "FILTER.PAY_AT_LEAST",
-                        { amount: money(v) },
-                      )
-                    : t(facet().per_day ? "FILTER.ANY_RATE" : "FILTER.ANY_PAY")
-                }
-                name={t(facet().per_day ? "FILTER.RATE" : "FILTER.PAY")}
-                icon="icon-[lucide--banknote]"
-                link={(v) => props.link(Number(v))}
-                count={(v) =>
-                  facet().steps.find((s) => String(s.min) === v)?.jobs ?? 0
-                }
-              />
-            );
-          }}
+        <Show when={props.facet()?.steps.length ? props.facet() : null}>
+          {(facet) => (
+            <PaySlider facet={facet()} value={props.value} link={props.link} />
+          )}
         </Show>
       </Loading>
     </Errored>
+  );
+}
+
+/** A minimum pay slider that snaps to the measured steps, the open jobs per step drawn behind it. Position 0 is any pay. */
+function PaySlider(props: {
+  facet: PayFacet;
+  value: number;
+  link: (min: number) => string;
+}) {
+  const t = useT();
+  const locale = useLocale();
+  const steps = () => props.facet.steps;
+  const applied = () => steps().findIndex((s) => s.min === props.value) + 1;
+  const [at, setAt] = createSignal(() => applied());
+  const min = (i: number) => (i === 0 ? 0 : (steps()[i - 1]?.min ?? 0));
+  const label = (i: number) =>
+    i === 0
+      ? t(props.facet.per_day ? "FILTER.ANY_RATE" : "FILTER.ANY_PAY")
+      : t(
+          props.facet.per_day ? "FILTER.RATE_AT_LEAST" : "FILTER.PAY_AT_LEAST",
+          {
+            amount: money(min(i), props.facet.currency, locale()),
+          },
+        );
+  // Jobs between a step and the next, the last step holds everything above it.
+  const bands = () =>
+    steps().map((s, i) => s.jobs - (steps()[i + 1]?.jobs ?? 0));
+  const peak = () => Math.max(1, ...bands());
+  const jobs = () => steps()[at() - 1]?.jobs;
+  const name = () => t(props.facet.per_day ? "FILTER.RATE" : "FILTER.PAY");
+  return (
+    <Popover>
+      <PopoverTrigger
+        aria-label={name()}
+        render={(trigger) => (
+          <Button
+            {...trigger}
+            variant={applied() ? "chip-active" : "chip"}
+            size="chip"
+          />
+        )}
+      >
+        <span class="icon-[lucide--banknote] size-3.5" aria-hidden="true" />
+        {label(applied())}
+        <Caret />
+      </PopoverTrigger>
+      <PopoverContent align="start" class="w-80">
+        <PopoverTitle>{name()}</PopoverTitle>
+        <div class="flex h-16 items-end gap-1" aria-hidden="true">
+          <For each={bands()}>
+            {(n, i) => (
+              <div
+                class={[
+                  "flex-1 rounded-t-sm transition-colors",
+                  at() > 0 && i() + 1 >= at() ? "bg-brand" : "bg-muted",
+                ]}
+                style={{ height: `${Math.max(6, (n / peak()) * 100)}%` }}
+              />
+            )}
+          </For>
+        </div>
+        <Slider
+          min={0}
+          max={steps().length}
+          step={1}
+          value={at()}
+          onValueChange={(v) => setAt(v)}
+          aria-label={name()}
+          valueText={label}
+        />
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-medium tabular-nums">{label(at())}</span>
+          <Show when={jobs()}>
+            {(n) => (
+              <span class="text-xs text-muted-foreground tabular-nums">
+                {t(
+                  n() === 1
+                    ? props.facet.per_day
+                      ? "JOBS.FREELANCE_COUNT_ONE"
+                      : "JOBS.COUNT_ONE"
+                    : props.facet.per_day
+                      ? "JOBS.FREELANCE_COUNT_OTHER"
+                      : "JOBS.COUNT_OTHER",
+                  { n: n().toLocaleString(locale()) },
+                )}
+              </span>
+            )}
+          </Show>
+        </div>
+        <a
+          href={props.link(min(at()))}
+          class={buttonVariants({ size: "block" })}
+        >
+          {t("FILTER.SHOW")}
+        </a>
+      </PopoverContent>
+    </Popover>
   );
 }
