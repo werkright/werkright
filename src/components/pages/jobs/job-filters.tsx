@@ -28,36 +28,46 @@ import { ChoiceFilter } from "./choice-filter";
 import { SaveSearchButton } from "./save-search-button";
 import { PayFilter } from "./pay-filter";
 import { AllFilters, type FilterGroup } from "./all-filters";
-
-function isRegion(code: string): code is RegionCode {
-  return Object.hasOwn(REGION_LABELS, code);
-}
+import { listOf } from "@/lib/utils/search";
 
 /** One drawer group, typed by its options so labels and links stay checked, then widened for the drawer. */
 function group<T extends string>(
   name: string,
   any: string,
-  value: T | "",
+  value: string,
   options: readonly T[],
   label: (v: T) => string,
-  link: (v: T | "") => string,
+  link: (values: T[]) => string,
   count: (v: T) => number,
+  multi = false,
 ): FilterGroup {
   const known = (v: string): v is T => options.some((o) => o === v);
   return {
     name,
     any,
     value,
+    multi,
     options,
     label: (v) => (known(v) ? label(v) : any),
-    link: (v) => link(known(v) ? v : ""),
+    link: (list) => link(listOf(list).filter(known)),
     count: (v) => (known(v) ? count(v) : 0),
   };
 }
 
-/** A region code from the URL, empty when it names none the chip knows. */
-const regionOf = (code: string): RegionCode | "" =>
-  isRegion(code) ? code : "";
+/** The labels of the picked values of a comma separated filter, in the options' order. */
+const names = <T extends string>(
+  list: string,
+  options: readonly T[],
+  label: (v: T) => string,
+) =>
+  options
+    .filter((o) => listOf(list).includes(o))
+    .map(label)
+    .join(" / ");
+
+/** The regions of the picked countries, the region chip's options. */
+const regionsOf = (countries: string): RegionCode[] =>
+  listOf(countries).flatMap((c) => REGION_CODES[c] ?? []);
 
 const countryOf = (code: string) =>
   COUNTRY_FILTERS.find((c) => c.code === code) ?? COUNTRY_FILTERS[0];
@@ -84,20 +94,23 @@ export function JobFilters(props: {
       n: `${props.total.toLocaleString(locale())}${props.capped ? "+" : ""}`,
     });
   };
+  const fieldLabel = (v: (typeof FIELD_FILTERS)[number] | "") =>
+    v === "it"
+      ? t("FILTER.FIELD_IT")
+      : v
+        ? t(JOB_FIELD_LABELS[v])
+        : t("FILTER.FIELD_ALL");
   // A saved search is named after its filters, as the chips show them.
   const label = () => {
     const s = props.search;
-    const region = regionOf(s.region);
     return [
       s.q,
-      s.field === "it"
-        ? t("FILTER.FIELD_IT")
-        : s.field && t(JOB_FIELD_LABELS[s.field]),
-      s.country && t(countryOf(s.country).key),
-      region && t(REGION_LABELS[region]),
-      s.contract && t(CONTRACT_LABELS[s.contract]),
+      names(s.field, FIELD_FILTERS, fieldLabel),
+      names(s.country, MARKET_CODES, (c) => t(countryOf(c).key)),
+      names(s.region, regionsOf(s.country), (r) => t(REGION_LABELS[r])),
+      names(s.contract, CONTRACT_FILTERS, (c) => t(CONTRACT_LABELS[c])),
       s.time && t(WORKING_TIME_LABELS[s.time]),
-      s.level && t(SENIORITY_LABELS[s.level]),
+      names(s.level, SENIORITY_FILTERS, (l) => t(SENIORITY_LABELS[l])),
       s.workplace && t(WORKPLACE_LABELS[s.workplace]),
       s.posted && t(POSTED_LABELS[s.posted]),
       s.pay > 0 &&
@@ -118,13 +131,8 @@ export function JobFilters(props: {
       <ChoiceFilter
         value={props.search.field}
         options={FIELD_FILTERS}
-        label={(v) =>
-          v === "it"
-            ? t("FILTER.FIELD_IT")
-            : v
-              ? t(JOB_FIELD_LABELS[v])
-              : t("FILTER.FIELD_ALL")
-        }
+        label={fieldLabel}
+        multi
         count={(v) =>
           v === "it" ? props.facets().it : (props.facets().field[v] ?? 0)
         }
@@ -139,21 +147,32 @@ export function JobFilters(props: {
         name={t("FILTER.COUNTRY")}
         icon="icon-[lucide--globe]"
         optionIcon={(v) => countryOf(v).icon}
-        link={(code) => props.link({ country: code, region: "", pay: 0 })}
+        // Regions of countries no longer picked drop out, the pay chip's currency may change with the countries.
+        link={(country) =>
+          props.link({
+            country,
+            region: listOf(props.search.region)
+              .filter((r) => regionsOf(country).some((c) => c === r))
+              .join(","),
+            pay: 0,
+          })
+        }
         count={(c) => props.facets().country[c] ?? 0}
+        multi
       />
-      <Show when={REGION_CODES[props.search.country]}>
-        {(codes) => (
+      <Show when={regionsOf(props.search.country).length > 0}>
+        {
           <ChoiceFilter
-            value={regionOf(props.search.region)}
-            options={codes()}
+            value={props.search.region}
+            options={regionsOf(props.search.country)}
+            multi
             label={(v) => (v ? t(REGION_LABELS[v]) : t("FILTER.ANY_REGION"))}
             name={t("FILTER.REGION")}
             icon="icon-[lucide--map]"
             link={(region) => props.link({ region })}
             count={(v) => props.facets().region[v] ?? 0}
           />
-        )}
+        }
       </Show>
       <PayFilter
         value={props.search.pay}
@@ -183,8 +202,9 @@ export function JobFilters(props: {
                   props.search.contract,
                   CONTRACT_FILTERS,
                   (v) => t(CONTRACT_LABELS[v]),
-                  (contract) => props.link({ contract }),
+                  (v) => props.link({ contract: v.join(",") }),
                   (v) => props.facets().contract[v] ?? 0,
+                  true,
                 ),
                 group(
                   t("FILTER.WORKING_TIME"),
@@ -192,7 +212,7 @@ export function JobFilters(props: {
                   props.search.time,
                   WORKING_TIME_FILTERS,
                   (v) => t(WORKING_TIME_LABELS[v]),
-                  (time) => props.link({ time }),
+                  (v) => props.link({ time: v[0] ?? "" }),
                   (v) => props.facets().working_time[v] ?? 0,
                 ),
               ]
@@ -203,8 +223,9 @@ export function JobFilters(props: {
             props.search.level,
             SENIORITY_FILTERS,
             (v) => t(SENIORITY_LABELS[v]),
-            (level) => props.link({ level }),
+            (v) => props.link({ level: v.join(",") }),
             (v) => props.facets().seniority[v] ?? 0,
+            true,
           ),
           group(
             t("FILTER.WORKPLACE"),
@@ -212,7 +233,7 @@ export function JobFilters(props: {
             props.search.workplace,
             WORKPLACE_FILTERS,
             (v) => t(WORKPLACE_LABELS[v]),
-            (workplace) => props.link({ workplace }),
+            (v) => props.link({ workplace: v[0] ?? "" }),
             (v) => props.facets().workplace[v] ?? 0,
           ),
           group(
@@ -221,7 +242,7 @@ export function JobFilters(props: {
             props.search.posted,
             POSTED_FILTERS,
             (v) => t(POSTED_LABELS[v]),
-            (posted) => props.link({ posted }),
+            (v) => props.link({ posted: v[0] ?? "" }),
             (v) => props.facets().posted[v] ?? 0,
           ),
         ]}

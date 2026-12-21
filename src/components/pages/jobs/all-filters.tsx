@@ -11,14 +11,18 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils/cn";
+import { listOf, toggled } from "@/lib/utils/search";
 import { FacetCount } from "./facet-count";
 
-/** One filter of the drawer: its options as chips, the current one marked, each a link like the chip row's. */
+/** One filter of the drawer: its options as chips, the picked ones marked, each a link like the chip row's. */
 export type FilterGroup = {
   name: string;
   /** The label of the option that clears this filter. */
   any: string;
+  /** The picked values, comma separated. */
   value: string;
+  /** A chip adds or removes its value instead of replacing the picked one. */
+  multi?: boolean;
   options: readonly string[];
   label: (value: string) => string;
   link: (value: string) => string;
@@ -26,13 +30,17 @@ export type FilterGroup = {
 };
 
 function Group(props: { group: FilterGroup }) {
+  const on = (v: string) =>
+    v ? listOf(props.group.value).includes(v) : !props.group.value;
   const chip = (v: string, text: string, n?: () => number) => (
     <a
-      href={props.group.link(v)}
-      aria-current={v === props.group.value ? "true" : undefined}
+      href={props.group.link(
+        v && props.group.multi ? toggled(props.group.value, v) : v,
+      )}
+      aria-current={on(v) ? "true" : undefined}
       class={cn(
         buttonVariants({
-          variant: v === props.group.value ? "chip-active" : "chip",
+          variant: on(v) ? "chip-active" : "chip",
           size: "chip",
         }),
       )}

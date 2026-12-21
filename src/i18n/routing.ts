@@ -48,16 +48,17 @@ export type StaticPathname = {
 
 const LIST_SEARCH = (r: SearchReader) => ({
   q: r.str("q"),
-  country: r.str("country"),
-  region: r.str("region"),
-  contract: r.oneOf("contract", Object.values(ContractKind), ""),
+  // Country, region, contract, level and field take several values, any of them matches.
+  country: r.list("country"),
+  region: r.list("region"),
+  contract: r.list("contract", Object.values(ContractKind)),
   time: r.oneOf("time", Object.values(WorkingTime), ""),
-  level: r.oneOf("level", Object.values(Seniority), ""),
+  level: r.list("level", Object.values(Seniority)),
   workplace: r.oneOf("workplace", Object.values(Workplace), ""),
   posted: r.oneOf("posted", POSTED_FILTERS, ""),
   pay: r.int("pay", 0),
-  // Every field unless the visitor picks the IT group or one field.
-  field: r.oneOf("field", FIELD_FILTERS, ""),
+  // Every field unless the visitor picks the IT group or fields.
+  field: r.list("field", FIELD_FILTERS),
   page: r.int("page", 1),
 });
 
@@ -130,7 +131,9 @@ export function localizedHref<P extends Pathname>(
   for (const [key, value] of Object.entries(args[1] ?? {}))
     if (value !== undefined && value !== "" && value !== 0)
       search.set(key, String(value));
-  return build(locale, path, args[0] ?? {}, search.size ? `?${search}` : "");
+  // Commas are valid in a query, a list filter reads country=DE,AT.
+  const query = search.toString().replaceAll("%2C", ",");
+  return build(locale, path, args[0] ?? {}, query ? `?${query}` : "");
 }
 
 function matchPattern(pattern: string, path: string) {

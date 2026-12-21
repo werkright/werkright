@@ -7,12 +7,35 @@ export function searchReader(search: string) {
       const n = Number(params.get(key));
       return Number.isSafeInteger(n) && n > 0 ? n : fallback;
     },
+    /** A comma separated list, kept to `values` in their order when given, each value once. */
+    list: (key: string, values?: readonly string[]) => {
+      const got = (params.get(key) ?? "")
+        .split(",")
+        .map((v) => v.trim())
+        .filter(Boolean);
+      return (
+        values ? values.filter((v) => got.includes(v)) : [...new Set(got)]
+      ).join(",");
+    },
     oneOf: <const T extends string, const F extends T | "">(
       key: string,
       values: readonly T[],
       fallback: F,
     ): T | F => values.find((value) => value === params.get(key)) ?? fallback,
   };
+}
+
+/** The values of a comma separated filter. */
+export const listOf = (list: string) => (list ? list.split(",") : []);
+
+/** A comma separated filter with `value` added, or taken out when it is in. */
+export function toggled(list: string, value: string) {
+  const values = listOf(list);
+  return (
+    values.includes(value)
+      ? values.filter((v) => v !== value)
+      : [...values, value]
+  ).join(",");
 }
 
 export type SearchReader = ReturnType<typeof searchReader>;

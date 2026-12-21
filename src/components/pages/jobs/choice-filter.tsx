@@ -7,11 +7,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Caret } from "@/components/elements/feedback/caret";
+import { listOf, toggled } from "@/lib/utils/search";
 import { FacetCount } from "./facet-count";
 
-/** One of Jobright's single choice chips (country, job type, level), its items are links so the filter lives in the URL. */
+/**
+ * One of Jobright's choice chips (field, country, region), its items are links so the filter lives in the URL. With
+ * `multi` an item adds or removes its value and the menu stays open, any picked value matches.
+ */
 export function ChoiceFilter<T extends string>(props: {
-  value: T | "";
+  /** The picked values, comma separated. */
+  value: string;
   options: readonly T[];
   /** The translated label of an option, or of "" for the item that clears the filter. */
   label: (value: T | "") => string;
@@ -19,14 +24,29 @@ export function ChoiceFilter<T extends string>(props: {
   icon: string;
   /** An icon per option (country flags), shown in the items and in the chip. */
   optionIcon?: (value: T | "") => string;
-  link: (value: T | "") => string;
+  /** The URL with the filter set to these values, comma separated. */
+  link: (value: string) => string;
   /** Jobs an option gives under the other filters. */
   count?: (value: T) => number;
+  multi?: boolean;
 }) {
+  const picked = () =>
+    props.options.filter((o) => listOf(props.value).includes(o));
+  const first = (): T | "" => picked()[0] ?? "";
+  const chipLabel = () =>
+    picked().length > 1
+      ? `${props.label(first())} +${picked().length - 1}`
+      : props.label(first());
   const item = (v: T | "", n?: () => number) => (
     <DropdownMenuItem
       class="has-data-empty:opacity-50"
-      render={(attrs) => <a {...attrs} href={props.link(v)} />}
+      closeOnClick={!props.multi || v === ""}
+      render={(attrs) => (
+        <a
+          {...attrs}
+          href={props.link(v && props.multi ? toggled(props.value, v) : v)}
+        />
+      )}
     >
       <Show when={props.optionIcon}>
         {(icon) => (
@@ -35,7 +55,7 @@ export function ChoiceFilter<T extends string>(props: {
       </Show>
       <span class="flex-1">{props.label(v)}</span>
       <Show when={n}>{(get) => <FacetCount n={get()} />}</Show>
-      <Show when={v === props.value}>
+      <Show when={v ? picked().includes(v) : !picked().length}>
         <span class="icon-[lucide--check] size-4" aria-hidden="true" />
       </Show>
     </DropdownMenuItem>
@@ -47,7 +67,7 @@ export function ChoiceFilter<T extends string>(props: {
         render={(trigger) => (
           <Button
             {...trigger}
-            variant={props.value ? "chip-active" : "chip"}
+            variant={picked().length ? "chip-active" : "chip"}
             size="chip"
           />
         )}
@@ -60,12 +80,12 @@ export function ChoiceFilter<T extends string>(props: {
         >
           {(icon) => (
             <span
-              class={[icon()(props.value), "h-3 w-4 rounded-xs"]}
+              class={[icon()(first()), "h-3 w-4 rounded-xs"]}
               aria-hidden="true"
             />
           )}
         </Show>
-        {props.label(props.value)}
+        {chipLabel()}
         <Caret />
       </DropdownMenuTrigger>
       <DropdownMenuContent class="w-56">

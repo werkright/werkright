@@ -445,23 +445,32 @@ export interface SavedJob {
 }
 
 export type ListJobsParams = {
-  /** Words that must all appear in title or company. */
+  /** Words that must all appear in title or company, a word written `-word` must not. */
   q?: string;
-  /** ISO country code, upper case. */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
-  /** One contract kind, as the job rules read it from the stated type and the title. */
-  contract?: ContractKind;
+  /**
+   * Contract kinds (`ContractKind`), comma separated, any of them, as the job rules read them from the stated type
+   * and the title.
+   */
+  contract?: string;
   /** Full or part time, as the job rules read it from the stated type and the title. */
   time?: WorkingTime;
-  /** One seniority level, as the job rules read it from the stated level and the title. */
-  level?: Seniority;
-  /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  /**
+   * Seniority levels (`Seniority`), comma separated, any of them, as the job rules read them from the stated level
+   * and the title.
+   */
+  level?: string;
+  /**
+   * Region codes (`services::jobs::region`), comma separated, any of them: German states, Austrian Bundesländer,
+   * Swiss cantons, UK ITL 1 regions.
+   */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::jobs::field::FIELDS`), or `it` for the IT group of fields. */
+  /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
@@ -484,23 +493,32 @@ export type ListJobsParams = {
 };
 
 export type JobFacetsParams = {
-  /** Words that must all appear in title or company. */
+  /** Words that must all appear in title or company, a word written `-word` must not. */
   q?: string;
-  /** ISO country code, upper case. */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
-  /** One contract kind, as the job rules read it from the stated type and the title. */
-  contract?: ContractKind;
+  /**
+   * Contract kinds (`ContractKind`), comma separated, any of them, as the job rules read them from the stated type
+   * and the title.
+   */
+  contract?: string;
   /** Full or part time, as the job rules read it from the stated type and the title. */
   time?: WorkingTime;
-  /** One seniority level, as the job rules read it from the stated level and the title. */
-  level?: Seniority;
-  /** A region code (`services::jobs::region`): a German state, an Austrian Bundesland, a Swiss canton, a UK ITL 1 region. */
+  /**
+   * Seniority levels (`Seniority`), comma separated, any of them, as the job rules read them from the stated level
+   * and the title.
+   */
+  level?: string;
+  /**
+   * Region codes (`services::jobs::region`), comma separated, any of them: German states, Austrian Bundesländer,
+   * Swiss cantons, UK ITL 1 regions.
+   */
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
-  /** One of the 16 job fields (`services::jobs::field::FIELDS`), or `it` for the IT group of fields. */
+  /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
   field?: string;
   /**
    * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
