@@ -16,7 +16,7 @@ export function CompanyTile(props: {
   return (
     <div
       class={cn(
-        "grid shrink-0 place-items-center bg-white ring-1 ring-border ring-inset",
+        "flex shrink-0 items-center justify-center overflow-hidden bg-white ring-1 ring-border ring-inset",
         TILE_SIZES[props.size],
       )}
     >
