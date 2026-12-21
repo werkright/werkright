@@ -75,6 +75,7 @@ export function JobListPage(props: {
         search={search()}
         total={result().total}
         capped={result().capped}
+        loading={loading()}
         facets={facets}
         link={(over) => link({ ...over, page: 1 })}
         path={props.path}

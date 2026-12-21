@@ -77,6 +77,8 @@ export function JobFilters(props: {
   kind: JobKind;
   search: RouteSearch<"/jobs">;
   total: number;
+  /** A new search or filter is loading, the count shows a spinner until it lands. */
+  loading: boolean;
   /** The total stopped counting, more jobs match. */
   capped: boolean;
   /** Counts per chip option, read lazily so the chips render before they arrive. */
@@ -265,7 +267,18 @@ export function JobFilters(props: {
         )}
       </Show>
       <SaveSearchButton path={props.path} query={props.query} label={label()} />
-      <span class="ml-auto text-[13px] text-muted-foreground">{count()}</span>
+      <span
+        aria-live="polite"
+        class="ml-auto flex items-center gap-1.5 text-[13px] text-muted-foreground"
+      >
+        <Show when={props.loading}>
+          <span
+            class="icon-[lucide--loader-circle] size-3.5 animate-spin"
+            aria-hidden="true"
+          />
+        </Show>
+        {count()}
+      </span>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Show } from "solid-js";
+import { useIsRouting } from "@solidjs/router";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
 import { searches, useHref, useRouteSearch } from "@/i18n/routing";
@@ -16,6 +17,7 @@ export function AppHeader() {
   const href = useHref();
   const route = useCurrentRoute();
   const search = useRouteSearch(searches["/jobs"]);
+  const routing = useIsRouting();
   const title = () => {
     const current = route.current();
     return current ? PAGE_TITLES[current] : "NOT_FOUND.TITLE";
@@ -50,7 +52,11 @@ export function AppHeader() {
           />
           <InputGroupAddon>
             <span
-              class="icon-[lucide--search] size-4 text-foreground"
+              class={
+                routing()
+                  ? "icon-[lucide--loader-circle] size-4 animate-spin text-foreground"
+                  : "icon-[lucide--search] size-4 text-foreground"
+              }
               aria-hidden="true"
             />
           </InputGroupAddon>
