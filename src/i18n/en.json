@@ -209,14 +209,39 @@
     "EMPTY_TITLE": "No applications yet",
     "EMPTY_TEXT": "Mark a job as applied and track every step here.",
     "NO_MATCH": "No application matches this search.",
-    "STATUS": "Status"
+    "STATUS": "Status",
+    "ADD": "Add application",
+    "ADD_TITLE": "Add an application",
+    "ADD_TEXT": "For a job found elsewhere or an enquiry from a recruiter.",
+    "TITLE": "Job title",
+    "COMPANY": "Company",
+    "URL": "Link to the ad",
+    "SOURCE": "Where you found it",
+    "DIRECTION": "How it started",
+    "OUTBOUND": "I applied",
+    "INBOUND": "I was approached",
+    "ENQUIRY": "Enquiry",
+    "RECEIVED_ON": "Approached {{ date }}",
+    "TIMELINE": "Timeline",
+    "NO_EVENTS": "No steps recorded yet.",
+    "ADD_EVENT": "Add step",
+    "EVENT_KIND": "Step",
+    "EVENT_DATE": "Date",
+    "EVENT_TEXT": "What happened",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "SIGN_IN_TIMELINE": "Sign in to keep a timeline and let your agent track replies from your mail."
   },
   "STATUS": {
     "APPLIED": "Applied",
     "INTERVIEWING": "Interviewing",
     "OFFER": "Offer",
     "REJECTED": "Rejected",
-    "ARCHIVED": "Archived"
+    "ARCHIVED": "Archived",
+    "RECEIVED": "Enquiry",
+    "IN_CONTACT": "In contact",
+    "ACCEPTED": "Accepted",
+    "WITHDRAWN": "Withdrawn"
   },
   "SALARIES": {
     "PLACEHOLDER": "Job title, for example developer",
@@ -343,7 +368,7 @@
   },
   "PRIVACY": {
     "TITLE": "Privacy",
-    "UPDATED": "Last updated: 20 December 2026",
+    "UPDATED": "Last updated: 21 December 2026",
     "INTRO": "This policy explains which personal data {{ app }} processes when you use the website, for what purpose and on which legal basis. {{ app }} runs without analytics, advertising or tracking.",
     "CONTROLLER_TITLE": "1. Controller",
     "CONTROLLER_BODY": "{{ name }}, trading as {{ app }}\n{{ address }}\nGermany\nEmail: {{ email }}",
@@ -352,7 +377,7 @@
     "ACCOUNT_TITLE": "3. Account and sign in",
     "ACCOUNT_BODY": "An account is optional. You sign in with Google, GitHub or Discord. We send you to that provider, whose privacy policy applies there. Once you agree, the provider gives us your user ID, your name, your profile picture and your email address, the latter only if the provider reports it as verified. A verified email address lets us link sign ins through different providers to the same account. For the session we set a cookie holding a random key, and our server stores only its hash. The legal basis is the performance of the user agreement under Art. 6 (1) (b) GDPR. Sessions expire after 30 days or end when you sign out. We keep account data until you ask us to delete it, an email to {{ email }} is enough.",
     "COLLECTIONS_TITLE": "4. Saved jobs and applications",
-    "COLLECTIONS_BODY": "Without an account, saved jobs and your applications with status, dates, follow ups and notes stay in your browser's storage (localStorage) and are never sent to us. The same applies to saved searches with their filters. When you sign in, we copy this data into your account once and from then on store every change on our server, so it is available on every device. The legal basis is Art. 6 (1) (b) GDPR. The data stays stored until you remove it or ask us to delete your account.",
+    "COLLECTIONS_BODY": "Without an account, saved jobs and your applications with status, dates, follow ups and notes stay in your browser's storage (localStorage) and are never sent to us. The same applies to saved searches with their filters. When you sign in, we copy this data into your account once and from then on store every change on our server, so it is available on every device. The legal basis is Art. 6 (1) (b) GDPR. The data stays stored until you remove it or ask us to delete your account.\n\nWith an account you can also track applications for jobs found elsewhere and enquiries you received, with job title, company, link and a timeline of steps (messages, interviews, offers, notes). You enter them yourself or let your werkright agent enter them. The agent runs on your own computer. When it reads your mailbox, it sends us only the step it found with a short summary and a hash of the mail's Message-ID, never the mail itself. Steps the agent added are marked as such. To connect an agent, you approve it on this website. We then store a hash of its access key, its name and when it was last used. You can disconnect it in the settings at any time, and its key stops working at once. The legal basis is Art. 6 (1) (b) GDPR.",
     "STORAGE_TITLE": "5. Cookies and local storage",
     "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\ntheme: your chosen color scheme, 1 year, only if you pick one.\nsidebar_collapsed: whether you collapsed the side menu, 1 year, only once you collapse or expand it.\ncollections in localStorage: saved jobs and applications without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
     "JOBS_TITLE": "6. Job ads",
@@ -525,5 +550,33 @@
     "ABOUT": "About {{ amount }}",
     "ECB": "Pay in other currencies is converted approximately at the rates of {{ date }}. Source: ECB statistics.",
     "FIXED": "Pay in other currencies is converted approximately at fixed reference rates."
+  },
+  "EVENT": {
+    "RECEIVED": "Enquiry received",
+    "APPLIED": "Applied",
+    "MESSAGE_IN": "Message from employer",
+    "MESSAGE_OUT": "Message sent",
+    "INTERVIEW": "Interview",
+    "OFFER": "Offer",
+    "ACCEPTED": "Accepted",
+    "REJECTED": "Rejected",
+    "WITHDRAWN": "Withdrawn",
+    "NOTE": "Note",
+    "BY_AGENT": "Agent"
+  },
+  "AGENT": {
+    "CONNECT_TITLE": "Connect your werkright agent",
+    "CONNECT_TEXT": "The agent on {{ name }} asks to read and update your applications and saved jobs. It cannot connect further agents or change your account.",
+    "CONNECT_APPROVE": "Connect",
+    "CONNECT_DENY": "Cancel",
+    "CONNECT_INVALID": "This link is incomplete. Start the sign in again from the agent.",
+    "CONNECT_DONE": "Connected. You can close this tab and return to the agent.",
+    "CONNECT_SIGN_IN": "Sign in first, then the agent can connect.",
+    "TITLE": "Connected agents",
+    "TEXT": "Agents on your computers that track your applications. Disconnecting one stops it at once.",
+    "EMPTY": "No agent connected.",
+    "CONNECTED_ON": "Connected {{ date }}",
+    "LAST_USED": "last used {{ date }}",
+    "DISCONNECT": "Disconnect"
   }
 }

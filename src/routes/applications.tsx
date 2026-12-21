@@ -27,13 +27,13 @@ export default function Applications() {
     return all()
       .filter((a) => filter() === "all" || a.status === filter())
       .filter((a) => {
-        const text = `${a.job.title} ${a.job.company ?? ""}`.toLowerCase();
+        const text = `${a.title} ${a.company ?? ""}`.toLowerCase();
         return words.every((word) => text.includes(word));
       })
       .toSorted(
         (a, b) =>
           Number(isOverdue(b)) - Number(isOverdue(a)) ||
-          b.applied_at.localeCompare(a.applied_at),
+          b.updated_at.localeCompare(a.updated_at),
       );
   };
 
@@ -64,6 +64,7 @@ export default function Applications() {
           onFilter={setFilter}
           total={all().length}
           count={(status) => all().filter((a) => a.status === status).length}
+          canAdd={collections.me() !== null}
           onExport={() =>
             downloadFile(
               applicationsCsv(all(), (status) => t(STATUS_LABELS[status])),

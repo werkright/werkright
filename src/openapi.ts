@@ -5,30 +5,23 @@
  * OpenAPI spec version: 0.1.0
  */
 import { apiFetch } from "./server/fetch";
-/**
- * Stage of one application in the tracker.
- */
-export type ApplicationStatus =
-  (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
-
-export const ApplicationStatus = {
-  applied: "applied",
-  interviewing: "interviewing",
-  offer: "offer",
-  rejected: "rejected",
-  archived: "archived",
-} as const;
-
-/**
- * The editable part of an application.
- */
-export interface ApplicationInput {
-  applied_at: string;
+export interface AgentToken {
+  created_at: string;
+  id: number;
   /** @nullable */
-  follow_up?: string | null;
-  note: string;
-  status: ApplicationStatus;
+  last_used_at?: string | null;
+  name: string;
 }
+
+/**
+ * Whether the user applied or was approached.
+ */
+export type Direction = (typeof Direction)[keyof typeof Direction];
+
+export const Direction = {
+  outbound: "outbound",
+  inbound: "inbound",
+} as const;
 
 /**
  * The kind of contract a job offers.
@@ -198,9 +191,168 @@ export interface Job {
   workplace?: Workplace | null;
 }
 
-export type Application = ApplicationInput & {
-  job: Job;
+export type EventKind = (typeof EventKind)[keyof typeof EventKind];
+
+export const EventKind = {
+  received: "received",
+  applied: "applied",
+  message_in: "message_in",
+  message_out: "message_out",
+  interview: "interview",
+  offer: "offer",
+  accepted: "accepted",
+  rejected: "rejected",
+  withdrawn: "withdrawn",
+  note: "note",
+} as const;
+
+/**
+ * Who wrote a record: the user on the website or their agent.
+ */
+export type Origin = (typeof Origin)[keyof typeof Origin];
+
+export const Origin = {
+  user: "user",
+  agent: "agent",
+} as const;
+
+export interface Event {
+  at: string;
+  /** @nullable */
+  external_ref?: string | null;
+  id: number;
+  kind: EventKind;
+  origin: Origin;
+  text: string;
+}
+
+/**
+ * Stage of one application, in the order an application moves through them.
+ */
+export type ApplicationStatus =
+  (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
+
+export const ApplicationStatus = {
+  received: "received",
+  applied: "applied",
+  in_contact: "in_contact",
+  interviewing: "interviewing",
+  offer: "offer",
+  accepted: "accepted",
+  rejected: "rejected",
+  withdrawn: "withdrawn",
+  archived: "archived",
+} as const;
+
+/**
+ * An application as the tracker lists it.
+ */
+export interface Application {
+  /** @nullable */
+  applied_at?: string | null;
+  /** @nullable */
+  company?: string | null;
+  /** @nullable */
+  contract?: string | null;
+  created_at: string;
+  direction: Direction;
+  /** @minimum 0 */
+  events: number;
+  /**
+   * The agent's own id of this application, unique per user.
+   * @nullable
+   */
+  external_ref?: string | null;
+  /** @nullable */
+  follow_up?: string | null;
+  id: number;
+  job?: Job | null;
+  last_event?: Event | null;
+  /** @nullable */
+  location?: string | null;
+  note: string;
+  /**
+   * Pay or rate as agreed or asked, free text.
+   * @nullable
+   */
+  pay_text?: string | null;
+  /**
+   * Where the job was found or the enquiry came from, a site's host name.
+   * @nullable
+   */
+  source?: string | null;
+  status: ApplicationStatus;
+  title: string;
+  updated_at: string;
+  /** @nullable */
+  url?: string | null;
+}
+
+export type ApplicationDetail = Application & {
+  /** Oldest first. */
+  timeline: Event[];
 };
+
+/**
+ * A new application or the new state of one. With `job_id` the title and company default to the job's. An
+ * `external_ref` the user already has, or a `job_id` already tracked, updates that application instead.
+ */
+export interface ApplicationInput {
+  /** @nullable */
+  applied_at?: string | null;
+  /** @nullable */
+  company?: string | null;
+  /** @nullable */
+  contract?: string | null;
+  direction?: Direction | null;
+  /** @nullable */
+  external_ref?: string | null;
+  /** @nullable */
+  follow_up?: string | null;
+  /** @nullable */
+  job_id?: number | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  note?: string | null;
+  /** @nullable */
+  pay_text?: string | null;
+  /** @nullable */
+  source?: string | null;
+  status?: ApplicationStatus | null;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  url?: string | null;
+}
+
+/**
+ * The fields to change: a field left out keeps its value, `null` clears it.
+ */
+export interface ApplicationPatch {
+  /** @nullable */
+  applied_at?: string | null;
+  /** @nullable */
+  company?: string | null;
+  /** @nullable */
+  contract?: string | null;
+  direction?: Direction | null;
+  /** @nullable */
+  follow_up?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  note?: string | null;
+  /** @nullable */
+  pay_text?: string | null;
+  /** @nullable */
+  source?: string | null;
+  status?: ApplicationStatus | null;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  url?: string | null;
+}
 
 export interface MailJob {
   /** @nullable */
@@ -241,6 +393,18 @@ export interface SavedSearchMail {
 export type Email = SavedSearchMail & {
   kind: "saved_search";
 };
+
+/**
+ * One event. An `external_ref` (a hash of a mail's Message-ID, the agent's id of the event) is kept once per
+ * application, so sending the same event again changes nothing.
+ */
+export interface EventInput {
+  at: string;
+  /** @nullable */
+  external_ref?: string | null;
+  kind: EventKind;
+  text?: string;
+}
 
 export type FacetsContract = { [key: string]: number };
 
@@ -299,9 +463,29 @@ export interface Facets {
   workplace: FacetsWorkplace;
 }
 
-export type ImportApplication = ApplicationInput & {
+export interface Grant {
+  code: string;
+}
+
+export interface GrantInput {
+  /** BASE64URL(SHA256(verifier)) without padding. */
+  code_challenge: string;
+  /** The machine or client name the user sees in the list of connected agents. */
+  name: string;
+  redirect_uri: string;
+}
+
+/**
+ * An application the browser tracked for a listed job.
+ */
+export interface ImportApplication {
+  applied_at: string;
+  /** @nullable */
+  follow_up?: string | null;
   job_id: number;
-};
+  note: string;
+  status: ApplicationStatus;
+}
 
 /**
  * A job list search the user kept. `key` is the list path plus its query, so one search is kept once.
@@ -442,6 +626,24 @@ export interface Salaries {
 export interface SavedJob {
   job: Job;
   saved_at: string;
+}
+
+/**
+ * One application with its events, for the agent's bulk sync.
+ */
+export type SyncItem = ApplicationInput & {
+  events?: EventInput[];
+};
+
+export interface Synced {
+  /**
+   * Events new to the application.
+   * @minimum 0
+   */
+  added: number;
+  /** @nullable */
+  external_ref?: string | null;
+  id: number;
 }
 
 export type ListJobsParams = {
@@ -692,12 +894,62 @@ export const getMe = async (
   });
 };
 
+export const getListAgentsUrl = () => {
+  return `/v1/me/agents`;
+};
+
+/**
+ * @summary Agents connected to the account.
+ */
+export const listAgents = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<AgentToken[]> => {
+  return apiFetch<AgentToken[]>(getListAgentsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGrantAgentUrl = () => {
+  return `/v1/me/agents/grant`;
+};
+
+/**
+ * @summary The user approved connecting an agent: a one time code for the agent's loopback address, traded at `/agent/token`.
+ */
+export const grantAgent = async (
+  grantInput: GrantInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Grant> => {
+  return apiFetch<Grant>(getGrantAgentUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", grantInput, options?.headers),
+  });
+};
+
+export const getDeleteAgentUrl = (id: number) => {
+  return `/v1/me/agents/${id}`;
+};
+
+/**
+ * @summary Disconnects an agent, its token stops working at once.
+ */
+export const deleteAgent = async (
+  id: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteAgentUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
 export const getListApplicationsUrl = () => {
   return `/v1/me/applications`;
 };
 
 /**
- * @summary Applications, newest first.
+ * @summary Applications and enquiries, the most recently changed first, each with its newest event.
  */
 export const listApplications = async (
   options?: Parameters<typeof apiFetch>[1],
@@ -708,33 +960,118 @@ export const listApplications = async (
   });
 };
 
-export const getPutApplicationUrl = (jobId: number) => {
-  return `/v1/me/applications/${jobId}`;
+export const getPostApplicationUrl = () => {
+  return `/v1/me/applications`;
 };
 
 /**
- * @summary Creates or updates the application for one job.
+ * @summary Creates an application, or updates the one with the same `external_ref` or `job_id`. Returns it.
  */
-export const putApplication = async (
-  jobId: number,
+export const postApplication = async (
   applicationInput: ApplicationInput,
   options?: Parameters<typeof apiFetch>[1],
-): Promise<void> => {
-  return apiFetch<void>(getPutApplicationUrl(jobId), {
+): Promise<ApplicationDetail> => {
+  return apiFetch<ApplicationDetail>(getPostApplicationUrl(), {
     ...options,
-    ...jsonRequestOptions("PUT", applicationInput, options?.headers),
+    ...jsonRequestOptions("POST", applicationInput, options?.headers),
   });
 };
 
-export const getDeleteApplicationUrl = (jobId: number) => {
-  return `/v1/me/applications/${jobId}`;
+export const getSyncApplicationsUrl = () => {
+  return `/v1/me/applications/sync`;
+};
+
+/**
+ * @summary The agent's bulk sync: applications by `external_ref` with their events, all or nothing.
+ */
+export const syncApplications = async (
+  syncItem: SyncItem[],
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Synced[]> => {
+  return apiFetch<Synced[]>(getSyncApplicationsUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", syncItem, options?.headers),
+  });
+};
+
+export const getGetApplicationUrl = (id: number) => {
+  return `/v1/me/applications/${id}`;
+};
+
+/**
+ * @summary One application with its whole timeline.
+ */
+export const getApplication = async (
+  id: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<ApplicationDetail> => {
+  return apiFetch<ApplicationDetail>(getGetApplicationUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getDeleteApplicationUrl = (id: number) => {
+  return `/v1/me/applications/${id}`;
 };
 
 export const deleteApplication = async (
-  jobId: number,
+  id: number,
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<void> => {
-  return apiFetch<void>(getDeleteApplicationUrl(jobId), {
+  return apiFetch<void>(getDeleteApplicationUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getPatchApplicationUrl = (id: number) => {
+  return `/v1/me/applications/${id}`;
+};
+
+/**
+ * @summary Changes the fields given, the others keep their value.
+ */
+export const patchApplication = async (
+  id: number,
+  applicationPatch: ApplicationPatch,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<ApplicationDetail> => {
+  return apiFetch<ApplicationDetail>(getPatchApplicationUrl(id), {
+    ...options,
+    ...jsonRequestOptions("PATCH", applicationPatch, options?.headers),
+  });
+};
+
+export const getPostEventsUrl = (id: number) => {
+  return `/v1/me/applications/${id}/events`;
+};
+
+/**
+ * @summary Adds events to the timeline, an `external_ref` it already has is skipped. The application moves to the stage of
+its newest event when that comes later.
+ */
+export const postEvents = async (
+  id: number,
+  eventInput: EventInput[],
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<ApplicationDetail> => {
+  return apiFetch<ApplicationDetail>(getPostEventsUrl(id), {
+    ...options,
+    ...jsonRequestOptions("POST", eventInput, options?.headers),
+  });
+};
+
+export const getDeleteEventUrl = (id: number, eventId: number) => {
+  return `/v1/me/applications/${id}/events/${eventId}`;
+};
+
+export const deleteEvent = async (
+  id: number,
+  eventId: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteEventUrl(id, eventId), {
     ...options,
     method: "DELETE",
   });

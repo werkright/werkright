@@ -28,8 +28,38 @@ const authProxy: StartMiddleware = (event, next) => {
   });
 };
 
+// The user's local agent reaches its account through this site: /agent/token trades its sign in code,
+// /agent/v1/me/... carries its bearer token. Only those paths, the API stays private otherwise.
+const agentProxy: StartMiddleware = async (event, next) => {
+  const url = new URL(event.request.url);
+  const path = url.pathname;
+  const target =
+    path === "/agent/token"
+      ? path
+      : path.startsWith("/agent/v1/me/") || path === "/agent/v1/me"
+        ? path.slice("/agent".length)
+        : null;
+  if (!target) return next();
+  const request = event.request;
+  const headers = new Headers({ accept: "application/json" });
+  for (const name of ["authorization", "content-type"]) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  const body =
+    request.method === "GET" || request.method === "HEAD"
+      ? undefined
+      : await request.arrayBuffer();
+  return fetch(`${env.WR_API_URL}${target}${url.search}`, {
+    method: request.method,
+    headers,
+    body,
+  });
+};
+
 export default [
   createAPIHandler(routes),
   authProxy,
+  agentProxy,
   localeRedirect,
 ] satisfies StartMiddleware[];

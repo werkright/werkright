@@ -2,6 +2,7 @@ import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
 import {
   ApplicationStatus,
+  type EventKind,
   ContractKind,
   JobKind,
   WorkingTime,
@@ -54,12 +55,55 @@ export const THEME_OPTIONS: {
 export const STATUSES = Object.values(ApplicationStatus);
 
 export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
+  received: "STATUS.RECEIVED",
   applied: "STATUS.APPLIED",
+  in_contact: "STATUS.IN_CONTACT",
   interviewing: "STATUS.INTERVIEWING",
   offer: "STATUS.OFFER",
+  accepted: "STATUS.ACCEPTED",
   rejected: "STATUS.REJECTED",
+  withdrawn: "STATUS.WITHDRAWN",
   archived: "STATUS.ARCHIVED",
 };
+
+/** Event kinds in timeline order, the label and icon each shows. */
+export const EVENT_KINDS: { kind: EventKind; key: MessageKey; icon: string }[] =
+  [
+    { kind: "received", key: "EVENT.RECEIVED", icon: "icon-[lucide--inbox]" },
+    { kind: "applied", key: "EVENT.APPLIED", icon: "icon-[lucide--send]" },
+    {
+      kind: "message_in",
+      key: "EVENT.MESSAGE_IN",
+      icon: "icon-[lucide--mail]",
+    },
+    {
+      kind: "message_out",
+      key: "EVENT.MESSAGE_OUT",
+      icon: "icon-[lucide--reply]",
+    },
+    {
+      kind: "interview",
+      key: "EVENT.INTERVIEW",
+      icon: "icon-[lucide--calendar-clock]",
+    },
+    { kind: "offer", key: "EVENT.OFFER", icon: "icon-[lucide--file-check]" },
+    {
+      kind: "accepted",
+      key: "EVENT.ACCEPTED",
+      icon: "icon-[lucide--circle-check]",
+    },
+    {
+      kind: "rejected",
+      key: "EVENT.REJECTED",
+      icon: "icon-[lucide--circle-x]",
+    },
+    {
+      kind: "withdrawn",
+      key: "EVENT.WITHDRAWN",
+      icon: "icon-[lucide--undo-2]",
+    },
+    { kind: "note", key: "EVENT.NOTE", icon: "icon-[lucide--notebook-pen]" },
+  ];
 
 /** Country filter on the job list and the salaries page, empty code means all. */
 export const COUNTRY_FILTERS: {
@@ -431,6 +475,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",
   "/terms": "TERMS.TITLE",
+  "/agent": null,
 };
 
 /** Footer links every page must carry, the imprint by law. */

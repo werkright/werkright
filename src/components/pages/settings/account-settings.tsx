@@ -4,6 +4,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { cn } from "@/lib/utils/cn";
+import { AgentSettings } from "./agent-settings";
 import { SettingsRow } from "./settings-row";
 
 export function AccountSettings() {
@@ -28,19 +29,24 @@ export function AccountSettings() {
       }
     >
       {(me) => (
-        <SettingsRow
-          title={t("SIGNIN.SIGNED_IN", { name: me().name ?? me().email ?? "" })}
-          text={me().email ?? t("SIDE.SYNCED_NOTE")}
-        >
-          <Button
-            variant="chip"
-            size="chip"
-            onClick={() => void collections.signOut()}
+        <>
+          <SettingsRow
+            title={t("SIGNIN.SIGNED_IN", {
+              name: me().name ?? me().email ?? "",
+            })}
+            text={me().email ?? t("SIDE.SYNCED_NOTE")}
           >
-            <span class="icon-[lucide--log-out] size-4" aria-hidden="true" />
-            {t("TOP.SIGN_OUT")}
-          </Button>
-        </SettingsRow>
+            <Button
+              variant="chip"
+              size="chip"
+              onClick={() => void collections.signOut()}
+            >
+              <span class="icon-[lucide--log-out] size-4" aria-hidden="true" />
+              {t("TOP.SIGN_OUT")}
+            </Button>
+          </SettingsRow>
+          <AgentSettings />
+        </>
       )}
     </Show>
   );

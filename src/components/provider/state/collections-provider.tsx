@@ -8,14 +8,17 @@ import {
   type ParentProps,
 } from "solid-js";
 import {
+  addEvents,
+  createApplication,
   getApplications,
   getMe,
   getSaved,
   getSearches,
   importLocal,
-  setApplication,
+  removeApplication,
   setSaved,
   setSearch,
+  updateApplication,
 } from "@/lib/api/queries";
 import { useLocale } from "@/i18n";
 import type { StaticPathname } from "@/i18n/routing";
@@ -23,8 +26,12 @@ import { COLLECTIONS_STORAGE_KEY } from "@/lib/config/constants";
 import { today } from "@/lib/utils/format";
 import {
   ApplicationStatus,
+  Direction,
   type Application,
+  type ApplicationDetail,
   type ApplicationInput,
+  type ApplicationPatch,
+  type EventInput,
   type Job,
   type Me,
   type SavedJob,
@@ -33,6 +40,7 @@ import {
 
 type Collections = {
   saved: Record<string, SavedJob>;
+  /** By application id. A visitor's entries live in this browser under the negative job id. */
   applications: Record<string, Application>;
   /** Saved list searches by key (`path?query`). */
   searches: Record<string, SavedSearch>;
@@ -60,10 +68,18 @@ type CollectionsState = {
   count: (path: StaticPathname) => number | undefined;
   isSaved: (id: number) => boolean;
   toggleSaved: (job: Job) => void;
-  isApplied: (id: number) => boolean;
+  /** Whether a listed job is tracked, by job id. */
+  isApplied: (jobId: number) => boolean;
   markApplied: (job: Job) => void;
-  update: (id: number, patch: Partial<ApplicationInput>) => void;
+  /** A job werkright does not list or an enquiry, for signed in users. */
+  add: (input: ApplicationInput) => Promise<void>;
+  update: (id: number, patch: ApplicationPatch) => void;
   remove: (id: number) => void;
+  /** Adds an event to the timeline, for signed in users. Returns the application with its timeline. */
+  addEvent: (
+    id: number,
+    event: EventInput,
+  ) => Promise<ApplicationDetail | null>;
   isSearchSaved: (key: string) => boolean;
   toggleSearch: (search: SearchInput) => void;
   /** The user opened the search now, its new jobs count from here. */
@@ -78,32 +94,63 @@ type CollectionsState = {
 
 const CollectionsContext = createContext<CollectionsState | null>(null);
 
-// The API takes the editable fields without the job, which its path already names.
-const input = (a: Application): ApplicationInput => ({
-  status: a.status,
-  applied_at: a.applied_at,
-  follow_up: a.follow_up,
-  note: a.note,
-});
+/** A visitor's application of a listed job, kept in this browser. */
+function localApplication(job: Job): Application {
+  const now = Temporal.Now.instant().toString();
+  return {
+    id: -job.id,
+    job,
+    direction: Direction.outbound,
+    status: ApplicationStatus.applied,
+    title: job.title,
+    company: job.company,
+    url: job.url,
+    source: job.source,
+    applied_at: today(),
+    follow_up: null,
+    note: "",
+    created_at: now,
+    updated_at: now,
+    events: 0,
+  };
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-// Browsers that saved before 2026-12-17 hold camelCase entries (savedAt, appliedAt, followUp with "" for none).
+// Browsers hold older shapes: camelCase entries before 2026-12-17 (savedAt, appliedAt, followUp with "" for
+// none), then applications keyed by job id with only status, dates and note before 2026-12-21.
 function upgrade(entry: unknown): unknown {
   if (!isRecord(entry)) return entry;
   if (typeof entry.savedAt === "string")
     return { job: entry.job, saved_at: entry.savedAt };
-  if (typeof entry.appliedAt === "string")
-    return {
-      job: entry.job,
-      status: entry.status,
-      applied_at: entry.appliedAt,
-      follow_up: entry.followUp || null,
-      note: entry.note,
-    };
-  return entry;
+  if (!isRecord(entry.job) || typeof entry.job.id !== "number") return entry;
+  if (typeof entry.id === "number") return entry;
+  const job: unknown = entry.job;
+  if (!isJob(job)) return entry;
+  const appliedAt = entry.applied_at ?? entry.appliedAt;
+  const followUp = entry.follow_up ?? entry.followUp;
+  return {
+    ...localApplication(job),
+    status: entry.status,
+    applied_at: typeof appliedAt === "string" ? appliedAt : today(),
+    follow_up: typeof followUp === "string" && followUp ? followUp : null,
+    note: typeof entry.note === "string" ? entry.note : "",
+  };
 }
+
+const isJob = (value: unknown): value is Job =>
+  isRecord(value) &&
+  typeof value.id === "number" &&
+  typeof value.title === "string";
+
+const keyed = (applications: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.values(applications)
+      .map(upgrade)
+      .filter(isRecord)
+      .map((a) => [String(a.id), a]),
+  );
 
 const EMPTY = (): Collections => ({
   saved: {},
@@ -131,7 +178,7 @@ function parseCollections(data: string): Collections {
   // Browsers that stored before saved searches existed have no `searches`.
   const upgraded: unknown = {
     saved: upgradeAll(value.saved),
-    applications: upgradeAll(value.applications),
+    applications: keyed(value.applications),
     searches: isRecord(value.searches) ? value.searches : {},
   };
   return isCollections(upgraded) ? upgraded : EMPTY();
@@ -167,10 +214,15 @@ export function CollectionsProvider(props: ParentProps) {
     ) {
       await importLocal({
         saved: Object.values(before.saved).map((s) => s.job.id),
-        applications: Object.values(before.applications).map((a) => ({
-          job_id: a.job.id,
-          ...input(a),
-        })),
+        applications: Object.values(before.applications)
+          .filter((a) => a.id < 0 && a.job)
+          .map((a) => ({
+            job_id: -a.id,
+            status: a.status,
+            applied_at: a.applied_at ?? today(),
+            follow_up: a.follow_up,
+            note: a.note,
+          })),
         searches: Object.values(before.searches),
       });
     }
@@ -182,7 +234,7 @@ export function CollectionsProvider(props: ParentProps) {
     setStore((draft) => {
       draft.saved = Object.fromEntries(saved.map((s) => [String(s.job.id), s]));
       draft.applications = Object.fromEntries(
-        applications.map((a) => [String(a.job.id), a]),
+        applications.map((a) => [String(a.id), a]),
       );
       draft.searches = Object.fromEntries(searches.map((s) => [s.key, s]));
     });
@@ -223,36 +275,51 @@ export function CollectionsProvider(props: ParentProps) {
       });
       if (signedIn()) void setSaved(job.id, next);
     },
-    isApplied: (id) => store.applications[String(id)] !== undefined,
+    isApplied: (jobId) =>
+      Object.values(store.applications).some((a) => a.job?.id === jobId),
     markApplied: (job) => {
-      const key = String(job.id);
-      if (store.applications[key] !== undefined) return;
-      const entry: Application = {
-        job,
-        status: ApplicationStatus.applied,
-        applied_at: today(),
-        follow_up: null,
-        note: "",
-      };
+      if (state.isApplied(job.id)) return;
+      const entry = localApplication(job);
       setStore((draft) => {
-        draft.applications[key] = entry;
+        draft.applications[String(entry.id)] = entry;
       });
-      if (signedIn()) void setApplication(job.id, input(entry));
+      if (!signedIn()) return;
+      void createApplication({ job_id: job.id }).then((detail) =>
+        setStore((draft) => {
+          delete draft.applications[String(entry.id)];
+          draft.applications[String(detail.id)] = detail;
+        }),
+      );
+    },
+    add: async (input) => {
+      if (!signedIn()) return;
+      const detail = await createApplication(input);
+      setStore((draft) => {
+        draft.applications[String(detail.id)] = detail;
+      });
     },
     update: (id, patch) => {
-      const current = store.applications[String(id)];
-      if (!current) return;
+      if (store.applications[String(id)] === undefined) return;
       setStore((draft) => {
         const entry = draft.applications[String(id)];
         if (entry) Object.assign(entry, patch);
       });
-      if (signedIn()) void setApplication(id, { ...input(current), ...patch });
+      if (signedIn() && id > 0) void updateApplication(id, patch);
     },
     remove: (id) => {
       setStore((draft) => {
         delete draft.applications[String(id)];
       });
-      if (signedIn()) void setApplication(id, null);
+      if (signedIn() && id > 0) void removeApplication(id);
+    },
+    addEvent: async (id, event) => {
+      if (!signedIn() || id < 0) return null;
+      const detail = await addEvents(id, [event]);
+      setStore((draft) => {
+        const entry = draft.applications[String(id)];
+        if (entry) Object.assign(entry, detail);
+      });
+      return detail;
     },
     isSearchSaved: (key) => store.searches[key] !== undefined,
     toggleSearch: (search) => {
@@ -304,7 +371,7 @@ export function CollectionsProvider(props: ParentProps) {
         for (const s of Object.values(store.saved))
           void setSaved(s.job.id, false);
         for (const a of Object.values(store.applications))
-          void setApplication(a.job.id, null);
+          if (a.id > 0) void removeApplication(a.id);
         for (const key of Object.keys(store.searches))
           void setSearch(null, key);
       }

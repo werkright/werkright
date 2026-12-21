@@ -1,4 +1,5 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
+import { AddApplication } from "@/components/pages/applications/add-application";
 import { Button } from "@/components/ui/button";
 import {
   InputGroup,
@@ -10,7 +11,7 @@ import { useT } from "@/i18n";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import type { ApplicationStatus } from "@/openapi";
 
-/** Jobright's applied toolbar, search and Export, plus our status chips with counts. */
+/** Jobright's applied toolbar, search and Export, plus add by hand and chips for the stages in use. */
 export function ApplicationsToolbar(props: {
   query: string;
   onQuery: (value: string) => void;
@@ -19,6 +20,8 @@ export function ApplicationsToolbar(props: {
   total: number;
   count: (status: ApplicationStatus) => number;
   onExport: () => void;
+  /** Signed in users add applications by hand. */
+  canAdd: boolean;
 }) {
   const t = useT();
   const pick = (value: string[]) =>
@@ -40,6 +43,9 @@ export function ApplicationsToolbar(props: {
             />
           </InputGroupAddon>
         </InputGroup>
+        <Show when={props.canAdd}>
+          <AddApplication />
+        </Show>
         <Button
           variant="chip"
           size="chip"
@@ -65,7 +71,11 @@ export function ApplicationsToolbar(props: {
           {t("APPLICATIONS.ALL")}
           <span class="text-muted-foreground">{props.total}</span>
         </ToggleGroupItem>
-        <For each={STATUSES}>
+        <For
+          each={STATUSES.filter(
+            (s) => props.count(s) > 0 || s === props.filter,
+          )}
+        >
           {(status) => (
             <ToggleGroupItem value={status}>
               {t(STATUS_LABELS[status])}

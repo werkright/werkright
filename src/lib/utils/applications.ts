@@ -1,9 +1,15 @@
 import { ApplicationStatus, type Application } from "@/openapi";
 import { today } from "@/lib/utils/format";
 
-const isOpen = (status: ApplicationStatus) =>
-  status === ApplicationStatus.applied ||
-  status === ApplicationStatus.interviewing;
+const OPEN: ApplicationStatus[] = [
+  ApplicationStatus.received,
+  ApplicationStatus.applied,
+  ApplicationStatus.in_contact,
+  ApplicationStatus.interviewing,
+  ApplicationStatus.offer,
+];
+
+const isOpen = (status: ApplicationStatus) => OPEN.includes(status);
 
 /** An open application whose follow up date has come. */
 export const isOverdue = (a: Application) =>
@@ -19,13 +25,13 @@ export function applicationsCsv(
   return applications
     .map((a) =>
       [
-        a.job.title,
-        a.job.company ?? "",
+        a.title,
+        a.company ?? "",
         statusLabel(a.status),
-        a.applied_at,
+        a.applied_at ?? "",
         a.follow_up ?? "",
         a.note,
-        a.job.url,
+        a.url ?? a.job?.url ?? "",
       ]
         .map(cell)
         .join(","),

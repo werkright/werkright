@@ -209,14 +209,39 @@
     "EMPTY_TITLE": "Noch keine Bewerbungen",
     "EMPTY_TEXT": "Markiere einen Job als beworben und verfolge hier jeden Schritt.",
     "NO_MATCH": "Keine Bewerbung passt zu dieser Suche.",
-    "STATUS": "Status"
+    "STATUS": "Status",
+    "ADD": "Bewerbung hinzufügen",
+    "ADD_TITLE": "Bewerbung hinzufügen",
+    "ADD_TEXT": "Für einen Job von einer anderen Seite oder eine Anfrage von Recruitern.",
+    "TITLE": "Jobtitel",
+    "COMPANY": "Unternehmen",
+    "URL": "Link zur Anzeige",
+    "SOURCE": "Wo gefunden",
+    "DIRECTION": "Wie es begann",
+    "OUTBOUND": "Ich habe mich beworben",
+    "INBOUND": "Ich wurde angefragt",
+    "ENQUIRY": "Anfrage",
+    "RECEIVED_ON": "Angefragt am {{ date }}",
+    "TIMELINE": "Verlauf",
+    "NO_EVENTS": "Noch keine Schritte eingetragen.",
+    "ADD_EVENT": "Schritt hinzufügen",
+    "EVENT_KIND": "Schritt",
+    "EVENT_DATE": "Datum",
+    "EVENT_TEXT": "Was passiert ist",
+    "SAVE": "Speichern",
+    "CANCEL": "Abbrechen",
+    "SIGN_IN_TIMELINE": "Melde dich an, um einen Verlauf zu führen und Antworten aus deinem Postfach von deinem Agent eintragen zu lassen."
   },
   "STATUS": {
     "APPLIED": "Beworben",
     "INTERVIEWING": "Im Gespräch",
     "OFFER": "Angebot",
     "REJECTED": "Absage",
-    "ARCHIVED": "Archiviert"
+    "ARCHIVED": "Archiviert",
+    "RECEIVED": "Anfrage",
+    "IN_CONTACT": "Im Kontakt",
+    "ACCEPTED": "Zugesagt",
+    "WITHDRAWN": "Zurückgezogen"
   },
   "SALARIES": {
     "PLACEHOLDER": "Jobtitel, zum Beispiel Entwickler",
@@ -343,7 +368,7 @@
   },
   "PRIVACY": {
     "TITLE": "Datenschutz",
-    "UPDATED": "Stand: 20. Dezember 2026",
+    "UPDATED": "Stand: 21. Dezember 2026",
     "INTRO": "Diese Erklärung beschreibt, welche personenbezogenen Daten {{ app }} verarbeitet, wenn du die Website nutzt, wofür und auf welcher Rechtsgrundlage. {{ app }} kommt ohne Analyse, Werbung und Tracking aus.",
     "CONTROLLER_TITLE": "1. Verantwortlicher",
     "CONTROLLER_BODY": "{{ name }}, handelnd unter {{ app }}\n{{ address }}\nDeutschland\nE-Mail: {{ email }}",
@@ -352,7 +377,7 @@
     "ACCOUNT_TITLE": "3. Konto und Anmeldung",
     "ACCOUNT_BODY": "Ein Konto ist freiwillig. Du meldest dich über Google, GitHub oder Discord an. Dazu leiten wir dich zum jeweiligen Anbieter weiter, dort gilt dessen Datenschutzerklärung. Nach deiner Zustimmung erhalten wir vom Anbieter deine Nutzerkennung, deinen Namen, dein Profilbild und deine E-Mail-Adresse, Letztere nur, wenn der Anbieter sie als bestätigt meldet. Über eine bestätigte E-Mail-Adresse verbinden wir Anmeldungen über verschiedene Anbieter mit demselben Konto. Für die Sitzung setzen wir ein Cookie mit einem zufälligen Schlüssel, auf dem Server speichern wir nur dessen Hashwert. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags nach Art. 6 Abs. 1 lit. b DSGVO. Sitzungen laufen nach 30 Tagen ab oder enden mit der Abmeldung. Kontodaten speichern wir, bis du die Löschung verlangst, eine E-Mail an {{ email }} genügt.",
     "COLLECTIONS_TITLE": "4. Gemerkte Jobs und Bewerbungen",
-    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Das gilt genauso für gespeicherte Suchen mit ihren Filtern. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.",
+    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Das gilt genauso für gespeicherte Suchen mit ihren Filtern. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.\n\nMit Konto kannst du auch Bewerbungen auf Jobs von anderen Seiten und erhaltene Anfragen verfolgen, mit Jobtitel, Unternehmen, Link und einem Verlauf der Schritte (Nachrichten, Gespräche, Angebote, Notizen). Du trägst sie selbst ein oder lässt sie von deinem werkright Agent eintragen. Der Agent läuft auf deinem eigenen Computer. Liest er dein Postfach, schickt er uns nur den gefundenen Schritt mit einer kurzen Zusammenfassung und einem Hash der Message-ID der Mail, nie die Mail selbst. Vom Agent eingetragene Schritte sind als solche gekennzeichnet. Um einen Agent zu verbinden, bestätigst du ihn auf dieser Website. Wir speichern dann einen Hash seines Zugangsschlüssels, seinen Namen und wann er zuletzt genutzt wurde. Du kannst ihn jederzeit in den Einstellungen trennen, sein Schlüssel funktioniert dann sofort nicht mehr. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.",
     "STORAGE_TITLE": "5. Cookies und lokaler Speicher",
     "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\nsidebar_collapsed: ob du die Seitenleiste eingeklappt hast, 1 Jahr, nur wenn du sie ein- oder ausklappst.\ncollections im localStorage: gemerkte Jobs und Bewerbungen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
     "JOBS_TITLE": "6. Stellenanzeigen",
@@ -525,5 +550,33 @@
     "ABOUT": "Etwa {{ amount }}",
     "ECB": "Bezahlung in anderen Währungen ist näherungsweise zu den Kursen vom {{ date }} umgerechnet. Quelle: Statistiken der EZB.",
     "FIXED": "Bezahlung in anderen Währungen ist näherungsweise zu festen Referenzkursen umgerechnet."
+  },
+  "EVENT": {
+    "RECEIVED": "Anfrage erhalten",
+    "APPLIED": "Beworben",
+    "MESSAGE_IN": "Nachricht vom Arbeitgeber",
+    "MESSAGE_OUT": "Nachricht gesendet",
+    "INTERVIEW": "Vorstellungsgespräch",
+    "OFFER": "Angebot",
+    "ACCEPTED": "Zugesagt",
+    "REJECTED": "Absage",
+    "WITHDRAWN": "Zurückgezogen",
+    "NOTE": "Notiz",
+    "BY_AGENT": "Agent"
+  },
+  "AGENT": {
+    "CONNECT_TITLE": "werkright Agent verbinden",
+    "CONNECT_TEXT": "Der Agent auf {{ name }} möchte deine Bewerbungen und gespeicherten Jobs lesen und aktualisieren. Er kann keine weiteren Agents verbinden und dein Konto nicht ändern.",
+    "CONNECT_APPROVE": "Verbinden",
+    "CONNECT_DENY": "Abbrechen",
+    "CONNECT_INVALID": "Dieser Link ist unvollständig. Starte die Anmeldung im Agent neu.",
+    "CONNECT_DONE": "Verbunden. Du kannst diesen Tab schließen und zum Agent zurückkehren.",
+    "CONNECT_SIGN_IN": "Melde dich zuerst an, dann kann sich der Agent verbinden.",
+    "TITLE": "Verbundene Agents",
+    "TEXT": "Agents auf deinen Computern, die deine Bewerbungen verfolgen. Trennst du einen, hört er sofort auf.",
+    "EMPTY": "Kein Agent verbunden.",
+    "CONNECTED_ON": "Verbunden am {{ date }}",
+    "LAST_USED": "zuletzt genutzt am {{ date }}",
+    "DISCONNECT": "Trennen"
   }
 }

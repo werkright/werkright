@@ -2,17 +2,23 @@ import { query } from "@solidjs/router";
 import { env } from "virtual:solid-env/server";
 import { ApiError } from "@/server/fetch";
 import {
+  deleteAgent,
   deleteApplication,
+  getApplication,
   getJob as fetchJob,
   getMe as fetchMe,
   getSalaries as fetchSalaries,
   importCollections,
   jobFacets,
+  grantAgent,
+  listAgents,
   listApplications,
   listJobs,
   listSaved,
   listSearches,
-  putApplication,
+  patchApplication,
+  postApplication,
+  postEvents,
   putSearch,
   deleteSearch,
   saveJob,
@@ -20,6 +26,9 @@ import {
 } from "@/openapi";
 import type {
   ApplicationInput,
+  ApplicationPatch,
+  EventInput,
+  GrantInput,
   ImportInput,
   JobKind,
   SavedSearch,
@@ -135,12 +144,48 @@ export async function setSaved(jobId: number, saved: boolean) {
   await (saved ? saveJob(jobId) : unsaveJob(jobId));
 }
 
-export async function setApplication(
-  jobId: number,
-  input: ApplicationInput | null,
-) {
+/** Creates the application or updates the one for the same job, returns it with its timeline. */
+export async function createApplication(input: ApplicationInput) {
   "use server";
-  await (input ? putApplication(jobId, input) : deleteApplication(jobId));
+  return postApplication(input);
+}
+
+export async function updateApplication(id: number, patch: ApplicationPatch) {
+  "use server";
+  return patchApplication(id, patch);
+}
+
+export async function removeApplication(id: number) {
+  "use server";
+  await deleteApplication(id);
+}
+
+/** One application with its whole timeline. */
+export const getApplicationDetail = query(async (id: number) => {
+  "use server";
+  return getApplication(id);
+}, "application");
+
+export async function addEvents(id: number, events: EventInput[]) {
+  "use server";
+  return postEvents(id, events);
+}
+
+/** Agents connected to the account. */
+export const getAgents = query(async () => {
+  "use server";
+  return listAgents();
+}, "agents");
+
+export async function disconnectAgent(id: number) {
+  "use server";
+  await deleteAgent(id);
+}
+
+/** The signed in user approved an agent, the code goes to the agent's loopback address. */
+export async function approveAgent(input: GrantInput) {
+  "use server";
+  return grantAgent(input);
 }
 
 /** Merges what the browser kept before sign in into the account. */

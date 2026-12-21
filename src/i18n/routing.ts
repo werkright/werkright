@@ -31,6 +31,7 @@ const pathnames = {
   "/privacy": { en: "/privacy", de: "/datenschutz" },
   "/imprint": { en: "/imprint", de: "/impressum" },
   "/terms": { en: "/terms", de: "/nutzungsbedingungen" },
+  "/agent": { en: "/agent", de: "/agent" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Pathname = keyof typeof pathnames;
@@ -80,6 +81,13 @@ export const searches = {
     tab: r.oneOf("tab", SETTINGS_TAB_VALUES, "appearance"),
   }),
   "/signin": (r) => ({ return_to: r.str("return_to") }),
+  // The agent's OAuth request: PKCE challenge, its loopback address, its state and its machine name.
+  "/agent": (r) => ({
+    code_challenge: r.str("code_challenge"),
+    redirect_uri: r.str("redirect_uri"),
+    state: r.str("state"),
+    name: r.str("name"),
+  }),
 } satisfies Partial<
   Record<Pathname, (r: SearchReader) => Record<string, string | number>>
 >;
