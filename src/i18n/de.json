@@ -223,15 +223,12 @@
     "INBOUND": "Ich wurde angefragt",
     "ENQUIRY": "Anfrage",
     "RECEIVED_ON": "Angefragt am {{ date }}",
-    "TIMELINE": "Verlauf",
-    "NO_EVENTS": "Noch keine Schritte eingetragen.",
     "ADD_EVENT": "Schritt hinzufügen",
     "EVENT_KIND": "Schritt",
     "EVENT_DATE": "Datum",
     "EVENT_TEXT": "Was passiert ist",
     "SAVE": "Speichern",
     "CANCEL": "Abbrechen",
-    "SIGN_IN_TIMELINE": "Melde dich an, um einen Verlauf zu führen und Antworten aus deinem Postfach von deinem Agent eintragen zu lassen.",
     "REMOVE_TITLE": "Diese Bewerbung entfernen?",
     "REMOVE_TEXT": "{{ title }} und alle Schritte werden gelöscht. Das lässt sich nicht rückgängig machen.",
     "NO_DATE": "Kein Datum"
@@ -584,5 +581,12 @@
     "DISCONNECT": "Trennen",
     "DISCONNECT_TITLE": "{{ name }} trennen?",
     "DISCONNECT_TEXT": "Der Agent kann sofort nicht mehr mit deinem Konto arbeiten. Um ihn wieder zu nutzen, führe auf diesem Computer werkright login aus."
+  },
+  "TRACK": {
+    "LABEL": "Schritte dieser Bewerbung",
+    "EMPTY": "Noch keine Schritte.",
+    "TODAY": "Heute",
+    "SAME_DAY": "am selben Tag",
+    "DAYS": "+{{ n }} Tage"
   }
 }

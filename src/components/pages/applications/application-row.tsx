@@ -3,7 +3,8 @@ import { For, Show, createUniqueId } from "solid-js";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { useCollections } from "@/components/provider/state/collections-provider";
-import { ApplicationTimeline } from "@/components/pages/applications/application-timeline";
+import { AddStep } from "@/components/pages/applications/add-step";
+import { ApplicationTrack } from "@/components/pages/applications/application-track";
 import { Badge } from "@/components/ui/badge";
 import {
   Collapsible,
@@ -22,17 +23,17 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { EVENT_KINDS, STATUSES, STATUS_LABELS } from "@/lib/config/constants";
-import { Direction, type Application } from "@/openapi";
+import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
+import { Direction, type ApplicationDetail } from "@/openapi";
 import { isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { jobParam } from "@/lib/utils/slug";
 
 const TRIGGER =
-  "flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
+  "flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded-md px-3 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50";
 
-/** One tracked application: stage, follow up date, note, the timeline and remove. */
-export function ApplicationRow(props: { application: Application }) {
+/** One tracked application: stage, follow up date and remove, its steps as a time line, a note. */
+export function ApplicationRow(props: { application: ApplicationDetail }) {
   const t = useT();
   const locale = useLocale();
   const href = useHref();
@@ -46,8 +47,6 @@ export function ApplicationRow(props: { application: Application }) {
     }));
   const inbound = () => a().direction === Direction.inbound;
   const started = () => a().applied_at ?? a().created_at;
-  const lastKind = () =>
-    EVENT_KINDS.find((e) => e.kind === a().last_event?.kind);
   // A listed job opens its page, any other the employer's ad.
   const link = () => {
     const job = a().job;
@@ -78,7 +77,7 @@ export function ApplicationRow(props: { application: Application }) {
           <Show
             when={link()}
             fallback={
-              <span class="block truncate text-base font-semibold">
+              <span class="line-clamp-2 text-base font-semibold">
                 {a().title}
               </span>
             }
@@ -88,7 +87,7 @@ export function ApplicationRow(props: { application: Application }) {
                 href={url()}
                 target={a().job ? undefined : "_blank"}
                 rel={a().job ? undefined : "noopener noreferrer"}
-                class="block truncate text-base font-semibold hover:underline"
+                class="line-clamp-2 text-base font-semibold hover:underline"
               >
                 {a().title}
               </a>
@@ -105,21 +104,6 @@ export function ApplicationRow(props: { application: Application }) {
               },
             )}
           </div>
-          <Show when={a().last_event}>
-            {(event) => (
-              <div class="mt-1 flex items-center gap-1.5 truncate text-[13px] text-muted-foreground">
-                <span
-                  class={`${lastKind()?.icon ?? "icon-[lucide--dot]"} size-3.5 shrink-0`}
-                  aria-hidden="true"
-                />
-                <span class="truncate">
-                  {formatDay(event().at, locale())}{" "}
-                  {lastKind() ? t(lastKind()?.key ?? "EVENT.NOTE") : ""}
-                  <Show when={event().text}>: {event().text}</Show>
-                </span>
-              </div>
-            )}
-          </Show>
         </div>
         <Show when={inbound()}>
           <Badge variant="info">{t("APPLICATIONS.ENQUIRY")}</Badge>
@@ -183,8 +167,10 @@ export function ApplicationRow(props: { application: Application }) {
           <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
         </ConfirmAction>
       </div>
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <Collapsible defaultOpen={a().note !== ""} class="min-w-0 flex-1">
+      <ApplicationTrack application={a()} />
+      <Collapsible defaultOpen={a().note !== ""}>
+        <div class="flex items-center gap-1 border-t pt-2">
+          <AddStep id={a().id} />
           <CollapsibleTrigger class={TRIGGER}>
             <span
               class="icon-[lucide--notebook-pen] size-4"
@@ -192,45 +178,20 @@ export function ApplicationRow(props: { application: Application }) {
             />
             {t("APPLICATIONS.NOTE")}
           </CollapsibleTrigger>
-          <CollapsibleContent class="pt-2">
-            <Textarea
-              aria-label={t("APPLICATIONS.NOTE")}
-              placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
-              value={a().note}
-              onInput={(event) =>
-                collections.update(a().id, {
-                  note: event.currentTarget.value,
-                })
-              }
-            />
-          </CollapsibleContent>
-        </Collapsible>
-        <Collapsible class="w-full">
-          <CollapsibleTrigger class={TRIGGER}>
-            <span class="icon-[lucide--history] size-4" aria-hidden="true" />
-            {t("APPLICATIONS.TIMELINE")}
-            <Show when={a().events}>
-              {(n) => (
-                <Badge variant="mint" size="tag">
-                  {n()}
-                </Badge>
-              )}
-            </Show>
-          </CollapsibleTrigger>
-          <CollapsibleContent class="pt-2">
-            <Show
-              when={collections.me() && a().id > 0}
-              fallback={
-                <p class="text-[13px] text-muted-foreground">
-                  {t("APPLICATIONS.SIGN_IN_TIMELINE")}
-                </p>
-              }
-            >
-              <ApplicationTimeline id={a().id} />
-            </Show>
-          </CollapsibleContent>
-        </Collapsible>
-      </div>
+        </div>
+        <CollapsibleContent class="pt-2">
+          <Textarea
+            aria-label={t("APPLICATIONS.NOTE")}
+            placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
+            value={a().note}
+            onInput={(event) =>
+              collections.update(a().id, {
+                note: event.currentTarget.value,
+              })
+            }
+          />
+        </CollapsibleContent>
+      </Collapsible>
     </Card>
   );
 }

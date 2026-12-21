@@ -22,13 +22,20 @@ import {
 } from "@/lib/api/queries";
 import { useLocale } from "@/i18n";
 import type { StaticPathname } from "@/i18n/routing";
-import { COLLECTIONS_STORAGE_KEY } from "@/lib/config/constants";
+import {
+  COLLECTIONS_STORAGE_KEY,
+  EVENT_STATUS,
+  STATUS_EVENT,
+  STATUSES,
+} from "@/lib/config/constants";
 import { today } from "@/lib/utils/format";
 import {
   ApplicationStatus,
   Direction,
-  type Application,
+  EventKind,
+  Origin,
   type ApplicationDetail,
+  type Event,
   type ApplicationInput,
   type ApplicationPatch,
   type EventInput,
@@ -41,7 +48,7 @@ import {
 type Collections = {
   saved: Record<string, SavedJob>;
   /** By application id. A visitor's entries live in this browser under the negative job id. */
-  applications: Record<string, Application>;
+  applications: Record<string, ApplicationDetail>;
   /** Saved list searches by key (`path?query`). */
   searches: Record<string, SavedSearch>;
 };
@@ -75,11 +82,8 @@ type CollectionsState = {
   add: (input: ApplicationInput) => Promise<void>;
   update: (id: number, patch: ApplicationPatch) => void;
   remove: (id: number) => void;
-  /** Adds an event to the timeline, for signed in users. Returns the application with its timeline. */
-  addEvent: (
-    id: number,
-    event: EventInput,
-  ) => Promise<ApplicationDetail | null>;
+  /** Adds a step to the timeline, in the account or in this browser. */
+  addEvent: (id: number, event: EventInput) => Promise<void>;
   isSearchSaved: (key: string) => boolean;
   toggleSearch: (search: SearchInput) => void;
   /** The user opened the search now, its new jobs count from here. */
@@ -94,9 +98,32 @@ type CollectionsState = {
 
 const CollectionsContext = createContext<CollectionsState | null>(null);
 
+/** A step recorded in this browser, a negative id until the account takes it over. */
+const localEvent = (kind: EventKind, at: string, text = ""): Event => ({
+  id:
+    -Temporal.Now.instant().epochMilliseconds -
+    Math.floor(Math.random() * 1000),
+  at,
+  kind,
+  text,
+  origin: Origin.user,
+});
+
+/** Adds a step to an application kept in this browser and moves it to the step's stage when that comes later. */
+function record(entry: ApplicationDetail, event: Event) {
+  entry.timeline.push(event);
+  entry.timeline.sort((a, b) => a.at.localeCompare(b.at));
+  entry.events = entry.timeline.length;
+  entry.last_event = entry.timeline.at(-1) ?? null;
+  const next = EVENT_STATUS[event.kind];
+  if (next && STATUSES.indexOf(next) > STATUSES.indexOf(entry.status))
+    entry.status = next;
+}
+
 /** A visitor's application of a listed job, kept in this browser. */
-function localApplication(job: Job): Application {
+function localApplication(job: Job, appliedAt = today()): ApplicationDetail {
   const now = Temporal.Now.instant().toString();
+  const applied = localEvent(EventKind.applied, `${appliedAt}T12:00:00Z`);
   return {
     id: -job.id,
     job,
@@ -106,12 +133,14 @@ function localApplication(job: Job): Application {
     company: job.company,
     url: job.url,
     source: job.source,
-    applied_at: today(),
+    applied_at: appliedAt,
     follow_up: null,
     note: "",
     created_at: now,
     updated_at: now,
-    events: 0,
+    events: 1,
+    last_event: applied,
+    timeline: [applied],
   };
 }
 
@@ -125,15 +154,18 @@ function upgrade(entry: unknown): unknown {
   if (typeof entry.savedAt === "string")
     return { job: entry.job, saved_at: entry.savedAt };
   if (!isRecord(entry.job) || typeof entry.job.id !== "number") return entry;
-  if (typeof entry.id === "number") return entry;
+  if (typeof entry.id === "number")
+    return Array.isArray(entry.timeline) ? entry : { ...entry, timeline: [] };
   const job: unknown = entry.job;
   if (!isJob(job)) return entry;
   const appliedAt = entry.applied_at ?? entry.appliedAt;
   const followUp = entry.follow_up ?? entry.followUp;
   return {
-    ...localApplication(job),
+    ...localApplication(
+      job,
+      typeof appliedAt === "string" ? appliedAt : today(),
+    ),
     status: entry.status,
-    applied_at: typeof appliedAt === "string" ? appliedAt : today(),
     follow_up: typeof followUp === "string" && followUp ? followUp : null,
     note: typeof entry.note === "string" ? entry.note : "",
   };
@@ -222,6 +254,11 @@ export function CollectionsProvider(props: ParentProps) {
             applied_at: a.applied_at ?? today(),
             follow_up: a.follow_up,
             note: a.note,
+            events: a.timeline.map((e) => ({
+              at: e.at,
+              kind: e.kind,
+              text: e.text,
+            })),
           })),
         searches: Object.values(before.searches),
       });
@@ -299,19 +336,27 @@ export function CollectionsProvider(props: ParentProps) {
       });
     },
     update: (id, patch) => {
-      if (store.applications[String(id)] === undefined) return;
+      const current = store.applications[String(id)];
+      if (current === undefined) return;
+      const moved = patch.status && patch.status !== current.status;
       setStore((draft) => {
         const entry = draft.applications[String(id)];
-        if (entry) Object.assign(entry, patch);
+        if (!entry) return;
+        Object.assign(entry, patch);
+        // A stage set by hand is also a step, as the API records it.
+        const kind = patch.status ? STATUS_EVENT[patch.status] : null;
+        if (id < 0 && moved && kind)
+          record(entry, localEvent(kind, Temporal.Now.instant().toString()));
       });
       if (!signedIn() || id < 0) return;
       const sent = updateApplication(id, patch);
-      // A new stage is also a step, the row shows it. Other fields stay as typed, an answer may be older than the field.
-      if (patch.status)
+      // Other fields stay as typed, an answer may be older than the field.
+      if (moved)
         void sent.then((detail) =>
           setStore((draft) => {
             const entry = draft.applications[String(id)];
             if (!entry) return;
+            entry.timeline = detail.timeline;
             entry.events = detail.events;
             entry.last_event = detail.last_event;
           }),
@@ -325,13 +370,19 @@ export function CollectionsProvider(props: ParentProps) {
       if (signedIn() && id > 0) void removeApplication(id);
     },
     addEvent: async (id, event) => {
-      if (!signedIn() || id < 0) return null;
+      if (!signedIn() || id < 0) {
+        setStore((draft) => {
+          const entry = draft.applications[String(id)];
+          if (entry)
+            record(entry, localEvent(event.kind, event.at, event.text));
+        });
+        return;
+      }
       const detail = await addEvents(id, [event]);
       setStore((draft) => {
         const entry = draft.applications[String(id)];
         if (entry) Object.assign(entry, detail);
       });
-      return detail;
     },
     isSearchSaved: (key) => store.searches[key] !== undefined,
     toggleSearch: (search) => {

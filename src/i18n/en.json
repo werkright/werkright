@@ -223,15 +223,12 @@
     "INBOUND": "I was approached",
     "ENQUIRY": "Enquiry",
     "RECEIVED_ON": "Approached {{ date }}",
-    "TIMELINE": "Timeline",
-    "NO_EVENTS": "No steps recorded yet.",
     "ADD_EVENT": "Add step",
     "EVENT_KIND": "Step",
     "EVENT_DATE": "Date",
     "EVENT_TEXT": "What happened",
     "SAVE": "Save",
     "CANCEL": "Cancel",
-    "SIGN_IN_TIMELINE": "Sign in to keep a timeline and let your agent track replies from your mail.",
     "REMOVE_TITLE": "Remove this application?",
     "REMOVE_TEXT": "{{ title }} and all its steps are deleted. This cannot be undone.",
     "NO_DATE": "No date"
@@ -584,5 +581,12 @@
     "DISCONNECT": "Disconnect",
     "DISCONNECT_TITLE": "Disconnect {{ name }}?",
     "DISCONNECT_TEXT": "The agent stops working with your account at once. To use it again, run werkright login on that computer."
+  },
+  "TRACK": {
+    "LABEL": "Steps of this application",
+    "EMPTY": "No steps yet.",
+    "TODAY": "Today",
+    "SAME_DAY": "same day",
+    "DAYS": "+{{ n }} days"
   }
 }

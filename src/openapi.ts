@@ -480,6 +480,8 @@ export interface GrantInput {
  */
 export interface ImportApplication {
   applied_at: string;
+  /** The steps the browser recorded. */
+  events?: EventInput[];
   /** @nullable */
   follow_up?: string | null;
   job_id: number;
@@ -1010,12 +1012,12 @@ export const getListApplicationsUrl = () => {
 };
 
 /**
- * @summary Applications and enquiries, the most recently changed first, each with its newest event.
+ * @summary Applications and enquiries with their timelines, the most recently changed first.
  */
 export const listApplications = async (
   options?: Parameters<typeof apiFetch>[1],
-): Promise<Application[]> => {
-  return apiFetch<Application[]>(getListApplicationsUrl(), {
+): Promise<ApplicationDetail[]> => {
+  return apiFetch<ApplicationDetail[]>(getListApplicationsUrl(), {
     ...options,
     method: "GET",
   });

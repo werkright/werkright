@@ -66,6 +66,33 @@ export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
   archived: "STATUS.ARCHIVED",
 };
 
+/** The step a stage set by hand records, as the API does (archiving records none). */
+export const STATUS_EVENT: Record<ApplicationStatus, EventKind | null> = {
+  received: "received",
+  applied: "applied",
+  in_contact: "message_in",
+  interviewing: "interview",
+  offer: "offer",
+  accepted: "accepted",
+  rejected: "rejected",
+  withdrawn: "withdrawn",
+  archived: null,
+};
+
+/** The stage a step moves its application to, as the API does. */
+export const EVENT_STATUS: Record<EventKind, ApplicationStatus | null> = {
+  received: "received",
+  applied: "applied",
+  message_out: "applied",
+  message_in: "in_contact",
+  interview: "interviewing",
+  offer: "offer",
+  accepted: "accepted",
+  rejected: "rejected",
+  withdrawn: "withdrawn",
+  note: null,
+};
+
 /** Event kinds in timeline order, the label and icon each shows. */
 export const EVENT_KINDS: { kind: EventKind; key: MessageKey; icon: string }[] =
   [

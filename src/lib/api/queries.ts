@@ -7,7 +7,6 @@ import { ApiError, NOT_FOUND } from "@/server/fetch";
 import {
   deleteAgent,
   deleteApplication,
-  getApplication,
   getJob as fetchJob,
   getMe as fetchMe,
   getSalaries as fetchSalaries,
@@ -173,12 +172,6 @@ export async function removeApplication(id: number) {
   "use server";
   await deleteApplication(id);
 }
-
-/** One application with its whole timeline. */
-export const getApplicationDetail = query(async (id: number) => {
-  "use server";
-  return getApplication(id);
-}, "application");
 
 export async function addEvents(id: number, events: EventInput[]) {
   "use server";
