@@ -501,6 +501,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/jobs": "NAV.JOBS",
   "/jobs/:id": "NAV.JOBS",
   "/freelance": "NAV.FREELANCE",
+  "/freelance/:id": "NAV.FREELANCE",
   "/saved": "NAV.SAVED",
   "/applications": "NAV.APPLICATIONS",
   "/salaries": "NAV.SALARIES",

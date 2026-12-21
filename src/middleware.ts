@@ -57,17 +57,17 @@ const agentProxy: StartMiddleware = async (event, next) => {
   });
 };
 
-// A job page answers another title after the id with a redirect to its own address. The router writes every
-// server render redirect as 302, a job's address change is permanent, so search engines move it over.
-const JOB_PAGE = /^\/(?:de\/stellen|en\/jobs)\/\d+/;
+// A job page answers another title after the id, or the other detail route, with a redirect to its own
+// address. The router writes every server render redirect as 302, a job's address change is permanent.
+const JOB_PAGE =
+  /^\/(?:de\/(?:stellen|projekte)|en\/(?:jobs|freelance))\/(\d+)/;
 const permanentJobRedirect: StartMiddleware = async (event, next) => {
   const response = await next();
   const path = new URL(event.request.url).pathname;
   const target = response.headers.get("location") ?? "";
-  if (response.status !== 302 || !JOB_PAGE.test(path)) return response;
-  if (
-    target.replace(/^https?:\/\/[^/]+/, "").split("-")[0] !== path.split("-")[0]
-  )
+  const id = JOB_PAGE.exec(path)?.[1];
+  if (response.status !== 302 || !id) return response;
+  if (JOB_PAGE.exec(target.replace(/^https?:\/\/[^/]+/, ""))?.[1] !== id)
     return response;
   return new Response(response.body, {
     status: 301,

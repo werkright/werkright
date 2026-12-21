@@ -32,3 +32,9 @@ export function jobIdOf(param: string): number | undefined {
   const id = Number(digits);
   return digits && Number.isSafeInteger(id) ? id : undefined;
 }
+
+/** The detail route of a job: freelance projects have their own, under the freelance list. */
+export const jobPath = (job: { contract?: string | null }) =>
+  job.contract === "freelance"
+    ? ("/freelance/:id" as const)
+    : ("/jobs/:id" as const);

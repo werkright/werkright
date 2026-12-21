@@ -1,8 +1,8 @@
 import { useNavigate } from "@solidjs/router";
-import { Show, onSettled } from "solid-js";
+import { onSettled } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { ago, isNew } from "@/lib/utils/format";
+import { ago } from "@/lib/utils/format";
 import { ContractKind, type JobDetail } from "@/openapi";
 import { lastList } from "@/hooks/jobs/use-back-to-list";
 import {
@@ -62,11 +62,6 @@ export function JobActionBar(props: { job: JobDetail }) {
       <Badge variant="info" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>
-      <Show when={isNew(props.job.posted_at ?? props.job.first_seen)}>
-        <Badge variant="secondary" size="lg">
-          {t("JOB.NEW")}
-        </Badge>
-      </Show>
       <div class="ml-auto flex items-center gap-3">
         <SaveButton job={props.job} />
         <AppliedButton job={props.job} />

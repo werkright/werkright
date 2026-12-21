@@ -61,7 +61,14 @@ export async function savedSearchMail(
     ),
     jobs: s.jobs.map((j) => ({
       ...j,
-      url: c.url(localizedHref(c.locale, "/jobs/:id", { id: jobParam(j) })),
+      // The search's list says whether its jobs are projects, the job page redirects one that is the other.
+      url: c.url(
+        localizedHref(
+          c.locale,
+          s.path === "/freelance" ? "/freelance/:id" : "/jobs/:id",
+          { id: jobParam(j) },
+        ),
+      ),
     })),
   }));
   const html = await renderMail(() => (

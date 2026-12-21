@@ -3,6 +3,9 @@ import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
 import { jobParam } from "@/lib/utils/slug";
 
+const detailPath = (job: { freelance: boolean }) =>
+  job.freelance ? ("/freelance/:id" as const) : ("/jobs/:id" as const);
+
 /** The pages worth indexing besides the jobs, in every language. */
 const PAGES: StaticPathname[] = [
   "/",
@@ -65,13 +68,15 @@ export function pagesSitemap() {
   );
 }
 
-export function jobsSitemap(jobs: readonly { id: number; title: string }[]) {
+export function jobsSitemap(
+  jobs: readonly { id: number; title: string; freelance: boolean }[],
+) {
   return urlset(
     jobs
       .map((job) =>
         entries({
-          de: localizedHref("de", "/jobs/:id", { id: jobParam(job) }),
-          en: localizedHref("en", "/jobs/:id", { id: jobParam(job) }),
+          de: localizedHref("de", detailPath(job), { id: jobParam(job) }),
+          en: localizedHref("en", detailPath(job), { id: jobParam(job) }),
         }),
       )
       .join("\n"),

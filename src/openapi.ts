@@ -638,9 +638,10 @@ export interface SavedJob {
 }
 
 /**
- * A job's id and title, the title makes the page's address.
+ * A job's id and title, the title makes the page's address, freelance projects have their own path.
  */
 export interface SitemapJob {
+  freelance: boolean;
   id: number;
   title: string;
 }

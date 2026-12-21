@@ -1,7 +1,7 @@
 import { query } from "@solidjs/router";
 import { redirect } from "@solidjs/web";
 import type { Locale } from "@/i18n";
-import { jobIdOf, jobParam } from "@/lib/utils/slug";
+import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
 import { ApiError, NOT_FOUND } from "@/server/fetch";
 import {
@@ -80,18 +80,26 @@ export const getJobFacets = query(
   "jobFacets",
 );
 
-/** A job by its page's path segment. Any other title after the id answers with a permanent redirect to the job's own
- * address, so every job has one address in search engines and old links keep working. */
-export const getJob = query(async (param: string, locale: Locale) => {
-  "use server";
-  const id = jobIdOf(param);
-  if (id === undefined) throw new Error(NOT_FOUND);
-  const job = await fetchJob(id);
-  const own = jobParam(job);
-  if (param !== own)
-    throw redirect(localizedHref(locale, "/jobs/:id", { id: own }), 301);
-  return job;
-}, "job");
+/** A job by its page's path segment, on the detail route it was opened under. Another title after the id, or the
+ * other route (a freelance project opened as a job), answers with a permanent redirect to the job's own address, so
+ * every job has one address in search engines and old links keep working. */
+export const getJob = query(
+  async (
+    param: string,
+    locale: Locale,
+    path: "/jobs/:id" | "/freelance/:id",
+  ) => {
+    "use server";
+    const id = jobIdOf(param);
+    if (id === undefined) throw new Error(NOT_FOUND);
+    const job = await fetchJob(id);
+    const own = jobParam(job);
+    if (param !== own || path !== jobPath(job))
+      throw redirect(localizedHref(locale, jobPath(job), { id: own }), 301);
+    return job;
+  },
+  "job",
+);
 
 export const getSalaries = query(
   async (q: string, country: string, currency: string) => {

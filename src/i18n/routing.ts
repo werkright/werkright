@@ -23,6 +23,7 @@ const pathnames = {
   "/jobs": { en: "/jobs", de: "/stellen" },
   "/jobs/:id": { en: "/jobs/:id", de: "/stellen/:id" },
   "/freelance": { en: "/freelance", de: "/projekte" },
+  "/freelance/:id": { en: "/freelance/:id", de: "/projekte/:id" },
   "/saved": { en: "/saved", de: "/gespeichert" },
   "/applications": { en: "/applications", de: "/bewerbungen" },
   "/salaries": { en: "/salaries", de: "/gehaelter" },

@@ -12,7 +12,7 @@ import { AppliedButton, SaveButton } from "./job-actions";
 import { JobCardMenu } from "./job-card-menu";
 import { JobFacts } from "./job-facts";
 import { SalaryTile } from "./salary-tile";
-import { jobParam } from "@/lib/utils/slug";
+import { jobParam, jobPath } from "@/lib/utils/slug";
 
 /** Jobright's job card, logo, badges, title and facts on the left, actions below, the dark pay tile on the right. */
 export default function JobCard(props: { job: Job }) {
@@ -46,7 +46,7 @@ export default function JobCard(props: { job: Job }) {
               </div>
             </div>
             <a
-              href={href("/jobs/:id", { id: jobParam(props.job) })}
+              href={href(jobPath(props.job), { id: jobParam(props.job) })}
               class="mt-1.5 block truncate text-xl/6 font-semibold after:absolute after:inset-0 after:content-['']"
             >
               {props.job.title}
