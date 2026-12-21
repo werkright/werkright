@@ -26,13 +26,13 @@ export type FilterGroup = {
   options: readonly string[];
   label: (value: string) => string;
   link: (value: string) => string;
-  count: (value: string) => number;
+  count: (value: string) => number | undefined;
 };
 
 function Group(props: { group: FilterGroup }) {
   const on = (v: string) =>
     v ? listOf(props.group.value).includes(v) : !props.group.value;
-  const chip = (v: string, text: string, n?: () => number) => (
+  const chip = (v: string, text: string, n?: () => number | undefined) => (
     <a
       href={props.group.link(
         v && props.group.multi ? toggled(props.group.value, v) : v,

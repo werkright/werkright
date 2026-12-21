@@ -38,7 +38,7 @@ function group<T extends string>(
   options: readonly T[],
   label: (v: T) => string,
   link: (values: T[]) => string,
-  count: (v: T) => number,
+  count: (v: T) => number | undefined,
   multi = false,
 ): FilterGroup {
   const known = (v: string): v is T => options.some((o) => o === v);
@@ -87,6 +87,10 @@ export function JobFilters(props: {
   query: string;
 }) {
   const t = useT();
+  // The API counts no word search, its options show no number instead of 0.
+  const counted = (n: number) => (props.search.q.trim() ? undefined : n);
+  const of = (counts: Record<string, number>, value: string) =>
+    counted(counts[value] ?? 0);
   const locale = useLocale();
   const count = () => {
     const form = new Intl.PluralRules(locale()).select(props.total);
@@ -134,7 +138,7 @@ export function JobFilters(props: {
         label={fieldLabel}
         multi
         count={(v) =>
-          v === "it" ? props.facets().it : (props.facets().field[v] ?? 0)
+          v === "it" ? counted(props.facets().it) : of(props.facets().field, v)
         }
         name={t("FILTER.FIELD")}
         icon="icon-[lucide--code-xml]"
@@ -157,7 +161,7 @@ export function JobFilters(props: {
             pay: 0,
           })
         }
-        count={(c) => props.facets().country[c] ?? 0}
+        count={(c) => of(props.facets().country, c)}
         multi
       />
       <Show when={regionsOf(props.search.country).length > 0}>
@@ -170,7 +174,7 @@ export function JobFilters(props: {
             name={t("FILTER.REGION")}
             icon="icon-[lucide--map]"
             link={(region) => props.link({ region })}
-            count={(v) => props.facets().region[v] ?? 0}
+            count={(v) => of(props.facets().region, v)}
           />
         }
       </Show>
@@ -203,7 +207,7 @@ export function JobFilters(props: {
                   CONTRACT_FILTERS,
                   (v) => t(CONTRACT_LABELS[v]),
                   (v) => props.link({ contract: v.join(",") }),
-                  (v) => props.facets().contract[v] ?? 0,
+                  (v) => of(props.facets().contract, v),
                   true,
                 ),
                 group(
@@ -213,7 +217,7 @@ export function JobFilters(props: {
                   WORKING_TIME_FILTERS,
                   (v) => t(WORKING_TIME_LABELS[v]),
                   (v) => props.link({ time: v[0] ?? "" }),
-                  (v) => props.facets().working_time[v] ?? 0,
+                  (v) => of(props.facets().working_time, v),
                 ),
               ]
             : []),
@@ -224,7 +228,7 @@ export function JobFilters(props: {
             SENIORITY_FILTERS,
             (v) => t(SENIORITY_LABELS[v]),
             (v) => props.link({ level: v.join(",") }),
-            (v) => props.facets().seniority[v] ?? 0,
+            (v) => of(props.facets().seniority, v),
             true,
           ),
           group(
@@ -234,7 +238,7 @@ export function JobFilters(props: {
             WORKPLACE_FILTERS,
             (v) => t(WORKPLACE_LABELS[v]),
             (v) => props.link({ workplace: v[0] ?? "" }),
-            (v) => props.facets().workplace[v] ?? 0,
+            (v) => of(props.facets().workplace, v),
           ),
           group(
             t("FILTER.POSTED"),
@@ -243,7 +247,7 @@ export function JobFilters(props: {
             POSTED_FILTERS,
             (v) => t(POSTED_LABELS[v]),
             (v) => props.link({ posted: v[0] ?? "" }),
-            (v) => props.facets().posted[v] ?? 0,
+            (v) => of(props.facets().posted, v),
           ),
         ]}
       />

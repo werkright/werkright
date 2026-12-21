@@ -27,7 +27,7 @@ export function ChoiceFilter<T extends string>(props: {
   /** The URL with the filter set to these values, comma separated. */
   link: (value: string) => string;
   /** Jobs an option gives under the other filters. */
-  count?: (value: T) => number;
+  count?: (value: T) => number | undefined;
   multi?: boolean;
 }) {
   const picked = () =>
@@ -37,7 +37,7 @@ export function ChoiceFilter<T extends string>(props: {
     picked().length > 1
       ? `${props.label(first())} +${picked().length - 1}`
       : props.label(first());
-  const item = (v: T | "", n?: () => number) => (
+  const item = (v: T | "", n?: () => number | undefined) => (
     <DropdownMenuItem
       class="has-data-empty:opacity-50"
       closeOnClick={!props.multi || v === ""}
