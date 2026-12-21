@@ -1,17 +1,17 @@
 import { Card } from "@/components/ui/card";
 import { For, Show, createUniqueId } from "solid-js";
 import { CompanyTile } from "@/components/elements/job/company-tile";
+import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { ApplicationTimeline } from "@/components/pages/applications/application-timeline";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { DateInput } from "@/components/ui/date-input";
 import {
   Select,
   SelectContent,
@@ -20,11 +20,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { EVENT_KINDS, STATUSES, STATUS_LABELS } from "@/lib/config/constants";
@@ -141,16 +136,12 @@ export function ApplicationRow(props: { application: Application }) {
           >
             {t("APPLICATIONS.FOLLOW_UP")}
           </FieldLabel>
-          <Input
+          <DateInput
             id={followUpId}
-            type="date"
-            variant="chip"
-            class="w-auto"
             value={a().follow_up ?? ""}
-            onInput={(event) =>
-              collections.update(a().id, {
-                follow_up: event.currentTarget.value || null,
-              })
+            placeholder={t("APPLICATIONS.NO_DATE")}
+            onChange={(value) =>
+              collections.update(a().id, { follow_up: value || null })
             }
           />
         </Field>
@@ -179,22 +170,17 @@ export function ApplicationRow(props: { application: Application }) {
             </For>
           </SelectContent>
         </Select>
-        <Tooltip>
-          <TooltipTrigger
-            aria-label={t("APPLICATIONS.REMOVE")}
-            render={(trigger) => (
-              <Button
-                {...trigger}
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => collections.remove(a().id)}
-              />
-            )}
-          >
-            <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
-          </TooltipTrigger>
-          <TooltipContent>{t("APPLICATIONS.REMOVE")}</TooltipContent>
-        </Tooltip>
+        <ConfirmAction
+          variant="ghost"
+          size="icon-sm"
+          label={t("APPLICATIONS.REMOVE")}
+          title={t("APPLICATIONS.REMOVE_TITLE")}
+          text={t("APPLICATIONS.REMOVE_TEXT", { title: a().title })}
+          confirm={t("APPLICATIONS.REMOVE")}
+          onConfirm={() => collections.remove(a().id)}
+        >
+          <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
+        </ConfirmAction>
       </div>
       <div class="flex flex-wrap gap-x-5 gap-y-2">
         <Collapsible defaultOpen={a().note !== ""} class="min-w-0 flex-1">

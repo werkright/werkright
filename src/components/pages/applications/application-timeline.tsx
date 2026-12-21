@@ -11,7 +11,7 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { DateInput } from "@/components/ui/date-input";
 import {
   Select,
   SelectContent,
@@ -140,14 +140,12 @@ export function ApplicationTimeline(props: { id: number }) {
           <FieldLabel for={dateId} class="sr-only">
             {t("APPLICATIONS.EVENT_DATE")}
           </FieldLabel>
-          <Input
+          <DateInput
             id={dateId}
-            type="date"
-            variant="chip"
-            class="w-auto"
             required
             value={date()}
-            onInput={(event) => setDate(event.currentTarget.value)}
+            placeholder={t("APPLICATIONS.NO_DATE")}
+            onChange={setDate}
           />
         </Field>
         <Textarea

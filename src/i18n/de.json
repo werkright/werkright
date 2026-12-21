@@ -231,7 +231,10 @@
     "EVENT_TEXT": "Was passiert ist",
     "SAVE": "Speichern",
     "CANCEL": "Abbrechen",
-    "SIGN_IN_TIMELINE": "Melde dich an, um einen Verlauf zu führen und Antworten aus deinem Postfach von deinem Agent eintragen zu lassen."
+    "SIGN_IN_TIMELINE": "Melde dich an, um einen Verlauf zu führen und Antworten aus deinem Postfach von deinem Agent eintragen zu lassen.",
+    "REMOVE_TITLE": "Diese Bewerbung entfernen?",
+    "REMOVE_TEXT": "{{ title }} und alle Schritte werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "NO_DATE": "Kein Datum"
   },
   "STATUS": {
     "APPLIED": "Beworben",
@@ -578,6 +581,8 @@
     "EMPTY": "Kein Agent verbunden.",
     "CONNECTED_ON": "Verbunden am {{ date }}",
     "LAST_USED": "zuletzt genutzt am {{ date }}",
-    "DISCONNECT": "Trennen"
+    "DISCONNECT": "Trennen",
+    "DISCONNECT_TITLE": "{{ name }} trennen?",
+    "DISCONNECT_TEXT": "Der Agent kann sofort nicht mehr mit deinem Konto arbeiten. Um ihn wieder zu nutzen, führe auf diesem Computer werkright login aus."
   }
 }

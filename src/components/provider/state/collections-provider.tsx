@@ -304,7 +304,19 @@ export function CollectionsProvider(props: ParentProps) {
         const entry = draft.applications[String(id)];
         if (entry) Object.assign(entry, patch);
       });
-      if (signedIn() && id > 0) void updateApplication(id, patch);
+      if (!signedIn() || id < 0) return;
+      const sent = updateApplication(id, patch);
+      // A new stage is also a step, the row shows it. Other fields stay as typed, an answer may be older than the field.
+      if (patch.status)
+        void sent.then((detail) =>
+          setStore((draft) => {
+            const entry = draft.applications[String(id)];
+            if (!entry) return;
+            entry.events = detail.events;
+            entry.last_event = detail.last_event;
+          }),
+        );
+      else void sent;
     },
     remove: (id) => {
       setStore((draft) => {

@@ -6,7 +6,7 @@ import {
   createMemo,
   createSignal,
 } from "solid-js";
-import { Button } from "@/components/ui/button";
+import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { useLocale, useT } from "@/i18n";
 import { disconnectAgent, getAgents } from "@/lib/api/queries";
 import { formatDay } from "@/lib/utils/format";
@@ -46,17 +46,20 @@ export function AgentSettings() {
                 .filter(Boolean)
                 .join(", ")}
             >
-              <Button
+              <ConfirmAction
                 variant="chip"
                 size="chip"
-                onClick={() => {
+                title={t("AGENT.DISCONNECT_TITLE", { name: agent.name })}
+                text={t("AGENT.DISCONNECT_TEXT")}
+                confirm={t("AGENT.DISCONNECT")}
+                onConfirm={() => {
                   setGone((ids) => [...ids, agent.id]);
                   void disconnectAgent(agent.id);
                 }}
               >
                 <span class="icon-[lucide--unplug] size-4" aria-hidden="true" />
                 {t("AGENT.DISCONNECT")}
-              </Button>
+              </ConfirmAction>
             </SettingsRow>
           )}
         </For>
