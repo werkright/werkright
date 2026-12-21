@@ -1,8 +1,9 @@
+import type { APIEvent } from "filesystem-routing/api";
 import { jobSitemap } from "@/openapi";
 import { jobsSitemap, pagesSitemap } from "@/server/sitemap";
 
-export async function GET(event: { params: { file?: string } }) {
-  const file = event.params.file ?? "";
+export async function GET(event: APIEvent) {
+  const file = event.params?.file ?? "";
   if (file === "pages.xml") return pagesSitemap();
   const page = /^jobs-(\d+)\.xml$/.exec(file)?.[1];
   if (page === undefined) return new Response(null, { status: 404 });
