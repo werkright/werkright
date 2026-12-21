@@ -89,8 +89,13 @@ export function JobFilters(props: {
   query: string;
 }) {
   const t = useT();
-  // The API counts no word search, its options show no number instead of 0.
-  const counted = (n: number) => (props.search.q.trim() ? undefined : n);
+  // A word search the API could not count (no search index) shows no numbers instead of 0 on every option.
+  const uncounted = () =>
+    props.search.q.trim() !== "" &&
+    props.facets().it === 0 &&
+    Object.keys(props.facets().country).length === 0 &&
+    Object.keys(props.facets().field).length === 0;
+  const counted = (n: number) => (uncounted() ? undefined : n);
   const of = (counts: Record<string, number>, value: string) =>
     counted(counts[value] ?? 0);
   const locale = useLocale();
