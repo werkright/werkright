@@ -14,12 +14,29 @@ export function SalaryPanel(props: { job: JobDetail }) {
   const text = useStatedPay(() => props.job);
   const parts = usePayParts(() => props.job);
   const estimate = useEstimateParts(() => props.job);
+  // The stated low end, else our estimate's middle, none when the ad states no amount we could read.
+  const figure = () => parts()?.low ?? (text() ? undefined : estimate()?.mid);
   return (
-    <div class="flex shrink-0 flex-col rounded-xl bg-linear-to-r from-info/10 to-brand/10 p-1 lg:min-h-45 lg:w-66">
+    <div
+      class={[
+        "flex shrink-0 flex-col rounded-xl bg-linear-to-r from-info/10 to-brand/10 p-1 lg:w-66",
+        figure() ? "lg:min-h-45" : "self-start",
+      ]}
+    >
       <div class="flex min-h-17 items-center justify-between gap-2 px-2">
-        <span class="text-2xl font-bold tabular-nums">
-          {parts()?.low ?? (text() ? "?" : (estimate()?.mid ?? "?"))}
-        </span>
+        <Show
+          when={figure()}
+          fallback={
+            <span
+              class="icon-[lucide--banknote] size-6 text-muted-foreground"
+              aria-hidden="true"
+            />
+          }
+        >
+          {(amount) => (
+            <span class="text-2xl font-bold tabular-nums">{amount()}</span>
+          )}
+        </Show>
         <span class="text-right text-[13px] font-semibold uppercase">
           {text()
             ? t("SALARY.TITLE")
@@ -28,7 +45,12 @@ export function SalaryPanel(props: { job: JobDetail }) {
               : t("SALARY.NONE")}
         </span>
       </div>
-      <div class="flex flex-1 flex-col gap-4 rounded-lg bg-card p-3 text-[13px]">
+      <div
+        class={[
+          "flex flex-col gap-4 rounded-lg bg-card p-3 text-[13px]",
+          figure() && "flex-1",
+        ]}
+      >
         <Show
           when={parts()}
           fallback={
