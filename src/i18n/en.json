@@ -515,5 +515,10 @@
     "SEARCH_OTHER": "{{ label }}: {{ n }} new jobs",
     "FOOTER": "This mail comes at most once a day. Turn it off for each search at {{ link }}.",
     "ALL": "See all matches"
+  },
+  "FX": {
+    "ABOUT": "About {{ amount }}",
+    "ECB": "Pay in other currencies is converted approximately at the rates of {{ date }}. Source: ECB statistics.",
+    "FIXED": "Pay in other currencies is converted approximately at fixed reference rates."
   }
 }

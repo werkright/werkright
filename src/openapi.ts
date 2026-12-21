@@ -99,6 +99,18 @@ export interface Pay {
 }
 
 /**
+ * Pay converted from the job's currency, approximate, rounded to `fx::ROUND`. The pay filter compares this amount.
+ */
+export interface ConvertedPay {
+  amount: number;
+  currency: string;
+  /** Converted from werkright's estimate, not from the employer's figure. */
+  estimate: boolean;
+  /** A freelance day rate, else a full time yearly salary. */
+  per_day: boolean;
+}
+
+/**
  * A job's estimated yearly gross pay for full time.
  */
 export interface PayEstimate {
@@ -172,6 +184,7 @@ export interface Job {
    */
   more_places: number;
   pay?: Pay | null;
+  pay_converted?: ConvertedPay | null;
   pay_estimate?: PayEstimate | null;
   /** @nullable */
   pay_text?: string | null;
@@ -379,6 +392,13 @@ export interface Page {
   /** `total` is a lower bound: a search by words counts at most `COUNT_CAP` jobs. */
   capped: boolean;
   jobs: Job[];
+  /**
+   * The day of the exchange rates of `Job::pay_converted`, none for the fixed fallback rates.
+   * @nullable
+   */
+  rate_date?: string | null;
+  /** Where those rates come from, to cite next to converted amounts. */
+  rate_source: string;
   /** @minimum 0 */
   total: number;
 }
@@ -410,6 +430,13 @@ export interface Salaries {
   count: number;
   currency: string;
   range?: Percentiles | null;
+  /**
+   * The day of the exchange rates pay in other currencies was converted with, none for the fixed fallback rates.
+   * @nullable
+   */
+  rate_date?: string | null;
+  /** Where those rates come from, to cite next to converted amounts. */
+  rate_source: string;
 }
 
 export interface SavedJob {
@@ -442,8 +469,9 @@ export type ListJobsParams = {
    */
   posted?: number;
   /**
-   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR): a
-   * day rate for freelance, a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR), pay
+   * in other currencies converted and rounded as `Job::pay_converted` shows it: a day rate for freelance, a yearly
+   * salary otherwise. The steps of `Facets::pay` keep the counts.
    * @minimum 0
    */
   pay?: number;
@@ -480,8 +508,9 @@ export type JobFacetsParams = {
    */
   posted?: number;
   /**
-   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR): a
-   * day rate for freelance, a yearly salary otherwise. The steps of `Facets::pay` keep the counts.
+   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR), pay
+   * in other currencies converted and rounded as `Job::pay_converted` shows it: a day rate for freelance, a yearly
+   * salary otherwise. The steps of `Facets::pay` keep the counts.
    * @minimum 0
    */
   pay?: number;
@@ -502,7 +531,7 @@ export type GetSalariesParams = {
   q?: string;
   /** ISO country code, upper case. */
   country?: string;
-  /** ISO currency code, EUR when empty. */
+  /** ISO currency code the amounts are shown in, the country's own currency when empty. */
   currency?: string;
 };
 

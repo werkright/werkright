@@ -7,6 +7,7 @@ import { JobFilters } from "@/components/pages/jobs/job-filters";
 import { JobPager } from "@/components/pages/jobs/job-pager";
 import { useLocation } from "@solidjs/router";
 import { useT } from "@/i18n";
+import { useRateNote } from "@/hooks/jobs/use-stated-pay";
 import {
   readSearch,
   searches,
@@ -41,6 +42,7 @@ export function JobListPage(props: {
   const location = useLocation();
   const search = () => readSearch(searches[props.path], location.search);
   const result = createMemo(() => getJobs(props.kind, search()));
+  const rateNote = useRateNote(() => result().rate_date);
   const facets = createMemo(() => getJobFacets(props.kind, search()));
   const loading = () => isPending(() => result());
   const collections = useCollections();
@@ -95,6 +97,9 @@ export function JobListPage(props: {
         >
           <For each={result().jobs}>{(job) => <JobCard job={job} />}</For>
         </div>
+        <Show when={result().jobs.some((job) => job.pay_converted)}>
+          <p class="text-xs text-muted-foreground">{rateNote()}</p>
+        </Show>
       </Show>
       <JobPager
         page={search().page}

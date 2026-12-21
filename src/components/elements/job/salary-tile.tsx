@@ -2,6 +2,7 @@ import { payFromText } from "@/lib/utils/format";
 import { Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import {
+  useConvertedPay,
   useEstimateParts,
   usePayParts,
   useStatedPay,
@@ -15,6 +16,7 @@ export function SalaryTile(props: { job: Job }) {
   const parts = usePayParts(() => props.job);
   const text = useStatedPay(() => props.job);
   const estimate = useEstimateParts(() => props.job);
+  const converted = useConvertedPay(() => props.job);
   const unknown = (
     <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
       ?
@@ -115,6 +117,17 @@ export function SalaryTile(props: { job: Job }) {
               </li>
             )}
           </Show>
+        </Show>
+        <Show when={converted()}>
+          {(about) => (
+            <li class="flex items-center gap-0.5">
+              <span
+                class="icon-[lucide--arrow-left-right] size-3"
+                aria-hidden="true"
+              />
+              {about()}
+            </li>
+          )}
         </Show>
       </ul>
     </div>

@@ -515,5 +515,10 @@
     "SEARCH_OTHER": "{{ label }}: {{ n }} neue Jobs",
     "FOOTER": "Diese Mail kommt höchstens einmal am Tag. Abschalten kannst du sie bei jeder Suche unter {{ link }}.",
     "ALL": "Alle Treffer ansehen"
+  },
+  "FX": {
+    "ABOUT": "Etwa {{ amount }}",
+    "ECB": "Bezahlung in anderen Währungen ist näherungsweise zu den Kursen vom {{ date }} umgerechnet. Quelle: Statistiken der EZB.",
+    "FIXED": "Bezahlung in anderen Währungen ist näherungsweise zu festen Referenzkursen umgerechnet."
   }
 }

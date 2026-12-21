@@ -6,6 +6,7 @@ import { readSearch, searches, useRouteSearch } from "@/i18n/routing";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
 import { money } from "@/lib/utils/format";
+import { useRateNote } from "@/hooks/jobs/use-stated-pay";
 import { Card } from "@/components/ui/card";
 import { SideCard } from "@/components/elements/feedback/side-card";
 import { UserRow } from "@/components/elements/account/user-row";
@@ -27,6 +28,7 @@ export default function Salaries() {
     getSalaries(search().q, search().country, search().currency),
   );
   const format = (amount: number) => money(amount, result().currency, locale());
+  const rateNote = useRateNote(() => result().rate_date);
 
   return (
     <AppPage
@@ -35,6 +37,7 @@ export default function Salaries() {
           <UserRow />
           <SideCard icon="icon-[lucide--info]" title={t("SALARIES.ABOUT")}>
             <p class="py-1">{t("SALARIES.NOTE")}</p>
+            <p class="py-1">{rateNote()}</p>
           </SideCard>
         </>
       }

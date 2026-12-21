@@ -1,6 +1,6 @@
 import { useLocale, useT } from "@/i18n";
 import { PERIOD_LABELS } from "@/lib/config/constants";
-import { money, payRange } from "@/lib/utils/format";
+import { formatDay, money, payRange } from "@/lib/utils/format";
 import type { Job } from "@/openapi";
 
 /** The posting's own pay as text, null when it states none. */
@@ -51,5 +51,30 @@ export function useEstimateParts(job: () => Job) {
       // Freelance projects get a day rate, employee jobs a full time yearly salary.
       day: estimate.period === "day",
     };
+  };
+}
+
+/** The pay the job list filtered by, in the list's currency, when the job's pay is in another, null otherwise. */
+export function useConvertedPay(job: () => Job) {
+  const t = useT();
+  const locale = useLocale();
+  return () => {
+    const converted = job().pay_converted;
+    if (!converted) return null;
+    const amount = money(converted.amount, converted.currency, locale());
+    const period = t(PERIOD_LABELS[converted.per_day ? "day" : "year"]);
+    return `${t("FX.ABOUT", { amount })} ${t("PAY.PER", { period })}`;
+  };
+}
+
+/** Where converted amounts come from, cited wherever one is shown. */
+export function useRateNote(rateDate: () => string | null | undefined) {
+  const t = useT();
+  const locale = useLocale();
+  return () => {
+    const date = rateDate();
+    return date
+      ? t("FX.ECB", { date: formatDay(date, locale()) })
+      : t("FX.FIXED");
   };
 }
