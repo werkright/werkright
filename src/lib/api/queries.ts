@@ -1,6 +1,9 @@
 import { query } from "@solidjs/router";
+import { redirect } from "@solidjs/web";
+import type { Locale } from "@/i18n";
+import { jobIdOf, jobParam } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
-import { ApiError } from "@/server/fetch";
+import { ApiError, NOT_FOUND } from "@/server/fetch";
 import {
   deleteAgent,
   deleteApplication,
@@ -34,7 +37,12 @@ import type {
   SavedSearch,
 } from "@/openapi";
 import { PAGE_SIZE } from "@/lib/config/constants";
-import { readSearch, searches, type RouteSearch } from "@/i18n/routing";
+import {
+  localizedHref,
+  readSearch,
+  searches,
+  type RouteSearch,
+} from "@/i18n/routing";
 
 /** The filters of the list routes as the API reads them, for the list and its chip counts alike. */
 function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
@@ -73,11 +81,17 @@ export const getJobFacets = query(
   "jobFacets",
 );
 
-export const getJob = query(async (id: string) => {
+/** A job by its page's path segment. Any other title after the id answers with a permanent redirect to the job's own
+ * address, so every job has one address in search engines and old links keep working. */
+export const getJob = query(async (param: string, locale: Locale) => {
   "use server";
-  const n = Number(id);
-  if (!Number.isSafeInteger(n)) throw new Error("not found");
-  return fetchJob(n);
+  const id = jobIdOf(param);
+  if (id === undefined) throw new Error(NOT_FOUND);
+  const job = await fetchJob(id);
+  const own = jobParam(job);
+  if (param !== own)
+    throw redirect(localizedHref(locale, "/jobs/:id", { id: own }), 301);
+  return job;
 }, "job");
 
 export const getSalaries = query(

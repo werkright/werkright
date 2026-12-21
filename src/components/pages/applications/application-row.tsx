@@ -26,6 +26,7 @@ import { EVENT_KINDS, STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import { Direction, type Application } from "@/openapi";
 import { isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
+import { jobParam } from "@/lib/utils/slug";
 
 const TRIGGER =
   "flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -50,7 +51,7 @@ export function ApplicationRow(props: { application: Application }) {
   // A listed job opens its page, any other the employer's ad.
   const link = () => {
     const job = a().job;
-    if (job) return href("/jobs/:id", { id: job.id });
+    if (job) return href("/jobs/:id", { id: jobParam(job) });
     return a().url ?? undefined;
   };
   return (

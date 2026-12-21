@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils/cn";
 import { PERIOD_LABELS } from "@/lib/config/constants";
 import { formatDay, payRange, sourceName } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi";
+import { jobParam } from "@/lib/utils/slug";
 
 /** Every source's ad of this job, the main listing first. A row opens that source's ad on this page, its button the source itself. Hidden when only one source lists it. */
 export function JobSources(props: { job: JobDetail }) {
@@ -28,7 +29,10 @@ export function JobSources(props: { job: JobDetail }) {
                 data-current={s.id === props.job.id ? "" : undefined}
               >
                 <a
-                  href={href("/jobs/:id", { id: s.id })}
+                  // The group's ads share the job's title, the page of an ad whose own title differs redirects to it.
+                  href={href("/jobs/:id", {
+                    id: jobParam({ id: s.id, title: props.job.title }),
+                  })}
                   aria-current={s.id === props.job.id ? "page" : undefined}
                   class="flex min-w-0 flex-1 items-center gap-3 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >

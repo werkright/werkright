@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useCollections } from "@/components/provider/state/collections-provider";
+import { jobParam } from "@/lib/utils/slug";
 
 /** Jobright's "..." menu at the top right of a card. */
 export function JobCardMenu(props: { job: Job }) {
@@ -17,7 +18,8 @@ export function JobCardMenu(props: { job: Job }) {
   const collections = useCollections();
   const copy = () =>
     void navigator.clipboard.writeText(
-      new URL(href("/jobs/:id", { id: props.job.id }), location.origin).href,
+      new URL(href("/jobs/:id", { id: jobParam(props.job) }), location.origin)
+        .href,
     );
   return (
     <DropdownMenu>

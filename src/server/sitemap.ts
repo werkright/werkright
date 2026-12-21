@@ -1,6 +1,7 @@
 import { env } from "virtual:solid-env/client";
 import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
+import { jobParam } from "@/lib/utils/slug";
 
 /** The pages worth indexing besides the jobs, in every language. */
 const PAGES: StaticPathname[] = [
@@ -64,13 +65,13 @@ export function pagesSitemap() {
   );
 }
 
-export function jobsSitemap(ids: readonly number[]) {
+export function jobsSitemap(jobs: readonly { id: number; title: string }[]) {
   return urlset(
-    ids
-      .map((id) =>
+    jobs
+      .map((job) =>
         entries({
-          de: localizedHref("de", "/jobs/:id", { id }),
-          en: localizedHref("en", "/jobs/:id", { id }),
+          de: localizedHref("de", "/jobs/:id", { id: jobParam(job) }),
+          en: localizedHref("en", "/jobs/:id", { id: jobParam(job) }),
         }),
       )
       .join("\n"),

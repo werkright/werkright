@@ -15,6 +15,7 @@ import { LOCALES } from "@/i18n";
 import { localizedHref, readSearch, searches } from "@/i18n/routing";
 import type { RenderedMail, SavedSearchMail } from "@/openapi";
 import { mailContext, renderMail } from "@/server/email";
+import { jobParam } from "@/lib/utils/slug";
 
 export const SavedSearchInput = v.object({
   kind: v.literal("saved_search"),
@@ -60,7 +61,7 @@ export async function savedSearchMail(
     ),
     jobs: s.jobs.map((j) => ({
       ...j,
-      url: c.url(localizedHref(c.locale, "/jobs/:id", { id: String(j.id) })),
+      url: c.url(localizedHref(c.locale, "/jobs/:id", { id: jobParam(j) })),
     })),
   }));
   const html = await renderMail(() => (

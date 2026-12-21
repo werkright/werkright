@@ -636,10 +636,18 @@ export interface SavedJob {
 }
 
 /**
- * One page of the open lead jobs' ids for the sitemap, ascending, with how many pages there are.
+ * A job's id and title, the title makes the page's address.
+ */
+export interface SitemapJob {
+  id: number;
+  title: string;
+}
+
+/**
+ * One page of the open lead jobs for the sitemap, by id ascending, with how many pages there are.
  */
 export interface SitemapPage {
-  ids: number[];
+  jobs: SitemapJob[];
   /** @minimum 0 */
   pages: number;
 }
@@ -902,7 +910,7 @@ export const getJobSitemapUrl = (params?: JobSitemapParams) => {
 };
 
 /**
- * @summary The open jobs' ids for the website's sitemap, one page of them.
+ * @summary The open jobs with their titles for the website's sitemap, one page of them.
  */
 export const jobSitemap = async (
   params?: JobSitemapParams,

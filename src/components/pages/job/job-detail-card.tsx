@@ -13,6 +13,7 @@ import { JobSources } from "./job-sources";
 import { JobTags } from "./job-tags";
 import { SalaryPanel } from "./salary-panel";
 import { SourceDetails } from "./source-details";
+import { jobParam } from "@/lib/utils/slug";
 
 /** Jobright's white detail card, tabs with text actions, then the overview or the source. */
 export function JobDetailCard(props: { job: JobDetail }) {
@@ -22,7 +23,8 @@ export function JobDetailCard(props: { job: JobDetail }) {
   const share = () =>
     void navigator.clipboard
       .writeText(
-        new URL(href("/jobs/:id", { id: props.job.id }), location.origin).href,
+        new URL(href("/jobs/:id", { id: jobParam(props.job) }), location.origin)
+          .href,
       )
       .then(() => {
         setCopied(true);
