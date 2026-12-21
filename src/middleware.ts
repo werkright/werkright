@@ -4,13 +4,12 @@ import { pickLocale } from "./i18n";
 import { createAPIHandler } from "filesystem-routing/api";
 import routes from "virtual:file-routes";
 
-// Every page lives under /de or /en, the bare root goes to the browser's language. Link previews (Discord, Slack) send
-// none and get English.
+// Every page lives under /de or /en, the bare root goes to the browser's language.
 const localeRedirect: StartMiddleware = (event, next) => {
   const url = new URL(event.request.url);
   if (url.pathname === "/") {
     // Relative, so the scheme and host the visitor used survive the proxy in front of us.
-    const location = `/${pickLocale(event.request.headers.get("accept-language") || "en")}${url.search}`;
+    const location = `/${pickLocale(event.request.headers.get("accept-language"))}${url.search}`;
     return new Response(null, { status: 302, headers: { location } });
   }
   return next();

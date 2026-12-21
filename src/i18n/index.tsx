@@ -32,12 +32,12 @@ export function localeOf(pathname: string): Locale {
   return isLocale(first) ? first : DEFAULT_LOCALE;
 }
 
-/** The first language of an Accept-Language header that we serve. */
+/** The first language of an Accept-Language header that we serve, English for anyone who reads neither. */
 export function pickLocale(acceptLanguage: string | null): Locale {
   const tags = (acceptLanguage ?? "")
     .split(",")
     .map((part) => part.split(";")[0]?.trim().slice(0, 2).toLowerCase());
-  return tags.find(isLocale) ?? DEFAULT_LOCALE;
+  return tags.find(isLocale) ?? "en";
 }
 
 type I18n = { locale: () => Locale; t: i18n.Translator<Dictionary> };
