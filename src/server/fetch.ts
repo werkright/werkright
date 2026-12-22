@@ -11,6 +11,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Whether the request comes with the API's session cookie. */
+export const hasSession = () =>
+  /(?:^|;\s*)session=/.test(
+    getRequestEvent()?.request.headers.get("cookie") ?? "",
+  );
+
 /**
  * Orval's fetch mutator, server only: the browser never talks to the API directly. It reads the env
  * at call time through the same schema instead of importing virtual:solid-env/server, so browser

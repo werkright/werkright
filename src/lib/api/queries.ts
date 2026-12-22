@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n";
 import { isReader } from "@/server/reader";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
-import { ApiError, NOT_FOUND } from "@/server/fetch";
+import { ApiError, hasSession, NOT_FOUND } from "@/server/fetch";
 import {
   deleteAgent,
   deleteApplication,
@@ -120,9 +120,10 @@ export const getSalaries = query(
   "salaries",
 );
 
-/** The signed in user, null for visitors. */
+/** The signed in user, null for visitors, whose pages then open without the API too. */
 export const getMe = query(async () => {
   "use server";
+  if (!hasSession()) return null;
   try {
     return await fetchMe();
   } catch (error) {

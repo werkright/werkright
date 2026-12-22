@@ -19,14 +19,32 @@ const cache = (file: string) =>
 const entry = `import { handleRequest } from './server/server.js';
 ${files.map((file, i) => `import f${i} from './client/${file}' with { type: 'file' };`).join("\n")}
 
+const port = Number(process.env.PORT ?? 3000);
+// \`app health\` is the container's health check, the image has no shell or curl.
+if (process.argv.includes('health')) {
+  const res = await fetch(\`http://127.0.0.1:\${port}/health\`).catch(() => null);
+  process.exit(res?.ok ? 0 : 1);
+}
+
+// The other instance. While a deploy replaces one after the other, a page of one version may ask the other for its files.
+const peer = process.env.WR_PEER_URL;
+async function fromPeer(request, path) {
+  if (!peer || !path.startsWith('/assets/') || request.headers.has('x-peer')) return null;
+  const res = await fetch(peer + path, { headers: { 'x-peer': '1', 'accept-encoding': 'identity' } }).catch(() => null);
+  return res?.ok ? res : null;
+}
+
 const server = Bun.serve({
-  port: Number(process.env.PORT ?? 3000),
+  port,
   hostname: process.env.HOST,
   routes: {
 ${files.map((file, i) => `    '/${file}': new Response(Bun.file(f${i}), { headers: { 'cache-control': '${cache(file)}' } }),`).join("\n")}
+    '/health': new Response('ok'),
   },
-  fetch: (request) => handleRequest(request),
+  fetch: async (request) => (await fromPeer(request, new URL(request.url).pathname)) ?? handleRequest(request),
 });
+// Requests under way are answered before the container ends.
+process.on('SIGTERM', () => void server.stop().then(() => process.exit(0)));
 console.log('Listening on', server.url.href);
 `;
 
