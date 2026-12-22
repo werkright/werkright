@@ -8,10 +8,9 @@ only this server does.
 
 ## Development
 
-Needs [Bun](https://bun.sh) and a running API.
+Needs [Bun](https://bun.sh) and a running API. The settings are in `.env`, your own go into `.env.local`.
 
 ```sh
-cp .env.example .env    # WR_API_URL points at the API
 bun install
 bun run dev             # http://localhost:3000
 ```
