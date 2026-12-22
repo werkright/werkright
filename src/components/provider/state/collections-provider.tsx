@@ -1,4 +1,5 @@
 import { makePersisted } from "@solid-primitives/storage";
+import { revalidate } from "@solidjs/router";
 import {
   createContext,
   createEffect,
@@ -92,7 +93,7 @@ type CollectionsState = {
   /** Mails the search's new jobs once a day, for signed in users. */
   setNotify: (key: string, on: boolean) => void;
   clear: () => void;
-  /** Ends the session, then forgets this browser's copy (the account keeps its data). */
+  /** Ends the session, the account keeps its data. */
   signOut: () => Promise<void>;
 };
 
@@ -218,10 +219,12 @@ function parseCollections(data: string): Collections {
 
 /**
  * Saved jobs and applications. Visitors keep them in this browser, a signed in user in the
- * account: the first sign in imports what the browser had, then every change goes to the API.
+ * account: a sign in moves what the browser had there, then every change goes to the API.
  */
 export function CollectionsProvider(props: ParentProps) {
-  const [store, setStore, stored] = makePersisted(
+  const me = createMemo(() => getMe());
+  const locale = useLocale();
+  const [browser, setBrowser, stored] = makePersisted(
     createStore<Collections>(EMPTY()),
     {
       name: COLLECTIONS_STORAGE_KEY,
@@ -229,79 +232,82 @@ export function CollectionsProvider(props: ParentProps) {
       deserialize: parseCollections,
     },
   );
-  const me = createMemo(() => getMe());
-  const locale = useLocale();
-
-  // Reads the raw stored value, the delayed restore of makePersisted may not have run yet.
-  const local = (): Collections | null =>
-    typeof stored === "string" ? parseCollections(stored) : null;
-
-  const syncAccount = async () => {
-    const before = local();
-    if (
-      before &&
-      (Object.keys(before.saved).length ||
-        Object.keys(before.applications).length ||
-        Object.keys(before.searches).length)
-    ) {
-      await importLocal({
-        saved: Object.values(before.saved).map((s) => s.job.id),
-        applications: Object.values(before.applications)
-          .filter((a) => a.id < 0 && a.job)
-          .map((a) => ({
-            job_id: -a.id,
-            status: a.status,
-            applied_at: a.applied_at ?? today(),
-            follow_up: a.follow_up,
-            note: a.note,
-            events: a.timeline.map((e) => ({
-              at: e.at,
-              kind: e.kind,
-              text: e.text,
-            })),
-          })),
-        searches: Object.values(before.searches),
-      });
-    }
-    const [saved, applications, searches] = await Promise.all([
+  // Read while the server renders, so a signed in user's page opens complete.
+  const [account, setAccount] = createStore<Collections>(async () => {
+    if (!me()) return EMPTY();
+    const reads = await Promise.all([
       getSaved(),
       getApplications(),
       getSearches(),
     ]);
-    setStore((draft) => {
-      draft.saved = Object.fromEntries(saved.map((s) => [String(s.job.id), s]));
-      draft.applications = Object.fromEntries(
-        applications.map((a) => [String(a.id), a]),
-      );
-      draft.searches = Object.fromEntries(searches.map((s) => [s.key, s]));
+    return {
+      saved: Object.fromEntries(reads[0].map((s) => [String(s.job.id), s])),
+      applications: Object.fromEntries(reads[1].map((a) => [String(a.id), a])),
+      searches: Object.fromEntries(reads[2].map((s) => [s.key, s])),
+    };
+  }, EMPTY());
+
+  const setStore = (change: (draft: Collections) => void) =>
+    signedIn() ? setAccount(change) : setBrowser(change);
+
+  /** Moves what this browser kept before the sign in into the account. */
+  const importBrowser = async () => {
+    // The raw stored value, the delayed restore of makePersisted may not have run yet.
+    if (typeof stored !== "string") return;
+    const before = parseCollections(stored);
+    if (!Object.values(before).some((group) => Object.keys(group).length))
+      return;
+    await importLocal({
+      saved: Object.values(before.saved).map((s) => s.job.id),
+      applications: Object.values(before.applications)
+        .filter((a) => a.id < 0 && a.job)
+        .map((a) => ({
+          job_id: -a.id,
+          status: a.status,
+          applied_at: a.applied_at ?? today(),
+          follow_up: a.follow_up,
+          note: a.note,
+          events: a.timeline.map((e) => ({
+            at: e.at,
+            kind: e.kind,
+            text: e.text,
+          })),
+        })),
+      searches: Object.values(before.searches),
     });
+    setBrowser((draft) => {
+      Object.assign(draft, EMPTY());
+    });
+    revalidate([getSaved.key, getApplications.key, getSearches.key]);
   };
 
   createEffect(me, (user) => {
-    if (user) void syncAccount();
+    if (user) void importBrowser();
   });
 
   const signedIn = () => me() !== null;
 
   const state: CollectionsState = {
-    store,
+    get store() {
+      return signedIn() ? account : browser;
+    },
     me,
     counts: {
-      saved: () => Object.keys(store.saved).length,
-      applications: () => Object.keys(store.applications).length,
-      searches: () => Object.keys(store.searches).length,
+      saved: () => Object.keys(state.store.saved).length,
+      applications: () => Object.keys(state.store.applications).length,
+      searches: () => Object.keys(state.store.searches).length,
     },
     count: (path) =>
       path === "/saved"
-        ? Object.keys(store.saved).length
+        ? Object.keys(state.store.saved).length
         : path === "/applications"
-          ? Object.keys(store.applications).length
+          ? Object.keys(state.store.applications).length
           : undefined,
     // A property read is tracked, `in` misses keys that the restore adds later.
-    isSaved: (id) => store.saved[String(id)] !== undefined,
+    isSaved: (id) => state.store.saved[String(id)] !== undefined,
     toggleSaved: (job) => {
       const key = String(job.id);
-      const next = store.saved[key] === undefined;
+      const next = state.store.saved[key] === undefined;
       setStore((draft) => {
         if (next)
           draft.saved[key] = {
@@ -313,7 +319,7 @@ export function CollectionsProvider(props: ParentProps) {
       if (signedIn()) void setSaved(job.id, next);
     },
     isApplied: (jobId) =>
-      Object.values(store.applications).some((a) => a.job?.id === jobId),
+      Object.values(state.store.applications).some((a) => a.job?.id === jobId),
     markApplied: (job) => {
       if (state.isApplied(job.id)) return;
       const entry = localApplication(job);
@@ -336,7 +342,7 @@ export function CollectionsProvider(props: ParentProps) {
       });
     },
     update: (id, patch) => {
-      const current = store.applications[String(id)];
+      const current = state.store.applications[String(id)];
       if (current === undefined) return;
       const moved = patch.status && patch.status !== current.status;
       setStore((draft) => {
@@ -384,10 +390,10 @@ export function CollectionsProvider(props: ParentProps) {
         if (entry) Object.assign(entry, detail);
       });
     },
-    isSearchSaved: (key) => store.searches[key] !== undefined,
+    isSearchSaved: (key) => state.store.searches[key] !== undefined,
     toggleSearch: (search) => {
       const key = searchKeyOf(search.path, search.query);
-      if (store.searches[key] !== undefined) {
+      if (state.store.searches[key] !== undefined) {
         state.removeSearch(key);
         return;
       }
@@ -406,7 +412,7 @@ export function CollectionsProvider(props: ParentProps) {
       if (signedIn()) void setSearch(entry, key);
     },
     markSeen: (key) => {
-      const current = store.searches[key];
+      const current = state.store.searches[key];
       if (!current) return;
       const entry = { ...current, seen_at: Temporal.Now.instant().toString() };
       setStore((draft) => {
@@ -415,7 +421,7 @@ export function CollectionsProvider(props: ParentProps) {
       if (signedIn()) void setSearch(entry, key);
     },
     setNotify: (key, on) => {
-      const current = store.searches[key];
+      const current = state.store.searches[key];
       if (!current || !signedIn()) return;
       const entry = { ...current, notify: on };
       setStore((draft) => {
@@ -431,26 +437,19 @@ export function CollectionsProvider(props: ParentProps) {
     },
     clear: () => {
       if (signedIn()) {
-        for (const s of Object.values(store.saved))
+        for (const s of Object.values(state.store.saved))
           void setSaved(s.job.id, false);
-        for (const a of Object.values(store.applications))
+        for (const a of Object.values(state.store.applications))
           if (a.id > 0) void removeApplication(a.id);
-        for (const key of Object.keys(store.searches))
+        for (const key of Object.keys(state.store.searches))
           void setSearch(null, key);
       }
       setStore((draft) => {
-        draft.saved = {};
-        draft.applications = {};
-        draft.searches = {};
+        Object.assign(draft, EMPTY());
       });
     },
     signOut: async () => {
       await fetch("/auth/logout", { method: "POST" });
-      setStore((draft) => {
-        draft.saved = {};
-        draft.applications = {};
-        draft.searches = {};
-      });
       window.location.assign("/");
     },
   };
