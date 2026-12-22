@@ -104,6 +104,15 @@ export interface ConvertedPay {
 }
 
 /**
+ * Pay from another ad of the same job.
+ */
+export interface PayElsewhere {
+  pay: Pay;
+  /** The source whose ad states it. */
+  source: string;
+}
+
+/**
  * A job's estimated yearly gross pay for full time.
  */
 export interface PayEstimate {
@@ -178,6 +187,7 @@ export interface Job {
   more_places: number;
   pay?: Pay | null;
   pay_converted?: ConvertedPay | null;
+  pay_elsewhere?: PayElsewhere | null;
   pay_estimate?: PayEstimate | null;
   /** @nullable */
   pay_text?: string | null;

@@ -3,12 +3,15 @@ import { PERIOD_LABELS } from "@/lib/config/constants";
 import { formatDay, money, payRange } from "@/lib/utils/format";
 import type { Job } from "@/openapi";
 
-/** The posting's own pay as text, null when it states none. */
+/** The posting's own pay, else the one another board's ad of the same job states. */
+const statedPay = (job: Job) => job.pay ?? job.pay_elsewhere?.pay;
+
+/** The stated pay as text, null when neither the posting nor another ad of the job states one. */
 export function useStatedPay(job: () => Job) {
   const t = useT();
   const locale = useLocale();
   return () =>
-    payRange(job().pay, locale(), {
+    payRange(statedPay(job()), locale(), {
       to: t("PAY.TO"),
       from: (amount) => t("PAY.FROM", { amount }),
       upTo: (amount) => t("PAY.UP_TO", { amount }),
@@ -23,9 +26,9 @@ export function usePayParts(job: () => Job) {
   const t = useT();
   const locale = useLocale();
   const figure = (amount: number | null | undefined) =>
-    amount == null ? null : money(amount, job().pay?.currency, locale());
+    amount == null ? null : money(amount, statedPay(job())?.currency, locale());
   return () => {
-    const pay = job().pay;
+    const pay = statedPay(job());
     const from = figure(pay?.min);
     const to = figure(pay?.max);
     if (!from && !to) return null;

@@ -92,6 +92,8 @@
     "TITLE": "Salary",
     "STATED": "Stated in the posting",
     "FROM_TEXT": "Read from the ad text",
+    "STATED_ON": "Stated on {{ source }}",
+    "ELSEWHERE_NOTE": "This posting states no pay. The figure is from the same job's posting on {{ source }}.",
     "PENDING": "No estimate",
     "PENDING_NOTE": "This posting states no pay, and {{ app }} has no estimate for this job.",
     "NONE": "No pay stated",

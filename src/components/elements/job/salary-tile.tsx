@@ -1,4 +1,4 @@
-import { payFromText } from "@/lib/utils/format";
+import { payFromText, sourceName } from "@/lib/utils/format";
 import { Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import {
@@ -116,9 +116,15 @@ export function SalaryTile(props: { job: Job }) {
         >
           <li class="flex items-center gap-0.5">
             <span class="icon-[lucide--check] size-3" aria-hidden="true" />
-            {t(
-              payFromText(props.job.pay) ? "SALARY.FROM_TEXT" : "SALARY.STATED",
-            )}
+            {props.job.pay_elsewhere
+              ? t("SALARY.STATED_ON", {
+                  source: sourceName(props.job.pay_elsewhere.source),
+                })
+              : t(
+                  payFromText(props.job.pay)
+                    ? "SALARY.FROM_TEXT"
+                    : "SALARY.STATED",
+                )}
           </li>
           <Show when={parts()?.period}>
             {(period) => (

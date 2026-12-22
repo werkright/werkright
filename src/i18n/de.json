@@ -92,6 +92,8 @@
     "TITLE": "Gehalt",
     "STATED": "Laut Anzeige",
     "FROM_TEXT": "Aus dem Anzeigentext",
+    "STATED_ON": "Laut Anzeige auf {{ source }}",
+    "ELSEWHERE_NOTE": "Diese Anzeige nennt kein Gehalt. Die Angabe stammt aus der Anzeige derselben Stelle auf {{ source }}.",
     "PENDING": "Keine Schätzung",
     "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt, und für diese Stelle gibt es keine Schätzung von {{ app }}.",
     "NONE": "Kein Gehalt angegeben",

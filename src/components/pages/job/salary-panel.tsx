@@ -6,9 +6,10 @@ import {
   useStatedPay,
 } from "@/hooks/jobs/use-stated-pay";
 import { useT } from "@/i18n";
+import { sourceName } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi";
 
-/** Jobright's score panel, a big figure with its label, then a white box of rows, filled with the stated pay, else our estimate. */
+/** Jobright's score panel, a big figure with its label, then a white box of rows, filled with the stated pay (also of another ad of the job), else our estimate. */
 export function SalaryPanel(props: { job: JobDetail }) {
   const t = useT();
   const text = useStatedPay(() => props.job);
@@ -112,6 +113,15 @@ export function SalaryPanel(props: { job: JobDetail }) {
                     {pay().period ?? t("DETAIL.PAY_UNKNOWN")}
                   </span>
                 </div>
+                <Show when={props.job.pay_elsewhere}>
+                  {(other) => (
+                    <p class="text-muted-foreground">
+                      {t("SALARY.ELSEWHERE_NOTE", {
+                        source: sourceName(other().source),
+                      })}
+                    </p>
+                  )}
+                </Show>
               </>
             )}
           </Show>
