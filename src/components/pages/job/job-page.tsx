@@ -8,6 +8,7 @@ import { JobDetailCard } from "@/components/pages/job/job-detail-card";
 import { JobPostingData } from "@/components/pages/job/job-posting-data";
 import { JobTools } from "@/components/pages/job/job-tools";
 import { localeOf, useLocale } from "@/i18n";
+import { useTranslation } from "@/hooks/jobs/use-translation";
 import { localizedHref } from "@/i18n/routing";
 import { getJob } from "@/lib/api/queries";
 import { jobParam, jobPath } from "@/lib/utils/slug";
@@ -23,6 +24,7 @@ export function preloadJob(path: DetailPath, args: RoutePreloadFuncArgs) {
 export function JobPage(props: { param: string; path: DetailPath }) {
   const locale = useLocale();
   const job = createMemo(() => getJob(props.param, locale(), props.path));
+  const translation = useTranslation(job);
   const summary = () =>
     [job().company, ...job().locations.slice(0, 3)].filter(Boolean).join(" · ");
   return (
@@ -38,7 +40,7 @@ export function JobPage(props: { param: string; path: DetailPath }) {
       />
       <JobPostingData job={job()} />
       <JobActionBar job={job()} />
-      <JobDetailCard job={job()} />
+      <JobDetailCard job={job()} translation={translation()} />
     </AppPage>
   );
 }

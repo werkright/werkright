@@ -551,10 +551,10 @@ export type JobDetail = Job & {
    */
   description?: string | null;
   /**
-   * `description` in English when the ad is German, a machine translation, masked the same way.
+   * The ad's language, ISO 639-1. A German ad has a translation at `/v1/jobs/{id}/translation`.
    * @nullable
    */
-  description_en?: string | null;
+  language?: string | null;
   /** The group's lead ad, the page search engines should index for this job. */
   lead_id: number;
   /**
@@ -683,6 +683,15 @@ export interface Synced {
   id: number;
 }
 
+/**
+ * One job with its description, closed ones included.
+ * A German ad in English, contact details masked.
+ */
+export interface Translation {
+  description: string;
+  title: string;
+}
+
 export type ListJobsParams = {
   /** Words that must all appear in title or company, a word written `-word` must not. */
   q?: string;
@@ -727,6 +736,11 @@ export type ListJobsParams = {
   since?: string;
   /** The visitor's language. `en` lists UK and English language ads first, each part newest first. */
   lang?: string;
+  /**
+   * With `lang=en`, translate the page's German titles that have no translation yet. Not set for crawlers, the
+   * translator's free characters are for readers.
+   */
+  translate?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -777,6 +791,11 @@ export type JobFacetsParams = {
   since?: string;
   /** The visitor's language. `en` lists UK and English language ads first, each part newest first. */
   lang?: string;
+  /**
+   * With `lang=en`, translate the page's German titles that have no translation yet. Not set for crawlers, the
+   * translator's free characters are for readers.
+   */
+  translate?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -951,6 +970,24 @@ export const getJob = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<JobDetail> => {
   return apiFetch<JobDetail>(getGetJobUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getJobTranslationUrl = (id: number) => {
+  return `/v1/jobs/${id}/translation`;
+};
+
+/**
+ * @summary A German job in English, null when there is no translation. Asked for when a visitor reads the job, not by crawlers,
+the first time it is translated.
+ */
+export const jobTranslation = async (
+  id: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Translation | null> => {
+  return apiFetch<Translation | null>(getJobTranslationUrl(id), {
     ...options,
     method: "GET",
   });

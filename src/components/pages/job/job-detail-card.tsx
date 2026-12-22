@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import type { JobDetail } from "@/openapi";
+import type { JobDetail, Translation } from "@/openapi";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,7 +16,10 @@ import { SourceDetails } from "./source-details";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 
 /** Jobright's white detail card, tabs with text actions, then the overview or the source. */
-export function JobDetailCard(props: { job: JobDetail }) {
+export function JobDetailCard(props: {
+  job: JobDetail;
+  translation: Translation | undefined;
+}) {
   const t = useT();
   const href = useHref();
   const [copied, setCopied] = createSignal(false);
@@ -77,14 +80,14 @@ export function JobDetailCard(props: { job: JobDetail }) {
         </div>
         <TabsContent value="overview" class="flex flex-col gap-8 pt-6">
           <div class="flex flex-col gap-6 lg:flex-row">
-            <JobSummary job={props.job} />
+            <JobSummary job={props.job} translation={props.translation} />
             <SalaryPanel job={props.job} />
           </div>
           <Separator />
           <JobTags job={props.job} />
           <JobSources job={props.job} />
           <Separator />
-          <JobDescription job={props.job} />
+          <JobDescription job={props.job} translation={props.translation} />
         </TabsContent>
         <TabsContent value="source" class="pt-6">
           <SourceDetails job={props.job} />

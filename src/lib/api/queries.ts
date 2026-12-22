@@ -1,6 +1,7 @@
 import { query } from "@solidjs/router";
 import { redirect } from "@solidjs/web";
 import type { Locale } from "@/i18n";
+import { isReader } from "@/server/reader";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
 import { ApiError, NOT_FOUND } from "@/server/fetch";
@@ -8,6 +9,7 @@ import {
   deleteAgent,
   deleteApplication,
   getJob as fetchJob,
+  jobTranslation,
   getMe as fetchMe,
   getSalaries as fetchSalaries,
   importCollections,
@@ -67,6 +69,7 @@ export const getJobs = query(
     return listJobs({
       ...listFilter(kind, search),
       lang: locale,
+      translate: locale === "en" && isReader(),
       limit: PAGE_SIZE,
       offset: Math.max(0, search.page - 1) * PAGE_SIZE,
     });
@@ -102,6 +105,12 @@ export const getJob = query(
   },
   "job",
 );
+
+/** A German job in English, null without a translation. Read after the page is open, a preload never asks for it. */
+export const getTranslation = query(async (id: number) => {
+  "use server";
+  return isReader() ? jobTranslation(id) : null;
+}, "translation");
 
 export const getSalaries = query(
   async (q: string, country: string, currency: string) => {

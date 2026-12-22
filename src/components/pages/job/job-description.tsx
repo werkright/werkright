@@ -1,8 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { micromark } from "micromark";
-import { useLocale, useT } from "@/i18n";
+import { useT } from "@/i18n";
 import { SOURCE_LICENCES } from "@/lib/config/constants";
-import type { JobDetail } from "@/openapi";
+import type { JobDetail, Translation } from "@/openapi";
 
 // The posting's CommonMark as html, raw html in it escaped (micromark's default). Every heading level looks the same,
 // line breaks inside a paragraph stay (plain text sources carry their structure in them).
@@ -17,14 +17,13 @@ const PROSE =
   "space-y-3 text-sm/5.25 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:pt-2 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-base/6 [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:font-semibold [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:whitespace-pre-line [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5";
 
 /** Jobright's section heading with its colored 32px icon, then the posting's own text with its headings and lists. */
-export function JobDescription(props: { job: JobDetail }) {
+export function JobDescription(props: {
+  job: JobDetail;
+  translation: Translation | undefined;
+}) {
   const t = useT();
-  const locale = useLocale();
   const [original, setOriginal] = createSignal(false);
-  const translated = () =>
-    locale() === "en" && props.job.description_en
-      ? props.job.description_en
-      : undefined;
+  const translated = () => props.translation?.description;
   const body = () =>
     (original() ? undefined : translated()) ?? props.job.description;
   const lang = () => (translated() && !original() ? "en" : undefined);
