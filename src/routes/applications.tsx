@@ -54,6 +54,10 @@ export default function Applications() {
             title={t("APPLICATIONS.EMPTY_TITLE")}
             text={t("APPLICATIONS.EMPTY_TEXT")}
             action={{ href: href("/jobs"), label: t("SAVED.BROWSE") }}
+            more={{
+              href: href("/get-agent"),
+              label: t("GET_AGENT.EMPTY_LINK"),
+            }}
           />
         }
       >

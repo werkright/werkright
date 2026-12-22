@@ -1,5 +1,8 @@
 import { Show } from "solid-js";
+import { env } from "virtual:solid-env/client";
+import { CopyButton } from "@/components/elements/code/copy-button";
 import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import type { JobDetail } from "@/openapi";
 
@@ -7,6 +10,7 @@ import type { JobDetail } from "@/openapi";
 export function SourceDetails(props: { job: JobDetail }) {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
   return (
     <dl class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 rounded-xl bg-surface p-4 text-sm">
       <dt class="text-muted-foreground">{t("DETAIL.SOURCE")}</dt>
@@ -30,6 +34,17 @@ export function SourceDetails(props: { job: JobDetail }) {
           class="block truncate underline underline-offset-2"
         >
           {props.job.url}
+        </a>
+      </dd>
+      <dt class="text-muted-foreground">{t("DETAIL.NUMBER")}</dt>
+      <dd class="flex flex-wrap items-center gap-x-1.5">
+        {props.job.id}
+        <CopyButton text={String(props.job.id)} />
+        <a
+          href={href("/get-agent")}
+          class="text-[13px] text-muted-foreground underline-offset-2 hover:underline"
+        >
+          {t("DETAIL.NUMBER_FOR", { app: env.VITE_APP_NAME })}
         </a>
       </dd>
     </dl>

@@ -535,6 +535,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/imprint": "IMPRINT.TITLE",
   "/terms": "TERMS.TITLE",
   "/agent": null,
+  "/get-agent": "GET_AGENT.NAV",
 };
 
 /** Footer links every page must carry, the imprint by law. */
@@ -584,6 +585,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
   { title: "TERMS.LAW_TITLE", body: "TERMS.LAW_BODY" },
 ];
 
+const AGENT_NAV: NavItem = {
+  icon: "icon-[lucide--bot]",
+  key: "GET_AGENT.TITLE",
+  path: "/get-agent",
+};
+
 export const SIGNIN_NAV: NavItem = {
   icon: "icon-[lucide--log-in]",
   key: "TOP.SIGN_IN",
@@ -592,9 +599,139 @@ export const SIGNIN_NAV: NavItem = {
 
 /** Footer link columns, Jobright's four column layout (the fourth is the GitHub link). */
 export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
-  { title: "FOOTER.PRODUCT", links: [...EXPLORE_NAV, ...COLLECTIONS_NAV] },
+  {
+    title: "FOOTER.PRODUCT",
+    links: [...EXPLORE_NAV, ...COLLECTIONS_NAV, AGENT_NAV],
+  },
   { title: "FOOTER.ACCOUNT", links: [SIGNIN_NAV, SETTINGS_NAV] },
   { title: "FOOTER.LEGAL", links: LEGAL_NAV },
+];
+
+/** The agent's repository under the GitHub organisation. */
+export const AGENT_REPO = "werkright-agent";
+
+export type AgentSystem = "windows" | "macos" | "linux";
+
+/** The agent's release file per system, how to put it on the path and the command an assistant starts. */
+export const AGENT_DOWNLOADS: {
+  system: AgentSystem;
+  name: string;
+  chip: MessageKey;
+  file: string;
+  unpack: MessageKey;
+  install: string;
+  warning: MessageKey | null;
+  command: string;
+}[] = [
+  {
+    system: "windows",
+    name: "Windows",
+    chip: "GET_AGENT.CHIP_X64",
+    file: "werkright-windows-x64.zip",
+    unpack: "GET_AGENT.UNPACK_WINDOWS",
+    install:
+      'Move-Item werkright.exe "$env:LOCALAPPDATA\\Microsoft\\WindowsApps"',
+    warning: "GET_AGENT.WARNING_WINDOWS",
+    command: "werkright",
+  },
+  {
+    system: "macos",
+    name: "macOS",
+    chip: "GET_AGENT.CHIP_APPLE",
+    file: "werkright-macos-arm64.tar.gz",
+    unpack: "GET_AGENT.UNPACK_UNIX",
+    install:
+      "sudo mkdir -p /usr/local/bin && sudo mv werkright /usr/local/bin/",
+    warning: "GET_AGENT.WARNING_MACOS",
+    // Apps started from the dock do not search /usr/local/bin.
+    command: "/usr/local/bin/werkright",
+  },
+  {
+    system: "linux",
+    name: "Linux",
+    chip: "GET_AGENT.CHIP_X64",
+    file: "werkright-linux-x64.tar.gz",
+    unpack: "GET_AGENT.UNPACK_UNIX",
+    install: "sudo mv werkright /usr/local/bin/",
+    warning: null,
+    command: "/usr/local/bin/werkright",
+  },
+];
+
+export const AGENT_LOGIN = "werkright login";
+
+/** Assistants with a command that adds a local MCP server. */
+export const AGENT_ASSISTANTS = [
+  { name: "Claude Code", add: "claude mcp add werkright -- werkright mcp" },
+  { name: "Codex", add: "codex mcp add werkright -- werkright mcp" },
+] as const;
+
+/** How one application runs, from the form to the tracker. */
+export const AGENT_STEPS: {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+}[] = [
+  {
+    icon: "icon-[lucide--file-search]",
+    title: "GET_AGENT.READ_TITLE",
+    text: "GET_AGENT.READ_TEXT",
+  },
+  {
+    icon: "icon-[lucide--message-square-text]",
+    title: "GET_AGENT.PREPARE_TITLE",
+    text: "GET_AGENT.PREPARE_TEXT",
+  },
+  {
+    icon: "icon-[lucide--mouse-pointer-click]",
+    title: "GET_AGENT.APPROVE_TITLE",
+    text: "GET_AGENT.APPROVE_TEXT",
+  },
+  {
+    icon: "icon-[lucide--list-checks]",
+    title: "GET_AGENT.TRACK_TITLE",
+    text: "GET_AGENT.TRACK_TEXT",
+  },
+];
+
+/** Application systems whose forms the agent fills. */
+export const AGENT_FORMS = [
+  "Personio",
+  "Teamtailor",
+  "Recruitee",
+  "Greenhouse",
+  "Ashby",
+  "Lever",
+  "JOIN",
+  "softgarden",
+  "onlyfy",
+  "SmartRecruiters",
+  "rexx systems",
+  "Workable",
+  "d.vinci",
+  "BambooHR",
+  "Pinpoint",
+  "Talos360",
+  "HR4YOU",
+  "Coveto",
+] as const;
+
+export const AGENT_NOTES: { title: MessageKey; text: MessageKey }[] = [
+  { title: "GET_AGENT.NOTE_SEND_TITLE", text: "GET_AGENT.NOTE_SEND_TEXT" },
+  { title: "GET_AGENT.NOTE_DATA_TITLE", text: "GET_AGENT.NOTE_DATA_TEXT" },
+  {
+    title: "GET_AGENT.NOTE_CAPTCHA_TITLE",
+    text: "GET_AGENT.NOTE_CAPTCHA_TEXT",
+  },
+  {
+    title: "GET_AGENT.NOTE_ACCOUNT_TITLE",
+    text: "GET_AGENT.NOTE_ACCOUNT_TEXT",
+  },
+  { title: "GET_AGENT.NOTE_SIGNED_TITLE", text: "GET_AGENT.NOTE_SIGNED_TEXT" },
+  {
+    title: "GET_AGENT.NOTE_BROWSER_TITLE",
+    text: "GET_AGENT.NOTE_BROWSER_TEXT",
+  },
 ];
 
 /** Laurel badges under the landing hero. */

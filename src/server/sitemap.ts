@@ -12,6 +12,7 @@ const PAGES: StaticPathname[] = [
   "/jobs",
   "/freelance",
   "/salaries",
+  "/get-agent",
   "/privacy",
   "/terms",
   "/imprint",

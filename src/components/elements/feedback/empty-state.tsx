@@ -1,3 +1,4 @@
+import { Show } from "solid-js";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
@@ -8,6 +9,8 @@ export function EmptyState(props: {
   title: string;
   text: string;
   action: { href: string; label: string };
+  /** A quiet link under the button. */
+  more?: { href: string; label: string };
 }) {
   return (
     <Card
@@ -25,6 +28,16 @@ export function EmptyState(props: {
       >
         {props.action.label}
       </a>
+      <Show when={props.more}>
+        {(more) => (
+          <a
+            href={more().href}
+            class="mt-4 text-[13px]/5 text-muted-foreground underline underline-offset-2 hover:text-foreground"
+          >
+            {more().label}
+          </a>
+        )}
+      </Show>
     </Card>
   );
 }

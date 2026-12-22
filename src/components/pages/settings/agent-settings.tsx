@@ -7,8 +7,11 @@ import {
   createSignal,
 } from "solid-js";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
+import { buttonVariants } from "@/components/ui/button";
 import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 import { disconnectAgent, getAgents } from "@/lib/api/queries";
+import { cn } from "@/lib/utils/cn";
 import { formatDay } from "@/lib/utils/format";
 import { SettingsRow } from "./settings-row";
 
@@ -16,6 +19,7 @@ import { SettingsRow } from "./settings-row";
 export function AgentSettings() {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
   const agents = createMemo(() => getAgents());
   const [gone, setGone] = createSignal<number[]>([]);
   const shown = () => agents().filter((a) => !gone().includes(a.id));
@@ -24,10 +28,17 @@ export function AgentSettings() {
       <Loading fallback={null}>
         <SettingsRow title={t("AGENT.TITLE")} text={t("AGENT.TEXT")}>
           <Show when={!shown().length}>
-            <span class="text-[13px] text-muted-foreground">
+            <span class="self-center text-[13px] text-muted-foreground">
               {t("AGENT.EMPTY")}
             </span>
           </Show>
+          <a
+            href={href("/get-agent")}
+            class={cn(buttonVariants({ variant: "chip", size: "chip" }))}
+          >
+            <span class="icon-[lucide--download] size-4" aria-hidden="true" />
+            {t("GET_AGENT.TITLE")}
+          </a>
         </SettingsRow>
         <For each={shown()}>
           {(agent) => (

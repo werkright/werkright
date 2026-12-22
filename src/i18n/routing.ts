@@ -33,6 +33,7 @@ const pathnames = {
   "/imprint": { en: "/imprint", de: "/impressum" },
   "/terms": { en: "/terms", de: "/nutzungsbedingungen" },
   "/agent": { en: "/agent", de: "/agent" },
+  "/get-agent": { en: "/get-agent", de: "/agent-installieren" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Pathname = keyof typeof pathnames;
