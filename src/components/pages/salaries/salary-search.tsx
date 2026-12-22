@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -10,10 +10,16 @@ import {
 } from "@/components/ui/select";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { COUNTRY_FILTERS, CURRENCIES } from "@/lib/config/constants";
+import {
+  COUNTRY_FILTERS,
+  CURRENCIES,
+  SALARY_KIND_KEYS,
+} from "@/lib/config/constants";
+import { JobKind } from "@/openapi";
 
-/** Jobright's chip row as a GET form, title, country, currency and the mint button. */
+/** Employed or freelance as links, then Jobright's chip row as a GET form, title, country, currency and the mint button. */
 export function SalarySearch(props: {
+  kind: JobKind;
   q: string;
   country: string;
   currency: string;
@@ -28,58 +34,82 @@ export function SalarySearch(props: {
     ...CURRENCIES.map((code) => ({ value: code, label: code })),
   ];
   return (
-    <form
-      action={href("/salaries")}
-      method="get"
-      class="mb-4 flex flex-wrap items-center gap-1"
-    >
-      <Input
-        name="q"
-        variant="chip"
-        defaultValue={props.q}
-        placeholder={t("SALARIES.PLACEHOLDER")}
-        aria-label={t("SALARIES.PLACEHOLDER")}
-        class="w-72"
-      />
-      <Select name="country" defaultValue={props.country} items={countries()}>
-        <SelectTrigger
-          size="sm"
-          variant="chip"
-          aria-label={t("SALARIES.COUNTRY")}
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <For each={countries()}>
-            {(country) => (
-              <SelectItem value={country.value}>{country.label}</SelectItem>
-            )}
-          </For>
-        </SelectContent>
-      </Select>
-      <Select
-        name="currency"
-        defaultValue={props.currency}
-        items={currencies()}
+    <>
+      <nav class="mb-2 flex items-center gap-1" aria-label={t("SALARIES.KIND")}>
+        <For each={Object.values(JobKind)}>
+          {(kind) => (
+            <a
+              href={href("/salaries", undefined, {
+                kind: kind === JobKind.job ? undefined : kind,
+                q: props.q,
+                country: props.country,
+                currency: props.currency,
+              })}
+              aria-current={kind === props.kind ? "page" : undefined}
+              class={buttonVariants({
+                variant: kind === props.kind ? "chip-active" : "chip",
+                size: "chip",
+              })}
+            >
+              {t(SALARY_KIND_KEYS[kind].label)}
+            </a>
+          )}
+        </For>
+      </nav>
+      <form
+        action={href("/salaries")}
+        method="get"
+        class="mb-4 flex flex-wrap items-center gap-1"
       >
-        <SelectTrigger
-          size="sm"
+        <input type="hidden" name="kind" value={props.kind} />
+        <Input
+          name="q"
           variant="chip"
-          aria-label={t("SALARIES.CURRENCY")}
+          defaultValue={props.q}
+          placeholder={t("SALARIES.PLACEHOLDER")}
+          aria-label={t("SALARIES.PLACEHOLDER")}
+          class="w-72"
+        />
+        <Select name="country" defaultValue={props.country} items={countries()}>
+          <SelectTrigger
+            size="sm"
+            variant="chip"
+            aria-label={t("SALARIES.COUNTRY")}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <For each={countries()}>
+              {(country) => (
+                <SelectItem value={country.value}>{country.label}</SelectItem>
+              )}
+            </For>
+          </SelectContent>
+        </Select>
+        <Select
+          name="currency"
+          defaultValue={props.currency}
+          items={currencies()}
         >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <For each={currencies()}>
-            {(currency) => (
-              <SelectItem value={currency.value}>{currency.label}</SelectItem>
-            )}
-          </For>
-        </SelectContent>
-      </Select>
-      <Button type="submit" variant="brand" size="cta">
-        {t("SALARIES.SUBMIT")}
-      </Button>
-    </form>
+          <SelectTrigger
+            size="sm"
+            variant="chip"
+            aria-label={t("SALARIES.CURRENCY")}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <For each={currencies()}>
+              {(currency) => (
+                <SelectItem value={currency.value}>{currency.label}</SelectItem>
+              )}
+            </For>
+          </SelectContent>
+        </Select>
+        <Button type="submit" variant="brand" size="cta">
+          {t(SALARY_KIND_KEYS[props.kind].submit)}
+        </Button>
+      </form>
+    </>
   );
 }

@@ -3,8 +3,8 @@ import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { getSalaries } from "@/lib/api/queries";
 import { money, sourceName } from "@/lib/utils/format";
-import type { JobDetail } from "@/openapi";
-import { marketsFirst } from "@/lib/config/constants";
+import { ContractKind, JobKind, type JobDetail } from "@/openapi";
+import { SALARY_KIND_KEYS, marketsFirst } from "@/lib/config/constants";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { ToolCard } from "./tool-card";
 
@@ -26,8 +26,13 @@ export function JobTools(props: { job: JobDetail }) {
   const words = () => titleWords(props.job.title);
   const country = () => marketsFirst(props.job.countries)[0] ?? "";
   const currency = () => props.job.pay?.currency ?? "";
+  const kind = () =>
+    props.job.contract === ContractKind.freelance
+      ? JobKind.freelance
+      : JobKind.job;
+  const keys = () => SALARY_KIND_KEYS[kind()];
   const salaries = createMemo(() =>
-    getSalaries(words(), country(), currency()),
+    getSalaries(kind(), words(), country(), currency()),
   );
   return (
     <>
@@ -61,13 +66,14 @@ export function JobTools(props: { job: JobDetail }) {
             {(range) => (
               <ToolCard
                 href={href("/salaries", undefined, {
+                  kind: kind() === JobKind.job ? undefined : kind(),
                   q: words(),
                   country: country() || undefined,
                   currency: salaries().currency,
                 })}
                 icon="icon-[lucide--circle-dollar-sign]"
-                title={t("SALARIES.SIMILAR")}
-                text={t("DETAIL.TOOL_SIMILAR", {
+                title={t(keys().similar)}
+                text={t(keys().similarText, {
                   median: money(range().median, salaries().currency, locale()),
                   n: salaries().count,
                 })}

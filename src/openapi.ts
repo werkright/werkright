@@ -617,7 +617,7 @@ export interface Page {
 }
 
 /**
- * Yearly pay at the 10th, 25th, 50th, 75th and 90th percentile.
+ * Pay at the 10th, 25th, 50th, 75th and 90th percentile.
  */
 export interface Percentiles {
   median: number;
@@ -636,7 +636,7 @@ export interface RenderedMail {
 }
 
 /**
- * Stated pay of open jobs, normalized to a yearly amount (midpoint of the range).
+ * Stated pay of open jobs (midpoint of the range), a full time year for employees, a day for freelancers.
  */
 export interface Salaries {
   /** Jobs whose posting states pay. */
@@ -825,6 +825,8 @@ export type DeleteSearchParams = {
 };
 
 export type GetSalariesParams = {
+  /** `freelance` for the day rates of projects, otherwise the yearly pay of employees. */
+  kind?: JobKind;
   /** Words that must all appear in the job title. */
   q?: string;
   /** ISO country code, upper case. */

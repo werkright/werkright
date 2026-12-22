@@ -5,6 +5,7 @@ import { SalarySearch } from "@/components/pages/salaries/salary-search";
 import { readSearch, searches, useRouteSearch } from "@/i18n/routing";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
+import { SALARY_KIND_KEYS } from "@/lib/config/constants";
 import { money } from "@/lib/utils/format";
 import { useRateNote } from "@/hooks/jobs/use-stated-pay";
 import { Card } from "@/components/ui/card";
@@ -15,7 +16,7 @@ import { AppPage } from "@/components/layout/app/app-page";
 export const route = {
   preload: ({ location }) => {
     const s = readSearch(searches["/salaries"], location.search);
-    void getSalaries(s.q, s.country, s.currency);
+    void getSalaries(s.kind, s.q, s.country, s.currency);
   },
 } satisfies RouteDefinition;
 
@@ -25,7 +26,7 @@ export default function Salaries() {
   const locale = useLocale();
   const search = useRouteSearch(searches["/salaries"]);
   const result = createMemo(() =>
-    getSalaries(search().q, search().country, search().currency),
+    getSalaries(search().kind, search().q, search().country, search().currency),
   );
   const format = (amount: number) => money(amount, result().currency, locale());
   const rateNote = useRateNote(() => result().rate_date);
@@ -36,13 +37,14 @@ export default function Salaries() {
         <>
           <UserRow />
           <SideCard icon="icon-[lucide--info]" title={t("SALARIES.ABOUT")}>
-            <p class="py-1">{t("SALARIES.NOTE")}</p>
+            <p class="py-1">{t(SALARY_KIND_KEYS[search().kind].note)}</p>
             <p class="py-1">{rateNote()}</p>
           </SideCard>
         </>
       }
     >
       <SalarySearch
+        kind={search().kind}
         q={search().q}
         country={search().country}
         currency={result().currency}
@@ -59,6 +61,7 @@ export default function Salaries() {
         >
           {(range) => (
             <SalaryRange
+              kind={search().kind}
               range={range()}
               count={result().count}
               format={format}

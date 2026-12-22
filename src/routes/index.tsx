@@ -12,6 +12,7 @@ import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { localeOf, useLocale } from "@/i18n";
 import { readSearch, searches } from "@/i18n/routing";
 import { getJobs, getSalaries } from "@/lib/api/queries";
+import { JobKind } from "@/openapi";
 
 export const route = {
   preload: ({ location }) => {
@@ -20,7 +21,7 @@ export const route = {
       readSearch(searches["/jobs"], ""),
       localeOf(location.pathname),
     );
-    void getSalaries("", "", "");
+    void getSalaries(JobKind.job, "", "", "");
   },
 } satisfies RouteDefinition;
 
@@ -31,7 +32,7 @@ export default function Home() {
   const jobs = createMemo(() =>
     getJobs(landing.kind(), readSearch(searches["/jobs"], ""), locale()),
   );
-  const pay = createMemo(() => getSalaries("", "", ""));
+  const pay = createMemo(() => getSalaries(JobKind.job, "", "", ""));
   const loading = () => isPending(() => jobs());
   return (
     <div

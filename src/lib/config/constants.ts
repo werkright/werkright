@@ -423,6 +423,30 @@ export const KIND_LIST = {
   freelance: "/freelance",
 } as const satisfies Record<JobKind, StaticPathname>;
 
+/** The salary page's words, a year of employment or a freelance day. */
+export const SALARY_KIND_KEYS = {
+  job: {
+    label: "SALARIES.EMPLOYED",
+    submit: "SALARIES.SUBMIT",
+    median: "SALARIES.MEDIAN",
+    per: "SALARIES.PER_YEAR",
+    basedOn: "SALARIES.BASED_ON",
+    note: "SALARIES.NOTE",
+    similar: "SALARIES.SIMILAR",
+    similarText: "DETAIL.TOOL_SIMILAR",
+  },
+  freelance: {
+    label: "SALARIES.FREELANCE",
+    submit: "SALARIES.SUBMIT_RATE",
+    median: "SALARIES.MEDIAN_RATE",
+    per: "SALARIES.PER_DAY",
+    basedOn: "SALARIES.BASED_ON_PROJECTS",
+    note: "SALARIES.NOTE_RATE",
+    similar: "SALARIES.SIMILAR_RATE",
+    similarText: "DETAIL.TOOL_SIMILAR_RATE",
+  },
+} as const satisfies Record<JobKind, Record<string, MessageKey>>;
+
 export const SALARIES_NAV: NavItem = {
   icon: "icon-[lucide--circle-dollar-sign]",
   key: "NAV.SALARIES",

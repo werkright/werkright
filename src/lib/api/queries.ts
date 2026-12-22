@@ -113,9 +113,9 @@ export const getTranslation = query(async (id: number) => {
 }, "translation");
 
 export const getSalaries = query(
-  async (q: string, country: string, currency: string) => {
+  async (kind: JobKind, q: string, country: string, currency: string) => {
     "use server";
-    return fetchSalaries({ q, country, currency });
+    return fetchSalaries({ kind, q, country, currency });
   },
   "salaries",
 );

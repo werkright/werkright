@@ -73,6 +73,7 @@ export const searches = {
   "/jobs": LIST_SEARCH,
   "/freelance": LIST_SEARCH,
   "/salaries": (r) => ({
+    kind: r.oneOf("kind", Object.values(JobKind), JobKind.job),
     q: r.str("q"),
     country: r.str("country"),
     // Any ISO code, the API validates it. Empty means the country's own currency.

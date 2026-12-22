@@ -1,30 +1,33 @@
 import { useLocale, useT } from "@/i18n";
-import type { Percentiles } from "@/openapi";
+import type { JobKind, Percentiles } from "@/openapi";
+import { SALARY_KIND_KEYS } from "@/lib/config/constants";
 
 /** Median, a p10 to p90 bar with the middle half highlighted, and the three numbers under it. */
 export default function SalaryRange(props: {
+  kind: JobKind;
   range: Percentiles;
   count: number;
   format: (amount: number) => string;
 }) {
   const t = useT();
   const locale = useLocale();
+  const keys = () => SALARY_KIND_KEYS[props.kind];
   const at = (amount: number) =>
     `${((amount - props.range.p10) / Math.max(1, props.range.p90 - props.range.p10)) * 100}%`;
   return (
     <div class="flex flex-col gap-6">
       <div>
         <div class="text-[13px] font-semibold text-muted-foreground uppercase">
-          {t("SALARIES.MEDIAN")}
+          {t(keys().median)}
         </div>
         <div class="text-4xl font-bold tracking-tight">
           {props.format(props.range.median)}
           <span class="ml-2 text-base font-normal text-muted-foreground">
-            {t("SALARIES.PER_YEAR")}
+            {t(keys().per)}
           </span>
         </div>
         <div class="mt-1 text-sm text-muted-foreground">
-          {t("SALARIES.BASED_ON", { n: props.count.toLocaleString(locale()) })}
+          {t(keys().basedOn, { n: props.count.toLocaleString(locale()) })}
         </div>
       </div>
       <div class="relative h-3 rounded-full bg-muted">
