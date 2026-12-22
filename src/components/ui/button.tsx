@@ -52,7 +52,7 @@ const buttonVariants = cva(
         "icon-lg": "size-10",
         // Jobright's pills for the landing header, hero, feature links, closing call to action, search and APPLY.
         "pill-sm": "h-9 gap-1.5 rounded-full px-6 text-[15px]",
-        header: "h-9 w-30 rounded-[22px] px-4 text-sm uppercase",
+        header: "h-9 min-w-30 rounded-[22px] px-4 text-sm uppercase",
         "header-sm": "h-7 rounded-2xl px-3 text-sm font-bold uppercase",
         hero: "h-9 min-w-42 rounded-[28px] px-5 text-sm font-semibold lg:h-14 lg:w-70 lg:px-16 lg:font-display lg:text-2xl lg:font-bold lg:uppercase",
         feature:

@@ -7,7 +7,7 @@ import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
-import { FeatureMockup } from "./feature-mockup";
+import { FeatureArt } from "./feature-art";
 
 type Feature = (typeof LANDING_FEATURES)[number];
 
@@ -73,7 +73,7 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
                 {(feature) => (
                   <div class="flex h-209 items-center">
                     <div class="h-136.5 w-full overflow-hidden rounded-3xl bg-panel">
-                      <FeatureMockup
+                      <FeatureArt
                         id={feature.id}
                         jobs={props.jobs}
                         pay={props.pay}
@@ -96,11 +96,7 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
               </h3>
               <p class="mt-3 text-xs/4">{t(feature.text)}</p>
               <div class="-mx-2 mt-6 h-67.25 self-stretch overflow-hidden rounded-xl bg-panel">
-                <FeatureMockup
-                  id={feature.id}
-                  jobs={props.jobs}
-                  pay={props.pay}
-                />
+                <FeatureArt id={feature.id} jobs={props.jobs} pay={props.pay} />
               </div>
               <div class="mt-6">{cta(feature)}</div>
             </section>

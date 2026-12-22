@@ -11,31 +11,68 @@ import {
 import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { COUNTRY_FILTERS } from "@/lib/config/constants";
+import {
+  COUNTRY_FILTERS,
+  SENIORITY_FILTERS,
+  SENIORITY_LABELS,
+  WORKING_TIME_FILTERS,
+  WORKING_TIME_LABELS,
+  WORKPLACE_FILTERS,
+  WORKPLACE_LABELS,
+} from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
 import type { Page } from "@/openapi";
 import { For } from "solid-js";
+import { DeskScene } from "./art";
 import { env } from "virtual:solid-env/client";
 
-/** Line frame with the black speech bubble and the mint call to action, then the one line job search. */
+/** Line drawing with the black speech bubble and the mint call to action, then the one line job search. */
 export function ClosingSection(props: { jobs: Page }) {
   const t = useT();
   const href = useHref();
   const landing = useLandingKind();
-  const countries = () =>
-    COUNTRY_FILTERS.map((c) => ({ value: c.code, label: t(c.key) }));
+  /** Each field's first option is its name and filters nothing. */
+  const choices = () => [
+    {
+      name: "workplace",
+      items: [
+        { value: "", label: t("HOME.SEARCH_WORKPLACE") },
+        ...WORKPLACE_FILTERS.map((w) => ({
+          value: w,
+          label: t(WORKPLACE_LABELS[w]),
+        })),
+      ],
+    },
+    {
+      name: "country",
+      items: COUNTRY_FILTERS.map((c) => ({ value: c.code, label: t(c.key) })),
+    },
+    {
+      name: "level",
+      items: [
+        { value: "", label: t("HOME.SEARCH_LEVEL") },
+        ...SENIORITY_FILTERS.map((s) => ({
+          value: s,
+          label: t(SENIORITY_LABELS[s]),
+        })),
+      ],
+    },
+    {
+      name: "time",
+      items: [
+        { value: "", label: t("HOME.SEARCH_TIME") },
+        ...WORKING_TIME_FILTERS.map((w) => ({
+          value: w,
+          label: t(WORKING_TIME_LABELS[w]),
+        })),
+      ],
+    },
+  ];
   const titles = () => [...new Set(props.jobs.jobs.map((job) => job.title))];
   return (
     <Container class="pt-14 lg:pt-20">
       <div class="relative hidden h-93 lg:block">
-        <div
-          class="absolute inset-x-5 top-21.25 bottom-0 rounded-t-3xl border border-b-0 border-foreground"
-          aria-hidden="true"
-        />
-        <div
-          class="absolute inset-x-0 bottom-0 border-t border-foreground"
-          aria-hidden="true"
-        />
+        <DeskScene class="absolute inset-x-0 bottom-0 w-full" />
         <p class="absolute top-0 left-147.25 flex h-27.5 w-101 items-center rounded-4xl bg-foreground px-6 font-display text-4xl/9 text-background">
           <span>
             {t("HOME.BUBBLE")} <b>{env.VITE_APP_NAME}</b>
@@ -67,22 +104,26 @@ export function ClosingSection(props: { jobs: Page }) {
             placeholder={t("SEARCH.PLACEHOLDER")}
             class="flex-1"
           />
-          <Select name="country" defaultValue="" items={countries()}>
-            <SelectTrigger
-              variant="fill"
-              aria-label={t("FILTER.ALL")}
-              class="w-54"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <For each={countries()}>
-                {(country) => (
-                  <SelectItem value={country.value}>{country.label}</SelectItem>
-                )}
-              </For>
-            </SelectContent>
-          </Select>
+          <For each={choices()}>
+            {(choice) => (
+              <Select name={choice.name} defaultValue="" items={choice.items}>
+                <SelectTrigger
+                  variant="fill"
+                  aria-label={choice.items[0]?.label}
+                  class="w-52"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <For each={choice.items}>
+                    {(item) => (
+                      <SelectItem value={item.value}>{item.label}</SelectItem>
+                    )}
+                  </For>
+                </SelectContent>
+              </Select>
+            )}
+          </For>
           <Button type="submit" size="go">
             {t("HOME.GO")}
           </Button>

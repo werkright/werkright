@@ -4,6 +4,7 @@ import { useLocale, useT } from "@/i18n";
 import type { Page } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { Container } from "@/components/layout/container";
+import { PixelHeart } from "./art";
 
 /** Big count over a marquee of real listings where Jobright shows testimonials, then a dark statement card. */
 export function LiveJobsSection(props: { jobs: Page }) {
@@ -18,10 +19,7 @@ export function LiveJobsSection(props: { jobs: Page }) {
           {t("HOME.LIVE_LIGHT")}
           <b>{t("HOME.LIVE_BOLD")}</b>
         </h2>
-        <span
-          class="absolute top-0 right-4 icon-[lucide--heart] hidden size-32 text-pink-300 lg:block"
-          aria-hidden="true"
-        />
+        <PixelHeart class="absolute -top-2 right-5 hidden w-29 rotate-12 lg:block" />
       </Container>
 
       <div class="mt-4 overflow-hidden lg:mt-16" aria-hidden="true">

@@ -751,6 +751,11 @@ export type ListJobsParams = {
    * translator's free characters are for readers.
    */
   translate?: boolean;
+  /**
+   * A choice for the landing page instead of the newest: from the employers' own systems and agencies, one ad per
+   * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
+   */
+  mixed?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -806,6 +811,11 @@ export type JobFacetsParams = {
    * translator's free characters are for readers.
    */
   translate?: boolean;
+  /**
+   * A choice for the landing page instead of the newest: from the employers' own systems and agencies, one ad per
+   * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
+   */
+  mixed?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

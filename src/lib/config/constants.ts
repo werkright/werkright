@@ -741,9 +741,11 @@ export const LANDING_LAURELS: { top: MessageKey; main: MessageKey }[] = [
   { top: "HOME.BADGE_FREE_TOP", main: "HOME.BADGE_FREE" },
 ];
 
-/** The landing feature steps, the mockup for each is picked by its id. */
+export type LandingFeature = "jobs" | "agent" | "salaries" | "tracker" | "open";
+
+/** The landing feature steps, the picture for each is picked by its id. */
 export const LANDING_FEATURES: {
-  id: "jobs" | "salaries" | "tracker" | "open";
+  id: LandingFeature;
   title: MessageKey;
   text: MessageKey;
   cta: MessageKey;
@@ -755,6 +757,13 @@ export const LANDING_FEATURES: {
     text: "HOME.F1_TEXT",
     cta: "HOME.F1_CTA",
     path: "/jobs",
+  },
+  {
+    id: "agent",
+    title: "HOME.F5_TITLE",
+    text: "HOME.F5_TEXT",
+    cta: "HOME.F5_CTA",
+    path: "/get-agent",
   },
   {
     id: "salaries",
@@ -779,11 +788,61 @@ export const LANDING_FEATURES: {
   },
 ];
 
-/** Statuses shown on the tracker mockup of the landing page. */
-export const LANDING_TRACKER_STATUSES: ApplicationStatus[] = [
-  ApplicationStatus.interviewing,
-  ApplicationStatus.applied,
-  ApplicationStatus.offer,
+/** What the agent enters in the hero film, `pay` and `start` are written in the visitor's format. */
+export const FILM_FORM: {
+  id: "name" | "mail" | "pay" | "start" | "cv";
+  label: MessageKey;
+  value: MessageKey;
+  wide?: true;
+}[] = [
+  { id: "name", label: "HOME.FILM.NAME", value: "HOME.FILM.NAME_VALUE" },
+  { id: "mail", label: "HOME.FILM.MAIL", value: "HOME.FILM.MAIL_VALUE" },
+  { id: "pay", label: "HOME.FILM.PAY", value: "HOME.FILM.PAY" },
+  { id: "start", label: "HOME.FILM.START", value: "HOME.FILM.START" },
+  { id: "cv", label: "HOME.FILM.CV", value: "HOME.FILM.CV_VALUE", wide: true },
+];
+
+/** The stages the application in the hero film goes through. */
+export const FILM_STATUSES: { id: ApplicationStatus; class: string }[] = [
+  { id: ApplicationStatus.applied, class: "bg-black/8" },
+  { id: ApplicationStatus.interviewing, class: "bg-brand" },
+  { id: ApplicationStatus.offer, class: "bg-leaf text-white" },
+];
+
+/** What an ad on the landing page's first picture is praised for. */
+export const LANDING_AD_FACTS: MessageKey[] = [
+  "HOME.ART.PAY_STATED",
+  "HOME.ART.DIRECT",
+  "HOME.ART.ORIGINAL",
+];
+
+/** The two applications on the tracker picture. */
+export const LANDING_TRACKED: {
+  status: ApplicationStatus;
+  note: MessageKey;
+  day: string;
+  place: string;
+}[] = [
+  {
+    status: ApplicationStatus.interviewing,
+    note: "HOME.ART.TALK",
+    day: "2027-01-12",
+    place: "top-[10.4em] left-[24em]",
+  },
+  {
+    status: ApplicationStatus.applied,
+    note: "HOME.ART.FOLLOW_UP",
+    day: "2027-01-19",
+    place: "top-[29em] left-[11.4em]",
+  },
+];
+
+/** Our public repositories on the open source picture. */
+export const LANDING_REPOS = [
+  { name: "werkright", license: "AGPL-3.0" },
+  { name: "werkright-api", license: "AGPL-3.0" },
+  { name: "werkright-agent", license: "AGPL-3.0" },
+  { name: "sitedriver", license: "MIT" },
 ];
 
 /** Scroll distance per feature step on the landing page, Jobright's 916px. */

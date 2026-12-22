@@ -1,6 +1,7 @@
 import { useLocale, useT } from "@/i18n";
 import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
+import { Runner } from "./art";
 
 /** The speech bubble tail under the hero, then the two big job numbers. */
 export function HubSection(props: { jobs: Page; pay: Salaries }) {
@@ -16,19 +17,13 @@ export function HubSection(props: { jobs: Page; pay: Salaries }) {
         as="section"
         class="grid grid-cols-[56px_1fr] gap-x-4 pt-3 pb-6 lg:block lg:pt-6 lg:pb-19"
       >
-        <span
-          class="row-span-2 icon-[lucide--briefcase-business] size-14 self-center lg:hidden"
-          aria-hidden="true"
-        />
+        <Runner class="row-span-2 size-14 self-center lg:hidden" />
         <h2 class="font-display text-2xl/7 uppercase lg:text-[44px]/12">
           {t("HOME.HUB_LIGHT")}
           <b>{t("HOME.HUB_BOLD")}</b>
         </h2>
         <div class="mt-3 flex items-end gap-6 lg:mt-10">
-          <span
-            class="icon-[lucide--briefcase-business] hidden size-24 shrink-0 lg:block"
-            aria-hidden="true"
-          />
+          <Runner class="hidden size-26 shrink-0 self-center lg:block" />
           <dl class="flex flex-1 flex-col">
             <HubRow
               label={t("HOME.HUB_TOTAL")}

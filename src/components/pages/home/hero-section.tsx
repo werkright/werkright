@@ -9,7 +9,7 @@ import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
-import { BrowserFrame } from "./browser-frame";
+import { HeroFilm } from "./film/hero-film";
 import { Connector } from "./connector";
 import { Laurel } from "./laurel";
 import { Stat } from "./stat";
@@ -24,7 +24,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
   return (
     <section class="rounded-br-[48px] bg-hero py-11 lg:rounded-br-[120px] lg:pt-21 lg:pb-24">
       <Container class="grid items-center gap-11 lg:grid-cols-[642px_1fr] lg:gap-12">
-        <BrowserFrame jobs={props.jobs} />
+        <HeroFilm jobs={props.jobs} pay={props.pay} />
         <div class="order-first min-w-0 text-center lg:order-0 lg:self-end lg:text-left">
           <p class="font-display text-4xl leading-[0.9] uppercase lg:text-[46px]/12 lg:normal-case">
             {t("HOME.HERO_TOP")}

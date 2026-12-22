@@ -77,6 +77,12 @@ export const getJobs = query(
   "jobs",
 );
 
+/** The landing page's jobs: from employers' own systems, one per company, in the visitor's language. */
+export const getLandingJobs = query(async (kind: JobKind, locale: Locale) => {
+  "use server";
+  return listJobs({ kind, lang: locale, mixed: true, limit: PAGE_SIZE });
+}, "landing-jobs");
+
 export const getJobFacets = query(
   async (kind: JobKind, search: RouteSearch<"/jobs">) => {
     "use server";

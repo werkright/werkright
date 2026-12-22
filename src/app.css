@@ -35,6 +35,10 @@
   /* Landing hero and feature panels, Jobright's pale mint. */
   --color-hero: light-dark(#ecffe0, #0b1a10);
   --color-panel: light-dark(#f0fbea, #0e1a12);
+  /* Landing pictures: the deep green of their buttons and badges, the card behind a card, the film's ground. */
+  --color-leaf: #1c8f4e;
+  --color-sprout: light-dark(#d8f1ca, #1b3a24);
+  --color-film: #eceeed;
   /* Salary tile on job cards, dark in both themes like Jobright's match panel. */
   --color-tile: #000000;
   --color-tile-stated: #00503d;
