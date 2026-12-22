@@ -1,8 +1,7 @@
-// Compiles dist/ into one binary: client files embedded as static Bun.serve
+// Compiles dist/ ahead of time into one native binary for this platform: client files embedded as static Bun.serve
 // routes, everything else through Solid's handleRequest.
 import { readdirSync } from "node:fs";
 
-const target = process.env.TARGET ?? "bun-linux-x64";
 const files = readdirSync("dist/client", {
   recursive: true,
   withFileTypes: true,
@@ -37,8 +36,9 @@ const build = Bun.spawn(
     "bun",
     "build",
     "--compile",
-    "--minify",
-    `--target=${target}`,
+    "--aot",
+    "--production",
+    "--compile-autoload-dotenv",
     "dist/serve.ts",
     "--outfile=dist/app",
   ],
