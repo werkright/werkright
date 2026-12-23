@@ -1,7 +1,6 @@
 import { useNavigate } from "@solidjs/router";
 import { For, Show, createMemo, createSignal, untrack } from "solid-js";
-import ActivityCard from "@/components/elements/collections/activity-card";
-import { UserRow } from "@/components/elements/account/user-row";
+import { AccountAside } from "@/components/elements/collections/account-aside";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
 import { AppPage } from "@/components/layout/app/app-page";
 import { AddApplication } from "@/components/pages/applications/add-application";
@@ -119,14 +118,7 @@ export default function Applications() {
     );
 
   return (
-    <AppPage
-      aside={
-        <>
-          <UserRow />
-          <ActivityCard />
-        </>
-      }
-    >
+    <AppPage aside={collections.me() ? <AccountAside /> : undefined}>
       <Show
         when={all().length}
         fallback={

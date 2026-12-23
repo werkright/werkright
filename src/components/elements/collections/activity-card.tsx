@@ -53,7 +53,7 @@ export default function ActivityCard() {
           )}
         </Show>
         <p class="mt-1 border-t pt-2 text-[11px]/4 text-muted-foreground">
-          {collections.me() ? t("SIDE.SYNCED_NOTE") : t("SIDE.LOCAL_NOTE")}
+          {t("SIDE.SYNCED_NOTE")}
         </p>
       </SideCard>
     </Show>

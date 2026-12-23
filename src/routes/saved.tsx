@@ -1,6 +1,5 @@
 import { useNavigate } from "@solidjs/router";
-import ActivityCard from "@/components/elements/collections/activity-card";
-import { UserRow } from "@/components/elements/account/user-row";
+import { AccountAside } from "@/components/elements/collections/account-aside";
 import { AppPage } from "@/components/layout/app/app-page";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -27,14 +26,7 @@ export default function Saved() {
       b.created_at.localeCompare(a.created_at),
     );
   return (
-    <AppPage
-      aside={
-        <>
-          <UserRow />
-          <ActivityCard />
-        </>
-      }
-    >
+    <AppPage aside={collections.me() ? <AccountAside /> : undefined}>
       <Tabs
         value={search().tab}
         onValueChange={(value) =>

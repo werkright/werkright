@@ -103,6 +103,15 @@ export const STATUS_EVENT: Record<ApplicationStatus, EventKind | null> = {
 };
 
 /** The stage a step moves its application to, as the API does. */
+/** Outcomes stand out in the tracker, every other stage stays plain. */
+export const STATUS_TINTS: Partial<Record<ApplicationStatus, string>> = {
+  offer: "border-brand/50 bg-brand/15 dark:bg-brand/15 dark:hover:bg-brand/20",
+  accepted:
+    "border-brand/50 bg-brand/15 dark:bg-brand/15 dark:hover:bg-brand/20",
+  rejected:
+    "border-destructive/40 bg-destructive/10 dark:bg-destructive/15 dark:hover:bg-destructive/20",
+};
+
 export const EVENT_STATUS: Record<EventKind, ApplicationStatus | null> = {
   received: "received",
   applied: "applied",

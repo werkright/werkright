@@ -15,7 +15,7 @@ import { SalaryTile } from "./salary-tile";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 import { titles } from "@/lib/utils/translation";
 
-/** Jobright's job card, logo, badges, title and facts on the left, actions below, the dark pay tile on the right. */
+/** Jobright's job card, logo, badges, title and facts on the left, actions below, the dark pay tile on the right, on phones above the actions. */
 export default function JobCard(props: { job: Job }) {
   const t = useT();
   const plural = usePlural();
@@ -27,9 +27,9 @@ export default function JobCard(props: { job: Job }) {
       role="article"
       variant="flat"
       aria-labelledby={`job-${props.job.id}`}
-      class="relative isolate gap-0 py-0 hover:bg-card/30 sm:min-h-58 sm:flex-row"
+      class="relative isolate gap-0 py-0 hover:bg-card/30 sm:grid sm:min-h-58 sm:grid-cols-[minmax(0,1fr)_10.5rem] sm:grid-rows-[1fr_auto]"
     >
-      <div class="flex min-w-0 flex-1 flex-col px-4 pt-4">
+      <div class="min-w-0 px-4 pt-4">
         <div class="flex gap-4">
           <CompanyTile job={props.job} size="lg" />
           <div class="min-w-0 flex-1">
@@ -70,7 +70,7 @@ export default function JobCard(props: { job: Job }) {
               <a
                 id={`job-${props.job.id}`}
                 href={href(jobPath(props.job), { id: jobParam(props.job) })}
-                class="block truncate text-xl/6 font-semibold after:absolute after:inset-0 after:content-['']"
+                class="line-clamp-2 text-xl/6 font-semibold after:absolute after:inset-0 after:content-[''] sm:block sm:truncate"
               >
                 {titles(props.job, locale()).shown}
               </a>
@@ -105,26 +105,26 @@ export default function JobCard(props: { job: Job }) {
         <div class="mt-7 pb-3">
           <JobFacts job={props.job} />
         </div>
-        <div class="relative z-10 mt-auto flex h-16 items-center justify-end gap-3 border-t border-foreground/4">
-          <SaveButton job={props.job} />
-          <AppliedButton job={props.job} />
-          <a
-            href={props.job.url}
-            target="_blank"
-            rel="noopener"
-            class={cn(
-              buttonVariants({
-                variant: props.job.closed_at ? "outline" : "brand",
-                size: "cta",
-              }),
-            )}
-          >
-            {t("JOB.APPLY")}
-          </a>
-        </div>
       </div>
-      <div class="pointer-events-none p-1 sm:w-42 sm:shrink-0 sm:pl-0">
+      <div class="pointer-events-none px-1 pt-1 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:py-1 sm:pl-0">
         <SalaryTile job={props.job} />
+      </div>
+      <div class="relative z-10 mx-4 flex h-16 items-center justify-end gap-3 border-foreground/4 sm:col-start-1 sm:row-start-2 sm:border-t">
+        <SaveButton job={props.job} />
+        <AppliedButton job={props.job} />
+        <a
+          href={props.job.url}
+          target="_blank"
+          rel="noopener"
+          class={cn(
+            buttonVariants({
+              variant: props.job.closed_at ? "outline" : "brand",
+              size: "cta",
+            }),
+          )}
+        >
+          {t("JOB.APPLY")}
+        </a>
       </div>
     </Card>
   );

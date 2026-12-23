@@ -513,7 +513,7 @@
     "ACCOUNT_TITLE": "5. Account",
     "ACCOUNT_BODY": "An account is optional and free. You sign in with Google, GitHub or Discord and make sure nobody else uses your account. You can ask us to delete your account at any time by email to {{ email }}. We may suspend or delete an account that breaks these terms.",
     "FAIR_TITLE": "6. Fair use",
-    "FAIR_BODY": "Use {{ app }} the way a person uses a website. Not allowed are automated or bulk requests, extracting our data beyond normal use, interfering with operation, and any unlawful use. The source code is published under the AGPL, the licence covers the code, not the database of this website.",
+    "FAIR_BODY": "Use {{ app }} the way a person uses a website. Not allowed are automated or bulk requests, extracting our data beyond normal use, interfering with operation, and any unlawful use. Using the {{ app }} agent within normal use is allowed. The source code is published under the AGPL, the licence covers the code, not the database of this website.",
     "AVAILABILITY_TITLE": "7. Availability",
     "AVAILABILITY_BODY": "We aim for uninterrupted operation but do not owe any particular availability. Maintenance, updates and faults can interrupt the service at times. Features may change or be removed.",
     "LIABILITY_TITLE": "8. Liability",
@@ -531,7 +531,6 @@
     "MORE": "More"
   },
   "USER": {
-    "GUEST": "Guest",
     "SYNCED": "Synced"
   },
   "CONTRACT": {

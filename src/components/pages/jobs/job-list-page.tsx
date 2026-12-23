@@ -6,8 +6,7 @@ import {
   isPending,
   untrack,
 } from "solid-js";
-import ActivityCard from "@/components/elements/collections/activity-card";
-import { UserRow } from "@/components/elements/account/user-row";
+import { AccountAside } from "@/components/elements/collections/account-aside";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
 import JobCard from "@/components/elements/job/job-card";
 import { AppPage } from "@/components/layout/app/app-page";
@@ -73,14 +72,7 @@ export function JobListPage(props: {
     });
   };
   return (
-    <AppPage
-      aside={
-        <>
-          <UserRow />
-          <ActivityCard />
-        </>
-      }
-    >
+    <AppPage aside={collections.me() ? <AccountAside /> : undefined}>
       <JobFilters
         kind={props.kind}
         search={search()}

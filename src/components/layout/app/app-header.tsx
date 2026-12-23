@@ -4,6 +4,7 @@ import { env } from "virtual:solid-env/client";
 import { useIsRouting } from "@solidjs/router";
 import { Dynamic } from "@solidjs/web";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useCollections } from "@/components/provider/state/collections-provider";
 import { useT } from "@/i18n";
 import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { PAGE_TITLES } from "@/lib/config/constants";
@@ -21,6 +22,7 @@ export function AppHeader() {
   const route = useCurrentRoute();
   const search = useRouteSearch(searches["/jobs"]);
   const routing = useIsRouting();
+  const collections = useCollections();
   const title = () => {
     const current = route.current();
     return current ? PAGE_TITLES[current] : "NOT_FOUND.TITLE";
@@ -32,7 +34,13 @@ export function AppHeader() {
   // The search shows only where it searches what the page lists.
   const jobPage = () => /^\/(jobs|freelance)/.test(route.current() ?? "");
   return (
-    <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-4 bg-background px-4 shadow-[inset_0_-1px_0_var(--color-border)] xl:pr-80">
+    <header
+      class={[
+        "sticky top-0 z-20 flex h-16 shrink-0 items-center gap-4 bg-background px-4 shadow-[inset_0_-1px_0_var(--color-border)]",
+        // Ends where the page's right column starts, a guest's lists have none.
+        (collections.me() || route.current()?.endsWith(":id")) && "xl:pr-80",
+      ]}
+    >
       <LogoMark class="md:hidden" />
       <Show when={title()}>
         {(key) => (

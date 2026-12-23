@@ -22,8 +22,9 @@ import {
 } from "@/components/ui/select";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
+import { STATUSES, STATUS_LABELS, STATUS_TINTS } from "@/lib/config/constants";
 import { Direction, type ApplicationDetail } from "@/openapi";
+import { cn } from "@/lib/utils/cn";
 import { isOpen, isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
@@ -136,7 +137,7 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
           <SelectTrigger
             size="sm"
             variant="status"
-            class="max-sm:ml-13"
+            class={cn("max-sm:ml-13", STATUS_TINTS[a().status])}
             aria-label={t("APPLICATIONS.STATUS")}
           >
             <SelectValue />

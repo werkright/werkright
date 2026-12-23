@@ -31,6 +31,11 @@ export function SavedList(props: {
     >
       <div class="flex flex-col gap-3">
         <For each={props.jobs}>{(entry) => <JobCard job={entry.job} />}</For>
+        <Show when={signInLink()}>
+          <p class="text-center text-[13px] text-muted-foreground">
+            {t("SIDE.LOCAL_NOTE")}
+          </p>
+        </Show>
       </div>
     </Show>
   );

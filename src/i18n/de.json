@@ -513,7 +513,7 @@
     "ACCOUNT_TITLE": "5. Konto",
     "ACCOUNT_BODY": "Ein Konto ist freiwillig und kostenlos. Du meldest dich über Google, GitHub oder Discord an und sorgst dafür, dass niemand anderes dein Konto nutzt. Du kannst die Löschung deines Kontos jederzeit per E-Mail an {{ email }} verlangen. Wir können ein Konto sperren oder löschen, wenn es gegen diese Bedingungen verstößt.",
     "FAIR_TITLE": "6. Faire Nutzung",
-    "FAIR_BODY": "Nutze {{ app }} so, wie ein Mensch eine Website nutzt. Nicht erlaubt sind automatisierte oder massenhafte Abfragen, das Auslesen unserer Daten über die normale Nutzung hinaus, Eingriffe in den Betrieb und jede rechtswidrige Nutzung. Der Quellcode ist unter der AGPL veröffentlicht, die Lizenz gilt für den Code, nicht für die Datenbank dieser Website.",
+    "FAIR_BODY": "Nutze {{ app }} so, wie ein Mensch eine Website nutzt. Nicht erlaubt sind automatisierte oder massenhafte Abfragen, das Auslesen unserer Daten über die normale Nutzung hinaus, Eingriffe in den Betrieb und jede rechtswidrige Nutzung. Die Nutzung über den {{ app }}-Agent im üblichen Umfang ist erlaubt. Der Quellcode ist unter der AGPL veröffentlicht, die Lizenz gilt für den Code, nicht für die Datenbank dieser Website.",
     "AVAILABILITY_TITLE": "7. Verfügbarkeit",
     "AVAILABILITY_BODY": "Wir bemühen uns um einen störungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit. Wartung, Updates und Störungen können den Dienst zeitweise unterbrechen. Funktionen können sich ändern oder wegfallen.",
     "LIABILITY_TITLE": "8. Haftung",
@@ -531,7 +531,6 @@
     "MORE": "Mehr"
   },
   "USER": {
-    "GUEST": "Gast",
     "SYNCED": "Synchronisiert"
   },
   "CONTRACT": {
