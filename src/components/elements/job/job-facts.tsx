@@ -53,7 +53,7 @@ export function JobFacts(props: {
       class={[
         "grid gap-x-1.5 gap-y-2 text-[13px]/4",
         props.columns === 3
-          ? "sm:grid-flow-col sm:grid-cols-3 sm:grid-rows-2"
+          ? "sm:grid-flow-col sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] sm:grid-rows-2"
           : "sm:grid-cols-2",
       ]}
     >
@@ -92,7 +92,9 @@ export function JobFacts(props: {
       >
         {(posted) => (
           <Fact icon="icon-[lucide--calendar]">
-            {t("JOB.POSTED", { when: formatDay(posted(), locale()) })}
+            {props.columns === 3
+              ? formatDay(posted(), locale())
+              : t("JOB.POSTED", { when: formatDay(posted(), locale()) })}
           </Fact>
         )}
       </Show>

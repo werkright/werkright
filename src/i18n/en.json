@@ -6,6 +6,8 @@
     "APPLICATIONS": "Applications",
     "SALARIES": "Salaries",
     "SETTINGS": "Settings",
+    "APPLICATIONS_SHORT": "Tracker",
+    "SETTINGS_SHORT": "Settings",
     "EXPLORE": "Explore",
     "COLLECTIONS": "Collections"
   },
@@ -191,7 +193,7 @@
   },
   "SIDE": {
     "ACTIVITY": "Your activity",
-    "LOCAL_NOTE": "Saved jobs and applications stay in this browser until accounts launch.",
+    "LOCAL_NOTE": "Saved jobs and applications stay in this browser until you sign in.",
     "SYNCED_NOTE": "Synced with your account on every device."
   },
   "SAVED": {

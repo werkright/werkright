@@ -68,7 +68,7 @@ export function SalarySearch(props: {
           defaultValue={props.q}
           placeholder={t("SALARIES.PLACEHOLDER")}
           aria-label={t("SALARIES.PLACEHOLDER")}
-          class="w-72"
+          class="w-full sm:w-72"
         />
         <Select name="country" defaultValue={props.country} items={countries()}>
           <SelectTrigger

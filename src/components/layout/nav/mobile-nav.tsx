@@ -17,10 +17,12 @@ export function MobileNav() {
             <a
               href={href(item.path)}
               aria-current={route.isActive(item.path) ? "page" : undefined}
-              class="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg p-1 text-[10px] text-muted-foreground aria-[current=page]:text-foreground"
+              class="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg py-1 text-[10px] text-muted-foreground aria-[current=page]:text-foreground"
             >
               <span class={[item.icon, "size-5"]} aria-hidden="true" />
-              <span class="max-w-full truncate">{t(item.key)}</span>
+              <span class="max-w-full truncate">
+                {t(item.short ?? item.key)}
+              </span>
             </a>
           )}
         </For>

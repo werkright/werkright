@@ -31,7 +31,7 @@ const tabsListVariants = cva(
         // Jobright's detail tabs, 16px semibold with 40px between them.
         lg: "group-data-horizontal/tabs:h-14 gap-10 p-0 *:data-[slot=tabs-trigger]:px-0 *:data-[slot=tabs-trigger]:text-base *:data-[slot=tabs-trigger]:font-semibold",
         // Jobright's plain text tabs on collection pages.
-        text: "group-data-horizontal/tabs:h-8 gap-8 p-0 *:data-[slot=tabs-trigger]:px-0 *:data-[slot=tabs-trigger]:text-[15px] *:data-[slot=tabs-trigger]:after:hidden",
+        text: "max-w-full justify-start overflow-x-auto [scrollbar-width:none] group-data-horizontal/tabs:h-8 gap-5 sm:gap-8 p-0 *:data-[slot=tabs-trigger]:flex-none *:data-[slot=tabs-trigger]:px-0 *:data-[slot=tabs-trigger]:text-[15px] *:data-[slot=tabs-trigger]:after:hidden",
         // Jobright's settings modal nav, 40px rows with a grey selection.
         nav: "w-full gap-1 bg-transparent p-0 *:data-[slot=tabs-trigger]:h-10 *:data-[slot=tabs-trigger]:flex-none *:data-[slot=tabs-trigger]:gap-2 *:data-[slot=tabs-trigger]:rounded-lg *:data-[slot=tabs-trigger]:px-3 *:data-[slot=tabs-trigger]:text-[13px] *:data-[slot=tabs-trigger]:text-foreground *:data-[slot=tabs-trigger]:after:hidden *:data-[slot=tabs-trigger]:hover:bg-accent *:data-[slot=tabs-trigger]:data-active:bg-selected *:data-[slot=tabs-trigger]:data-active:shadow-none dark:*:data-[slot=tabs-trigger]:data-active:border-transparent",
       },

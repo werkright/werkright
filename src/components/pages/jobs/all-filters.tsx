@@ -95,7 +95,10 @@ export function AllFilters(props: {
           )}
         </Show>
       </SheetTrigger>
-      <SheetContent closeLabel={props.closeLabel} class="overflow-y-auto">
+      <SheetContent
+        closeLabel={props.closeLabel}
+        class="overflow-x-hidden overflow-y-auto max-sm:w-full"
+      >
         <SheetHeader>
           <SheetTitle>{props.title}</SheetTitle>
         </SheetHeader>

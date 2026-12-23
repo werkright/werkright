@@ -23,7 +23,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
   const number = (n: number) => n.toLocaleString(locale());
   return (
     <section class="rounded-br-[48px] bg-hero py-11 lg:rounded-br-[120px] lg:pt-21 lg:pb-24">
-      <Container class="grid items-center gap-11 lg:grid-cols-[642px_1fr] lg:gap-12">
+      <Container class="grid items-center gap-11 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[642px_1fr]">
         <HeroFilm jobs={props.jobs} pay={props.pay} />
         <div class="order-first min-w-0 text-center lg:order-0 lg:self-end lg:text-left">
           <p class="font-display text-4xl leading-[0.9] uppercase lg:text-[46px]/12 lg:normal-case">
@@ -35,10 +35,13 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
           <p class="mx-auto mt-2 text-[13px]/4 lg:mt-4 lg:max-w-lg lg:text-base/5">
             {t("HOME.HERO_TEXT")}
           </p>
-          <div class="mt-4 flex justify-center gap-2 lg:mt-21 lg:justify-start">
+          <div class="mt-4 flex flex-wrap justify-center gap-2 lg:mt-21 lg:justify-start">
             <a
               href={href(landing.list())}
-              class={cn(buttonVariants({ size: "hero" }))}
+              class={cn(
+                buttonVariants({ size: "hero" }),
+                "max-lg:min-w-0 max-lg:px-4",
+              )}
             >
               {t("HOME.HERO_CTA")}
             </a>
@@ -46,7 +49,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
               href={href("/salaries")}
               class={cn(
                 buttonVariants({ variant: "framed", size: "hero" }),
-                "lg:hidden",
+                "min-w-0 px-4 lg:hidden",
               )}
             >
               {t("HOME.F2_CTA")}
@@ -55,7 +58,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
         </div>
       </Container>
 
-      <Container class="mt-11 grid gap-6 lg:mt-24 lg:grid-cols-[642px_1fr] lg:gap-12">
+      <Container class="mt-11 grid gap-6 lg:mt-24 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[642px_1fr]">
         <div class="relative">
           <div class="flex justify-between lg:justify-start lg:gap-3 lg:pt-3">
             <For each={LANDING_LAURELS}>

@@ -20,7 +20,7 @@ export function SidebarFooter() {
       <div class="flex shrink-0 justify-center px-4 py-3 shadow-[inset_0_1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:hidden">
         <SidebarMoreMenu />
       </div>
-      <div class="hidden h-16 shrink-0 items-center gap-1 px-4 shadow-[inset_0_1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:flex">
+      <div class="hidden h-16 shrink-0 items-center px-4 shadow-[inset_0_1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:flex">
         <div class="min-w-0 flex-1">
           <Show
             when={collections.me()}

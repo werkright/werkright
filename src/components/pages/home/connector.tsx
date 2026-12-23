@@ -2,7 +2,7 @@
 export function Connector() {
   return (
     <div
-      class="pointer-events-none absolute top-0 right-0 hidden h-74 w-27 lg:block"
+      class="pointer-events-none absolute top-0 right-0 hidden h-74 w-27 xl:block"
       aria-hidden="true"
     >
       <span class="absolute top-35.75 left-1 size-2 rounded-full bg-foreground" />

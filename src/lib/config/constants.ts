@@ -469,6 +469,7 @@ export const COLLECTIONS_NAV: NavItem[] = [
   {
     icon: "icon-[lucide--list-checks]",
     key: "NAV.APPLICATIONS",
+    short: "NAV.APPLICATIONS_SHORT",
     path: "/applications",
   },
 ];
@@ -476,6 +477,7 @@ export const COLLECTIONS_NAV: NavItem[] = [
 export const SETTINGS_NAV: NavItem = {
   icon: "icon-[lucide--settings]",
   key: "NAV.SETTINGS",
+  short: "NAV.SETTINGS_SHORT",
   path: "/settings",
 };
 

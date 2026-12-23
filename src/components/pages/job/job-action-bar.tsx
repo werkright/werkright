@@ -53,7 +53,7 @@ export function JobActionBar(props: { job: JobDetail }) {
           )}
         >
           <span class="icon-[lucide--x] size-5" aria-hidden="true" />
-          <kbd class="rounded-sm bg-muted px-1 font-sans text-[9px]/4 text-muted-foreground">
+          <kbd class="rounded-sm bg-muted px-1 font-sans text-[9px]/4 text-muted-foreground max-md:hidden">
             ESC
           </kbd>
         </TooltipTrigger>
@@ -62,7 +62,7 @@ export function JobActionBar(props: { job: JobDetail }) {
       <Badge variant="info" size="lg">
         {ago(props.job.posted_at ?? props.job.first_seen, locale())}
       </Badge>
-      <div class="ml-auto flex items-center gap-3">
+      <div class="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
         <SaveButton job={props.job} />
         <AppliedButton job={props.job} />
         <a

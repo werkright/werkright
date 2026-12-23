@@ -18,7 +18,7 @@ export function SalaryPanel(props: { job: JobDetail }) {
   // The stated low end, else our estimate's middle, none when the ad states no amount we could read.
   const figure = () => parts()?.low ?? (text() ? undefined : estimate()?.mid);
   // Without an amount one compact block says so, the panel below is for a figure and its rows.
-  const empty = (
+  const empty = () => (
     <div class="flex shrink-0 items-start gap-3 self-start rounded-xl bg-linear-to-r from-info/10 to-brand/10 p-4 text-[13px] lg:w-66">
       <span
         class="mt-0.5 icon-[lucide--banknote] size-5 shrink-0 text-muted-foreground"
@@ -35,7 +35,7 @@ export function SalaryPanel(props: { job: JobDetail }) {
     </div>
   );
   return (
-    <Show when={figure()} fallback={empty}>
+    <Show when={figure()} fallback={empty()}>
       <div class="flex shrink-0 flex-col rounded-xl bg-linear-to-r from-info/10 to-brand/10 p-1 lg:min-h-45 lg:w-66">
         <div class="flex min-h-17 items-center justify-between gap-2 px-2">
           <span class="text-2xl font-bold tabular-nums">{figure()}</span>

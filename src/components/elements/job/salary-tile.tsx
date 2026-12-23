@@ -10,6 +10,15 @@ import {
 import { useT } from "@/i18n";
 import type { Job } from "@/openapi";
 
+/** Stands where the pay would, phones leave it out. */
+function UnknownPay() {
+  return (
+    <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
+      ?
+    </span>
+  );
+}
+
 /** Jobright's dark match panel on the right of a card, holding the stated pay, else our estimate, instead of a score. */
 export function SalaryTile(props: { job: Job }) {
   const t = useT();
@@ -17,23 +26,18 @@ export function SalaryTile(props: { job: Job }) {
   const text = useStatedPay(() => props.job);
   const estimate = useEstimateParts(() => props.job);
   const converted = useConvertedPay(() => props.job);
-  const unknown = (
-    <span class="hidden size-20 place-items-center rounded-full border-4 border-white/10 text-[26px] sm:grid">
-      ?
-    </span>
-  );
   return (
     <div
       class={[
-        "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-linear-to-r from-tile px-4 py-3 text-white sm:h-full sm:flex-col sm:flex-nowrap sm:gap-0 sm:bg-linear-to-b sm:pt-6 sm:pb-4 sm:text-center",
+        "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-linear-to-r from-tile px-4 py-3 text-white sm:h-full sm:flex-col sm:flex-nowrap sm:gap-0 sm:bg-linear-to-b sm:pt-5 sm:pb-4 sm:text-center",
         text() ? "to-tile-stated" : "to-tile-pending",
       ]}
     >
-      <div class="sm:grid sm:h-20 sm:w-full sm:place-items-center">
+      <div class="sm:grid sm:min-h-14 sm:w-full sm:place-items-center">
         <Show
           when={text()}
           fallback={
-            <Show when={estimate()} fallback={unknown}>
+            <Show when={estimate()} fallback={<UnknownPay />}>
               {(range) => (
                 <span class="flex flex-col leading-tight">
                   <span class="text-xl font-semibold text-brand tabular-nums">
@@ -85,7 +89,7 @@ export function SalaryTile(props: { job: Job }) {
           )}
         </Show>
       </div>
-      <div class="order-first text-sm/5.5 font-semibold uppercase sm:order-0 sm:mt-3">
+      <div class="order-first w-full text-sm/5.5 font-semibold uppercase sm:order-0 sm:mt-3">
         {text()
           ? t("SALARY.TITLE")
           : estimate()
@@ -98,15 +102,18 @@ export function SalaryTile(props: { job: Job }) {
           when={text()}
           fallback={
             <Show when={estimate()} fallback={<li>{t("SALARY.PENDING")}</li>}>
-              <li class="flex items-center gap-0.5">
+              <li class="flex items-start gap-1">
                 <span
-                  class="icon-[lucide--sparkles] size-3"
+                  class="mt-0.5 icon-[lucide--sparkles] size-3 shrink-0"
                   aria-hidden="true"
                 />
                 {t("SALARY.ESTIMATE_BY", { app: env.VITE_APP_NAME })}
               </li>
-              <li class="flex items-center gap-0.5">
-                <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+              <li class="flex items-start gap-1">
+                <span
+                  class="mt-0.5 icon-[lucide--check] size-3 shrink-0"
+                  aria-hidden="true"
+                />
                 {t(
                   estimate()?.day ? "SALARY.PER_DAY" : "SALARY.FULL_TIME_YEAR",
                 )}
@@ -114,8 +121,11 @@ export function SalaryTile(props: { job: Job }) {
             </Show>
           }
         >
-          <li class="flex items-center gap-0.5">
-            <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+          <li class="flex items-start gap-1">
+            <span
+              class="mt-0.5 icon-[lucide--check] size-3 shrink-0"
+              aria-hidden="true"
+            />
             {props.job.pay_elsewhere
               ? t("SALARY.STATED_ON", {
                   source: sourceName(props.job.pay_elsewhere.source),
@@ -128,8 +138,11 @@ export function SalaryTile(props: { job: Job }) {
           </li>
           <Show when={parts()?.period}>
             {(period) => (
-              <li class="flex items-center gap-0.5">
-                <span class="icon-[lucide--check] size-3" aria-hidden="true" />
+              <li class="flex items-start gap-1">
+                <span
+                  class="mt-0.5 icon-[lucide--check] size-3 shrink-0"
+                  aria-hidden="true"
+                />
                 {period()}
               </li>
             )}
@@ -137,17 +150,20 @@ export function SalaryTile(props: { job: Job }) {
         </Show>
         <Show when={parts()?.yearly}>
           {(yearly) => (
-            <li class="flex items-center gap-0.5">
-              <span class="icon-[lucide--calendar] size-3" aria-hidden="true" />
+            <li class="flex items-start gap-1">
+              <span
+                class="mt-0.5 icon-[lucide--calendar] size-3 shrink-0"
+                aria-hidden="true"
+              />
               {yearly()}
             </li>
           )}
         </Show>
         <Show when={converted()}>
           {(about) => (
-            <li class="flex items-center gap-0.5">
+            <li class="flex items-start gap-1">
               <span
-                class="icon-[lucide--arrow-left-right] size-3"
+                class="mt-0.5 icon-[lucide--arrow-left-right] size-3 shrink-0"
                 aria-hidden="true"
               />
               {about()}

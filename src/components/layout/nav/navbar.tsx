@@ -53,14 +53,14 @@ export function Navbar() {
           : "bg-card shadow-[inset_0_-0.5px_0_var(--color-border)]",
       ]}
     >
-      <div class="flex h-15 items-center gap-2 px-4 lg:grid lg:h-19 lg:grid-cols-[1fr_auto_1fr] lg:px-16">
+      <div class="flex h-15 items-center gap-2 px-4 lg:grid lg:h-19 lg:grid-cols-[auto_1fr_auto] lg:px-6 xl:grid-cols-[1fr_auto_1fr] xl:px-16">
         <div class="flex min-w-0 items-center gap-2 lg:gap-3">
           <MenuButton />
           <span class="max-lg:zoom-[0.7]">
             <Logo />
           </span>
         </div>
-        <nav class="hidden items-center rounded-[60px] bg-card p-1 pr-6 shadow-[0_0_2px_0.5px_rgb(0_10_20/0.04),0_0_8px_0_rgb(0_10_20/0.04)] lg:flex">
+        <nav class="hidden items-center justify-self-center rounded-[60px] bg-card p-1 pr-4 shadow-[0_0_2px_0.5px_rgb(0_10_20/0.04),0_0_8px_0_rgb(0_10_20/0.04)] lg:flex xl:pr-6">
           <div class="flex rounded-[36px] bg-foreground p-0.5">
             <For each={KIND_NAV}>
               {(item) => (
@@ -68,14 +68,14 @@ export function Navbar() {
                   href={segmentHref(item)}
                   aria-current={route.isActive(item.path) ? "page" : undefined}
                   data-selected={selected(item) ? "true" : undefined}
-                  class="flex h-8 w-30 items-center justify-center rounded-4xl text-sm font-semibold text-background data-selected:bg-card data-selected:text-foreground"
+                  class="flex h-8 w-24 items-center justify-center rounded-4xl text-sm font-semibold text-background xl:w-30 data-selected:bg-card data-selected:text-foreground"
                 >
                   {t(item.key)}
                 </a>
               )}
             </For>
           </div>
-          <div class="ml-6 flex items-center gap-11">
+          <div class="ml-4 flex items-center gap-4 xl:ml-6 xl:gap-11">
             <For each={[SALARIES_NAV, ...COLLECTIONS_NAV]}>
               {(item) => (
                 <a
@@ -97,7 +97,7 @@ export function Navbar() {
           </div>
         </nav>
         <div class="ml-auto flex items-center gap-2 lg:ml-0 lg:justify-end lg:gap-3">
-          <div class="hidden items-center lg:flex">
+          <div class="hidden items-center xl:flex">
             <LanguageToggle />
             <ThemeToggle />
           </div>

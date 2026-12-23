@@ -25,9 +25,9 @@ export default function JobCard(props: { job: Job }) {
     <Card
       role="article"
       variant="flat"
-      class="relative gap-0 py-0 hover:bg-card/30 sm:min-h-58 sm:pr-46"
+      class="relative gap-0 py-0 hover:bg-card/30 sm:min-h-58 sm:flex-row"
     >
-      <div class="flex min-w-0 flex-1 flex-col px-4 pt-4 sm:pr-0">
+      <div class="flex min-w-0 flex-1 flex-col px-4 pt-4">
         <div class="flex gap-4">
           <CompanyTile job={props.job} size="lg" />
           <div class="min-w-0 flex-1">
@@ -95,7 +95,7 @@ export default function JobCard(props: { job: Job }) {
           </a>
         </div>
       </div>
-      <div class="pointer-events-none p-1 sm:absolute sm:inset-y-1 sm:right-1 sm:w-41 sm:p-0">
+      <div class="pointer-events-none p-1 sm:w-42 sm:shrink-0 sm:pl-0">
         <SalaryTile job={props.job} />
       </div>
     </Card>

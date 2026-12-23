@@ -6,6 +6,8 @@
     "APPLICATIONS": "Bewerbungen",
     "SALARIES": "Gehälter",
     "SETTINGS": "Einstellungen",
+    "APPLICATIONS_SHORT": "Tracker",
+    "SETTINGS_SHORT": "Optionen",
     "EXPLORE": "Entdecken",
     "COLLECTIONS": "Sammlungen"
   },
@@ -191,7 +193,7 @@
   },
   "SIDE": {
     "ACTIVITY": "Deine Aktivität",
-    "LOCAL_NOTE": "Gemerkte Jobs und Bewerbungen bleiben in diesem Browser, bis es Konten gibt.",
+    "LOCAL_NOTE": "Gemerkte Jobs und Bewerbungen bleiben in diesem Browser, bis du dich anmeldest.",
     "SYNCED_NOTE": "Mit deinem Konto auf jedem Gerät synchronisiert."
   },
   "SAVED": {
