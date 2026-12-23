@@ -1,4 +1,5 @@
 import { useNavigate } from "@solidjs/router";
+import { createSignal, onSettled } from "solid-js";
 import { AppPage } from "@/components/layout/app/app-page";
 import { AccountSettings } from "@/components/pages/settings/account-settings";
 import { AppearanceSettings } from "@/components/pages/settings/appearance-settings";
@@ -18,6 +19,15 @@ export default function Settings() {
   const href = useHref();
   const navigate = useNavigate();
   const search = useRouteSearch(searches["/settings"]);
+  // The tabs are a row on phones, their arrow keys and what a screen reader says follow.
+  const [wide, setWide] = createSignal(true);
+  onSettled(() => {
+    const query = window.matchMedia("(min-width: 48rem)");
+    const follow = () => setWide(query.matches);
+    follow();
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  });
   return (
     <AppPage>
       <Card
@@ -25,7 +35,7 @@ export default function Settings() {
         class="mx-auto w-full max-w-240 gap-0 rounded-3xl py-0 md:min-h-160"
       >
         <Tabs
-          orientation="vertical"
+          orientation={wide() ? "vertical" : "horizontal"}
           value={search().tab}
           onValueChange={(value) =>
             navigate(

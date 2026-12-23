@@ -14,7 +14,7 @@ export function SettingsNav() {
     <div class="shrink-0 bg-card p-4 max-md:contents md:w-64">
       <TabsList
         size="nav"
-        class="max-md:justify-start max-md:rounded-none max-md:bg-card max-md:p-4 max-md:group-data-vertical/tabs:flex-row"
+        class="max-md:justify-start max-md:rounded-none max-md:bg-card max-md:p-4 max-md:group-data-horizontal/tabs:h-auto max-md:group-data-vertical/tabs:flex-row"
       >
         <For each={SETTINGS_TABS}>
           {(tab) => (
