@@ -5,7 +5,8 @@ export function searchReader(search: string) {
     str: (key: string, fallback = "") => params.get(key) ?? fallback,
     int: (key: string, fallback: number) => {
       const n = Number(params.get(key));
-      return Number.isSafeInteger(n) && n > 0 ? n : fallback;
+      // The API reads numbers as 32 bit.
+      return Number.isInteger(n) && n > 0 && n <= 0xffffffff ? n : fallback;
     },
     /** A comma separated list, kept to `values` in their order when given, each value once. */
     list: (key: string, values?: readonly string[]) => {

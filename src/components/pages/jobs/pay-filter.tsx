@@ -9,18 +9,29 @@ import {
 } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { useLocale, useT } from "@/i18n";
+import { cn } from "@/lib/utils/cn";
 import { money } from "@/lib/utils/format";
 import type { PayFacet } from "@/openapi";
 
-/** The pay chip, its steps and currency come with the counts, so it appears once they arrived. */
+/** The pay chip, its steps and currency come with the counts, a disabled chip holds its place until then. */
 export function PayFilter(props: {
   value: number;
   facet: () => PayFacet | null | undefined;
   link: (min: number) => string;
+  freelance: boolean;
 }) {
+  const t = useT();
   return (
     <Errored fallback={null}>
-      <Loading fallback={null}>
+      <Loading
+        fallback={
+          <Button variant="chip" size="chip" disabled>
+            <span class="icon-[lucide--banknote] size-3.5" aria-hidden="true" />
+            {t(props.freelance ? "FILTER.ANY_RATE" : "FILTER.ANY_PAY")}
+            <Caret />
+          </Button>
+        }
+      >
         <Show when={props.facet()?.steps.length ? props.facet() : null}>
           {(facet) => (
             <PaySlider facet={facet()} value={props.value} link={props.link} />
@@ -59,10 +70,11 @@ function PaySlider(props: {
   const peak = () => Math.max(1, ...bands());
   const jobs = () => steps()[at() - 1]?.jobs;
   const name = () => t(props.facet.per_day ? "FILTER.RATE" : "FILTER.PAY");
+  const [open, setOpen] = createSignal(false);
   return (
-    <Popover>
+    <Popover open={open()} onOpenChange={(next) => setOpen(next)}>
       <PopoverTrigger
-        aria-label={name()}
+        aria-label={`${name()}: ${label(applied(), props.value)}`}
         render={(trigger) => (
           <Button
             {...trigger}
@@ -83,7 +95,7 @@ function PaySlider(props: {
               <div
                 class={[
                   "flex-1 rounded-t-sm transition-colors",
-                  at() > 0 && i() + 1 >= at() ? "bg-brand" : "bg-muted",
+                  at() > 0 && i() + 1 >= at() ? "bg-brand" : "bg-foreground/20",
                 ]}
                 style={{ height: `${Math.max(6, (n / peak()) * 100)}%` }}
               />
@@ -120,7 +132,8 @@ function PaySlider(props: {
         </div>
         <a
           href={props.link(min(at()))}
-          class={buttonVariants({ size: "block" })}
+          class={cn(buttonVariants({ size: "block" }), "w-full")}
+          onClick={() => setOpen(false)}
         >
           {t("FILTER.SHOW")}
         </a>

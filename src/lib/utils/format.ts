@@ -1,44 +1,47 @@
-import type { Locale } from "@/i18n";
-import { intlLocale } from "@/lib/config/constants";
+import type { Locale, useT } from "@/i18n";
+import { intlLocale, SOURCE_NAMES } from "@/lib/config/constants";
 import type { Pay, PayPeriod } from "@/openapi";
 
 /** Today in the visitor's time zone, in the API's date format ("2026-12-17"). */
 export const today = () => Temporal.Now.plainDateISO().toString();
 
-/** A date ("2026-12-17") or a timestamp as a medium date in the visitor's time zone. */
-export function formatDay(value: string, locale: Locale): string {
-  const date =
-    value.length === 10
-      ? Temporal.PlainDate.from(value)
-      : Temporal.Instant.from(value)
-          .toZonedDateTimeISO(Temporal.Now.timeZoneId())
-          .toPlainDate();
-  return date.toLocaleString(intlLocale(locale), { dateStyle: "medium" });
-}
+/** The instant a day picked by hand is stored under, now for today, so entries of one day keep their order. */
+export const dayStamp = (day: string) =>
+  day === today() ? Temporal.Now.instant().toString() : `${day}T12:00:00Z`;
+
+/** The calendar day of a date ("2026-12-17") or a timestamp in the visitor's time zone. */
+export const dayOf = (value: string) =>
+  value.length === 10
+    ? Temporal.PlainDate.from(value)
+    : Temporal.Instant.from(value)
+        .toZonedDateTimeISO(Temporal.Now.timeZoneId())
+        .toPlainDate();
+
+/** A date or a timestamp as a medium date. */
+export const formatDay = (value: string, locale: Locale) =>
+  dayOf(value).toLocaleString(intlLocale(locale), { dateStyle: "medium" });
 
 export function ago(iso: string, locale: Locale): string {
-  const secs = Temporal.Instant.from(iso)
-    .since(Temporal.Now.instant())
-    .total("seconds");
-  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), {
-    numeric: "auto",
-  });
-  const units: [Intl.RelativeTimeFormatUnit, number][] = [
-    ["day", 86400],
-    ["hour", 3600],
-    ["minute", 60],
-  ];
-  for (const [unit, size] of units) {
-    if (Math.abs(secs) >= size)
-      return rtf.format(Math.round(secs / size), unit);
-  }
-  return rtf.format(0, "minute");
-}
-
-export function isNew(iso: string): boolean {
-  return (
-    Temporal.Now.instant().since(Temporal.Instant.from(iso)).total("hours") < 72
-  );
+  const then = Temporal.Instant.from(iso);
+  const minutes = then.since(Temporal.Now.instant()).total("minutes");
+  const format = (
+    n: number,
+    unit: Intl.RelativeTimeFormatUnit,
+    numeric: "auto" | "always" = "always",
+  ) =>
+    new Intl.RelativeTimeFormat(intlLocale(locale), { numeric }).format(
+      Math.trunc(n),
+      unit,
+    );
+  if (Math.abs(minutes) < 1) return format(0, "minute", "auto");
+  if (Math.abs(minutes) < 60) return format(minutes, "minute");
+  if (Math.abs(minutes) < 1440) return format(minutes / 60, "hour");
+  // From a day on by the calendar, as the full date beside it counts.
+  const days = Temporal.Now.plainDateISO().until(dayOf(iso)).days;
+  if (Math.abs(days) < 14) return format(days, "day", "auto");
+  if (Math.abs(days) < 31) return format(days / 7, "week");
+  if (Math.abs(days) < 366) return format(days / 30.44, "month");
+  return format(days / 365.25, "year");
 }
 
 /** "65.000 € to 80.000 € per year". Returns null when the posting states no figure. */
@@ -67,8 +70,10 @@ export function payRange(
   return pay.period ? `${range} ${words.per(pay.period)}` : range;
 }
 
-export function sourceName(source: string): string {
-  return source.replace(/^(ats|board|api|feed)\./, "");
+export function sourceName(source: string, t: ReturnType<typeof useT>): string {
+  if (source === "career-pages") return t("JOB.SOURCE_CAREER_PAGE");
+  const id = source.replace(/^(ats|board|api|feed)\./, "");
+  return SOURCE_NAMES[id] ?? id;
 }
 
 /** An amount in its currency, a plain number when the posting names none. */
@@ -77,9 +82,12 @@ export function money(
   currency: string | null | undefined,
   locale: Locale,
 ): string {
+  // Hourly pay often has cents.
+  const digits = Math.abs(amount) < 1000 && !Number.isInteger(amount) ? 2 : 0;
   return new Intl.NumberFormat(intlLocale(locale), {
     style: currency ? "currency" : "decimal",
     currency: currency ?? undefined,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(amount);
 }

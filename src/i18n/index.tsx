@@ -62,5 +62,20 @@ function useI18n(): I18n {
   return ctx;
 }
 
+type PluralKey = MessageKey extends infer K
+  ? K extends `${infer Base}_ONE`
+    ? Base
+    : never
+  : never;
+
+/** The `_ONE` or `_OTHER` text of a counted message, by the language's plural rules. */
+export function usePlural() {
+  const ctx = useI18n();
+  return (key: PluralKey, n: number) => {
+    const one = new Intl.PluralRules(ctx.locale()).select(n) === "one";
+    return ctx.t(one ? `${key}_ONE` : `${key}_OTHER`, { n });
+  };
+}
+
 export const useT = () => useI18n().t;
 export const useLocale = () => useI18n().locale;

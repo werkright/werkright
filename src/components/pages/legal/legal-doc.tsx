@@ -22,7 +22,11 @@ export function LegalDoc(props: {
     email: legal().email,
   });
   return (
-    <Card role="article" variant="flat" class="block max-w-208.25 p-6">
+    <Card
+      role="article"
+      variant="flat"
+      class="mx-auto block w-full max-w-208.25 p-6"
+    >
       <p class="text-[13px] text-muted-foreground">{t(props.updated)}</p>
       <p class="mt-4 text-sm/5.25 whitespace-pre-line">
         {t(props.intro, values())}

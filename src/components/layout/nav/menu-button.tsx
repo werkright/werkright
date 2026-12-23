@@ -1,22 +1,28 @@
 import { For } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { ALL_NAV, SIGNIN_NAV } from "@/lib/config/constants";
+import { AGENT_NAV, ALL_NAV, SIGNIN_NAV } from "@/lib/config/constants";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PreferenceItems } from "../preference-items";
 
 /** Jobright's hamburger at the left of the phone header, every page link. */
 export function MenuButton() {
   const t = useT();
   const href = useHref();
   const collections = useCollections();
-  const items = () => (collections.me() ? ALL_NAV : [...ALL_NAV, SIGNIN_NAV]);
+  const items = () => [
+    ...ALL_NAV,
+    AGENT_NAV,
+    ...(collections.me() ? [] : [SIGNIN_NAV]),
+  ];
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -43,6 +49,8 @@ export function MenuButton() {
             </DropdownMenuItem>
           )}
         </For>
+        <DropdownMenuSeparator />
+        <PreferenceItems />
       </DropdownMenuContent>
     </DropdownMenu>
   );

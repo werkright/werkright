@@ -43,21 +43,25 @@ export default function SalaryRange(props: {
           style={{ left: at(props.range.median) }}
         />
       </div>
-      <dl class="grid grid-cols-3 gap-2 text-sm">
-        <div>
+      <dl class="grid gap-2 text-sm sm:grid-cols-3">
+        <div class="max-sm:flex max-sm:justify-between max-sm:gap-3">
           <dt class="text-muted-foreground">{t("SALARIES.LOW")}</dt>
-          <dd class="font-semibold">{props.format(props.range.p10)}</dd>
+          <dd class="font-semibold max-sm:text-right">
+            {props.format(props.range.p10)}
+          </dd>
         </div>
-        <div class="text-center">
+        <div class="max-sm:flex max-sm:justify-between max-sm:gap-3 sm:text-center">
           <dt class="text-muted-foreground">{t("SALARIES.MIDDLE")}</dt>
-          <dd class="font-semibold">
+          <dd class="font-semibold max-sm:text-right">
             {props.format(props.range.p25)} {t("PAY.TO")}{" "}
             {props.format(props.range.p75)}
           </dd>
         </div>
-        <div class="text-right">
+        <div class="max-sm:flex max-sm:justify-between max-sm:gap-3 sm:text-right">
           <dt class="text-muted-foreground">{t("SALARIES.HIGH")}</dt>
-          <dd class="font-semibold">{props.format(props.range.p90)}</dd>
+          <dd class="font-semibold max-sm:text-right">
+            {props.format(props.range.p90)}
+          </dd>
         </div>
       </dl>
     </div>

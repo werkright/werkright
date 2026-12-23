@@ -13,8 +13,28 @@ import {
 } from "@/openapi";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
+/** Sources whose id does not read as the site's own name. */
+export const SOURCE_NAMES: Record<string, string> = {
+  arbeitnow: "Arbeitnow",
+  ashby: "Ashby",
+  eploy: "Eploy",
+  greenhouse: "Greenhouse",
+  lever: "Lever",
+  personio: "Personio",
+  "pinpointhq.com": "Pinpoint",
+  recruitee: "Recruitee",
+  "successfactors.com": "SuccessFactors",
+  talos: "Talos360",
+  teamtailor: "Teamtailor",
+  workable: "Workable",
+  "workday.com": "Workday",
+};
+
 export const PAGE_SIZE = 20;
+/** The API serves no page beyond this many jobs. */
+export const MAX_LISTED = 10_020;
 export const THEME_COOKIE = "theme";
+export const LANGUAGE_COOKIE = "language";
 export const SIDEBAR_COOKIE = "sidebar_collapsed";
 export const COOKIE_OPTIONS = {
   path: "/",
@@ -22,9 +42,12 @@ export const COOKIE_OPTIONS = {
   sameSite: "Lax",
 } as const;
 export const COLLECTIONS_STORAGE_KEY = "collections";
+/** What the API keeps of a note or a step's text and of any other field of an application. */
+export const MAX_NOTE = 4000;
+export const MAX_FIELD = 500;
 
 const LANGUAGE_META = {
-  en: { flag: "icon-[flag--us-4x3]", label: "LANGUAGE.EN", intl: "en-GB" },
+  en: { flag: "icon-[flag--gb-4x3]", label: "LANGUAGE.EN", intl: "en-GB" },
   de: { flag: "icon-[flag--de-4x3]", label: "LANGUAGE.DE", intl: "de-DE" },
 } as const satisfies Record<
   Locale,
@@ -432,6 +455,7 @@ export const SALARY_KIND_KEYS = {
     per: "SALARIES.PER_YEAR",
     basedOn: "SALARIES.BASED_ON",
     note: "SALARIES.NOTE",
+    tooFew: "SALARIES.TOO_FEW",
     similar: "SALARIES.SIMILAR",
     similarText: "DETAIL.TOOL_SIMILAR",
   },
@@ -442,6 +466,7 @@ export const SALARY_KIND_KEYS = {
     per: "SALARIES.PER_DAY",
     basedOn: "SALARIES.BASED_ON_PROJECTS",
     note: "SALARIES.NOTE_RATE",
+    tooFew: "SALARIES.TOO_FEW_RATE",
     similar: "SALARIES.SIMILAR_RATE",
     similarText: "DETAIL.TOOL_SIMILAR_RATE",
   },
@@ -464,12 +489,31 @@ export const COUNT_KEYS = {
   },
 } as const satisfies Record<JobKind, Record<"one" | "other", MessageKey>>;
 
+/** The landing page's words for the category it shows. */
+export const LANDING_KIND_KEYS = {
+  job: {
+    open: "HOME.STAT_OPEN",
+    pay: "HOME.STAT_PAY",
+    browse: "HOME.F1_CTA",
+    live: "HOME.LIVE_LIGHT",
+    bubble: "HOME.BUBBLE",
+    search: "HOME.SEARCH_TITLE",
+  },
+  freelance: {
+    open: "HOME.STAT_OPEN_FREELANCE",
+    pay: "HOME.STAT_PAY_FREELANCE",
+    browse: "HOME.F1_CTA_FREELANCE",
+    live: "HOME.LIVE_LIGHT_FREELANCE",
+    bubble: "HOME.BUBBLE_FREELANCE",
+    search: "HOME.SEARCH_TITLE_FREELANCE",
+  },
+} as const satisfies Record<JobKind, Record<string, MessageKey>>;
+
 export const COLLECTIONS_NAV: NavItem[] = [
   { icon: "icon-[lucide--heart]", key: "NAV.SAVED", path: "/saved" },
   {
     icon: "icon-[lucide--list-checks]",
     key: "NAV.APPLICATIONS",
-    short: "NAV.APPLICATIONS_SHORT",
     path: "/applications",
   },
 ];
@@ -477,14 +521,19 @@ export const COLLECTIONS_NAV: NavItem[] = [
 export const SETTINGS_NAV: NavItem = {
   icon: "icon-[lucide--settings]",
   key: "NAV.SETTINGS",
-  short: "NAV.SETTINGS_SHORT",
   path: "/settings",
+};
+
+export const AGENT_NAV: NavItem = {
+  icon: "icon-[lucide--bot]",
+  key: "GET_AGENT.TITLE",
+  path: "/get-agent",
 };
 
 /** Sidebar sections in Jobright's order, each with its small muted label. */
 export const SIDEBAR_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
   { label: "NAV.EXPLORE", items: EXPLORE_NAV },
-  { label: "NAV.COLLECTIONS", items: COLLECTIONS_NAV },
+  { label: "NAV.COLLECTIONS", items: [...COLLECTIONS_NAV, AGENT_NAV] },
 ];
 
 /** Pages drawn in Jobright's landing layout instead of the app shell. */
@@ -492,6 +541,8 @@ export const LANDING_ROUTES: Pathname[] = ["/", "/signin"];
 
 /** Jobright forces the icon rail up to 1280px wide. */
 export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
+
+export const SAVED_TAB_VALUES = ["all", "open", "searches"] as const;
 
 export const SETTINGS_TAB_VALUES = ["appearance", "data", "account"] as const;
 type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
@@ -536,15 +587,34 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",
   "/terms": "TERMS.TITLE",
-  "/agent": null,
+  "/agent": "GET_AGENT.NAV",
   "/get-agent": "GET_AGENT.NAV",
+};
+
+/** Pages with a description of their own for search engines, the rest use the site's. */
+export const PAGE_DESCRIPTIONS: Partial<Record<Pathname, MessageKey>> = {
+  "/jobs": "META.JOBS",
+  "/freelance": "META.FREELANCE",
+  "/salaries": "META.SALARIES",
+};
+
+const PRIVACY_NAV: NavItem = {
+  icon: "icon-[lucide--shield]",
+  key: "PRIVACY.TITLE",
+  path: "/privacy",
+};
+
+const IMPRINT_NAV: NavItem = {
+  icon: "icon-[lucide--scale]",
+  key: "IMPRINT.TITLE",
+  path: "/imprint",
 };
 
 /** Footer links every page must carry, the imprint by law. */
 export const LEGAL_NAV: NavItem[] = [
-  { icon: "icon-[lucide--shield]", key: "PRIVACY.TITLE", path: "/privacy" },
+  PRIVACY_NAV,
   { icon: "icon-[lucide--file-text]", key: "TERMS.TITLE", path: "/terms" },
-  { icon: "icon-[lucide--scale]", key: "IMPRINT.TITLE", path: "/imprint" },
+  IMPRINT_NAV,
 ];
 
 export const IMPRINT_SECTIONS: LegalSection[] = [
@@ -586,12 +656,6 @@ export const TERMS_SECTIONS: LegalSection[] = [
   { title: "TERMS.CHANGES_TITLE", body: "TERMS.CHANGES_BODY" },
   { title: "TERMS.LAW_TITLE", body: "TERMS.LAW_BODY" },
 ];
-
-const AGENT_NAV: NavItem = {
-  icon: "icon-[lucide--bot]",
-  key: "GET_AGENT.TITLE",
-  path: "/get-agent",
-};
 
 export const SIGNIN_NAV: NavItem = {
   icon: "icon-[lucide--log-in]",
@@ -814,7 +878,6 @@ export const FILM_STATUSES: { id: ApplicationStatus; class: string }[] = [
 /** What an ad on the landing page's first picture is praised for. */
 export const LANDING_AD_FACTS: MessageKey[] = [
   "HOME.ART.PAY_STATED",
-  "HOME.ART.DIRECT",
   "HOME.ART.ORIGINAL",
 ];
 
@@ -850,13 +913,13 @@ export const LANDING_REPOS = [
 /** Scroll distance per feature step on the landing page, Jobright's 916px. */
 export const LANDING_STEP_PX = 916;
 
-export const LANDING_FAQ: { q: MessageKey; a: MessageKey }[] = [
+export const LANDING_FAQ: { q: MessageKey; a: MessageKey; link?: NavItem }[] = [
   { q: "HOME.FAQ_SOURCE_Q", a: "HOME.FAQ_SOURCE_A" },
   { q: "HOME.FAQ_FREE_Q", a: "HOME.FAQ_FREE_A" },
   { q: "HOME.FAQ_ACCOUNT_Q", a: "HOME.FAQ_ACCOUNT_A" },
   { q: "HOME.FAQ_SALARY_Q", a: "HOME.FAQ_SALARY_A" },
   { q: "HOME.FAQ_REGIONS_Q", a: "HOME.FAQ_REGIONS_A" },
-  { q: "HOME.FAQ_DATA_Q", a: "HOME.FAQ_DATA_A" },
+  { q: "HOME.FAQ_DATA_Q", a: "HOME.FAQ_DATA_A", link: PRIVACY_NAV },
   { q: "HOME.FAQ_CODE_Q", a: "HOME.FAQ_CODE_A" },
-  { q: "HOME.FAQ_MORE_Q", a: "HOME.FAQ_MORE_A" },
+  { q: "HOME.FAQ_MORE_Q", a: "HOME.FAQ_MORE_A", link: IMPRINT_NAV },
 ];

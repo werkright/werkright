@@ -1,26 +1,17 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 
-/** Jobright's tool card, icon, title, muted line and a chevron, the first one shimmering in mint. */
+/** Jobright's tool card, icon, title, muted line and a chevron. */
 export function ToolCard(props: {
   href: string;
   icon: string;
   title: string;
   text: string;
-  active?: boolean;
-  external?: boolean;
 }) {
   return (
     <a
       href={props.href}
-      target={props.external ? "_blank" : undefined}
-      rel={props.external ? "noopener" : undefined}
-      class={cn(
-        buttonVariants({
-          variant: props.active ? "tool-active" : "tool",
-          size: "tool",
-        }),
-      )}
+      class={cn(buttonVariants({ variant: "tool", size: "tool" }))}
     >
       <span class="flex items-center justify-between">
         <span class={[props.icon, "size-4"]} aria-hidden="true" />

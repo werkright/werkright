@@ -1,5 +1,6 @@
 import type { Job } from "@/openapi";
 import { cn } from "@/lib/utils/cn";
+import { ProviderLogo } from "./provider-logo";
 
 const TILE_SIZES = {
   sm: "size-10 rounded-lg p-1.5",
@@ -8,7 +9,7 @@ const TILE_SIZES = {
   ticker: "size-9 rounded-[7px] p-1.5 lg:size-12 lg:rounded-[10px] lg:p-2",
 };
 
-/** Where Jobright shows the company logo: public/providers/<source id>.svg, the board or ATS the job comes from, until sources give company logos. */
+/** Where Jobright shows the company logo, the logo of the board or ATS the job comes from, until sources give company logos. */
 export function CompanyTile(props: {
   job: Job;
   size: keyof typeof TILE_SIZES;
@@ -20,9 +21,8 @@ export function CompanyTile(props: {
         TILE_SIZES[props.size],
       )}
     >
-      <img
-        src={`/providers/${props.job.source}.svg`}
-        alt=""
+      <ProviderLogo
+        source={props.job.source}
         class="size-full object-contain"
       />
     </div>

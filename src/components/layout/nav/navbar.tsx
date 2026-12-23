@@ -1,6 +1,7 @@
 import { For, Show, createSignal, onSettled } from "solid-js";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useLandingKind } from "@/hooks/ui/use-landing-kind";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
@@ -23,6 +24,7 @@ export function Navbar() {
   const t = useT();
   const href = useHref();
   const route = useCurrentRoute();
+  const signinHref = useSigninHref();
   const collections = useCollections();
   // Jobright's header is part of the mint hero at the top and turns white once scrolled.
   const [scrolled, setScrolled] = createSignal(false);
@@ -36,7 +38,7 @@ export function Navbar() {
   const onLanding = () => route.current() === "/";
   // On the landing page the switch picks the category the page shows, elsewhere it navigates.
   const selected = (item: (typeof KIND_NAV)[number]) =>
-    onLanding() ? landing.kind() === item.kind : route.isActive(item.path);
+    landing.kind() === item.kind;
   const segmentHref = (item: (typeof KIND_NAV)[number]) =>
     onLanding()
       ? href("/", undefined, {
@@ -97,16 +99,18 @@ export function Navbar() {
           </div>
         </nav>
         <div class="ml-auto flex items-center gap-2 lg:ml-0 lg:justify-end lg:gap-3">
-          <div class="hidden items-center xl:flex">
+          <div class="hidden items-center lg:flex">
             <LanguageToggle />
-            <ThemeToggle />
+            <span class="hidden xl:block">
+              <ThemeToggle />
+            </span>
           </div>
           <Show
             when={collections.me()}
             fallback={
               <>
                 <a
-                  href={href("/signin")}
+                  href={signinHref()}
                   class={cn(
                     buttonVariants({ variant: "soft", size: "header" }),
                     "hidden lg:inline-flex",
@@ -115,7 +119,7 @@ export function Navbar() {
                   {t("TOP.SIGN_IN")}
                 </a>
                 <a
-                  href={href("/signin")}
+                  href={signinHref()}
                   class="hidden text-sm/5 font-bold whitespace-nowrap uppercase min-[400px]:inline lg:hidden"
                 >
                   {t("TOP.SIGN_IN")}
@@ -125,21 +129,23 @@ export function Navbar() {
           >
             {(me) => <UserMenu me={me()} />}
           </Show>
-          <a
-            href={href(landing.list())}
-            class={cn(
-              buttonVariants({ size: "header" }),
-              "hidden font-bold lg:inline-flex",
-            )}
-          >
-            {t("TOP.START")}
-          </a>
-          <a
-            href={href(landing.list())}
-            class={cn(buttonVariants({ size: "header-sm" }), "lg:hidden")}
-          >
-            {t("TOP.START")}
-          </a>
+          <Show when={!collections.me()}>
+            <a
+              href={href(landing.list())}
+              class={cn(
+                buttonVariants({ size: "header" }),
+                "hidden font-bold lg:inline-flex",
+              )}
+            >
+              {t("TOP.START")}
+            </a>
+            <a
+              href={href(landing.list())}
+              class={cn(buttonVariants({ size: "header-sm" }), "lg:hidden")}
+            >
+              {t("TOP.START")}
+            </a>
+          </Show>
         </div>
       </div>
     </header>

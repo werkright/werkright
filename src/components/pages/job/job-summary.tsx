@@ -9,7 +9,7 @@ import { Show } from "solid-js";
 /** Company, title and the two column facts at the top of the detail card. */
 export function JobSummary(props: {
   job: JobDetail;
-  translation: Translation | undefined;
+  translation: Translation | null | undefined;
 }) {
   const locale = useLocale();
   const title = () =>
@@ -25,12 +25,18 @@ export function JobSummary(props: {
       <div class="flex items-center gap-3 text-sm">
         <CompanyTile job={props.job} size="sm" />
         <span>
-          <span class="font-medium">{props.job.company}</span>
-          {" · "}
+          <Show when={props.job.company}>
+            {(company) => (
+              <>
+                <span class="font-medium">{company()}</span>
+                {" · "}
+              </>
+            )}
+          </Show>
           {ago(props.job.posted_at ?? props.job.first_seen, locale())}
         </span>
       </div>
-      <h2 class="mt-3 text-xl/6 font-bold">{title().shown}</h2>
+      <h1 class="mt-3 text-xl/6 font-bold wrap-anywhere">{title().shown}</h1>
       <Show when={title().original}>
         {(original) => (
           <p lang="de" class="mt-1 text-sm text-muted-foreground">
@@ -39,7 +45,7 @@ export function JobSummary(props: {
         )}
       </Show>
       <div class="mt-10">
-        <JobFacts job={props.job} columns={2} withSource />
+        <JobFacts job={props.job} detail={props.job} />
       </div>
     </div>
   );

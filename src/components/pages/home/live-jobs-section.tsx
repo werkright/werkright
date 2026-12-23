@@ -1,6 +1,10 @@
 import { env } from "virtual:solid-env/client";
 import { For } from "solid-js";
+import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { LANDING_KIND_KEYS } from "@/lib/config/constants";
+import { jobParam, jobPath } from "@/lib/utils/slug";
 import type { Page } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { Container } from "@/components/layout/container";
@@ -10,25 +14,32 @@ import { PixelHeart } from "./art";
 export function LiveJobsSection(props: { jobs: Page }) {
   const t = useT();
   const locale = useLocale();
+  const href = useHref();
+  const landing = useLandingKind();
   return (
     <section class="pt-6 lg:pt-0">
       <Container class="relative text-center">
         <h2 class="font-display text-[32px]/8 font-semibold uppercase lg:text-[64px]/16 lg:font-normal">
-          <b>{props.jobs.total.toLocaleString(locale())}+</b>
+          <b>{props.jobs.total.toLocaleString(locale())}</b>
           <br />
-          {t("HOME.LIVE_LIGHT")}
+          {t(LANDING_KIND_KEYS[landing.kind()].live)}
           <b>{t("HOME.LIVE_BOLD")}</b>
         </h2>
-        <PixelHeart class="absolute -top-2 right-5 hidden w-29 rotate-12 lg:block" />
+        <PixelHeart class="absolute -top-2 right-5 hidden w-29 rotate-12 xl:block" />
       </Container>
 
-      <div class="mt-4 overflow-hidden lg:mt-16" aria-hidden="true">
-        <div class="flex w-max animate-[marquee_60s_linear_infinite] gap-4 motion-reduce:animate-none">
+      <div class="mt-4 overflow-hidden lg:mt-16">
+        <div class="flex w-max animate-[marquee_60s_linear_infinite] gap-4 focus-within:paused hover:paused motion-reduce:animate-none">
           <For each={[...props.jobs.jobs, ...props.jobs.jobs]}>
-            {(job) => (
-              <div class="flex h-50 w-80 flex-col rounded-r-[40px] rounded-bl-[40px] bg-card p-4 shadow-[inset_0_0_0_0.5px_var(--color-foreground)] lg:h-82 lg:w-87 lg:p-6">
+            {(job, i) => (
+              <a
+                href={href(jobPath(job), { id: jobParam(job) })}
+                aria-hidden={i() < props.jobs.jobs.length ? undefined : "true"}
+                tabindex={i() < props.jobs.jobs.length ? undefined : -1}
+                class="flex h-50 w-80 flex-col rounded-r-[40px] rounded-bl-[40px] bg-card p-4 shadow-[inset_0_0_0_0.5px_var(--color-foreground)] lg:h-82 lg:w-87 lg:p-6"
+              >
                 <span class="icon-[lucide--briefcase] size-5 lg:size-6" />
-                <div class="mt-2 line-clamp-3 text-sm/5 lg:mt-2 lg:line-clamp-5 lg:text-lg/6 lg:font-light">
+                <div class="mt-2 line-clamp-3 text-sm/5 wrap-anywhere hyphens-auto lg:mt-2 lg:line-clamp-5 lg:text-lg/6 lg:font-light">
                   {job.title}
                 </div>
                 <div class="mt-auto flex items-center gap-2">
@@ -40,7 +51,7 @@ export function LiveJobsSection(props: { jobs: Page }) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </a>
             )}
           </For>
         </div>

@@ -16,7 +16,7 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
-          "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
+          "bg-destructive/10 hover:ring-1 hover:ring-destructive/40 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         // Jobright's mint action with an uppercase label.
         brand:
@@ -31,12 +31,10 @@ const buttonVariants = cva(
         chip: "bg-card font-normal ring-1 ring-border ring-inset hover:bg-accent aria-expanded:bg-accent",
         "chip-active":
           "bg-brand/10 font-normal ring-1 ring-brand/40 ring-inset hover:bg-brand/15",
-        // Jobright's AI tool cards in the detail page's right column.
+        // Jobright's tool cards in the detail page's right column.
         tool: "bg-card text-left font-normal ring-1 ring-border ring-inset hover:bg-accent",
-        "tool-active":
-          "bg-linear-to-r from-brand/40 via-info/10 to-brand/40 text-left font-normal hover:from-brand/50",
         // Jobright's sidebar and settings rows.
-        nav: "justify-start font-[420] hover:bg-accent aria-[current=page]:bg-selected group-has-data-pending/nav:aria-[current=page]:bg-transparent data-pending:bg-selected",
+        nav: "justify-start font-[420] hover:bg-accent aria-[current=page]:bg-selected group-has-data-pending/nav:not-data-pending:aria-[current=page]:bg-transparent data-pending:bg-selected",
       },
       size: {
         default:
@@ -65,7 +63,7 @@ const buttonVariants = cva(
         chip: "h-8 gap-1.5 rounded-lg px-2.5 text-[13px]",
         row: "h-8 w-full gap-1.5 rounded-lg px-2 text-[13px]",
         "row-lg": "h-10 w-full gap-2 rounded-lg px-3 text-[13px] font-medium",
-        block: "h-10 w-70 rounded-full text-[15px] font-semibold",
+        block: "h-10 w-70 max-w-full rounded-full text-[15px] font-semibold",
         tool: "h-auto w-full flex-col items-stretch gap-0.5 rounded-xl p-3 whitespace-normal",
         avatar: "size-9 overflow-hidden rounded-full p-0",
       },

@@ -3,6 +3,7 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { SETTINGS_NAV } from "@/lib/config/constants";
@@ -14,19 +15,20 @@ export function SidebarFooter() {
   const t = useT();
   const href = useHref();
   const route = useCurrentRoute();
+  const signinHref = useSigninHref();
   const collections = useCollections();
   return (
     <>
-      <div class="flex shrink-0 justify-center px-4 py-3 shadow-[inset_0_1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:hidden">
+      <div class="flex shrink-0 justify-center px-4 py-3 shadow-[inset_0_1px_0_var(--color-border)] wide:group-data-[collapsed=false]/sidebar:hidden">
         <SidebarMoreMenu />
       </div>
-      <div class="hidden h-16 shrink-0 items-center px-4 shadow-[inset_0_1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:flex">
+      <div class="hidden h-16 shrink-0 items-center px-4 shadow-[inset_0_1px_0_var(--color-border)] wide:group-data-[collapsed=false]/sidebar:flex">
         <div class="min-w-0 flex-1">
           <Show
             when={collections.me()}
             fallback={
               <SidebarLink
-                href={href("/signin")}
+                href={signinHref()}
                 icon="icon-[lucide--log-in]"
                 label={t("TOP.SIGN_IN")}
                 rail={false}
@@ -43,8 +45,11 @@ export function SidebarFooter() {
             )}
           </Show>
         </div>
-        <LanguageToggle />
-        <ThemeToggle />
+        {/* An account needs the room for its name, both stay in the settings. */}
+        <Show when={!collections.me()}>
+          <LanguageToggle />
+          <ThemeToggle />
+        </Show>
         <SidebarLink
           href={href(SETTINGS_NAV.path)}
           icon={SETTINGS_NAV.icon}

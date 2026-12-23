@@ -1,18 +1,18 @@
-import { Card } from "@/components/ui/card";
-import { For, Show, createUniqueId } from "solid-js";
-import { CompanyTile } from "@/components/elements/job/company-tile";
+import { For, Show, createSignal, createUniqueId } from "solid-js";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
-import { useCollections } from "@/components/provider/state/collections-provider";
+import { CompanyTile } from "@/components/elements/job/company-tile";
+import { AddApplication } from "@/components/pages/applications/add-application";
 import { AddStep } from "@/components/pages/applications/add-step";
-import { ApplicationTrack } from "@/components/pages/applications/application-track";
-import { Badge } from "@/components/ui/badge";
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Field, FieldLabel } from "@/components/ui/field";
+  ApplicationNote,
+  UNSAVED_NOTES,
+} from "@/components/pages/applications/application-note";
+import { ApplicationTrack } from "@/components/pages/applications/application-track";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { DateInput } from "@/components/ui/date-input";
+import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Select,
   SelectContent,
@@ -20,42 +20,70 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
 import { Direction, type ApplicationDetail } from "@/openapi";
-import { isOverdue } from "@/lib/utils/applications";
+import { isOpen, isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 
-const TRIGGER =
-  "flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded-md px-3 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50";
-
-/** One tracked application: stage, follow up date and remove, its steps as a time line, a note. */
+/** One tracked application: its stage, its steps as a time line, the note, and a quiet line of actions. */
 export function ApplicationRow(props: { application: ApplicationDetail }) {
   const t = useT();
   const locale = useLocale();
   const href = useHref();
   const collections = useCollections();
   const a = () => props.application;
+  const [editing, setEditing] = createSignal(() => UNSAVED_NOTES.has(a().id));
   const followUpId = createUniqueId();
   const statuses = () =>
     STATUSES.map((status) => ({
       value: status,
       label: t(STATUS_LABELS[status]),
     }));
+  // The focus moves on to a neighbour, it was inside the row that goes away.
+  const remove = () => {
+    const row = document.getElementById(`application-${a().id}`);
+    const next = row?.nextElementSibling ?? row?.previousElementSibling;
+    collections.remove(a().id);
+    setTimeout(() =>
+      (next ?? document.querySelector("main"))
+        ?.querySelector<HTMLElement>("a, button, input")
+        ?.focus(),
+    );
+  };
   const inbound = () => a().direction === Direction.inbound;
-  const started = () => a().applied_at ?? a().created_at;
+  const hasFollowUp = () => isOpen(a().status) || a().follow_up !== null;
   // A listed job opens its page, any other the employer's ad.
   const link = () => {
     const job = a().job;
     if (job) return href(jobPath(job), { id: jobParam(job) });
-    return a().url ?? undefined;
+    const url = a().url;
+    return url && /^https?:\/\//i.test(url) ? url : undefined;
+  };
+  const facts = () => {
+    const source = a().source ?? a().job?.source;
+    return [
+      a().company ??
+        (source && t("JOB.VIA", { source: sourceName(source, t) })),
+      a().location,
+      a().pay_text,
+      t(inbound() ? "APPLICATIONS.RECEIVED_ON" : "APPLICATIONS.APPLIED_ON", {
+        date: formatDay(a().applied_at ?? a().created_at, locale()),
+      }),
+    ]
+      .filter(Boolean)
+      .join(" · ");
   };
   return (
-    <Card role="article" variant="flat" class="gap-3 p-4">
-      <div class="flex flex-wrap items-center gap-3">
+    <Card
+      role="article"
+      variant="flat"
+      class="scroll-mt-20 gap-4 p-4"
+      id={`application-${a().id}`}
+    >
+      <div class="flex flex-wrap items-start gap-3">
         <Show
           when={a().job}
           fallback={
@@ -73,11 +101,11 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
         >
           {(job) => <CompanyTile job={job()} size="sm" />}
         </Show>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-3.5rem)]">
           <Show
             when={link()}
             fallback={
-              <span class="line-clamp-2 text-base font-semibold">
+              <span class="line-clamp-2 text-base/5 font-semibold wrap-anywhere">
                 {a().title}
               </span>
             }
@@ -87,49 +115,16 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
                 href={url()}
                 target={a().job ? undefined : "_blank"}
                 rel={a().job ? undefined : "noopener noreferrer"}
-                class="line-clamp-2 text-base font-semibold hover:underline"
+                class="line-clamp-2 text-base/5 font-semibold wrap-anywhere hover:underline"
               >
                 {a().title}
               </a>
             )}
           </Show>
-          <div class="truncate text-[13px] text-muted-foreground">
-            {a().company ?? sourceName(a().source ?? a().job?.source ?? "")} ·{" "}
-            {t(
-              inbound()
-                ? "APPLICATIONS.RECEIVED_ON"
-                : "APPLICATIONS.APPLIED_ON",
-              {
-                date: formatDay(started(), locale()),
-              },
-            )}
-          </div>
+          <p class="mt-1 line-clamp-4 text-[13px]/4.5 wrap-anywhere text-muted-foreground">
+            {facts()}
+          </p>
         </div>
-        <Show when={inbound()}>
-          <Badge variant="info">{t("APPLICATIONS.ENQUIRY")}</Badge>
-        </Show>
-        <Show when={isOverdue(a())}>
-          <Badge variant="info">{t("APPLICATIONS.OVERDUE")}</Badge>
-        </Show>
-        <Field
-          orientation="horizontal"
-          class="w-auto gap-2 text-muted-foreground"
-        >
-          <FieldLabel
-            for={followUpId}
-            class="text-[13px] leading-normal font-normal"
-          >
-            {t("APPLICATIONS.FOLLOW_UP")}
-          </FieldLabel>
-          <DateInput
-            id={followUpId}
-            value={a().follow_up ?? ""}
-            placeholder={t("APPLICATIONS.NO_DATE")}
-            onChange={(value) =>
-              collections.update(a().id, { follow_up: value || null })
-            }
-          />
-        </Field>
         <Select
           value={a().status}
           items={statuses()}
@@ -141,6 +136,7 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
           <SelectTrigger
             size="sm"
             variant="status"
+            class="max-sm:ml-13"
             aria-label={t("APPLICATIONS.STATUS")}
           >
             <SelectValue />
@@ -155,43 +151,101 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
             </For>
           </SelectContent>
         </Select>
-        <ConfirmAction
-          variant="ghost"
-          size="icon-sm"
-          label={t("APPLICATIONS.REMOVE")}
-          title={t("APPLICATIONS.REMOVE_TITLE")}
-          text={t("APPLICATIONS.REMOVE_TEXT", { title: a().title })}
-          confirm={t("APPLICATIONS.REMOVE")}
-          onConfirm={() => collections.remove(a().id)}
-        >
-          <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
-        </ConfirmAction>
       </div>
       <ApplicationTrack application={a()} />
-      <Collapsible defaultOpen={a().note !== ""}>
-        <div class="flex items-center gap-1 border-t pt-2">
+      <Show
+        when={editing()}
+        fallback={
+          <Show when={a().note}>
+            <p class="rounded-lg bg-muted px-3 py-2 text-[13px]/5 wrap-anywhere whitespace-pre-line">
+              {a().note}
+            </p>
+          </Show>
+        }
+      >
+        <ApplicationNote application={a()} />
+      </Show>
+      <div class="flex flex-wrap items-center gap-x-1 gap-y-2 border-t pt-3">
+        <Show when={hasFollowUp()}>
+          <Field
+            orientation="horizontal"
+            class="mr-2 w-auto gap-2 max-sm:mr-0 max-sm:basis-full"
+          >
+            <FieldLabel
+              for={followUpId}
+              class={
+                isOverdue(a())
+                  ? "text-[13px] leading-normal font-medium"
+                  : "text-[13px] leading-normal font-normal text-muted-foreground"
+              }
+            >
+              {t(
+                isOverdue(a())
+                  ? "APPLICATIONS.OVERDUE"
+                  : "APPLICATIONS.FOLLOW_UP",
+              )}
+            </FieldLabel>
+            <DateInput
+              id={followUpId}
+              class={isOverdue(a()) ? "bg-info/10 ring-info/50" : ""}
+              value={a().follow_up ?? ""}
+              placeholder={t("APPLICATIONS.NO_DATE")}
+              onChange={(value) =>
+                collections.update(a().id, { follow_up: value || null })
+              }
+            />
+          </Field>
+        </Show>
+        <div
+          class={[
+            "flex items-center gap-1 max-sm:-ml-2.5",
+            !hasFollowUp() && "-ml-2.5",
+          ]}
+        >
           <AddStep id={a().id} />
-          <CollapsibleTrigger class={TRIGGER}>
+          <Button
+            variant="ghost"
+            size="sm"
+            class="text-[13px]"
+            aria-expanded={editing() ? "true" : "false"}
+            aria-label={t(
+              editing()
+                ? "APPLICATIONS.NOTE_DONE"
+                : a().note
+                  ? "APPLICATIONS.NOTE_EDIT"
+                  : "APPLICATIONS.NOTE_ADD",
+            )}
+            onClick={() => setEditing(!editing())}
+          >
             <span
-              class="icon-[lucide--notebook-pen] size-4"
+              class={[
+                editing()
+                  ? "icon-[lucide--check]"
+                  : a().note
+                    ? "icon-[lucide--notebook-pen]"
+                    : "icon-[lucide--plus]",
+                "size-4",
+              ]}
               aria-hidden="true"
             />
-            {t("APPLICATIONS.NOTE")}
-          </CollapsibleTrigger>
+            {t(editing() ? "APPLICATIONS.NOTE_DONE" : "APPLICATIONS.NOTE")}
+          </Button>
         </div>
-        <CollapsibleContent class="pt-2">
-          <Textarea
-            aria-label={t("APPLICATIONS.NOTE")}
-            placeholder={t("APPLICATIONS.NOTE_PLACEHOLDER")}
-            value={a().note}
-            onInput={(event) =>
-              collections.update(a().id, {
-                note: event.currentTarget.value,
-              })
-            }
-          />
-        </CollapsibleContent>
-      </Collapsible>
+        <div class="ml-auto flex text-muted-foreground">
+          <AddApplication application={a()} />
+          <ConfirmAction
+            variant="ghost"
+            size="icon-sm"
+            label={t("APPLICATIONS.REMOVE")}
+            title={t("APPLICATIONS.REMOVE_TITLE")}
+            text={t("APPLICATIONS.REMOVE_TEXT", { title: a().title })}
+            confirm={t("APPLICATIONS.REMOVE")}
+            onConfirm={remove}
+          >
+            <span class="icon-[lucide--trash-2] size-4" aria-hidden="true" />
+          </ConfirmAction>
+        </div>
+      </div>
     </Card>
   );
 }

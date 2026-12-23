@@ -1,4 +1,4 @@
-import { getRequestEvent } from "@solidjs/web";
+import { getRequestEvent, markSafeError } from "@solidjs/web";
 import * as v from "valibot";
 import schema from "../../env";
 
@@ -27,6 +27,7 @@ export async function apiFetch<T>(url: string, init: RequestInit): Promise<T> {
     throw new Error("the API is only reachable from the server");
   const base = v.parse(schema.server.WR_API_URL, process.env.WR_API_URL);
   const res = await fetch(`${base}${url}`, {
+    signal: AbortSignal.timeout(8000),
     ...init,
     headers: {
       accept: "application/json",
@@ -35,7 +36,8 @@ export async function apiFetch<T>(url: string, init: RequestInit): Promise<T> {
       ...init.headers,
     },
   });
-  if (res.status === 404) throw new Error(NOT_FOUND);
+  // Marked safe, else a production server function replaces the message.
+  if (res.status === 404) throw markSafeError(new Error(NOT_FOUND));
   if (!res.ok) throw new ApiError(res.status);
   // 204 answers have no body.
   return JSON.parse((await res.text()) || "null");

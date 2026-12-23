@@ -165,6 +165,11 @@ export const Workplace = {
 export interface Job {
   /** The other sources that list the same job (services::jobs::dedup), their ads are on the job page. */
   also_on: string[];
+  /**
+   * When the job went offline, none while it is open.
+   * @nullable
+   */
+  closed_at?: string | null;
   /** @nullable */
   company?: string | null;
   contract?: ContractKind | null;
@@ -179,6 +184,11 @@ export interface Job {
   first_seen: string;
   id: number;
   ir35?: Ir35 | null;
+  /**
+   * The group's lead ad, this one when it leads, the page search engines should index. Two ads of the same job have
+   * the same.
+   */
+  lead_id: number;
   locations: string[];
   /**
    * Other places the same employer job is posted for (services::jobs::dedup), counted by their first location.
@@ -505,6 +515,14 @@ export interface ImportApplication {
 }
 
 /**
+ * A job the browser saved and when.
+ */
+export interface ImportSaved {
+  job_id: number;
+  saved_at: string;
+}
+
+/**
  * A job list search the user kept. `key` is the list path plus its query, so one search is kept once.
  */
 export interface SavedSearch {
@@ -528,7 +546,7 @@ export interface SavedSearch {
  */
 export interface ImportInput {
   applications: ImportApplication[];
-  saved: number[];
+  saved: ImportSaved[];
   searches?: SavedSearch[];
 }
 
@@ -548,11 +566,6 @@ export interface JobSource {
 }
 
 export type JobDetail = Job & {
-  /**
-   * When the job went offline, none while it is open.
-   * @nullable
-   */
-  closed_at?: string | null;
   /** Whether contact details were masked in `description`. */
   contact_hidden: boolean;
   /**
@@ -565,8 +578,6 @@ export type JobDetail = Job & {
    * @nullable
    */
   language?: string | null;
-  /** The group's lead ad, the page search engines should index for this job. */
-  lead_id: number;
   /**
    * Every source's ad of this job and of the same job in other places, the lead first, at most `SOURCES_SHOWN`.
    * Only this ad when nothing else lists it.
@@ -602,7 +613,7 @@ export interface Me {
 }
 
 export interface Page {
-  /** `total` is a lower bound: a search by words counts at most `COUNT_CAP` jobs. */
+  /** `total` is a lower bound, the count stopped before the last match. */
   capped: boolean;
   jobs: Job[];
   /**

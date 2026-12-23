@@ -9,6 +9,7 @@ import {
   AGENT_LOGIN,
   type AgentSystem,
 } from "@/lib/config/constants";
+import { downloadsFor } from "@/lib/utils/system";
 import { AgentSection } from "./agent-section";
 import { SetupStep } from "./setup-step";
 
@@ -25,7 +26,7 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
     <AgentSection title={t("GET_AGENT.SETUP_TITLE")}>
       <Tabs defaultValue={props.system ?? "windows"} class="gap-6">
         <TabsList>
-          <For each={AGENT_DOWNLOADS}>
+          <For each={downloadsFor(props.system)}>
             {(download) => (
               <TabsTrigger value={download.system} class="px-3">
                 {download.name}

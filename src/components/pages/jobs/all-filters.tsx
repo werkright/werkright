@@ -29,33 +29,44 @@ export type FilterGroup = {
   count: (value: string) => number | undefined;
 };
 
-function Group(props: { group: FilterGroup }) {
-  const on = (v: string) =>
-    v ? listOf(props.group.value).includes(v) : !props.group.value;
-  const chip = (v: string, text: string, n?: () => number | undefined) => (
+/** One chip of a group, "" is the one that clears it. */
+function Option(props: { group: FilterGroup; value: string }) {
+  const on = () =>
+    props.value
+      ? listOf(props.group.value).includes(props.value)
+      : !props.group.value;
+  return (
     <a
       href={props.group.link(
-        v && props.group.multi ? toggled(props.group.value, v) : v,
+        props.value && props.group.multi
+          ? toggled(props.group.value, props.value)
+          : props.value,
       )}
-      aria-current={on(v) ? "true" : undefined}
+      aria-current={on() ? "true" : undefined}
       class={cn(
         buttonVariants({
-          variant: on(v) ? "chip-active" : "chip",
+          variant: on() ? "chip-active" : "chip",
           size: "chip",
         }),
+        "has-data-empty:opacity-50",
       )}
     >
-      {text}
-      <Show when={n}>{(get) => <FacetCount n={get()} />}</Show>
+      {props.value ? props.group.label(props.value) : props.group.any}
+      <Show when={props.value}>
+        <FacetCount n={() => props.group.count(props.value)} />
+      </Show>
     </a>
   );
+}
+
+function Group(props: { group: FilterGroup }) {
   return (
     <section class="flex flex-col gap-2">
       <h3 class="text-sm font-medium">{props.group.name}</h3>
       <div class="flex flex-wrap gap-1.5">
-        {chip("", props.group.any)}
+        <Option group={props.group} value="" />
         <For each={props.group.options}>
-          {(v) => chip(v, props.group.label(v), () => props.group.count(v))}
+          {(v) => <Option group={props.group} value={v} />}
         </For>
       </div>
     </section>
@@ -79,6 +90,7 @@ export function AllFilters(props: {
             {...trigger}
             variant={active() ? "chip-active" : "chip"}
             size="chip"
+            class="max-md:order-first"
           />
         )}
       >
@@ -86,7 +98,7 @@ export function AllFilters(props: {
           class="icon-[lucide--sliders-horizontal] size-3.5"
           aria-hidden="true"
         />
-        {props.title}
+        <span class="max-md:sr-only">{props.title}</span>
         <Show when={active()}>
           {(n) => (
             <Badge variant="mint" size="tag">
@@ -97,15 +109,18 @@ export function AllFilters(props: {
       </SheetTrigger>
       <SheetContent
         closeLabel={props.closeLabel}
-        class="overflow-x-hidden overflow-y-auto max-sm:w-full"
+        class="overflow-x-hidden overflow-y-auto"
       >
         <SheetHeader>
           <SheetTitle>{props.title}</SheetTitle>
         </SheetHeader>
         <div class="flex flex-col gap-6 px-4">
-          <For each={props.groups}>{(group) => <Group group={group} />}</For>
+          {/* Every pick brings new groups, the name keeps the chips and with them the focus. */}
+          <For each={props.groups} keyed={(group) => group.name}>
+            {(group) => <Group group={group()} />}
+          </For>
         </div>
-        <SheetFooter class="flex-row justify-between">
+        <SheetFooter class="sticky bottom-0 flex-row justify-between bg-popover">
           <a
             href={props.reset.href}
             class={cn(buttonVariants({ variant: "ghost", size: "sm" }))}

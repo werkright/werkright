@@ -1,14 +1,19 @@
-import type { ParentProps } from "solid-js";
+import { Show, type ParentProps } from "solid-js";
 
 /** Jobright's settings row, bold label and muted line on the left, the control on the right. */
 export function SettingsRow(
-  props: ParentProps<{ title: string; text: string }>,
+  props: ParentProps<{ title: string; text: string; error?: string }>,
 ) {
   return (
     <div class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:gap-8">
       <div class="flex-1">
         <h3 class="text-[13px]/5 font-semibold">{props.title}</h3>
         <p class="text-[13px]/5 text-muted-foreground">{props.text}</p>
+        <Show when={props.error}>
+          <p role="alert" class="text-[13px]/5 text-destructive">
+            {props.error}
+          </p>
+        </Show>
       </div>
       <div class="flex flex-wrap gap-2">{props.children}</div>
     </div>

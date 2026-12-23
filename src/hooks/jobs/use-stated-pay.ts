@@ -1,7 +1,7 @@
 import { useLocale, useT } from "@/i18n";
 import { PERIOD_LABELS } from "@/lib/config/constants";
 import { formatDay, money, payRange } from "@/lib/utils/format";
-import type { Job } from "@/openapi";
+import { ContractKind, type Job } from "@/openapi";
 
 /** The posting's own pay, else the one another board's ad of the same job states. */
 const statedPay = (job: Job) => job.pay ?? job.pay_elsewhere?.pay;
@@ -10,15 +10,34 @@ const statedPay = (job: Job) => job.pay ?? job.pay_elsewhere?.pay;
 export function useStatedPay(job: () => Job) {
   const t = useT();
   const locale = useLocale();
-  return () =>
-    payRange(statedPay(job()), locale(), {
-      to: t("PAY.TO"),
-      from: (amount) => t("PAY.FROM", { amount }),
-      upTo: (amount) => t("PAY.UP_TO", { amount }),
-      per: (period) => t("PAY.PER", { period: t(PERIOD_LABELS[period]) }),
-    }) ??
-    job().pay_text ??
-    null;
+  return () => {
+    // Words such as "competitive" state no pay.
+    const words = job().pay_text;
+    return (
+      payRange(statedPay(job()), locale(), {
+        to: t("PAY.TO"),
+        from: (amount) => t("PAY.FROM", { amount }),
+        upTo: (amount) => t("PAY.UP_TO", { amount }),
+        per: (period) => t("PAY.PER", { period: t(PERIOD_LABELS[period]) }),
+      }) ?? (words && /\d/.test(words) ? words : null)
+    );
+  };
+}
+
+/** What the figure is, stated or estimated, salary or rate, or that there is none. */
+export function usePayTitle(job: () => Job) {
+  const t = useT();
+  const text = useStatedPay(job);
+  return () => {
+    const freelance = job().contract === ContractKind.freelance;
+    if (text()) return t(freelance ? "SALARY.RATE" : "SALARY.TITLE");
+    const estimate = job().pay_estimate;
+    if (estimate)
+      return t(
+        estimate.period === "day" ? "SALARY.ESTIMATED_DAY" : "SALARY.ESTIMATED",
+      );
+    return t(freelance ? "SALARY.RATE_NONE" : "SALARY.NONE");
+  };
 }
 
 /** The stated pay split for the salary tile, lowest, highest and the period, null when none is stated. */

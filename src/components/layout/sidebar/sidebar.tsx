@@ -9,7 +9,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
@@ -20,15 +19,12 @@ import {
   WIDE_SIDEBAR_QUERY,
 } from "@/lib/config/constants";
 import { SidebarFooter } from "./sidebar-footer";
-import { SidebarLink } from "./sidebar-link";
-import { SidebarPromo } from "./sidebar-promo";
 import { SidebarSection } from "./sidebar-section";
 
 /** Jobright's 240px sidebar, the 64px icon rail below 1280px or when collapsed. CSS picks the width so nothing jumps on load. */
 export function Sidebar() {
   const t = useT();
   const href = useHref();
-  const route = useCurrentRoute();
   const wide = useMediaQuery(WIDE_SIDEBAR_QUERY, { defaultMatches: true });
   // A cookie, so the server renders the rail too and nothing jumps on load.
   const [collapsed, setCollapsed] = makePersisted(createSignal(false), {
@@ -36,15 +32,26 @@ export function Sidebar() {
     storage: cookieStorage,
     storageOptions: COOKIE_OPTIONS,
   });
+  // The pressed button disappears, the focus goes on to the one that takes its place.
+  const toggle = (next: boolean) => {
+    setCollapsed(next);
+    setTimeout(() =>
+      document
+        .querySelector<HTMLElement>(
+          `aside [data-toggle=${next ? "expand" : "collapse"}]`,
+        )
+        ?.focus(),
+    );
+  };
   const rail = () => !wide() || collapsed();
   const toggleLabel = () =>
     collapsed() ? t("SIDEBAR.EXPAND") : t("SIDEBAR.COLLAPSE");
   return (
     <aside
       data-collapsed={collapsed() ? "true" : "false"}
-      class="group/sidebar sticky top-0 z-30 hidden h-screen w-16 shrink-0 flex-col bg-card shadow-[inset_-1px_0_0_var(--color-input)] md:flex wide:w-60 wide:data-[collapsed=true]:w-16"
+      class="group/sidebar sticky top-0 z-30 hidden h-screen w-16 shrink-0 flex-col bg-card shadow-[inset_-1px_0_0_var(--color-border)] md:flex wide:w-60 wide:data-[collapsed=true]:w-16"
     >
-      <div class="flex h-16 shrink-0 items-center justify-center px-4 shadow-[inset_0_-1px_0_var(--color-input)] wide:group-data-[collapsed=false]/sidebar:justify-between">
+      <div class="flex h-16 shrink-0 items-center justify-center px-4 shadow-[inset_0_-1px_0_var(--color-border)] wide:group-data-[collapsed=false]/sidebar:justify-between">
         <Logo nameClass="hidden wide:group-data-[collapsed=false]/sidebar:inline" />
         <Tooltip>
           <TooltipTrigger
@@ -55,15 +62,14 @@ export function Sidebar() {
                 variant="ghost"
                 size="icon-sm"
                 class="hidden wide:group-data-[collapsed=false]/sidebar:inline-flex"
-                onClick={() => setCollapsed(true)}
+                data-toggle="collapse"
+                onClick={() => toggle(true)}
               />
             )}
           >
             <span class="icon-[lucide--panel-left] size-4" aria-hidden="true" />
           </TooltipTrigger>
-          <TooltipContent side="right" variant="pill">
-            {toggleLabel()}
-          </TooltipContent>
+          <TooltipContent side="right">{toggleLabel()}</TooltipContent>
         </Tooltip>
       </div>
       <nav class="group/nav flex min-h-0 flex-1 flex-col overflow-y-auto">
@@ -78,29 +84,24 @@ export function Sidebar() {
             )}
           </For>
         </div>
-        <div class="mx-0 h-px shrink-0 bg-input" />
-        <div class="flex flex-col gap-1 p-4">
-          <For each={LEGAL_NAV}>
-            {(item) => (
-              <SidebarLink
-                href={href(item.path)}
-                icon={item.icon}
-                label={t(item.key)}
-                rail={rail()}
-                current={route.isActive(item.path)}
-              />
-            )}
-          </For>
-          <SidebarLink
-            href={env.VITE_GITHUB_URL}
-            icon="icon-[lucide--github]"
-            label={t("FOOTER.OPEN_SOURCE")}
-            rail={rail()}
-            external
-          />
-        </div>
       </nav>
-      <SidebarPromo />
+      <div class="mx-4 mb-3 hidden shrink-0 flex-wrap gap-x-3 gap-y-1 px-2 text-[11px]/4 text-muted-foreground wide:group-data-[collapsed=false]/sidebar:flex">
+        <For each={LEGAL_NAV}>
+          {(item) => (
+            <a href={href(item.path)} class="hover:underline">
+              {t(item.key)}
+            </a>
+          )}
+        </For>
+        <a
+          href={env.VITE_GITHUB_URL}
+          target="_blank"
+          rel="noopener"
+          class="hover:underline"
+        >
+          {t("FOOTER.OPEN_SOURCE")}
+        </a>
+      </div>
       <Tooltip>
         <TooltipTrigger
           aria-label={toggleLabel()}
@@ -110,7 +111,8 @@ export function Sidebar() {
               variant="ghost"
               size="icon-sm"
               class="mx-auto mb-1 hidden wide:group-data-[collapsed=true]/sidebar:inline-flex"
-              onClick={() => setCollapsed(false)}
+              data-toggle="expand"
+              onClick={() => toggle(false)}
             />
           )}
         >
@@ -119,9 +121,7 @@ export function Sidebar() {
             aria-hidden="true"
           />
         </TooltipTrigger>
-        <TooltipContent side="right" variant="pill">
-          {toggleLabel()}
-        </TooltipContent>
+        <TooltipContent side="right">{toggleLabel()}</TooltipContent>
       </Tooltip>
       <SidebarFooter />
     </aside>

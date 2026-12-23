@@ -18,15 +18,15 @@
   --color-secondary-foreground: light-dark(#000000, #d6d8d8);
   --color-muted: light-dark(#f3f4f5, rgb(255 255 255 / 0.04));
   --color-muted-foreground: light-dark(
-    rgb(0 0 0 / 0.45),
-    rgb(214 216 216 / 0.5)
+    rgb(0 0 0 / 0.58),
+    rgb(214 216 216 / 0.65)
   );
   --color-accent: light-dark(#f3f3f3, rgb(255 255 255 / 0.06));
   --color-accent-foreground: light-dark(#000000, #d6d8d8);
   /* Selected sidebar and settings rows. */
   --color-selected: light-dark(#f1f1f1, rgb(255 255 255 / 0.08));
   /* Settings pane and info boxes, Jobright's second background. */
-  --color-surface: light-dark(#f8f9fa, #1f2020);
+  --color-surface: light-dark(#f1f3f5, #1f2020);
   --color-success: #28c86e;
   /* Jobright's mint, for the primary action and highlights. */
   --color-brand: #00f0a0;
@@ -43,9 +43,9 @@
   --color-tile: #000000;
   --color-tile-stated: #00503d;
   --color-tile-pending: #425250;
-  --color-destructive: #ff465a;
-  --color-border: light-dark(#f3f3f3, rgb(255 255 255 / 0.06));
-  --color-input: light-dark(#f0f1f2, rgb(255 255 255 / 0.1));
+  --color-destructive: light-dark(#be0f2b, #ff8593);
+  --color-border: light-dark(#e6e7e8, rgb(255 255 255 / 0.06));
+  --color-input: light-dark(#c9ccce, rgb(255 255 255 / 0.1));
   --color-ring: #00a86b;
   /* Jobright floats only menus and popovers. */
   --shadow-md: 0 32px 80px light-dark(rgb(0 10 20 / 0.3), rgb(0 0 0 / 0.8));
@@ -102,11 +102,25 @@
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+
+  :focus-visible {
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-style: solid;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+  }
+}
+
+/* Icons are masks over a background colour, which forced colours would paint like the page. */
+@media (forced-colors: active) {
+  [class*="icon-[lucide--"] {
+    forced-color-adjust: none;
+    forced-color-adjust: preserve-parent-color;
   }
 }
 

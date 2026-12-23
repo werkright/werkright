@@ -6,10 +6,9 @@
     "APPLICATIONS": "Applications",
     "SALARIES": "Salaries",
     "SETTINGS": "Settings",
-    "APPLICATIONS_SHORT": "Tracker",
-    "SETTINGS_SHORT": "Settings",
     "EXPLORE": "Explore",
-    "COLLECTIONS": "Collections"
+    "COLLECTIONS": "Collections",
+    "SKIP": "Skip to content"
   },
   "TOP": {
     "SIGN_IN": "Sign in",
@@ -22,11 +21,13 @@
     "PLACEHOLDER": "Search by title or company",
     "SUBMIT": "Search",
     "SAVE": "Save search",
-    "SAVED": "Search saved"
+    "SAVED": "Search saved",
+    "ALL_JOBS": "All jobs",
+    "ALL_FREELANCE": "All freelance projects"
   },
   "FILTER": {
     "ALL": "All countries",
-    "ALL_FILTERS": "All filters",
+    "ALL_FILTERS": "More filters",
     "DE": "Germany",
     "AT": "Austria",
     "CH": "Switzerland",
@@ -36,16 +37,16 @@
     "ANY_CONTRACT": "Any contract",
     "WORKING_TIME": "Working time",
     "ANY_WORKING_TIME": "Any working time",
-    "SENIORITY": "Level",
-    "ANY_SENIORITY": "Any level",
+    "SENIORITY": "Experience level",
+    "ANY_SENIORITY": "Any experience level",
     "GB": "United Kingdom",
     "FIELD": "Field",
     "FIELD_IT": "IT (all IT fields)",
     "FIELD_ALL": "All fields",
     "REGION": "Region",
     "ANY_REGION": "All regions",
-    "WORKPLACE": "Workplace",
-    "ANY_WORKPLACE": "Any workplace",
+    "WORKPLACE": "Work model",
+    "ANY_WORKPLACE": "Any work model",
     "POSTED": "Posted",
     "ANY_POSTED": "Any time",
     "POSTED_1": "Last 24 hours",
@@ -66,14 +67,19 @@
     "COUNT_OTHER": "{{ n }} open jobs",
     "FREELANCE_COUNT_ONE": "{{ n }} open project",
     "FREELANCE_COUNT_OTHER": "{{ n }} open projects",
-    "EMPTY": "No open jobs match this search."
+    "EMPTY": "No open jobs match this search.",
+    "FREELANCE_EMPTY": "No open projects match this search.",
+    "EMPTY_TEXT": "Try fewer filters or another word.",
+    "CLEAR_ALL": "Clear all filters",
+    "NO_PAGE": "This page does not exist.",
+    "NO_PAGE_TEXT": "The list ends before it.",
+    "FIRST_PAGE": "Go to the first page",
+    "ORDER": "latest found first"
   },
   "JOB": {
-    "NEW": "New",
     "FOUND": "Found {{ when }}",
     "POSTED": "Posted {{ when }}",
     "VIA": "via {{ source }}",
-    "ORIGINAL": "Open original posting",
     "WORKPLACE": {
       "REMOTE": "Remote",
       "HYBRID": "Hybrid",
@@ -88,24 +94,28 @@
     "MORE_LOCATIONS": "+{{ n }} more",
     "ACTIONS": "More actions",
     "COPY_LINK": "Copy link",
-    "MORE_SOURCES": "+{{ n }} more sources"
+    "SOURCE_CAREER_PAGE": "employer's career page",
+    "MORE_SOURCES_ONE": "+{{ n }} more source",
+    "MORE_SOURCES_OTHER": "+{{ n }} more sources",
+    "IN_TRACKER": "Applied, view in tracker"
   },
   "SALARY": {
     "TITLE": "Salary",
-    "STATED": "Stated in the posting",
+    "STATED": "Stated in the ad",
     "FROM_TEXT": "Read from the ad text",
     "STATED_ON": "Stated on {{ source }}",
-    "ELSEWHERE_NOTE": "This posting states no pay. The figure is from the same job's posting on {{ source }}.",
-    "PENDING": "No estimate",
-    "PENDING_NOTE": "This posting states no pay, and {{ app }} has no estimate for this job.",
+    "ELSEWHERE_NOTE": "This ad states no pay. The figure is from the same job's ad on {{ source }}.",
+    "PENDING_NOTE": "This ad states no pay, and {{ app }} has no estimate for this job.",
     "NONE": "No pay stated",
     "ESTIMATED": "Estimated salary",
-    "ESTIMATE_BY": "{{ app }} estimate",
     "FULL_TIME_YEAR": "Full time, per year",
-    "ESTIMATE_NOTE": "The posting states no pay. {{ app }} estimates this range from comparable jobs. Eight in ten of them pay within it.",
+    "ESTIMATE_NOTE": "The ad states no pay. {{ app }} estimates this range from comparable jobs. Eight in ten of them pay within it.",
     "ESTIMATED_DAY": "Estimated day rate",
-    "PER_DAY": "Day rate, per day",
-    "ESTIMATE_NOTE_DAY": "The posting states no rate. {{ app }} estimates this day rate range from comparable projects. Eight in ten of them pay within it."
+    "ESTIMATE_NOTE_DAY": "The ad states no rate. {{ app }} estimates this day rate range from comparable projects. Eight in ten of them pay within it.",
+    "RATE": "Rate",
+    "RATE_NONE": "No rate stated",
+    "RATE_PENDING_NOTE": "This ad states no rate, and {{ app }} has no estimate for this project.",
+    "RATE_ELSEWHERE_NOTE": "This ad states no rate. The figure is from the same project's ad on {{ source }}."
   },
   "PERIOD": {
     "HOUR": "hour",
@@ -116,7 +126,10 @@
   },
   "PAGER": {
     "PREV": "Previous",
-    "NEXT": "Next"
+    "NEXT": "Next",
+    "LABEL": "Pages",
+    "PAGE": "Page {{ page }}",
+    "PAGE_OF": "Page {{ page }} of {{ last }}"
   },
   "DETAIL": {
     "DESCRIPTION": "Job description",
@@ -133,9 +146,7 @@
     "TAB_SOURCE": "Source",
     "SHARE": "Share",
     "COPIED": "Link copied",
-    "ORIGINAL_POST": "Original job post",
     "TOOLS": "Tools",
-    "TOOL_ORIGINAL": "Apply on {{ source }}",
     "TOOL_TRACK": "Application tracker",
     "TOOL_TRACK_TEXT": "Status, notes and follow up dates",
     "TOOL_TRACKED": "This job is already in your tracker",
@@ -147,13 +158,19 @@
     "PAY_UNKNOWN": "Not stated",
     "LINK": "Link",
     "APPLY_VIA": "Where you can apply",
-    "APPLY_VIA_NOTE": "{{ n }} ads list this job, at other sources or for other places. The main listing comes first, the employer's own when there is one. Pick one to read its ad here.",
-    "LEAD_SOURCE": "Main listing",
+    "APPLY_VIA_NOTE": "This job is in {{ n }} ads. Pick a row to read its ad here.",
+    "LEAD_SOURCE": "Main ad",
     "OPEN_SOURCE": "Open",
     "SHOWN_SOURCE": "Shown here",
-    "MORE_ADS": "{{ n }} more ads for other places are not listed.",
     "NUMBER": "Job number",
-    "NUMBER_FOR": "for the {{ app }} agent"
+    "NUMBER_FOR": "for the {{ app }} agent",
+    "MORE_ADS_ONE": "{{ n }} more ad for another place is not listed.",
+    "MORE_ADS_OTHER": "{{ n }} more ads for other places are not listed.",
+    "CLOSED_SINCE": "No longer online since {{ date }}",
+    "ORIGINAL_ONLY": "This ad is in German.",
+    "EXCERPT": "This is only an excerpt. The full text is on {{ source }}.",
+    "SHOW_ALL": "Show all {{ n }}",
+    "SHOW_MORE": "Show {{ n }} ads"
   },
   "NOT_FOUND": {
     "TITLE": "Page not found",
@@ -172,7 +189,11 @@
     "PER": "per {{ period }}"
   },
   "META": {
-    "DESCRIPTION": "Jobs with a salary on every listing."
+    "DESCRIPTION": "Jobs with the salary from the ad, or a marked estimate where we have one.",
+    "HOME_TITLE": "Job search with pay first",
+    "JOBS": "IT jobs and openings in many other professions, with the salary from the ad or a marked estimate.",
+    "FREELANCE": "Projects for freelancers, with the rate from the ad or a marked estimate.",
+    "SALARIES": "What open jobs and projects pay, worked out from ads that state their salary or rate."
   },
   "COMMON": {
     "TOGGLE_THEME": "Toggle theme",
@@ -204,13 +225,14 @@
     "TAB_OPEN": "Not applied ({{ n }})",
     "TAB_SEARCHES": "Searches ({{ n }})",
     "NEW": "{{ n }} new",
-    "OPEN_SEARCH": "Open",
     "REMOVE_SEARCH": "Remove search",
     "NO_SEARCHES_TITLE": "No saved searches yet",
     "NO_SEARCHES_TEXT": "Save a search from the job list's filter bar. Here you then see how many jobs are new since your last visit.",
-    "NOTIFY": "Email",
+    "NOTIFY": "Daily email",
     "NOTIFY_ON": "New jobs of this search by email once a day",
-    "NOTIFY_SIGNIN": "Sign in to get new jobs by email"
+    "NOTIFY_SIGNIN": "Sign in to get new jobs by email",
+    "ALL_APPLIED": "All applied",
+    "ALL_APPLIED_TEXT": "You applied to every job you saved."
   },
   "APPLICATIONS": {
     "SEARCH": "Search your applications",
@@ -227,7 +249,6 @@
     "NO_MATCH": "No application matches this search.",
     "STATUS": "Status",
     "ADD": "Add application",
-    "ADD_TITLE": "Add an application",
     "ADD_TEXT": "For a job found elsewhere or an enquiry from a recruiter.",
     "TITLE": "Job title",
     "COMPANY": "Company",
@@ -236,7 +257,6 @@
     "DIRECTION": "How it started",
     "OUTBOUND": "I applied",
     "INBOUND": "I was approached",
-    "ENQUIRY": "Enquiry",
     "RECEIVED_ON": "Approached {{ date }}",
     "ADD_EVENT": "Add step",
     "EVENT_KIND": "Step",
@@ -246,7 +266,21 @@
     "CANCEL": "Cancel",
     "REMOVE_TITLE": "Remove this application?",
     "REMOVE_TEXT": "{{ title }} and all its steps are deleted. This cannot be undone.",
-    "NO_DATE": "No date"
+    "NO_DATE": "No date",
+    "DATE_APPLIED": "Applied on",
+    "DATE_RECEIVED": "Approached on",
+    "EDIT": "Edit application",
+    "SAVE_FAILED": "This could not be saved. Try again.",
+    "TITLE_MISSING": "Enter a job title.",
+    "NOTE_ADD": "Add a note",
+    "NOTE_EDIT": "Edit note",
+    "NOTE_DONE": "Done",
+    "LOCATION": "Location",
+    "PAY": "Pay",
+    "EXPORT_FILE": "applications.csv",
+    "EVENT_REMOVE": "Remove step",
+    "EVENT_REMOVE_TITLE": "Remove this step?",
+    "EVENT_REMOVE_TEXT": "{{ step }} on {{ date }} will be deleted from this application."
   },
   "STATUS": {
     "APPLIED": "Applied",
@@ -270,7 +304,7 @@
     "MIDDLE": "Middle half",
     "HIGH": "High",
     "NOTE": "Ranges count by their midpoint. Hourly, daily and monthly pay is scaled to a full time year. Apprenticeships, internships and student jobs do not count.",
-    "TOO_FEW": "Too few jobs with stated pay for this search.",
+    "TOO_FEW": "Too few jobs with stated pay for this search. Try a shorter title or all countries.",
     "SIMILAR": "Pay for similar jobs",
     "CURRENCY": "Currency",
     "COUNTRY": "Country",
@@ -283,7 +317,8 @@
     "PER_DAY": "per day",
     "BASED_ON_PROJECTS": "From {{ n }} open projects that state their rate",
     "NOTE_RATE": "Ranges count by their midpoint. Hourly rates are scaled to a day of 8 hours. A freelancer pays insurance, holidays and sick days from the rate, so it does not compare with a salary.",
-    "SIMILAR_RATE": "Day rate for similar projects"
+    "SIMILAR_RATE": "Day rate for similar projects",
+    "TOO_FEW_RATE": "Too few projects with a stated rate for this search. Try a shorter title or all countries."
   },
   "SETTINGS": {
     "APPEARANCE": "Appearance",
@@ -291,14 +326,17 @@
     "LANGUAGE": "Language",
     "LANGUAGE_TEXT": "Also changes the page addresses.",
     "DATA": "Your data",
-    "DATA_TEXT": "Saved jobs {{ saved }}, applications {{ applications }}, stored only in this browser.",
+    "DATA_TEXT": "Saved jobs {{ saved }}, applications {{ applications }}, searches {{ searches }}, stored only in this browser.",
     "EXPORT": "Export",
     "CLEAR": "Delete all",
-    "CLEAR_CONFIRM": "Delete all saved jobs and applications in this browser?",
+    "CLEAR_CONFIRM": "Delete all saved jobs, applications and saved searches in this browser? This cannot be undone.",
     "THEME": "Theme",
     "ACCOUNT": "Account",
     "SIGNED_OUT": "Not signed in",
-    "SIGNED_OUT_TEXT": "Sign in to keep saved jobs and applications on every device."
+    "SIGNED_OUT_TEXT": "Sign in to keep saved jobs and applications on every device.",
+    "DATA_TEXT_ACCOUNT": "Saved jobs {{ saved }}, applications {{ applications }}, searches {{ searches }}, stored in your account.",
+    "CLEAR_CONFIRM_ACCOUNT": "Delete all saved jobs, applications and saved searches from your account? This applies to every device and cannot be undone.",
+    "DATA_ROW": "Saved jobs, applications and searches"
   },
   "SIGNIN": {
     "TITLE": "Welcome to",
@@ -308,7 +346,10 @@
     "BROWSE": "Browse jobs",
     "DISCORD": "Continue with Discord",
     "SIGNED_IN": "Signed in as {{ name }}",
-    "OR": "or"
+    "OR": "or",
+    "SIGNED_IN_PLAIN": "You are signed in",
+    "FAILED": "Sign in failed, please try again.",
+    "CONTINUE": "Continue"
   },
   "FOOTER": {
     "OPEN_SOURCE": "Open source",
@@ -320,29 +361,25 @@
   "HOME": {
     "HERO_TOP": "No more guessing the pay",
     "HERO_MAIN": "Pay first",
-    "HERO_TEXT": "Fresh jobs straight from employer career sites, the stated salary wherever the ad has one and a tracker for every application. Free.",
+    "HERO_TEXT": "Fresh ads from career sites and job boards, the stated salary wherever the ad has one and a tracker for every application. Free.",
     "HERO_CTA": "Start for free",
     "BADGE_OPEN_TOP": "Open source",
     "BADGE_OPEN": "AGPL",
     "BADGE_EU_TOP": "Hosted in",
     "BADGE_EU": "Germany",
-    "BADGE_FREE_TOP": "Core plan",
+    "BADGE_FREE_TOP": "For everyone",
     "BADGE_FREE": "Free",
     "RESULTS": "Real data, not promises",
     "STAT_OPEN": "open jobs right now",
-    "STAT_PAY": "listings that state their salary",
+    "STAT_PAY": "ads that state their salary",
     "STAT_FREE": "to search, save and track",
-    "HUB_LIGHT": "Every job ",
-    "HUB_BOLD": "in one place",
-    "HUB_TOTAL": "Open jobs",
-    "HUB_PAY": "With salary",
     "PLATFORM_TOP": "The job search",
     "PLATFORM_BOTTOM": "that shows the pay",
-    "F1_TITLE": "Straight from the employer",
-    "F1_TEXT": "We read career sites and applicant systems directly, every day. The same job shows up only once, and each one links to the original.",
+    "F1_TITLE": "Many sources, listed once",
+    "F1_TEXT": "We read career sites, applicant systems and job boards every day. The same job shows up only once, and each one links to the original.",
     "F1_CTA": "Browse jobs",
-    "F2_TITLE": "Salary data from real postings",
-    "F2_TEXT": "See what jobs like yours pay, based on postings that state their salary, not on guesses.",
+    "F2_TITLE": "Salary data from real ads",
+    "F2_TEXT": "See what jobs like yours pay, based on ads that state their salary, not on guesses.",
     "F2_CTA": "See salaries",
     "F3_TITLE": "Every application in view",
     "F3_TEXT": "Track the status of each application, keep notes and set a date to follow up, so nothing goes quiet.",
@@ -352,17 +389,17 @@
     "F4_CTA": "View on GitHub",
     "LIVE_LIGHT": "Open jobs, ",
     "LIVE_BOLD": "one search",
-    "STATEMENT": "Job hunting should not mean guessing the pay or scrolling past the same ad again and again. {{ app }} reads employer career sites directly, shows the salary wherever the ad states one and keeps its code open, so anyone can check how it works.",
+    "STATEMENT": "Job hunting should not mean guessing the pay or scrolling past the same ad again and again. {{ app }} reads career sites, applicant systems and job boards, shows the salary wherever the ad states one and keeps its code open, so anyone can check how it works.",
     "STATEMENT_ROLE": "Open source job search",
     "FAQ_TITLE": "Frequently asked questions",
     "FAQ_SOURCE_Q": "Where do the jobs come from?",
-    "FAQ_SOURCE_A": "From public sources such as employer career pages, applicant tracking systems and job boards. Every listing links to the original ad.",
+    "FAQ_SOURCE_A": "From public sources such as employer career pages, applicant tracking systems and job boards. Every ad links to the original.",
     "FAQ_FREE_Q": "Is it free to use?",
     "FAQ_FREE_A": "Yes. Searching jobs, saving them and tracking your applications cost nothing.",
     "FAQ_ACCOUNT_Q": "Do I need an account?",
     "FAQ_ACCOUNT_A": "No. Without an account your saved jobs and applications stay in this browser. Sign in with Google, GitHub or Discord to keep them on every device.",
     "FAQ_SALARY_Q": "Why do some jobs show no salary?",
-    "FAQ_SALARY_A": "We show the salary the employer states in the ad. When an ad states none, we show our own estimate from comparable jobs, marked as an estimate. For freelance projects the estimate is a day rate.",
+    "FAQ_SALARY_A": "We show the salary the employer states in the ad. When an ad states none, we show our own estimate from comparable jobs, marked as an estimate. For freelance projects the estimate is a day rate. Some ads say too little for an estimate, then we show no salary.",
     "FAQ_REGIONS_Q": "Which countries are covered?",
     "FAQ_REGIONS_A": "Germany, Austria, Switzerland and the United Kingdom.",
     "FAQ_DATA_Q": "What happens with my data?",
@@ -402,7 +439,6 @@
     "ART": {
       "FROM_AD": "Straight from the ad",
       "PAY_STATED": "States the salary",
-      "DIRECT": "Straight from the employer",
       "ORIGINAL": "Links to the original",
       "FROM": "and up",
       "FILLED": "{{ done }} of {{ all }} fields filled in",
@@ -414,7 +450,13 @@
       "FOLLOW_UP": "Follow up on {{ date }}",
       "ON_THE_WAY": "{{ n }} applications on their way",
       "HOSTED": "Servers in Germany"
-    }
+    },
+    "STAT_OPEN_FREELANCE": "open projects right now",
+    "STAT_PAY_FREELANCE": "projects that state their rate",
+    "F1_CTA_FREELANCE": "Browse projects",
+    "LIVE_LIGHT_FREELANCE": "Open projects, ",
+    "BUBBLE_FREELANCE": "Your next project starts on",
+    "SEARCH_TITLE_FREELANCE": "Find your next project in one click"
   },
   "IMPRINT": {
     "TITLE": "Imprint",
@@ -433,7 +475,7 @@
   },
   "PRIVACY": {
     "TITLE": "Privacy",
-    "UPDATED": "Last updated: 22 December 2026",
+    "UPDATED": "Last updated: 23 December 2026",
     "INTRO": "This policy explains which personal data {{ app }} processes when you use the website, for what purpose and on which legal basis. {{ app }} runs without analytics, advertising or tracking.",
     "CONTROLLER_TITLE": "1. Controller",
     "CONTROLLER_BODY": "{{ name }}, trading as {{ app }}\n{{ address }}\nGermany\nEmail: {{ email }}",
@@ -444,11 +486,11 @@
     "COLLECTIONS_TITLE": "4. Saved jobs and applications",
     "COLLECTIONS_BODY": "Without an account, saved jobs and your applications with status, dates, follow ups and notes stay in your browser's storage (localStorage) and are never sent to us. The same applies to saved searches with their filters. When you sign in, we copy this data into your account once and from then on store every change on our server, so it is available on every device. The legal basis is Art. 6 (1) (b) GDPR. The data stays stored until you remove it or ask us to delete your account.\n\nWith an account you can also track applications for jobs found elsewhere and enquiries you received, with job title, company, link and a timeline of steps (messages, interviews, offers, notes). You enter them yourself or let your werkright agent enter them. The agent runs on your own computer. When it reads your mailbox, it sends us only the step it found with a short summary and a hash of the mail's Message-ID, never the mail itself. Steps the agent added are marked as such. To connect an agent, you approve it on this website. We then store a hash of its access key, its name and when it was last used. While you connect it, we also store the hash of a one time code that is valid for five minutes. You can disconnect it in the settings at any time, and its key stops working at once. The legal basis is Art. 6 (1) (b) GDPR.\n\nWhen the agent reads or fills in an application form, it asks us for the instructions for that site and names the job's number or the site's host name. It sends your answers and files from your computer to the form's provider, not to us. To keep anyone from copying all instructions, we count per account which sites were asked for in the last 24 hours. The count is kept only in our server's memory and never in the database. The legal basis for this is our legitimate interest in protection against abuse under Art. 6 (1) (f) GDPR. You download the agent from GitHub, whose privacy policy applies there.\n\nWhen a form fails, the agent can offer you to report the problem to us. The report is made on your computer and holds the site and the address of the form without its parameters, the version of our instructions, the failed step, the error message, the version of the agent, your operating system and the name of your browser. The agent removes your answers, file names, email addresses and longer numbers from the message. You see the full text first and it is sent only when you press the button, so the legal basis is your consent under Art. 6 (1) (a) GDPR. We store the report without your account and use it only to repair the form. To limit the number of reports, we count them per account for 24 hours in our server's memory. We delete each report after 90 days. Since a stored report does not say who sent it, we cannot find a single one again after you sent it.",
     "STORAGE_TITLE": "5. Cookies and local storage",
-    "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\ntheme: your chosen color scheme, 1 year, only if you pick one.\nsidebar_collapsed: whether you collapsed the side menu, 1 year, only once you collapse or expand it.\ncollections in localStorage: saved jobs and applications without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
+    "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\nlanguage: your chosen language, 1 year, only if you pick one.\ntheme: your chosen colour scheme, 1 year, only if you pick one.\nsidebar_collapsed: whether you collapsed the side menu, 1 year, only once you collapse or expand it.\ncollections in localStorage: saved jobs, applications and saved searches without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
     "JOBS_TITLE": "6. Job ads",
-    "JOBS_BODY": "The job ads come from publicly accessible sources such as employers' career pages and job boards. We show them as the employer published them and link to the original ad. Some ads name contact persons. The legal basis is the legitimate interest of job seekers and our own in a complete overview of open jobs under Art. 6 (1) (f) GDPR. If an ad names you and you do not want that, write to {{ email }} and we will remove it. For visitors who read {{ app }} in English we have German ads translated by the Azure Translator service of Microsoft Ireland Operations Limited, One Microsoft Place, Dublin 18, Ireland. It receives only the text of the ad, without email addresses and phone numbers, and nothing about you.",
+    "JOBS_BODY": "The job ads come from publicly accessible sources such as employers' career pages and job boards. We show their text with phone numbers and email addresses hidden and link to the original ad. Some ads name contact persons. The legal basis is the legitimate interest of job seekers and our own in a complete overview of open jobs under Art. 6 (1) (f) GDPR. If an ad names you and you do not want that, write to {{ email }} and we will remove it. For visitors who read {{ app }} in English we have German ads translated by the Azure Translator service of Microsoft Ireland Operations Limited, One Microsoft Place, Dublin 18, Ireland. It receives only the text of the ad, without email addresses and phone numbers, and nothing about you.",
     "EMAIL_TITLE": "7. Contact by email",
-    "EMAIL_BODY": "When you write to us, we process your email address and your message to reply. The mailbox is hosted by netcup GmbH in Germany, also under a data processing agreement. The legal basis is Art. 6 (1) (f) GDPR, for questions about your account Art. 6 (1) (b) GDPR. We delete messages once they are settled and no legal retention duty applies.\nSaved searches by email: when you are signed in and turn on the email of a saved search, we send at most one email a day with the new jobs of that search to your account's email address. For this we store the search, its language and the time of the last email. Emails are sent through the mailbox at netcup GmbH. The legal basis is your consent under Art. 6 (1) (a) GDPR. You can turn the email off at any time on the Saved page, after that we send none.",
+    "EMAIL_BODY": "When you write to us, we process your email address and your message to reply. The mailbox is hosted by netcup GmbH in Germany, also under a data processing agreement. The legal basis is Art. 6 (1) (f) GDPR, for questions about your account Art. 6 (1) (b) GDPR. We delete messages once they are settled and no legal retention duty applies.\nSaved searches by email: when you are signed in and turn on the email of a saved search, we send at most one email a day with the new jobs of that search to your account's email address. For this we store the search, its language and the time of the last email. Emails are sent through the mailbox at netcup GmbH. The legal basis is your consent under Art. 6 (1) (a) GDPR. You can turn the email off at any time on the Saved page in the Searches tab, after that we send none.",
     "RECIPIENTS_TITLE": "8. Recipients",
     "RECIPIENTS_BODY": "Only the service providers named above receive personal data, netcup for the server and email and Cloudflare for delivery. When you sign in with Google, GitHub or Discord, we exchange only what the sign in needs with that provider. We do not sell data or share it for advertising.",
     "RIGHTS_TITLE": "9. Your rights",
@@ -458,20 +500,20 @@
   },
   "TERMS": {
     "TITLE": "Terms",
-    "UPDATED": "Last updated: 16 December 2026",
+    "UPDATED": "Last updated: 23 December 2026",
     "INTRO": "These terms apply to using {{ app }}. The provider is the operator named in the imprint. By using the website or an account you agree to them.",
     "SERVICE_TITLE": "1. What {{ app }} is",
     "SERVICE_BODY": "{{ app }} is software for searching, saving and tracking job ads. We are not an employment agency, we place no one, we make no contracts with employers on your behalf, and we owe neither an interview nor a job. The basic features are free.",
     "NEUTRAL_TITLE": "2. Neutrality",
     "NEUTRAL_BODY": "We act only for you. Employers cannot buy visibility, ranking or access to users from us, and we do not pass your data to employers.",
     "SOURCES_TITLE": "3. Job ads and sources",
-    "SOURCES_BODY": "The ads come from publicly accessible sources such as employers' career pages and job boards and link to the original. The original ad always prevails. We do not adopt third party content as our own and do not check it for accuracy, currency or whether the job is still open. Pay comes from the ad, and analyses such as salary ranges are non binding guidance. We may add, change or remove sources for legal, technical, economic or contractual reasons, and this is not a defect. Some ads from the United Kingdom come from public sector sources. Contains public sector information licensed under the Open Government Licence v3.0. UK regions use ONS and Ordnance Survey data under the same licence. Contains OS data © Crown copyright and database right.",
+    "SOURCES_BODY": "The ads come from publicly accessible sources such as employers' career pages and job boards and link to the original. The original ad always prevails. We do not adopt third party content as our own and do not check it for accuracy, currency or whether the job is still open. Pay comes from the ad. When an ad states none, we sometimes show our own estimate, marked as such. Estimates and analyses such as salary ranges are non binding guidance without guarantee. We may add, change or remove sources for legal, technical, economic or contractual reasons, and this is not a defect. Some ads from the United Kingdom come from public sector sources. Contains public sector information licensed under the Open Government Licence v3.0. UK regions use ONS and Ordnance Survey data under the same licence. Contains OS data © Crown copyright and database right.",
     "THIRD_TITLE": "4. Third party sites",
     "THIRD_BODY": "When you follow a link to another site or apply there, that site's terms and privacy policy apply. We remain responsible for the data collected on {{ app }}.",
     "ACCOUNT_TITLE": "5. Account",
     "ACCOUNT_BODY": "An account is optional and free. You sign in with Google, GitHub or Discord and make sure nobody else uses your account. You can ask us to delete your account at any time by email to {{ email }}. We may suspend or delete an account that breaks these terms.",
     "FAIR_TITLE": "6. Fair use",
-    "FAIR_BODY": "Use {{ app }} the way a person uses a website. Not allowed are automated or bulk requests, extracting our data beyond normal use, interfering with operation, and any unlawful use. The source code is published under the AGPL, the license covers the code, not the database of this website.",
+    "FAIR_BODY": "Use {{ app }} the way a person uses a website. Not allowed are automated or bulk requests, extracting our data beyond normal use, interfering with operation, and any unlawful use. The source code is published under the AGPL, the licence covers the code, not the database of this website.",
     "AVAILABILITY_TITLE": "7. Availability",
     "AVAILABILITY_BODY": "We aim for uninterrupted operation but do not owe any particular availability. Maintenance, updates and faults can interrupt the service at times. Features may change or be removed.",
     "LIABILITY_TITLE": "8. Liability",
@@ -486,10 +528,7 @@
   "SIDEBAR": {
     "COLLAPSE": "Collapse sidebar",
     "EXPAND": "Expand sidebar",
-    "MORE": "More",
-    "SYNC_TITLE": "Use it on every device",
-    "SYNC_TEXT": "Sign in to keep saved jobs and applications everywhere.",
-    "OPEN_TEXT": "Read the code behind {{ app }} on GitHub."
+    "MORE": "More"
   },
   "USER": {
     "GUEST": "Guest",
@@ -515,7 +554,8 @@
     "LEAD": "Lead",
     "HEAD": "Head",
     "EXECUTIVE": "Executive",
-    "EXPERIENCE": "{{ n }}+ years experience"
+    "EXPERIENCE_ONE": "{{ n }}+ year of experience",
+    "EXPERIENCE_OTHER": "{{ n }}+ years of experience"
   },
   "LICENCE": {
     "OGL": "Contains public sector information licensed under the Open Government Licence v3.0."
@@ -634,24 +674,28 @@
     "CONNECT_TEXT": "The agent on {{ name }} asks to read and update your applications and saved jobs. It cannot connect further agents or change your account.",
     "CONNECT_APPROVE": "Connect",
     "CONNECT_DENY": "Cancel",
-    "CONNECT_INVALID": "This link is incomplete. Start the sign in again from the agent.",
+    "CONNECT_INVALID": "This link is incomplete. Run werkright login on your computer again.",
     "CONNECT_DONE": "Connected. You can close this tab and return to the agent.",
     "CONNECT_SIGN_IN": "Sign in first, then the agent can connect.",
     "TITLE": "Connected agents",
     "TEXT": "Agents on your computers that fill in application forms with you and track your applications. Disconnecting one stops it at once.",
-    "EMPTY": "No agent connected.",
     "CONNECTED_ON": "Connected {{ date }}",
     "LAST_USED": "last used {{ date }}",
     "DISCONNECT": "Disconnect",
     "DISCONNECT_TITLE": "Disconnect {{ name }}?",
-    "DISCONNECT_TEXT": "The agent stops working with your account at once. To use it again, run werkright login on that computer."
+    "DISCONNECT_TEXT": "The agent stops working with your account at once. To use it again, run werkright login on that computer.",
+    "CONNECT_FAILED": "That did not work. Try again or sign in again.",
+    "DISCONNECT_FAILED": "Disconnecting failed. The agent still has access, try again."
   },
   "TRACK": {
     "LABEL": "Steps of this application",
     "EMPTY": "No steps yet.",
     "TODAY": "Today",
-    "SAME_DAY": "same day",
-    "DAYS": "+{{ n }} days"
+    "DAYS_ONE": "+{{ n }} day",
+    "DAYS_OTHER": "+{{ n }} days",
+    "EARLIER_ONE": "{{ n }} earlier step",
+    "EARLIER_OTHER": "{{ n }} earlier steps",
+    "LESS": "Show less"
   },
   "GET_AGENT": {
     "NAV": "Agent",
@@ -705,5 +749,11 @@
     "NOTE_BROWSER_TITLE": "A browser of its own",
     "NOTE_BROWSER_TEXT": "The agent starts your installed browser with a separate profile. It does not use the tabs, sign ins and passwords of your everyday profile.",
     "EMPTY_LINK": "Or let your AI assistant fill in applications"
+  },
+  "COLLECTIONS": {
+    "NOT_SAVED": "Not saved, please try again.",
+    "SIGNED_OUT": "Not saved, your session has ended.",
+    "SIGN_IN": "Have an account? Sign in to see your entries here.",
+    "SIGN_OUT_FAILED": "Signing out did not work, please try again."
   }
 }

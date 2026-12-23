@@ -1,11 +1,4 @@
-import {
-  Errored,
-  For,
-  Loading,
-  Show,
-  createMemo,
-  createSignal,
-} from "solid-js";
+import { Errored, For, Loading, createMemo, createSignal } from "solid-js";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { buttonVariants } from "@/components/ui/button";
 import { useLocale, useT } from "@/i18n";
@@ -22,16 +15,21 @@ export function AgentSettings() {
   const href = useHref();
   const agents = createMemo(() => getAgents());
   const [gone, setGone] = createSignal<number[]>([]);
+  const [failed, setFailed] = createSignal<number | null>(null);
   const shown = () => agents().filter((a) => !gone().includes(a.id));
+  const disconnect = async (id: number) => {
+    setFailed(null);
+    try {
+      await disconnectAgent(id);
+      setGone((ids) => [...ids, id]);
+    } catch {
+      setFailed(id);
+    }
+  };
   return (
     <Errored fallback={null}>
       <Loading fallback={null}>
         <SettingsRow title={t("AGENT.TITLE")} text={t("AGENT.TEXT")}>
-          <Show when={!shown().length}>
-            <span class="self-center text-[13px] text-muted-foreground">
-              {t("AGENT.EMPTY")}
-            </span>
-          </Show>
           <a
             href={href("/get-agent")}
             class={cn(buttonVariants({ variant: "chip", size: "chip" }))}
@@ -56,6 +54,9 @@ export function AgentSettings() {
               ]
                 .filter(Boolean)
                 .join(", ")}
+              error={
+                failed() === agent.id ? t("AGENT.DISCONNECT_FAILED") : undefined
+              }
             >
               <ConfirmAction
                 variant="chip"
@@ -63,10 +64,7 @@ export function AgentSettings() {
                 title={t("AGENT.DISCONNECT_TITLE", { name: agent.name })}
                 text={t("AGENT.DISCONNECT_TEXT")}
                 confirm={t("AGENT.DISCONNECT")}
-                onConfirm={() => {
-                  setGone((ids) => [...ids, agent.id]);
-                  void disconnectAgent(agent.id);
-                }}
+                onConfirm={() => void disconnect(agent.id)}
               >
                 <span class="icon-[lucide--unplug] size-4" aria-hidden="true" />
                 {t("AGENT.DISCONNECT")}

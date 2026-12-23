@@ -4,19 +4,15 @@ import type { RouteSearch } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
 import {
   CONTRACT_FILTERS,
-  COUNTRY_FILTERS,
   MARKET_CODES,
   CONTRACT_LABELS,
   COUNT_KEYS,
   FIELD_FILTERS,
-  JOB_FIELD_LABELS,
   POSTED_FILTERS,
   POSTED_LABELS,
   WORKPLACE_FILTERS,
   WORKPLACE_LABELS,
-  REGION_CODES,
   REGION_LABELS,
-  type RegionCode,
   SENIORITY_FILTERS,
   SENIORITY_LABELS,
   WORKING_TIME_FILTERS,
@@ -29,6 +25,13 @@ import { SaveSearchButton } from "./save-search-button";
 import { PayFilter } from "./pay-filter";
 import { AllFilters, type FilterGroup } from "./all-filters";
 import { listOf } from "@/lib/utils/search";
+import {
+  countryOf,
+  fieldLabel,
+  payCurrency,
+  regionsOf,
+  searchLabel,
+} from "@/lib/utils/search-label";
 
 /** One drawer group, typed by its options so labels and links stay checked, then widened for the drawer. */
 function group<T extends string>(
@@ -53,24 +56,6 @@ function group<T extends string>(
     count: (v) => (known(v) ? count(v) : 0),
   };
 }
-
-/** The labels of the picked values of a comma separated filter, in the options' order. */
-const names = <T extends string>(
-  list: string,
-  options: readonly T[],
-  label: (v: T) => string,
-) =>
-  options
-    .filter((o) => listOf(list).includes(o))
-    .map(label)
-    .join(" / ");
-
-/** The regions of the picked countries, the region chip's options. */
-const regionsOf = (countries: string): RegionCode[] =>
-  listOf(countries).flatMap((c) => REGION_CODES[c] ?? []);
-
-const countryOf = (code: string) =>
-  COUNTRY_FILTERS.find((c) => c.code === code) ?? COUNTRY_FILTERS[0];
 
 /** Jobright's chip row above the list, the filters, a chip for the search words and the result count. */
 export function JobFilters(props: {
@@ -102,188 +87,200 @@ export function JobFilters(props: {
   const count = () => {
     const form = new Intl.PluralRules(locale()).select(props.total);
     return t(COUNT_KEYS[props.kind][form === "one" ? "one" : "other"], {
-      n: `${props.total.toLocaleString(locale())}${props.capped ? "+" : ""}`,
+      n: `${props.total.toLocaleString(locale())}${props.capped && props.total > 0 ? "+" : ""}`,
     });
   };
-  const fieldLabel = (v: (typeof FIELD_FILTERS)[number] | "") =>
-    v === "it"
-      ? t("FILTER.FIELD_IT")
-      : v
-        ? t(JOB_FIELD_LABELS[v])
-        : t("FILTER.FIELD_ALL");
-  // A saved search is named after its filters, as the chips show them.
-  const label = () => {
-    const s = props.search;
-    return [
-      s.q,
-      names(s.field, FIELD_FILTERS, fieldLabel),
-      names(s.country, MARKET_CODES, (c) => t(countryOf(c).key)),
-      names(s.region, regionsOf(s.country), (r) => t(REGION_LABELS[r])),
-      names(s.contract, CONTRACT_FILTERS, (c) => t(CONTRACT_LABELS[c])),
-      s.time && t(WORKING_TIME_LABELS[s.time]),
-      names(s.level, SENIORITY_FILTERS, (l) => t(SENIORITY_LABELS[l])),
-      s.workplace && t(WORKPLACE_LABELS[s.workplace]),
-      s.posted && t(POSTED_LABELS[s.posted]),
-      s.pay > 0 &&
-        t(
-          props.kind === JobKind.freelance
-            ? "FILTER.RATE_AT_LEAST"
-            : "FILTER.PAY_AT_LEAST",
-          {
-            amount: s.pay.toLocaleString(locale()),
-          },
-        ),
-    ]
-      .filter(Boolean)
-      .join(", ");
-  };
   return (
-    <div class="sticky top-16 z-10 -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-1 bg-background px-4 pt-4">
-      <ChoiceFilter
-        value={props.search.field}
-        options={FIELD_FILTERS}
-        label={fieldLabel}
-        multi
-        count={(v) =>
-          v === "it" ? counted(props.facets().it) : of(props.facets().field, v)
-        }
-        name={t("FILTER.FIELD")}
-        icon="icon-[lucide--code-xml]"
-        link={(field) => props.link({ field })}
-      />
-      <ChoiceFilter
-        value={props.search.country}
-        options={MARKET_CODES}
-        label={(v) => t(countryOf(v).key)}
-        name={t("FILTER.COUNTRY")}
-        icon="icon-[lucide--globe]"
-        optionIcon={(v) => countryOf(v).icon}
-        // Regions of countries no longer picked drop out, the pay chip's currency may change with the countries.
-        link={(country) =>
-          props.link({
-            country,
-            region: listOf(props.search.region)
-              .filter((r) => regionsOf(country).some((c) => c === r))
-              .join(","),
-            pay: 0,
-          })
-        }
-        count={(c) => of(props.facets().country, c)}
-        multi
-      />
-      <Show when={regionsOf(props.search.country).length > 0}>
-        {
-          <ChoiceFilter
-            value={props.search.region}
-            options={regionsOf(props.search.country)}
-            multi
-            label={(v) => (v ? t(REGION_LABELS[v]) : t("FILTER.ANY_REGION"))}
-            name={t("FILTER.REGION")}
-            icon="icon-[lucide--map]"
-            link={(region) => props.link({ region })}
-            count={(v) => of(props.facets().region, v)}
-          />
-        }
-      </Show>
-      <PayFilter
-        value={props.search.pay}
-        facet={() => props.facets().pay}
-        link={(pay) => props.link({ pay })}
-      />
-      <AllFilters
-        title={t("FILTER.ALL_FILTERS")}
-        closeLabel={t("FILTER.CLOSE")}
-        done={t("FILTER.SHOW")}
-        reset={{
-          href: props.link({
-            contract: "",
-            time: "",
-            level: "",
-            workplace: "",
-            posted: "",
-          }),
-          label: t("FILTER.RESET"),
-        }}
-        groups={[
-          ...(props.kind === JobKind.job
-            ? [
-                group(
-                  t("FILTER.CONTRACT"),
-                  t("FILTER.ANY_CONTRACT"),
-                  props.search.contract,
-                  CONTRACT_FILTERS,
-                  (v) => t(CONTRACT_LABELS[v]),
-                  (v) => props.link({ contract: v.join(",") }),
-                  (v) => of(props.facets().contract, v),
-                  true,
-                ),
-                group(
-                  t("FILTER.WORKING_TIME"),
-                  t("FILTER.ANY_WORKING_TIME"),
-                  props.search.time,
-                  WORKING_TIME_FILTERS,
-                  (v) => t(WORKING_TIME_LABELS[v]),
-                  (v) => props.link({ time: v[0] ?? "" }),
-                  (v) => of(props.facets().working_time, v),
-                ),
-              ]
-            : []),
-          group(
-            t("FILTER.SENIORITY"),
-            t("FILTER.ANY_SENIORITY"),
-            props.search.level,
-            SENIORITY_FILTERS,
-            (v) => t(SENIORITY_LABELS[v]),
-            (v) => props.link({ level: v.join(",") }),
-            (v) => of(props.facets().seniority, v),
-            true,
-          ),
-          group(
-            t("FILTER.WORKPLACE"),
-            t("FILTER.ANY_WORKPLACE"),
-            props.search.workplace,
-            WORKPLACE_FILTERS,
-            (v) => t(WORKPLACE_LABELS[v]),
-            (v) => props.link({ workplace: v[0] ?? "" }),
-            (v) => of(props.facets().workplace, v),
-          ),
-          group(
-            t("FILTER.POSTED"),
-            t("FILTER.ANY_POSTED"),
-            props.search.posted,
-            POSTED_FILTERS,
-            (v) => t(POSTED_LABELS[v]),
-            (v) => props.link({ posted: v[0] ?? "" }),
-            (v) => of(props.facets().posted, v),
-          ),
-        ]}
-      />
-      <Show when={props.search.q}>
-        {(q) => (
-          <a
-            href={props.link({ q: "" })}
-            aria-label={t("FILTER.CLEAR_SEARCH")}
-            class={cn(buttonVariants({ variant: "chip-active", size: "chip" }))}
-          >
-            <span class="icon-[lucide--search] size-3.5" aria-hidden="true" />
-            {q()}
-            <span class="icon-[lucide--x] size-3.5" aria-hidden="true" />
-          </a>
-        )}
-      </Show>
-      <SaveSearchButton path={props.path} query={props.query} label={label()} />
-      <span
-        aria-live="polite"
-        class="ml-auto flex items-center gap-1.5 text-[13px] text-muted-foreground"
-      >
-        <Show when={props.loading}>
-          <span
-            class="icon-[lucide--loader-circle] size-3.5 animate-spin"
-            aria-hidden="true"
+    // On phones only the chips stay in view, as one row that scrolls sideways.
+    <div class="contents md:sticky md:top-16 md:z-10 md:-mx-4 md:-mt-4 md:mb-4 md:flex md:flex-wrap md:items-center md:gap-1 md:bg-background md:px-4 md:pt-4">
+      <div class="flex items-center gap-1 max-md:sticky max-md:top-16 max-md:z-10 max-md:-mx-4 max-md:-mt-4 max-md:scrollbar-none max-md:overflow-x-auto max-md:bg-background max-md:px-4 max-md:pt-3 max-md:pb-2 md:contents">
+        <ChoiceFilter
+          value={props.search.field}
+          options={FIELD_FILTERS}
+          label={(v) => fieldLabel(t, v)}
+          multi
+          count={(v) =>
+            v === "it"
+              ? counted(props.facets().it)
+              : of(props.facets().field, v)
+          }
+          name={t("FILTER.FIELD")}
+          icon="icon-[lucide--code-xml]"
+          link={(field) => props.link({ field })}
+        />
+        <ChoiceFilter
+          value={props.search.country}
+          options={MARKET_CODES}
+          label={(v) => t(countryOf(v).key)}
+          name={t("FILTER.COUNTRY")}
+          icon="icon-[lucide--globe]"
+          optionIcon={(v) => countryOf(v).icon}
+          // Regions of countries no longer picked drop out, and the pay when its currency changes.
+          link={(country) =>
+            props.link({
+              country,
+              region: listOf(props.search.region)
+                .filter((r) => regionsOf(country).some((c) => c === r))
+                .join(","),
+              pay:
+                payCurrency(country) === payCurrency(props.search.country)
+                  ? props.search.pay
+                  : 0,
+            })
+          }
+          count={(c) => of(props.facets().country, c)}
+          multi
+        />
+        <Show when={regionsOf(props.search.country).length > 0}>
+          {
+            <ChoiceFilter
+              value={props.search.region}
+              options={regionsOf(props.search.country)}
+              multi
+              label={(v) => (v ? t(REGION_LABELS[v]) : t("FILTER.ANY_REGION"))}
+              name={t("FILTER.REGION")}
+              icon="icon-[lucide--map]"
+              link={(region) => props.link({ region })}
+              count={(v) => of(props.facets().region, v)}
+            />
+          }
+        </Show>
+        <PayFilter
+          value={props.search.pay}
+          facet={() => props.facets().pay}
+          freelance={props.kind === JobKind.freelance}
+          link={(pay) => props.link({ pay })}
+        />
+        <AllFilters
+          title={t("FILTER.ALL_FILTERS")}
+          closeLabel={t("FILTER.CLOSE")}
+          done={t("FILTER.SHOW")}
+          reset={{
+            href: props.link({
+              contract: "",
+              time: "",
+              level: "",
+              workplace: "",
+              posted: "",
+            }),
+            label: t("FILTER.RESET"),
+          }}
+          groups={[
+            ...(props.kind === JobKind.job
+              ? [
+                  group(
+                    t("FILTER.CONTRACT"),
+                    t("FILTER.ANY_CONTRACT"),
+                    props.search.contract,
+                    CONTRACT_FILTERS,
+                    (v) => t(CONTRACT_LABELS[v]),
+                    (v) => props.link({ contract: v.join(",") }),
+                    (v) => of(props.facets().contract, v),
+                    true,
+                  ),
+                  group(
+                    t("FILTER.WORKING_TIME"),
+                    t("FILTER.ANY_WORKING_TIME"),
+                    props.search.time,
+                    WORKING_TIME_FILTERS,
+                    (v) => t(WORKING_TIME_LABELS[v]),
+                    (v) => props.link({ time: v[0] ?? "" }),
+                    (v) => of(props.facets().working_time, v),
+                  ),
+                ]
+              : []),
+            group(
+              t("FILTER.SENIORITY"),
+              t("FILTER.ANY_SENIORITY"),
+              props.search.level,
+              SENIORITY_FILTERS,
+              (v) => t(SENIORITY_LABELS[v]),
+              (v) => props.link({ level: v.join(",") }),
+              (v) => of(props.facets().seniority, v),
+              true,
+            ),
+            group(
+              t("FILTER.WORKPLACE"),
+              t("FILTER.ANY_WORKPLACE"),
+              props.search.workplace,
+              WORKPLACE_FILTERS,
+              (v) => t(WORKPLACE_LABELS[v]),
+              (v) => props.link({ workplace: v[0] ?? "" }),
+              (v) => of(props.facets().workplace, v),
+            ),
+            group(
+              t("FILTER.POSTED"),
+              t("FILTER.ANY_POSTED"),
+              props.search.posted,
+              POSTED_FILTERS,
+              (v) => t(POSTED_LABELS[v]),
+              (v) => props.link({ posted: v[0] ?? "" }),
+              (v) => of(props.facets().posted, v),
+            ),
+          ]}
+        />
+        <Show when={props.search.q}>
+          {(q) => (
+            <a
+              href={props.link({ q: "" })}
+              aria-label={`${t("FILTER.CLEAR_SEARCH")}: ${q()}`}
+              class={cn(
+                buttonVariants({ variant: "chip-active", size: "chip" }),
+                "max-w-full max-md:order-first max-md:max-w-60",
+              )}
+            >
+              <span
+                class="icon-[lucide--search] size-3.5 shrink-0"
+                aria-hidden="true"
+              />
+              <span class="truncate">{q()}</span>
+              <span
+                class="icon-[lucide--x] size-3.5 shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+          )}
+        </Show>
+      </div>
+      <div class="flex items-center justify-between gap-2 max-md:mb-3 md:contents">
+        <Show when={props.query}>
+          <SaveSearchButton
+            path={props.path}
+            query={props.query}
+            label={
+              // The API keeps at most 300 bytes.
+              searchLabel(t, locale(), props.kind, props.search).slice(0, 100)
+            }
           />
         </Show>
-        {count()}
-      </span>
+        <span
+          aria-live="polite"
+          class="flex items-center gap-1.5 text-[13px] text-muted-foreground md:ml-auto"
+        >
+          <Show when={props.loading}>
+            <span
+              class="icon-[lucide--loader-circle] size-3.5 animate-spin"
+              aria-hidden="true"
+            />
+          </Show>
+          <span>
+            {count()}
+            {/* A word search ranks by relevance. */}
+            <Show when={!props.search.q}>
+              {/* Without a filter it would push the count to a line of its own at these widths. */}
+              <span
+                class={
+                  props.query
+                    ? "max-md:hidden"
+                    : "max-lg:hidden xl:max-2xl:hidden"
+                }
+              >
+                {`, ${t("JOBS.ORDER")}`}
+              </span>
+            </Show>
+          </span>
+        </span>
+      </div>
     </div>
   );
 }

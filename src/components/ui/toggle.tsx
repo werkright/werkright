@@ -11,13 +11,13 @@ const toggleVariants = cva(
         default: "bg-transparent",
         outline: "border-input hover:bg-muted border bg-transparent shadow-xs",
         // Jobright's round save and applied actions on job cards.
-        soft: "rounded-full bg-muted hover:bg-accent aria-pressed:bg-brand/25",
+        soft: "rounded-full bg-muted hover:bg-foreground/8 aria-pressed:bg-brand/25",
         "soft-destructive":
-          "rounded-full bg-muted hover:bg-accent aria-pressed:bg-destructive/15 aria-pressed:text-destructive",
+          "rounded-full bg-muted hover:bg-foreground/8 aria-pressed:bg-destructive/15 aria-pressed:text-destructive",
         // Jobright's grey uppercase pill next to APPLY.
-        pill: "rounded-full bg-muted text-[13px] font-bold uppercase hover:bg-accent aria-pressed:bg-brand/25",
+        pill: "rounded-full bg-muted text-[13px] font-bold uppercase hover:bg-foreground/8 aria-pressed:bg-brand/25",
         // Jobright's white filter chip, pressed in mint.
-        chip: "rounded-lg bg-card text-[13px] font-normal ring-1 ring-border ring-inset aria-pressed:bg-brand/10 aria-pressed:ring-brand/40 aria-[current=true]:bg-brand/10 aria-[current=true]:ring-brand/40",
+        chip: "rounded-lg bg-card text-[13px] font-normal ring-1 ring-border ring-inset aria-pressed:bg-brand/10 aria-pressed:ring-brand/40 aria-pressed:focus-visible:ring-ring/50 aria-[current=true]:bg-brand/10 aria-[current=true]:ring-brand/40 aria-[current=true]:focus-visible:ring-ring/50",
       },
       size: {
         default:

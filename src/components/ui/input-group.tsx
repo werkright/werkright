@@ -10,11 +10,11 @@ const inputGroupVariants = {
   default: "",
   // Jobright's round search field above the job list.
   search:
-    "h-11 rounded-full bg-card dark:bg-card has-[>[data-align=inline-start]]:[&>input]:pl-3 *:data-[align=inline-start]:pl-4 [&>input]:text-[15px]",
+    "h-11 rounded-full bg-card dark:bg-card has-[>[data-align=inline-start]]:[&>input]:pl-3 *:data-[align=inline-start]:pl-4 md:[&>input]:text-[15px]",
   // Jobright's grey header search pill.
-  pill: "h-8 rounded-full border-0 bg-foreground/4 shadow-none dark:bg-foreground/4 *:data-[align=inline-start]:pl-2.5 [&>input]:h-8 [&>input]:text-[13px]",
+  pill: "h-8 rounded-full border-0 bg-foreground/4 shadow-none dark:bg-foreground/4 *:data-[align=inline-start]:pl-2.5 [&>input]:h-8 md:[&>input]:text-[13px]",
   // Jobright's white search field on collection pages.
-  chip: "h-8 rounded-lg border-0 bg-card ring-1 ring-border ring-inset shadow-none dark:bg-card [&>input]:h-8 [&>input]:text-[13px]",
+  chip: "h-8 rounded-lg border-0 bg-card ring-1 ring-input ring-inset shadow-none dark:bg-card [&>input]:h-8 md:[&>input]:text-[13px]",
 };
 
 function InputGroup(

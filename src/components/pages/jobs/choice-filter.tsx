@@ -55,15 +55,19 @@ export function ChoiceFilter<T extends string>(props: {
       </Show>
       <span class="flex-1">{props.label(v)}</span>
       <Show when={n}>{(get) => <FacetCount n={get()} />}</Show>
-      <Show when={v ? picked().includes(v) : !picked().length}>
-        <span class="icon-[lucide--check] size-4" aria-hidden="true" />
-      </Show>
+      <span
+        class={[
+          "icon-[lucide--check] size-4 shrink-0",
+          !(v ? picked().includes(v) : !picked().length) && "invisible",
+        ]}
+        aria-hidden="true"
+      />
     </DropdownMenuItem>
   );
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={props.name}
+        aria-label={`${props.name}: ${chipLabel()}`}
         render={(trigger) => (
           <Button
             {...trigger}
@@ -88,7 +92,7 @@ export function ChoiceFilter<T extends string>(props: {
         {chipLabel()}
         <Caret />
       </DropdownMenuTrigger>
-      <DropdownMenuContent class="w-56">
+      <DropdownMenuContent class="w-64">
         {item("")}
         <For each={props.options}>
           {(v) => {

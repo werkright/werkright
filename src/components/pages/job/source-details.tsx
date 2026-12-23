@@ -14,7 +14,7 @@ export function SourceDetails(props: { job: JobDetail }) {
   return (
     <dl class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 rounded-xl bg-surface p-4 text-sm">
       <dt class="text-muted-foreground">{t("DETAIL.SOURCE")}</dt>
-      <dd>{sourceName(props.job.source)}</dd>
+      <dd>{sourceName(props.job.source, t)}</dd>
       <Show when={props.job.posted_at}>
         {(posted) => (
           <>

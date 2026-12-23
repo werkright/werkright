@@ -1,5 +1,5 @@
 import { query } from "@solidjs/router";
-import { redirect } from "@solidjs/web";
+import { markSafeError, redirect } from "@solidjs/web";
 import type { Locale } from "@/i18n";
 import { isReader } from "@/server/reader";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
@@ -8,6 +8,7 @@ import { ApiError, hasSession, NOT_FOUND } from "@/server/fetch";
 import {
   deleteAgent,
   deleteApplication,
+  deleteEvent,
   getJob as fetchJob,
   jobTranslation,
   getMe as fetchMe,
@@ -102,7 +103,7 @@ export const getJob = query(
   ) => {
     "use server";
     const id = jobIdOf(param);
-    if (id === undefined) throw new Error(NOT_FOUND);
+    if (id === undefined) throw markSafeError(new Error(NOT_FOUND));
     const job = await fetchJob(id);
     const own = jobParam(job);
     if (param !== own || path !== jobPath(job))
@@ -127,7 +128,7 @@ export const getSalaries = query(
 );
 
 /** The signed in user, null for visitors, whose pages then open without the API too. */
-export const getMe = query(async () => {
+export async function readMe() {
   "use server";
   if (!hasSession()) return null;
   try {
@@ -136,7 +137,9 @@ export const getMe = query(async () => {
     if (error instanceof ApiError && error.status === 401) return null;
     throw error;
   }
-}, "me");
+}
+
+export const getMe = query(readMe, "me");
 
 export const getSaved = query(async () => {
   "use server";
@@ -202,6 +205,11 @@ export async function removeApplication(id: number) {
 export async function addEvents(id: number, events: EventInput[]) {
   "use server";
   return postEvents(id, events);
+}
+
+export async function removeEvent(id: number, eventId: number) {
+  "use server";
+  await deleteEvent(id, eventId);
 }
 
 /** Agents connected to the account. */

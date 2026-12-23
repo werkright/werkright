@@ -1,10 +1,16 @@
-import { makePersisted } from "@solid-primitives/storage";
+import {
+  makePersisted,
+  type PersistenceSyncAPI,
+} from "@solid-primitives/storage";
 import { revalidate } from "@solidjs/router";
 import {
   createContext,
   createEffect,
   createMemo,
+  createSignal,
   createStore,
+  onSettled,
+  snapshot,
   useContext,
   type ParentProps,
 } from "solid-js";
@@ -16,7 +22,9 @@ import {
   getSaved,
   getSearches,
   importLocal,
+  readMe,
   removeApplication,
+  removeEvent,
   setSaved,
   setSearch,
   updateApplication,
@@ -29,7 +37,7 @@ import {
   STATUS_EVENT,
   STATUSES,
 } from "@/lib/config/constants";
-import { today } from "@/lib/utils/format";
+import { dayStamp, today } from "@/lib/utils/format";
 import {
   ApplicationStatus,
   Direction,
@@ -74,17 +82,25 @@ type CollectionsState = {
   };
   /** The badge count of a nav entry, undefined for pages that are not a collection. */
   count: (path: StaticPathname) => number | undefined;
-  isSaved: (id: number) => boolean;
+  /** The last change did not reach the account and was taken back. */
+  failed: () => "change" | "signOut" | undefined;
+  dismissFailed: () => void;
+  /** Whether this ad or another one of the same job is saved. */
+  isSaved: (job: Job) => boolean;
   toggleSaved: (job: Job) => void;
-  /** Whether a listed job is tracked, by job id. */
-  isApplied: (jobId: number) => boolean;
+  /** Whether this ad or another one of the same job is tracked. */
+  isApplied: (job: Job) => boolean;
   markApplied: (job: Job) => void;
-  /** A job werkright does not list or an enquiry, for signed in users. */
-  add: (input: ApplicationInput) => Promise<void>;
+  /** A job werkright does not list or an enquiry, for signed in users. Returns its id, rejects when it was not saved. */
+  add: (input: ApplicationInput) => Promise<number | undefined>;
   update: (id: number, patch: ApplicationPatch) => void;
+  /** The same for a form, rejects when it was not saved. */
+  save: (id: number, patch: ApplicationPatch) => Promise<void>;
   remove: (id: number) => void;
-  /** Adds a step to the timeline, in the account or in this browser. */
+  /** Adds a step to the timeline, in the account or in this browser. Rejects when it was not saved. */
   addEvent: (id: number, event: EventInput) => Promise<void>;
+  /** Takes a step out again, and the stage it had set. */
+  removeEvent: (id: number, eventId: number) => void;
   isSearchSaved: (key: string) => boolean;
   toggleSearch: (search: SearchInput) => void;
   /** The user opened the search now, its new jobs count from here. */
@@ -121,10 +137,23 @@ function record(entry: ApplicationDetail, event: Event) {
     entry.status = next;
 }
 
+/** Takes a step out. A stage that no other step stands for goes back to the furthest one left. */
+function erase(entry: ApplicationDetail, eventId: number) {
+  const gone = entry.timeline.find((e) => e.id === eventId);
+  if (!gone) return;
+  entry.timeline = entry.timeline.filter((e) => e.id !== eventId);
+  entry.events = entry.timeline.length;
+  entry.last_event = entry.timeline.at(-1) ?? null;
+  const left = entry.timeline.map((e) => EVENT_STATUS[e.kind]);
+  if (EVENT_STATUS[gone.kind] === entry.status && !left.includes(entry.status))
+    entry.status =
+      STATUSES.findLast((status) => left.includes(status)) ?? entry.status;
+}
+
 /** A visitor's application of a listed job, kept in this browser. */
 function localApplication(job: Job, appliedAt = today()): ApplicationDetail {
   const now = Temporal.Now.instant().toString();
-  const applied = localEvent(EventKind.applied, `${appliedAt}T12:00:00Z`);
+  const applied = localEvent(EventKind.applied, dayStamp(appliedAt));
   return {
     id: -job.id,
     job,
@@ -152,8 +181,6 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 // none), then applications keyed by job id with only status, dates and note before 2026-12-21.
 function upgrade(entry: unknown): unknown {
   if (!isRecord(entry)) return entry;
-  if (typeof entry.savedAt === "string")
-    return { job: entry.job, saved_at: entry.savedAt };
   if (!isRecord(entry.job) || typeof entry.job.id !== "number") return entry;
   if (typeof entry.id === "number")
     return Array.isArray(entry.timeline) ? entry : { ...entry, timeline: [] };
@@ -185,6 +212,25 @@ const keyed = (applications: Record<string, unknown>) =>
       .map((a) => [String(a.id), a]),
   );
 
+/** Saved entries, also those an older version turned into applications and stored without their date. */
+const keyedSaved = (saved: Record<string, unknown>) => {
+  const entries: Record<string, SavedJob> = {};
+  for (const entry of Object.values(saved)) {
+    if (!isRecord(entry)) continue;
+    const job: unknown = entry.job;
+    if (!isJob(job)) continue;
+    const at = entry.saved_at ?? entry.savedAt;
+    entries[String(job.id)] = {
+      job,
+      saved_at: typeof at === "string" ? at : Temporal.Now.instant().toString(),
+    };
+  }
+  return entries;
+};
+
+/** The ad that leads the job's group, entries older browsers hold do not know it. */
+const leadOf = (job: Job) => job.lead_id ?? job.id;
+
 const EMPTY = (): Collections => ({
   saved: {},
   applications: {},
@@ -197,9 +243,6 @@ const isCollections = (value: unknown): value is Collections =>
   isRecord(value.applications) &&
   isRecord(value.searches);
 
-const upgradeAll = (group: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(group).map(([k, v]) => [k, upgrade(v)]));
-
 function parseCollections(data: string): Collections {
   const value: unknown = JSON.parse(data);
   if (
@@ -210,12 +253,33 @@ function parseCollections(data: string): Collections {
     return EMPTY();
   // Browsers that stored before saved searches existed have no `searches`.
   const upgraded: unknown = {
-    saved: upgradeAll(value.saved),
+    saved: keyedSaved(value.saved),
     applications: keyed(value.applications),
     searches: isRecord(value.searches) ? value.searches : {},
   };
   return isCollections(upgraded) ? upgraded : EMPTY();
 }
+
+/** Takes over what another tab stored. The library's `storageSync` drops the changes of tabs that show another address. */
+const otherTabs: PersistenceSyncAPI = [
+  (subscriber) => {
+    const take = (event: StorageEvent) =>
+      subscriber({
+        key: event.key ?? "",
+        newValue: event.newValue,
+        timeStamp: event.timeStamp,
+      });
+    window.addEventListener("storage", take);
+    return () => window.removeEventListener("storage", take);
+  },
+  () => {},
+];
+
+/** After a refused write the account may differ from what is shown, unless the API is out of reach. */
+const recover = async () => {
+  if ((await readMe().catch(() => undefined)) === undefined) return;
+  revalidate([getMe.key, getSaved.key, getApplications.key, getSearches.key]);
+};
 
 /**
  * Saved jobs and applications. Visitors keep them in this browser, a signed in user in the
@@ -224,12 +288,13 @@ function parseCollections(data: string): Collections {
 export function CollectionsProvider(props: ParentProps) {
   const me = createMemo(() => getMe());
   const locale = useLocale();
-  const [browser, setBrowser, stored] = makePersisted(
+  const [browser, setBrowser] = makePersisted(
     createStore<Collections>(EMPTY()),
     {
       name: COLLECTIONS_STORAGE_KEY,
       hydrated: true,
       deserialize: parseCollections,
+      sync: otherTabs,
     },
   );
   // Read while the server renders, so a signed in user's page opens complete.
@@ -247,18 +312,123 @@ export function CollectionsProvider(props: ParentProps) {
     };
   }, EMPTY());
 
-  const setStore = (change: (draft: Collections) => void) =>
-    signedIn() ? setAccount(change) : setBrowser(change);
+  const [failed, setFailed] = createSignal<"change" | "signOut">();
+  /** What the API makes of an application shown under a negative id until it answers. */
+  const created = new Map<number, Promise<number>>();
+
+  /**
+   * Changes one group of the collections. A visitor's change stays in the browser. In the account it shows at
+   * once and is sent, one request per entry at a time, then the entry takes what the API stored last.
+   */
+  const writer = <T extends object>(
+    group: (collections: Collections) => Record<string, T>,
+  ) => {
+    const queues = new Map<
+      string,
+      { last: Promise<void>; stored: T | undefined }
+    >();
+    return async (
+      key: string,
+      change: (entries: Record<string, T>) => void,
+      send: () => Promise<T | undefined>,
+    ) => {
+      if (!signedIn()) {
+        setBrowser((draft) => change(group(draft)));
+        return;
+      }
+      const queue = queues.get(key) ?? {
+        last: Promise.resolve(),
+        stored: snapshot(group(account)[key]),
+      };
+      queues.set(key, queue);
+      setAccount((draft) => change(group(draft)));
+      const sent = queue.last.then(send);
+      const last = sent.then(
+        (stored) => {
+          queue.stored = stored;
+        },
+        () => {},
+      );
+      queue.last = last;
+      await last;
+      if (queue.last === last) {
+        queues.delete(key);
+        setAccount((draft) => {
+          const entries = group(draft);
+          const entry = entries[key];
+          if (!queue.stored) delete entries[key];
+          else if (entry) Object.assign(entry, queue.stored);
+          else entries[key] = queue.stored;
+        });
+      }
+      try {
+        await sent;
+      } catch (error) {
+        void recover();
+        throw error;
+      }
+    };
+  };
+  const writeSaved = writer((c) => c.saved);
+  const writeApplication = writer((c) => c.applications);
+  const writeSearch = writer((c) => c.searches);
+
+  /** A write without a form of its own, the app shell says when it failed. */
+  const report = (write: Promise<void>) => {
+    setFailed(undefined);
+    void write.catch(() => setFailed("change"));
+  };
+
+  const dropSaved = (id: number) =>
+    report(
+      writeSaved(
+        String(id),
+        (entries) => {
+          delete entries[String(id)];
+        },
+        async () => {
+          await setSaved(id, false);
+          return undefined;
+        },
+      ),
+    );
+
+  /** Changes fields of a saved search. */
+  const patchSearch = (
+    key: string,
+    patch: Partial<Pick<SavedSearch, "seen_at" | "notify">>,
+  ) => {
+    const current = state.store.searches[key];
+    if (!current) return;
+    const next = { ...current, ...patch };
+    report(
+      writeSearch(
+        key,
+        (entries) => {
+          const entry = entries[key];
+          if (entry) Object.assign(entry, patch);
+        },
+        async () => {
+          await setSearch(next, key);
+          return next;
+        },
+      ),
+    );
+  };
 
   /** Moves what this browser kept before the sign in into the account. */
   const importBrowser = async () => {
-    // The raw stored value, the delayed restore of makePersisted may not have run yet.
-    if (typeof stored !== "string") return;
+    // Read from the storage, the delayed restore of makePersisted may not have run yet.
+    const stored = localStorage.getItem(COLLECTIONS_STORAGE_KEY);
+    if (stored === null) return;
     const before = parseCollections(stored);
     if (!Object.values(before).some((group) => Object.keys(group).length))
       return;
     await importLocal({
-      saved: Object.values(before.saved).map((s) => s.job.id),
+      saved: Object.values(before.saved).map((s) => ({
+        job_id: s.job.id,
+        saved_at: s.saved_at,
+      })),
       applications: Object.values(before.applications)
         .filter((a) => a.id < 0 && a.job)
         .map((a) => ({
@@ -282,10 +452,36 @@ export function CollectionsProvider(props: ParentProps) {
   };
 
   createEffect(me, (user) => {
-    if (user) void importBrowser();
+    if (user) report(importBrowser());
   });
 
   const signedIn = () => me() !== null;
+
+  /** Deletes a step of the account, `before` is the stage it had set. */
+  const takeBack = async (
+    id: number,
+    eventId: number,
+    before: ApplicationStatus | undefined,
+  ) => {
+    await removeEvent(id, eventId);
+    const left = snapshot(account.applications[String(id)]);
+    if (!left || left.status === before) return left;
+    const detail = await updateApplication(id, { status: left.status });
+    // The API records a stage set by hand as a step, going back is none.
+    for (const e of detail.timeline)
+      if (!left.timeline.some((l) => l.id === e.id))
+        await removeEvent(id, e.id);
+    return left;
+  };
+
+  // The browser's back button may show a page as it was before a sign out.
+  const reload = (event: PageTransitionEvent) => {
+    if (event.persisted && signedIn()) window.location.reload();
+  };
+  onSettled(() => {
+    window.addEventListener("pageshow", reload);
+    return () => window.removeEventListener("pageshow", reload);
+  });
 
   const state: CollectionsState = {
     get store() {
@@ -303,92 +499,152 @@ export function CollectionsProvider(props: ParentProps) {
         : path === "/applications"
           ? Object.keys(state.store.applications).length
           : undefined,
-    // A property read is tracked, `in` misses keys that the restore adds later.
-    isSaved: (id) => state.store.saved[String(id)] !== undefined,
+    failed,
+    dismissFailed: () => setFailed(undefined),
+    isSaved: (job) =>
+      Object.values(state.store.saved).some(
+        (s) => leadOf(s.job) === leadOf(job),
+      ),
     toggleSaved: (job) => {
-      const key = String(job.id);
-      const next = state.store.saved[key] === undefined;
-      setStore((draft) => {
-        if (next)
-          draft.saved[key] = {
-            job,
-            saved_at: Temporal.Now.instant().toString(),
-          };
-        else delete draft.saved[key];
-      });
-      if (signedIn()) void setSaved(job.id, next);
+      const same = Object.values(state.store.saved).filter(
+        (s) => leadOf(s.job) === leadOf(job),
+      );
+      if (same.length) {
+        for (const s of same) dropSaved(s.job.id);
+        return;
+      }
+      const entry = { job, saved_at: Temporal.Now.instant().toString() };
+      report(
+        writeSaved(
+          String(job.id),
+          (entries) => {
+            entries[String(job.id)] = entry;
+          },
+          async () => {
+            await setSaved(job.id, true);
+            return entry;
+          },
+        ),
+      );
     },
-    isApplied: (jobId) =>
-      Object.values(state.store.applications).some((a) => a.job?.id === jobId),
+    isApplied: (job) =>
+      Object.values(state.store.applications).some(
+        (a) => a.job && leadOf(a.job) === leadOf(job),
+      ),
     markApplied: (job) => {
-      if (state.isApplied(job.id)) return;
+      if (state.isApplied(job)) return;
       const entry = localApplication(job);
-      setStore((draft) => {
-        draft.applications[String(entry.id)] = entry;
-      });
-      if (!signedIn()) return;
-      void createApplication({ job_id: job.id }).then((detail) =>
-        setStore((draft) => {
-          delete draft.applications[String(entry.id)];
-          draft.applications[String(detail.id)] = detail;
-        }),
+      const key = String(entry.id);
+      const stored = Promise.withResolvers<number>();
+      stored.promise.catch(() => {});
+      if (signedIn()) created.set(entry.id, stored.promise);
+      report(
+        writeApplication(
+          key,
+          (entries) => {
+            entries[key] = entry;
+          },
+          // The stored application takes the place of the local one.
+          async () => {
+            const detail = await createApplication({ job_id: job.id }).catch(
+              (error: unknown) => {
+                stored.reject(error);
+                throw error;
+              },
+            );
+            stored.resolve(detail.id);
+            setAccount((draft) => {
+              draft.applications[String(detail.id)] = detail;
+            });
+            return undefined;
+          },
+        ),
       );
     },
     add: async (input) => {
       if (!signedIn()) return;
-      const detail = await createApplication(input);
-      setStore((draft) => {
-        draft.applications[String(detail.id)] = detail;
-      });
+      try {
+        const detail = await createApplication(input);
+        setAccount((draft) => {
+          draft.applications[String(detail.id)] = detail;
+        });
+        return detail.id;
+      } catch (error) {
+        void recover();
+        throw error;
+      }
     },
-    update: (id, patch) => {
-      const current = state.store.applications[String(id)];
+    update: (id, patch) => report(state.save(id, patch)),
+    save: async (id, patch) => {
+      const key = String(id);
+      const current = state.store.applications[key];
       if (current === undefined) return;
+      const updatedAt = current.updated_at;
       const moved = patch.status && patch.status !== current.status;
-      setStore((draft) => {
-        const entry = draft.applications[String(id)];
+      const change = (entries: Record<string, ApplicationDetail>) => {
+        const entry = entries[key];
         if (!entry) return;
         Object.assign(entry, patch);
         // A stage set by hand is also a step, as the API records it.
         const kind = patch.status ? STATUS_EVENT[patch.status] : null;
         if (id < 0 && moved && kind)
           record(entry, localEvent(kind, Temporal.Now.instant().toString()));
-      });
-      if (!signedIn() || id < 0) return;
-      const sent = updateApplication(id, patch);
-      // Other fields stay as typed, an answer may be older than the field.
-      if (moved)
-        void sent.then((detail) =>
-          setStore((draft) => {
-            const entry = draft.applications[String(id)];
-            if (!entry) return;
-            entry.timeline = detail.timeline;
-            entry.events = detail.events;
-            entry.last_event = detail.last_event;
-          }),
-        );
-      else void sent;
-    },
-    remove: (id) => {
-      setStore((draft) => {
-        delete draft.applications[String(id)];
-      });
-      if (signedIn() && id > 0) void removeApplication(id);
-    },
-    addEvent: async (id, event) => {
-      if (!signedIn() || id < 0) {
-        setStore((draft) => {
-          const entry = draft.applications[String(id)];
-          if (entry)
-            record(entry, localEvent(event.kind, event.at, event.text));
-        });
+      };
+      if (signedIn() && id < 0) {
+        setAccount((draft) => change(draft.applications));
+        const real = await created.get(id);
+        if (real !== undefined) await state.save(real, patch);
         return;
       }
-      const detail = await addEvents(id, [event]);
-      setStore((draft) => {
-        const entry = draft.applications[String(id)];
-        if (entry) Object.assign(entry, detail);
-      });
+      await writeApplication(key, change, async () => ({
+        ...(await updateApplication(id, patch)),
+        // The list is sorted by it, a row must not jump away while it is edited.
+        updated_at: updatedAt,
+      }));
+    },
+    remove: (id) =>
+      report(
+        writeApplication(
+          String(id),
+          (entries) => {
+            delete entries[String(id)];
+          },
+          async () => {
+            const real = id > 0 ? id : await created.get(id);
+            if (real === undefined) return undefined;
+            await removeApplication(real);
+            if (real !== id)
+              setAccount((draft) => {
+                delete draft.applications[String(real)];
+              });
+            return undefined;
+          },
+        ),
+      ),
+    addEvent: (id, event) =>
+      writeApplication(
+        String(id),
+        (entries) => {
+          const entry = entries[String(id)];
+          if (entry && id < 0)
+            record(entry, localEvent(event.kind, event.at, event.text));
+        },
+        () => addEvents(id, [event]),
+      ),
+    removeEvent: (id, eventId) => {
+      const key = String(id);
+      const status = state.store.applications[key]?.status;
+      report(
+        writeApplication(
+          key,
+          (entries) => {
+            const entry = entries[key];
+            if (entry) erase(entry, eventId);
+          },
+          // oxlint-disable-next-line solid/reactivity -- the stage as it was before the step went
+          () => takeBack(id, eventId, status),
+        ),
+      );
     },
     isSearchSaved: (key) => state.store.searches[key] !== undefined,
     toggleSearch: (search) => {
@@ -406,51 +662,53 @@ export function CollectionsProvider(props: ParentProps) {
         notify: false,
         locale: locale(),
       };
-      setStore((draft) => {
-        draft.searches[key] = entry;
-      });
-      if (signedIn()) void setSearch(entry, key);
+      report(
+        writeSearch(
+          key,
+          (entries) => {
+            entries[key] = entry;
+          },
+          async () => {
+            await setSearch(entry, key);
+            return entry;
+          },
+        ),
+      );
     },
-    markSeen: (key) => {
-      const current = state.store.searches[key];
-      if (!current) return;
-      const entry = { ...current, seen_at: Temporal.Now.instant().toString() };
-      setStore((draft) => {
-        draft.searches[key] = entry;
-      });
-      if (signedIn()) void setSearch(entry, key);
-    },
+    markSeen: (key) =>
+      patchSearch(key, { seen_at: Temporal.Now.instant().toString() }),
     setNotify: (key, on) => {
-      const current = state.store.searches[key];
-      if (!current || !signedIn()) return;
-      const entry = { ...current, notify: on };
-      setStore((draft) => {
-        draft.searches[key] = entry;
-      });
-      void setSearch(entry, key);
+      if (signedIn()) patchSearch(key, { notify: on });
     },
-    removeSearch: (key) => {
-      setStore((draft) => {
-        delete draft.searches[key];
-      });
-      if (signedIn()) void setSearch(null, key);
-    },
+    removeSearch: (key) =>
+      report(
+        writeSearch(
+          key,
+          (entries) => {
+            delete entries[key];
+          },
+          async () => {
+            await setSearch(null, key);
+            return undefined;
+          },
+        ),
+      ),
     clear: () => {
-      if (signedIn()) {
-        for (const s of Object.values(state.store.saved))
-          void setSaved(s.job.id, false);
-        for (const a of Object.values(state.store.applications))
-          if (a.id > 0) void removeApplication(a.id);
-        for (const key of Object.keys(state.store.searches))
-          void setSearch(null, key);
-      }
-      setStore((draft) => {
-        Object.assign(draft, EMPTY());
-      });
+      for (const s of Object.values(state.store.saved)) dropSaved(s.job.id);
+      for (const a of Object.values(state.store.applications))
+        state.remove(a.id);
+      for (const key of Object.keys(state.store.searches))
+        state.removeSearch(key);
     },
     signOut: async () => {
-      await fetch("/auth/logout", { method: "POST" });
-      window.location.assign("/");
+      setFailed(undefined);
+      try {
+        const response = await fetch("/auth/logout", { method: "POST" });
+        if (!response.ok) throw new Error(response.statusText);
+        window.location.assign(`/${locale()}`);
+      } catch {
+        setFailed("signOut");
+      }
     },
   };
   return (

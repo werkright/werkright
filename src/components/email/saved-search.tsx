@@ -50,7 +50,12 @@ export async function savedSearchMail(
   });
   const sections = mail.searches.map((s) => ({
     heading: c.t(`MAIL.SEARCH_${c.form(s.total)}`, {
-      label: s.label,
+      // Older searches without a filter were stored without a name.
+      label:
+        s.label ||
+        c.t(
+          s.path === "/freelance" ? "SEARCH.ALL_FREELANCE" : "SEARCH.ALL_JOBS",
+        ),
       n: `${s.total.toLocaleString(c.locale)}${s.capped ? "+" : ""}`,
     }),
     list: c.url(

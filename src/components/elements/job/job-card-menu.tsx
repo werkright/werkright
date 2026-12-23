@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import type { Job } from "@/openapi";
@@ -16,13 +17,19 @@ export function JobCardMenu(props: { job: Job }) {
   const t = useT();
   const href = useHref();
   const collections = useCollections();
+  const [copied, setCopied] = createSignal(false);
   const copy = () =>
-    void navigator.clipboard.writeText(
-      new URL(
-        href(jobPath(props.job), { id: jobParam(props.job) }),
-        location.origin,
-      ).href,
-    );
+    void navigator.clipboard
+      .writeText(
+        new URL(
+          href(jobPath(props.job), { id: jobParam(props.job) }),
+          location.origin,
+        ).href,
+      )
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -32,38 +39,31 @@ export function JobCardMenu(props: { job: Job }) {
             {...trigger}
             variant="secondary"
             size="icon-xs"
-            class="size-5.5 rounded-md"
+            class="relative size-5.5 rounded-md after:absolute after:-inset-2.5 after:content-['']"
           />
         )}
       >
         <span class="icon-[lucide--ellipsis] size-4" aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" class="w-46">
-        <DropdownMenuItem onClick={() => collections.toggleSaved(props.job)}>
-          <span class="icon-[lucide--heart] size-4" aria-hidden="true" />
-          {collections.isSaved(props.job.id) ? t("JOB.UNSAVE") : t("JOB.SAVE")}
-        </DropdownMenuItem>
+      <DropdownMenuContent align="end" class="w-54">
         <DropdownMenuItem
-          disabled={collections.isApplied(props.job.id)}
+          disabled={collections.isApplied(props.job)}
           onClick={() => collections.markApplied(props.job)}
         >
           <span class="icon-[lucide--check-check] size-4" aria-hidden="true" />
           {t("JOB.MARK_APPLIED")}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={copy}>
-          <span class="icon-[lucide--link] size-4" aria-hidden="true" />
-          {t("JOB.COPY_LINK")}
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          render={(item) => (
-            <a {...item} href={props.job.url} target="_blank" rel="noopener" />
-          )}
-        >
+        <DropdownMenuItem closeOnClick={false} onClick={copy}>
           <span
-            class="icon-[lucide--external-link] size-4"
+            class={[
+              copied() ? "icon-[lucide--check]" : "icon-[lucide--link]",
+              "size-4",
+            ]}
             aria-hidden="true"
           />
-          {t("DETAIL.ORIGINAL_POST")}
+          <span aria-live="polite">
+            {copied() ? t("DETAIL.COPIED") : t("JOB.COPY_LINK")}
+          </span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

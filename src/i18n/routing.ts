@@ -1,10 +1,14 @@
 import { useLocation } from "@solidjs/router";
 import {
   FIELD_FILTERS,
+  MARKET_CODES,
   POSTED_FILTERS,
+  REGION_CODES,
+  SAVED_TAB_VALUES,
   SETTINGS_TAB_VALUES,
+  STATUSES,
 } from "@/lib/config/constants";
-import { searchReader, type SearchReader } from "@/lib/utils/search";
+import { listOf, searchReader, type SearchReader } from "@/lib/utils/search";
 import {
   ContractKind,
   JobKind,
@@ -52,8 +56,14 @@ export type StaticPathname = {
 const LIST_SEARCH = (r: SearchReader) => ({
   q: r.str("q"),
   // Country, region, contract, level and field take several values, any of them matches.
-  country: r.list("country"),
-  region: r.list("region"),
+  country: r.list("country", MARKET_CODES),
+  // A region counts only with its country picked, no chip would show it otherwise.
+  region: r.list(
+    "region",
+    listOf(r.list("country", MARKET_CODES)).flatMap(
+      (c) => REGION_CODES[c] ?? [],
+    ),
+  ),
   contract: r.list("contract", Object.values(ContractKind)),
   time: r.oneOf("time", Object.values(WorkingTime), ""),
   level: r.list("level", Object.values(Seniority)),
@@ -80,10 +90,18 @@ export const searches = {
     // Any ISO code, the API validates it. Empty means the country's own currency.
     currency: r.str("currency"),
   }),
+  "/applications": (r) => ({
+    q: r.str("q"),
+    status: r.oneOf("status", [...STATUSES, "due"], ""),
+  }),
+  "/saved": (r) => ({ tab: r.oneOf("tab", SAVED_TAB_VALUES, "all") }),
   "/settings": (r) => ({
     tab: r.oneOf("tab", SETTINGS_TAB_VALUES, "appearance"),
   }),
-  "/signin": (r) => ({ return_to: r.str("return_to") }),
+  "/signin": (r) => ({
+    return_to: r.str("return_to"),
+    error: r.oneOf("error", ["1"], ""),
+  }),
   // The agent's OAuth request: PKCE challenge, its loopback address, its state and its machine name.
   "/agent": (r) => ({
     code_challenge: r.str("code_challenge"),
@@ -165,6 +183,7 @@ export function matchRoute(
   pathname: string,
   locale: Locale,
 ): { path: Pathname; params: Record<string, string> } | null {
+  if (pathname.split("/")[1] !== locale) return null;
   const rest = pathname.slice(locale.length + 1) || "/";
   for (const path of Object.keys(pathnames).filter(isPathname)) {
     const params = matchPattern(pathnames[path][locale], rest);

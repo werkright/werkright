@@ -15,6 +15,7 @@ import {
   CURRENCIES,
   SALARY_KIND_KEYS,
 } from "@/lib/config/constants";
+import { cn } from "@/lib/utils/cn";
 import { JobKind } from "@/openapi";
 
 /** Employed or freelance as links, then Jobright's chip row as a GET form, title, country, currency and the mint button. */
@@ -46,10 +47,12 @@ export function SalarySearch(props: {
                 currency: props.currency,
               })}
               aria-current={kind === props.kind ? "page" : undefined}
-              class={buttonVariants({
-                variant: kind === props.kind ? "chip-active" : "chip",
-                size: "chip",
-              })}
+              class={cn(
+                buttonVariants({
+                  variant: kind === props.kind ? "chip-active" : "chip",
+                  size: "chip",
+                }),
+              )}
             >
               {t(SALARY_KIND_KEYS[kind].label)}
             </a>
@@ -68,7 +71,7 @@ export function SalarySearch(props: {
           defaultValue={props.q}
           placeholder={t("SALARIES.PLACEHOLDER")}
           aria-label={t("SALARIES.PLACEHOLDER")}
-          class="w-full sm:w-72"
+          class="w-full sm:w-auto sm:max-w-72 sm:min-w-32 sm:flex-1"
         />
         <Select name="country" defaultValue={props.country} items={countries()}>
           <SelectTrigger

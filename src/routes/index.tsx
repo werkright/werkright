@@ -4,7 +4,6 @@ import { ClosingSection } from "@/components/pages/home/closing-section";
 import { FaqSection } from "@/components/pages/home/faq-section";
 import { Features } from "@/components/pages/home/features";
 import { HeroSection } from "@/components/pages/home/hero-section";
-import { HubSection } from "@/components/pages/home/hub-section";
 import { JobTicker } from "@/components/pages/home/job-ticker";
 import { LiveJobsSection } from "@/components/pages/home/live-jobs-section";
 import { PlatformTitle } from "@/components/pages/home/platform-title";
@@ -34,14 +33,13 @@ export default function Home() {
       class={["transition-opacity", loading() && "opacity-60 delay-150"]}
     >
       <HeroSection jobs={jobs()} pay={pay()} />
-      <HubSection jobs={jobs()} pay={pay()} />
       <JobTicker jobs={jobs()} />
       <PlatformTitle />
       <Features jobs={jobs()} pay={pay()} />
       <LiveJobsSection jobs={jobs()} />
       <div class="mt-6 lg:mt-12 lg:rounded-tl-[120px] lg:bg-hero">
         <FaqSection />
-        <ClosingSection jobs={jobs()} />
+        <ClosingSection />
       </div>
     </div>
   );

@@ -15,7 +15,6 @@ const PAGES: StaticPathname[] = [
   "/get-agent",
   "/privacy",
   "/terms",
-  "/imprint",
 ];
 
 const xml = (body: string) =>

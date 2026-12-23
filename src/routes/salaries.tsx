@@ -47,15 +47,15 @@ export default function Salaries() {
         kind={search().kind}
         q={search().q}
         country={search().country}
-        currency={result().currency}
+        currency={search().currency}
       />
 
       <Card variant="flat" class="p-6">
         <Show
           when={result().range}
           fallback={
-            <p class="py-10 text-center text-muted-foreground">
-              {t("SALARIES.TOO_FEW")}
+            <p class="py-10 text-center text-balance text-muted-foreground">
+              {t(SALARY_KIND_KEYS[search().kind].tooFew)}
             </p>
           }
         >

@@ -20,17 +20,26 @@ export function DataSettings() {
   const t = useT();
   const collections = useCollections();
   const [confirming, setConfirming] = createSignal(false);
+  const empty = () =>
+    !collections.counts.saved() &&
+    !collections.counts.applications() &&
+    !collections.counts.searches();
   return (
     <SettingsRow
-      title={t("SETTINGS.DATA")}
-      text={t("SETTINGS.DATA_TEXT", {
-        saved: collections.counts.saved(),
-        applications: collections.counts.applications(),
-      })}
+      title={t("SETTINGS.DATA_ROW")}
+      text={t(
+        collections.me() ? "SETTINGS.DATA_TEXT_ACCOUNT" : "SETTINGS.DATA_TEXT",
+        {
+          saved: collections.counts.saved(),
+          applications: collections.counts.applications(),
+          searches: collections.counts.searches(),
+        },
+      )}
     >
       <Button
         variant="chip"
         size="chip"
+        disabled={empty()}
         onClick={() =>
           downloadFile(
             JSON.stringify(collections.store, null, 2),
@@ -44,6 +53,7 @@ export function DataSettings() {
       </Button>
       <AlertDialog open={confirming()} onOpenChange={setConfirming}>
         <AlertDialogTrigger
+          disabled={empty()}
           render={(trigger) => (
             <Button {...trigger} variant="destructive" size="chip" />
           )}
@@ -53,7 +63,13 @@ export function DataSettings() {
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("SETTINGS.CLEAR_CONFIRM")}</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t(
+                collections.me()
+                  ? "SETTINGS.CLEAR_CONFIRM_ACCOUNT"
+                  : "SETTINGS.CLEAR_CONFIRM",
+              )}
+            </AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("COMMON.CANCEL")}</AlertDialogCancel>

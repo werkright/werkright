@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import { useTheme } from "@/components/provider/app/theme-provider";
 import {
   DropdownMenu,
@@ -45,7 +45,10 @@ export function ThemeToggle() {
               onClick={(event) => theme.choose(option.theme, event)}
             >
               <span class={[option.icon, "size-4"]} aria-hidden="true" />
-              {t(option.label)}
+              <span class="flex-1">{t(option.label)}</span>
+              <Show when={option.theme === theme.theme()}>
+                <span class="icon-[lucide--check] size-4" aria-hidden="true" />
+              </Show>
             </DropdownMenuItem>
           )}
         </For>

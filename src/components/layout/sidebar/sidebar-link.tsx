@@ -54,9 +54,7 @@ export function SidebarLink(props: {
           )}
         </Show>
       </TooltipTrigger>
-      <TooltipContent side="right" variant="pill">
-        {props.label}
-      </TooltipContent>
+      <TooltipContent side="right">{props.label}</TooltipContent>
     </Tooltip>
   );
 }

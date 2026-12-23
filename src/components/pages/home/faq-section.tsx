@@ -1,5 +1,6 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 import { LANDING_FAQ } from "@/lib/config/constants";
 import { Container } from "@/components/layout/container";
 import {
@@ -11,6 +12,7 @@ import {
 /** Jobright's FAQ: centered uppercase title over grey rounded rows that open in place. */
 export function FaqSection() {
   const t = useT();
+  const href = useHref();
   return (
     <Container class="max-w-208 pt-14 lg:pt-24">
       <h2 class="mx-auto max-w-120 text-center font-display text-[32px]/8 font-bold text-balance uppercase lg:text-5xl/12">
@@ -31,6 +33,16 @@ export function FaqSection() {
               </CollapsibleTrigger>
               <CollapsibleContent class="pt-3 pr-10 text-[13px]/5 lg:text-sm/6">
                 {t(item.a)}
+                <Show when={item.link}>
+                  {(link) => (
+                    <a
+                      href={href(link().path)}
+                      class="mt-1 block w-fit underline"
+                    >
+                      {t(link().key)}
+                    </a>
+                  )}
+                </Show>
               </CollapsibleContent>
             </Collapsible>
           )}

@@ -7,8 +7,6 @@ export type Theme = (typeof THEMES)[number];
 export type NavItem = {
   icon: string;
   key: MessageKey;
-  /** For the phone tab bar, where the full word does not fit. */
-  short?: MessageKey;
   path: StaticPathname;
 };
 

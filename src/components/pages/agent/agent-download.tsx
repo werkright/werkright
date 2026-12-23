@@ -30,7 +30,7 @@ export function AgentDownload(props: { system: AgentSystem | null }) {
                     download.system === props.system ? "default" : "outline",
                   size: "lg",
                 }),
-                "gap-2 px-4 max-sm:h-auto max-sm:min-h-10 max-sm:flex-wrap max-sm:whitespace-normal",
+                "gap-2 px-4 max-sm:h-auto max-sm:min-h-10 max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2 max-sm:whitespace-normal",
               )}
             >
               <span class="icon-[lucide--download] size-4" aria-hidden="true" />

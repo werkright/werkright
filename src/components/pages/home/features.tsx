@@ -1,8 +1,13 @@
 import { env } from "virtual:solid-env/client";
 import { For, createSignal, onSettled } from "solid-js";
+import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { LANDING_FEATURES, LANDING_STEP_PX } from "@/lib/config/constants";
+import {
+  LANDING_FEATURES,
+  LANDING_KIND_KEYS,
+  LANDING_STEP_PX,
+} from "@/lib/config/constants";
 import type { Page, Salaries } from "@/openapi";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,6 +20,7 @@ type Feature = (typeof LANDING_FEATURES)[number];
 export function Features(props: { jobs: Page; pay: Salaries }) {
   const t = useT();
   const href = useHref();
+  const landing = useLandingKind();
   const [step, setStep] = createSignal(0);
   let track: HTMLDivElement | undefined;
   const last = LANDING_FEATURES.length - 1;
@@ -31,11 +37,15 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
   });
   const link = (feature: Feature) =>
     feature.path
-      ? { href: href(feature.path) }
+      ? { href: href(feature.id === "jobs" ? landing.list() : feature.path) }
       : { href: env.VITE_GITHUB_URL, target: "_blank", rel: "noopener" };
   const cta = (feature: Feature) => (
     <a {...link(feature)} class={cn(buttonVariants({ size: "feature" }))}>
-      {t(feature.cta)}
+      {t(
+        feature.id === "jobs"
+          ? LANDING_KIND_KEYS[landing.kind()].browse
+          : feature.cta,
+      )}
     </a>
   );
 
@@ -95,7 +105,7 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
                 {t(feature.title)}
               </h3>
               <p class="mt-3 text-xs/4">{t(feature.text)}</p>
-              <div class="-mx-2 mt-6 h-67.25 self-stretch overflow-hidden rounded-xl bg-panel">
+              <div class="-mx-2 mt-6 aspect-728/546 self-stretch overflow-hidden rounded-xl bg-panel">
                 <FeatureArt id={feature.id} jobs={props.jobs} pay={props.pay} />
               </div>
               <div class="mt-6">{cta(feature)}</div>

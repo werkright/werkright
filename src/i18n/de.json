@@ -6,10 +6,9 @@
     "APPLICATIONS": "Bewerbungen",
     "SALARIES": "Gehälter",
     "SETTINGS": "Einstellungen",
-    "APPLICATIONS_SHORT": "Tracker",
-    "SETTINGS_SHORT": "Optionen",
     "EXPLORE": "Entdecken",
-    "COLLECTIONS": "Sammlungen"
+    "COLLECTIONS": "Sammlungen",
+    "SKIP": "Zum Inhalt springen"
   },
   "TOP": {
     "SIGN_IN": "Anmelden",
@@ -22,11 +21,13 @@
     "PLACEHOLDER": "Nach Titel oder Firma suchen",
     "SUBMIT": "Suchen",
     "SAVE": "Suche speichern",
-    "SAVED": "Suche gespeichert"
+    "SAVED": "Suche gespeichert",
+    "ALL_JOBS": "Alle Jobs",
+    "ALL_FREELANCE": "Alle Projekte"
   },
   "FILTER": {
     "ALL": "Alle Länder",
-    "ALL_FILTERS": "Alle Filter",
+    "ALL_FILTERS": "Weitere Filter",
     "DE": "Deutschland",
     "AT": "Österreich",
     "CH": "Schweiz",
@@ -36,16 +37,16 @@
     "ANY_CONTRACT": "Jede Vertragsart",
     "WORKING_TIME": "Arbeitszeit",
     "ANY_WORKING_TIME": "Jede Arbeitszeit",
-    "SENIORITY": "Level",
-    "ANY_SENIORITY": "Jedes Level",
+    "SENIORITY": "Erfahrungsstufe",
+    "ANY_SENIORITY": "Jede Erfahrungsstufe",
     "GB": "Vereinigtes Königreich",
     "FIELD": "Bereich",
     "FIELD_IT": "IT (alle IT-Bereiche)",
     "FIELD_ALL": "Alle Bereiche",
     "REGION": "Region",
     "ANY_REGION": "Alle Regionen",
-    "WORKPLACE": "Arbeitsort",
-    "ANY_WORKPLACE": "Jeder Arbeitsort",
+    "WORKPLACE": "Arbeitsmodell",
+    "ANY_WORKPLACE": "Jedes Arbeitsmodell",
     "POSTED": "Veröffentlicht",
     "ANY_POSTED": "Jederzeit",
     "POSTED_1": "Letzte 24 Stunden",
@@ -66,14 +67,19 @@
     "COUNT_OTHER": "{{ n }} offene Stellen",
     "FREELANCE_COUNT_ONE": "{{ n }} offenes Projekt",
     "FREELANCE_COUNT_OTHER": "{{ n }} offene Projekte",
-    "EMPTY": "Keine offenen Stellen für diese Suche."
+    "EMPTY": "Keine offenen Stellen für diese Suche.",
+    "FREELANCE_EMPTY": "Keine offenen Projekte für diese Suche.",
+    "EMPTY_TEXT": "Versuche es mit weniger Filtern oder einem anderen Wort.",
+    "CLEAR_ALL": "Alle Filter löschen",
+    "NO_PAGE": "Diese Seite gibt es nicht.",
+    "NO_PAGE_TEXT": "Die Liste ist schon vorher zu Ende.",
+    "FIRST_PAGE": "Zur ersten Seite",
+    "ORDER": "zuletzt gefunden zuerst"
   },
   "JOB": {
-    "NEW": "Neu",
     "FOUND": "Gefunden {{ when }}",
     "POSTED": "Veröffentlicht {{ when }}",
     "VIA": "über {{ source }}",
-    "ORIGINAL": "Originalanzeige öffnen",
     "WORKPLACE": {
       "REMOTE": "Remote",
       "HYBRID": "Hybrid",
@@ -88,7 +94,10 @@
     "MORE_LOCATIONS": "+{{ n }} weitere",
     "ACTIONS": "Weitere Aktionen",
     "COPY_LINK": "Link kopieren",
-    "MORE_SOURCES": "+{{ n }} weitere Quellen"
+    "SOURCE_CAREER_PAGE": "Karriereseite des Arbeitgebers",
+    "MORE_SOURCES_ONE": "+{{ n }} weitere Quelle",
+    "MORE_SOURCES_OTHER": "+{{ n }} weitere Quellen",
+    "IN_TRACKER": "Beworben, im Tracker ansehen"
   },
   "SALARY": {
     "TITLE": "Gehalt",
@@ -96,16 +105,17 @@
     "FROM_TEXT": "Aus dem Anzeigentext",
     "STATED_ON": "Laut Anzeige auf {{ source }}",
     "ELSEWHERE_NOTE": "Diese Anzeige nennt kein Gehalt. Die Angabe stammt aus der Anzeige derselben Stelle auf {{ source }}.",
-    "PENDING": "Keine Schätzung",
     "PENDING_NOTE": "Diese Anzeige nennt kein Gehalt, und für diese Stelle gibt es keine Schätzung von {{ app }}.",
     "NONE": "Kein Gehalt angegeben",
     "ESTIMATED": "Geschätztes Gehalt",
-    "ESTIMATE_BY": "Schätzung von {{ app }}",
     "FULL_TIME_YEAR": "Vollzeit, pro Jahr",
     "ESTIMATE_NOTE": "Die Anzeige nennt kein Gehalt. {{ app }} schätzt diese Spanne aus vergleichbaren Stellen. Acht von zehn davon zahlen innerhalb dieser Spanne.",
     "ESTIMATED_DAY": "Geschätzter Tagessatz",
-    "PER_DAY": "Tagessatz, pro Tag",
-    "ESTIMATE_NOTE_DAY": "Die Anzeige nennt keinen Satz. {{ app }} schätzt diese Tagessatz-Spanne aus vergleichbaren Projekten. Acht von zehn davon zahlen innerhalb dieser Spanne."
+    "ESTIMATE_NOTE_DAY": "Die Anzeige nennt kein Honorar. {{ app }} schätzt diese Tagessatz-Spanne aus vergleichbaren Projekten. Acht von zehn davon zahlen innerhalb dieser Spanne.",
+    "RATE": "Honorar",
+    "RATE_NONE": "Kein Honorar angegeben",
+    "RATE_PENDING_NOTE": "Diese Anzeige nennt kein Honorar, und für dieses Projekt gibt es keine Schätzung von {{ app }}.",
+    "RATE_ELSEWHERE_NOTE": "Diese Anzeige nennt kein Honorar. Die Angabe stammt aus der Anzeige desselben Projekts auf {{ source }}."
   },
   "PERIOD": {
     "HOUR": "Stunde",
@@ -116,7 +126,10 @@
   },
   "PAGER": {
     "PREV": "Zurück",
-    "NEXT": "Weiter"
+    "NEXT": "Weiter",
+    "LABEL": "Seiten",
+    "PAGE": "Seite {{ page }}",
+    "PAGE_OF": "Seite {{ page }} von {{ last }}"
   },
   "DETAIL": {
     "DESCRIPTION": "Stellenbeschreibung",
@@ -133,13 +146,11 @@
     "TAB_SOURCE": "Quelle",
     "SHARE": "Teilen",
     "COPIED": "Link kopiert",
-    "ORIGINAL_POST": "Originalanzeige",
     "TOOLS": "Werkzeuge",
-    "TOOL_ORIGINAL": "Bewerbung über {{ source }}",
     "TOOL_TRACK": "Bewerbungstracker",
     "TOOL_TRACK_TEXT": "Status, Notizen und Termine zum Nachfassen",
     "TOOL_TRACKED": "Dieser Job ist schon in deinem Tracker",
-    "TOOL_SIMILAR": "Median {{ median }} im Jahr aus {{ n }} Jobs",
+    "TOOL_SIMILAR": "Median {{ median }} im Jahr aus {{ n }} Stellen",
     "TOOL_SIMILAR_RATE": "Median {{ median }} am Tag aus {{ n }} Projekten",
     "PAY_FROM": "Von",
     "PAY_TO": "Bis",
@@ -147,13 +158,19 @@
     "PAY_UNKNOWN": "Nicht angegeben",
     "LINK": "Link",
     "APPLY_VIA": "Wo du dich bewerben kannst",
-    "APPLY_VIA_NOTE": "{{ n }} Anzeigen listen diese Stelle, bei anderen Quellen oder für andere Orte. Die Hauptanzeige steht oben, die des Arbeitgebers, wenn es eine gibt. Wähle eine, um ihre Anzeige hier zu lesen.",
+    "APPLY_VIA_NOTE": "Diese Stelle steht in {{ n }} Anzeigen. Klicke auf eine Zeile, um die Anzeige hier zu lesen.",
     "LEAD_SOURCE": "Hauptanzeige",
     "OPEN_SOURCE": "Öffnen",
     "SHOWN_SOURCE": "Hier angezeigt",
-    "MORE_ADS": "{{ n }} weitere Anzeigen für andere Orte sind nicht aufgeführt.",
     "NUMBER": "Jobnummer",
-    "NUMBER_FOR": "für den {{ app }} Agent"
+    "NUMBER_FOR": "für den {{ app }}-Agent",
+    "MORE_ADS_ONE": "{{ n }} weitere Anzeige für einen anderen Ort ist nicht aufgeführt.",
+    "MORE_ADS_OTHER": "{{ n }} weitere Anzeigen für andere Orte sind nicht aufgeführt.",
+    "CLOSED_SINCE": "Nicht mehr online seit {{ date }}",
+    "ORIGINAL_ONLY": "Diese Anzeige ist auf Deutsch.",
+    "EXCERPT": "Das ist nur ein Auszug. Der ganze Text steht bei {{ source }}.",
+    "SHOW_ALL": "Alle {{ n }} anzeigen",
+    "SHOW_MORE": "{{ n }} Anzeigen zeigen"
   },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",
@@ -172,7 +189,11 @@
     "PER": "pro {{ period }}"
   },
   "META": {
-    "DESCRIPTION": "Jobs mit Gehalt bei jeder Anzeige."
+    "DESCRIPTION": "Jobs mit dem Gehalt aus der Anzeige oder einer gekennzeichneten Schätzung, wo wir eine haben.",
+    "HOME_TITLE": "Jobsuche mit Gehalt zuerst",
+    "JOBS": "IT-Jobs und Stellen aus vielen anderen Berufen, mit dem Gehalt aus der Anzeige oder einer gekennzeichneten Schätzung.",
+    "FREELANCE": "Projekte für Freelancer, mit dem Satz aus der Anzeige oder einer gekennzeichneten Schätzung.",
+    "SALARIES": "Was offene Jobs und Projekte zahlen, berechnet aus Anzeigen, die ihr Gehalt oder ihren Satz nennen."
   },
   "COMMON": {
     "TOGGLE_THEME": "Design wechseln",
@@ -201,16 +222,17 @@
     "EMPTY_TEXT": "Tippe bei einem Job auf das Herz, um ihn hier zu behalten.",
     "BROWSE": "Jobs ansehen",
     "TAB_ALL": "Alle ({{ n }})",
-    "TAB_OPEN": "Noch nicht beworben ({{ n }})",
+    "TAB_OPEN": "Nicht beworben ({{ n }})",
     "TAB_SEARCHES": "Suchen ({{ n }})",
     "NEW": "{{ n }} neu",
-    "OPEN_SEARCH": "Öffnen",
     "REMOVE_SEARCH": "Suche entfernen",
     "NO_SEARCHES_TITLE": "Noch keine gespeicherten Suchen",
     "NO_SEARCHES_TEXT": "Speichere eine Suche über die Filterleiste der Jobliste. Hier siehst du dann, wie viele Jobs seit deinem letzten Besuch neu sind.",
-    "NOTIFY": "E-Mail",
+    "NOTIFY": "Täglich per E-Mail",
     "NOTIFY_ON": "Neue Jobs dieser Suche einmal am Tag per E-Mail",
-    "NOTIFY_SIGNIN": "Melde dich an, um neue Jobs per E-Mail zu bekommen"
+    "NOTIFY_SIGNIN": "Melde dich an, um neue Jobs per E-Mail zu bekommen",
+    "ALL_APPLIED": "Alles beworben",
+    "ALL_APPLIED_TEXT": "Du hast dich auf alle gemerkten Jobs beworben."
   },
   "APPLICATIONS": {
     "SEARCH": "Bewerbungen durchsuchen",
@@ -227,7 +249,6 @@
     "NO_MATCH": "Keine Bewerbung passt zu dieser Suche.",
     "STATUS": "Status",
     "ADD": "Bewerbung hinzufügen",
-    "ADD_TITLE": "Bewerbung hinzufügen",
     "ADD_TEXT": "Für einen Job von einer anderen Seite oder eine Anfrage von Recruitern.",
     "TITLE": "Jobtitel",
     "COMPANY": "Unternehmen",
@@ -236,7 +257,6 @@
     "DIRECTION": "Wie es begann",
     "OUTBOUND": "Ich habe mich beworben",
     "INBOUND": "Ich wurde angefragt",
-    "ENQUIRY": "Anfrage",
     "RECEIVED_ON": "Angefragt am {{ date }}",
     "ADD_EVENT": "Schritt hinzufügen",
     "EVENT_KIND": "Schritt",
@@ -246,7 +266,21 @@
     "CANCEL": "Abbrechen",
     "REMOVE_TITLE": "Diese Bewerbung entfernen?",
     "REMOVE_TEXT": "{{ title }} und alle Schritte werden gelöscht. Das lässt sich nicht rückgängig machen.",
-    "NO_DATE": "Kein Datum"
+    "NO_DATE": "Kein Datum",
+    "DATE_APPLIED": "Beworben am",
+    "DATE_RECEIVED": "Angefragt am",
+    "EDIT": "Bewerbung bearbeiten",
+    "SAVE_FAILED": "Das ließ sich nicht speichern. Versuche es noch einmal.",
+    "TITLE_MISSING": "Gib einen Jobtitel ein.",
+    "NOTE_ADD": "Notiz hinzufügen",
+    "NOTE_EDIT": "Notiz bearbeiten",
+    "NOTE_DONE": "Fertig",
+    "LOCATION": "Ort",
+    "PAY": "Gehalt",
+    "EXPORT_FILE": "bewerbungen.csv",
+    "EVENT_REMOVE": "Schritt entfernen",
+    "EVENT_REMOVE_TITLE": "Diesen Schritt entfernen?",
+    "EVENT_REMOVE_TEXT": "{{ step }} vom {{ date }} wird aus der Bewerbung gelöscht."
   },
   "STATUS": {
     "APPLIED": "Beworben",
@@ -270,7 +304,7 @@
     "MIDDLE": "Mittlere Hälfte",
     "HIGH": "Hoch",
     "NOTE": "Spannen zählen mit ihrer Mitte. Stunden-, Tages- und Monatsgehälter werden auf ein Vollzeitjahr hochgerechnet. Ausbildungen, Praktika und Werkstudentenjobs zählen nicht mit.",
-    "TOO_FEW": "Zu wenige Stellen mit Gehaltsangabe für diese Suche.",
+    "TOO_FEW": "Zu wenige Stellen mit Gehaltsangabe für diese Suche. Versuche einen kürzeren Titel oder alle Länder.",
     "SIMILAR": "Gehalt bei ähnlichen Stellen",
     "CURRENCY": "Währung",
     "COUNTRY": "Land",
@@ -281,9 +315,10 @@
     "KIND": "Art der Arbeit",
     "MEDIAN_RATE": "Median-Tagessatz",
     "PER_DAY": "pro Tag",
-    "BASED_ON_PROJECTS": "Aus {{ n }} offenen Projekten mit Satzangabe",
+    "BASED_ON_PROJECTS": "Aus {{ n }} offenen Projekten mit Honorarangabe",
     "NOTE_RATE": "Spannen zählen mit ihrer Mitte. Stundensätze werden auf einen Tag mit 8 Stunden umgerechnet. Versicherung, Urlaub und Krankheitstage zahlt ein Freiberufler selbst aus dem Satz, deshalb ist er nicht mit einem Gehalt vergleichbar.",
-    "SIMILAR_RATE": "Tagessatz bei ähnlichen Projekten"
+    "SIMILAR_RATE": "Tagessatz bei ähnlichen Projekten",
+    "TOO_FEW_RATE": "Zu wenige Projekte mit Honorarangabe für diese Suche. Versuche einen kürzeren Titel oder alle Länder."
   },
   "SETTINGS": {
     "APPEARANCE": "Darstellung",
@@ -291,14 +326,17 @@
     "LANGUAGE": "Sprache",
     "LANGUAGE_TEXT": "Ändert auch die Seitenadressen.",
     "DATA": "Deine Daten",
-    "DATA_TEXT": "Gemerkte Jobs {{ saved }}, Bewerbungen {{ applications }}, nur in diesem Browser gespeichert.",
+    "DATA_TEXT": "Gemerkte Jobs {{ saved }}, Bewerbungen {{ applications }}, Suchen {{ searches }}, nur in diesem Browser gespeichert.",
     "EXPORT": "Exportieren",
     "CLEAR": "Alles löschen",
-    "CLEAR_CONFIRM": "Alle gemerkten Jobs und Bewerbungen in diesem Browser löschen?",
+    "CLEAR_CONFIRM": "Alle gemerkten Jobs, Bewerbungen und gespeicherten Suchen in diesem Browser löschen? Das lässt sich nicht rückgängig machen.",
     "THEME": "Design",
     "ACCOUNT": "Konto",
     "SIGNED_OUT": "Nicht angemeldet",
-    "SIGNED_OUT_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen auf jedem Gerät."
+    "SIGNED_OUT_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen auf jedem Gerät.",
+    "DATA_TEXT_ACCOUNT": "Gemerkte Jobs {{ saved }}, Bewerbungen {{ applications }}, Suchen {{ searches }}, in deinem Konto gespeichert.",
+    "CLEAR_CONFIRM_ACCOUNT": "Alle gemerkten Jobs, Bewerbungen und gespeicherten Suchen aus deinem Konto löschen? Das gilt auf jedem Gerät und lässt sich nicht rückgängig machen.",
+    "DATA_ROW": "Gemerkte Jobs, Bewerbungen und Suchen"
   },
   "SIGNIN": {
     "TITLE": "Willkommen bei",
@@ -308,7 +346,10 @@
     "BROWSE": "Jobs durchsuchen",
     "DISCORD": "Mit Discord fortfahren",
     "SIGNED_IN": "Angemeldet als {{ name }}",
-    "OR": "oder"
+    "OR": "oder",
+    "SIGNED_IN_PLAIN": "Du bist angemeldet",
+    "FAILED": "Anmeldung fehlgeschlagen, bitte versuche es noch einmal.",
+    "CONTINUE": "Weiter"
   },
   "FOOTER": {
     "OPEN_SOURCE": "Open Source",
@@ -320,26 +361,22 @@
   "HOME": {
     "HERO_TOP": "Schluss mit Gehaltsraten",
     "HERO_MAIN": "Gehalt zuerst",
-    "HERO_TEXT": "Frische Jobs direkt von den Karriereseiten der Arbeitgeber, das angegebene Gehalt, wo die Anzeige eins nennt, und ein Tracker für jede Bewerbung. Kostenlos.",
+    "HERO_TEXT": "Frische Anzeigen von Karriereseiten und Jobbörsen, das angegebene Gehalt, wo die Anzeige eins nennt, und ein Tracker für jede Bewerbung. Kostenlos.",
     "HERO_CTA": "Kostenlos starten",
     "BADGE_OPEN_TOP": "Open Source",
     "BADGE_OPEN": "AGPL",
     "BADGE_EU_TOP": "Gehostet in",
     "BADGE_EU": "Deutschland",
-    "BADGE_FREE_TOP": "Basisplan",
+    "BADGE_FREE_TOP": "Für alle",
     "BADGE_FREE": "Kostenlos",
     "RESULTS": "Echte Daten, keine Versprechen",
     "STAT_OPEN": "offene Stellen gerade jetzt",
     "STAT_PAY": "Anzeigen mit Gehaltsangabe",
     "STAT_FREE": "zum Suchen, Merken und Verfolgen",
-    "HUB_LIGHT": "Alle Jobs ",
-    "HUB_BOLD": "an einem Ort",
-    "HUB_TOTAL": "Offene Jobs",
-    "HUB_PAY": "Mit Gehalt",
     "PLATFORM_TOP": "Die Jobsuche,",
     "PLATFORM_BOTTOM": "die das Gehalt zeigt",
-    "F1_TITLE": "Direkt vom Arbeitgeber",
-    "F1_TEXT": "Wir lesen Karriereseiten und Bewerbersysteme direkt, jeden Tag. Dieselbe Stelle erscheint nur einmal, und jeder Job verlinkt das Original.",
+    "F1_TITLE": "Viele Quellen, einmal gelistet",
+    "F1_TEXT": "Wir lesen jeden Tag Karriereseiten, Bewerbersysteme und Jobbörsen. Dieselbe Stelle erscheint nur einmal, und jede Anzeige verlinkt das Original.",
     "F1_CTA": "Jobs ansehen",
     "F2_TITLE": "Gehaltsdaten aus echten Anzeigen",
     "F2_TEXT": "Sieh, was Jobs wie deiner zahlen, auf Basis von Anzeigen mit Gehaltsangabe, nicht von Schätzungen.",
@@ -352,7 +389,7 @@
     "F4_CTA": "Auf GitHub ansehen",
     "LIVE_LIGHT": "Offene Stellen, ",
     "LIVE_BOLD": "eine Suche",
-    "STATEMENT": "Jobsuche sollte nicht heißen, das Gehalt zu erraten oder immer wieder an derselben Anzeige vorbeizuscrollen. {{ app }} liest die Karriereseiten der Arbeitgeber direkt, zeigt das Gehalt, wo die Anzeige eins nennt, und hält den Code offen, damit jeder prüfen kann, wie es funktioniert.",
+    "STATEMENT": "Jobsuche sollte nicht heißen, das Gehalt zu erraten oder immer wieder an derselben Anzeige vorbeizuscrollen. {{ app }} liest Karriereseiten, Bewerbersysteme und Jobbörsen, zeigt das Gehalt, wo die Anzeige eins nennt, und hält den Code offen, damit jeder prüfen kann, wie es funktioniert.",
     "STATEMENT_ROLE": "Open-Source-Jobsuche",
     "FAQ_TITLE": "Häufige Fragen",
     "FAQ_SOURCE_Q": "Woher kommen die Jobs?",
@@ -362,9 +399,9 @@
     "FAQ_ACCOUNT_Q": "Brauche ich ein Konto?",
     "FAQ_ACCOUNT_A": "Nein. Ohne Konto bleiben deine gemerkten Jobs und Bewerbungen in diesem Browser. Melde dich mit Google, GitHub oder Discord an, um sie auf jedem Gerät zu haben.",
     "FAQ_SALARY_Q": "Warum zeigen manche Jobs kein Gehalt?",
-    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Nennt eine Anzeige keins, zeigen wir unsere eigene Schätzung aus vergleichbaren Stellen, als Schätzung gekennzeichnet. Bei Freelance-Projekten ist die Schätzung ein Tagessatz.",
+    "FAQ_SALARY_A": "Wir zeigen das Gehalt, das der Arbeitgeber in der Anzeige nennt. Nennt eine Anzeige keins, zeigen wir unsere eigene Schätzung aus vergleichbaren Stellen, als Schätzung gekennzeichnet. Bei Freelance-Projekten ist die Schätzung ein Tagessatz. Manche Anzeigen enthalten zu wenig für eine Schätzung, dann steht dort kein Gehalt.",
     "FAQ_REGIONS_Q": "Welche Länder sind abgedeckt?",
-    "FAQ_REGIONS_A": "Deutschland, Österreich, die Schweiz und Großbritannien.",
+    "FAQ_REGIONS_A": "Deutschland, Österreich, die Schweiz und das Vereinigte Königreich.",
     "FAQ_DATA_Q": "Was passiert mit meinen Daten?",
     "FAQ_DATA_A": "Es gibt keine Analyse, keine Werbung und kein Tracking. Der Dienst läuft auf Servern in Deutschland. Details stehen in der Datenschutzerklärung.",
     "FAQ_CODE_Q": "Ist der Code Open Source?",
@@ -396,13 +433,12 @@
     "F5_TITLE": "Formulare füllt der Agent aus",
     "F5_TEXT": "Dein eigener KI-Assistent bereitet die Antworten mit dir vor, der Agent trägt sie auf deinem Computer ins Formular ein. Gesendet wird erst, wenn du zustimmst.",
     "F5_CTA": "Agent holen",
-    "SEARCH_WORKPLACE": "Arbeitsort",
-    "SEARCH_LEVEL": "Erfahrung",
+    "SEARCH_WORKPLACE": "Arbeitsmodell",
+    "SEARCH_LEVEL": "Erfahrungsstufe",
     "SEARCH_TIME": "Arbeitszeit",
     "ART": {
       "FROM_AD": "Direkt aus der Anzeige",
       "PAY_STATED": "Gehalt genannt",
-      "DIRECT": "Direkt vom Arbeitgeber",
       "ORIGINAL": "Link zum Original",
       "FROM": "und mehr",
       "FILLED": "{{ done }} von {{ all }} Feldern ausgefüllt",
@@ -414,7 +450,13 @@
       "FOLLOW_UP": "Nachfassen am {{ date }}",
       "ON_THE_WAY": "{{ n }} Bewerbungen unterwegs",
       "HOSTED": "Server in Deutschland"
-    }
+    },
+    "STAT_OPEN_FREELANCE": "offene Projekte gerade jetzt",
+    "STAT_PAY_FREELANCE": "Projekte mit genannter Vergütung",
+    "F1_CTA_FREELANCE": "Projekte ansehen",
+    "LIVE_LIGHT_FREELANCE": "Offene Projekte, ",
+    "BUBBLE_FREELANCE": "Dein nächstes Projekt beginnt bei",
+    "SEARCH_TITLE_FREELANCE": "Finde dein nächstes Projekt mit einem Klick"
   },
   "IMPRINT": {
     "TITLE": "Impressum",
@@ -433,7 +475,7 @@
   },
   "PRIVACY": {
     "TITLE": "Datenschutz",
-    "UPDATED": "Stand: 22. Dezember 2026",
+    "UPDATED": "Stand: 23. Dezember 2026",
     "INTRO": "Diese Erklärung beschreibt, welche personenbezogenen Daten {{ app }} verarbeitet, wenn du die Website nutzt, wofür und auf welcher Rechtsgrundlage. {{ app }} kommt ohne Analyse, Werbung und Tracking aus.",
     "CONTROLLER_TITLE": "1. Verantwortlicher",
     "CONTROLLER_BODY": "{{ name }}, handelnd unter {{ app }}\n{{ address }}\nDeutschland\nE-Mail: {{ email }}",
@@ -442,13 +484,13 @@
     "ACCOUNT_TITLE": "3. Konto und Anmeldung",
     "ACCOUNT_BODY": "Ein Konto ist freiwillig. Du meldest dich über Google, GitHub oder Discord an. Dazu leiten wir dich zum jeweiligen Anbieter weiter, dort gilt dessen Datenschutzerklärung. Nach deiner Zustimmung erhalten wir vom Anbieter deine Nutzerkennung, deinen Namen, dein Profilbild und deine E-Mail-Adresse, Letztere nur, wenn der Anbieter sie als bestätigt meldet. Über eine bestätigte E-Mail-Adresse verbinden wir Anmeldungen über verschiedene Anbieter mit demselben Konto. Für die Sitzung setzen wir ein Cookie mit einem zufälligen Schlüssel, auf dem Server speichern wir nur dessen Hashwert. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags nach Art. 6 Abs. 1 lit. b DSGVO. Sitzungen laufen nach 30 Tagen ab oder enden mit der Abmeldung. Kontodaten speichern wir, bis du die Löschung verlangst, eine E-Mail an {{ email }} genügt.",
     "COLLECTIONS_TITLE": "4. Gemerkte Jobs und Bewerbungen",
-    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Das gilt genauso für gespeicherte Suchen mit ihren Filtern. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.\n\nMit Konto kannst du auch Bewerbungen auf Jobs von anderen Seiten und erhaltene Anfragen verfolgen, mit Jobtitel, Unternehmen, Link und einem Verlauf der Schritte (Nachrichten, Gespräche, Angebote, Notizen). Du trägst sie selbst ein oder lässt sie von deinem werkright Agent eintragen. Der Agent läuft auf deinem eigenen Computer. Liest er dein Postfach, schickt er uns nur den gefundenen Schritt mit einer kurzen Zusammenfassung und einem Hash der Message-ID der Mail, nie die Mail selbst. Vom Agent eingetragene Schritte sind als solche gekennzeichnet. Um einen Agent zu verbinden, bestätigst du ihn auf dieser Website. Wir speichern dann einen Hash seines Zugangsschlüssels, seinen Namen und wann er zuletzt genutzt wurde. Während du ihn verbindest, speichern wir außerdem den Hash eines Einmalcodes, der fünf Minuten gültig ist. Du kannst ihn jederzeit in den Einstellungen trennen, sein Schlüssel funktioniert dann sofort nicht mehr. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.\n\nWenn der Agent ein Bewerbungsformular liest oder ausfüllt, fragt er bei uns die Anleitung für diese Website ab und nennt dafür die Nummer des Jobs oder den Hostnamen der Website. Deine Antworten und Dateien schickt er von deinem Computer an den Anbieter des Formulars, nicht an uns. Damit niemand alle Anleitungen kopiert, zählen wir je Konto, für welche Websites in den letzten 24 Stunden angefragt wurde. Diese Zählung liegt nur im Arbeitsspeicher unseres Servers und nie in der Datenbank. Rechtsgrundlage dafür ist unser berechtigtes Interesse am Schutz vor Missbrauch nach Art. 6 Abs. 1 lit. f DSGVO. Den Agent lädst du bei GitHub herunter, dort gilt dessen Datenschutzerklärung.\n\nWenn ein Formular nicht funktioniert, kann der Agent dir anbieten, uns das Problem zu melden. Der Bericht entsteht auf deinem Computer und enthält die Website und die Adresse des Formulars ohne ihre Parameter, die Version unserer Anleitung, den fehlgeschlagenen Schritt, die Fehlermeldung, die Version des Agents, dein Betriebssystem und den Namen deines Browsers. Aus der Meldung entfernt der Agent deine Antworten, Dateinamen, E-Mail-Adressen und längere Zahlen. Du siehst zuerst den vollständigen Text, und erst wenn du den Knopf drückst, wird er gesendet. Rechtsgrundlage ist deshalb deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Wir speichern den Bericht ohne dein Konto und nutzen ihn nur, um das Formular zu reparieren. Um die Zahl der Berichte zu begrenzen, zählen wir sie je Konto für 24 Stunden im Arbeitsspeicher unseres Servers. Jeden Bericht löschen wir nach 90 Tagen. Da ein gespeicherter Bericht nicht erkennen lässt, von wem er kommt, können wir einen einzelnen nach dem Senden nicht wiederfinden.",
+    "COLLECTIONS_BODY": "Ohne Konto bleiben gemerkte Jobs und deine Bewerbungen mit Status, Datum, Wiedervorlage und Notizen nur im Speicher deines Browsers (localStorage) und werden nicht an uns übertragen. Das gilt genauso für gespeicherte Suchen mit ihren Filtern. Wenn du dich anmeldest, übernehmen wir diese Daten einmalig in dein Konto und speichern danach alle Änderungen auf unserem Server, damit sie auf jedem Gerät verfügbar sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du sie entfernst oder die Löschung deines Kontos verlangst.\n\nMit Konto kannst du auch Bewerbungen auf Jobs von anderen Seiten und erhaltene Anfragen verfolgen, mit Jobtitel, Unternehmen, Link und einem Verlauf der Schritte (Nachrichten, Gespräche, Angebote, Notizen). Du trägst sie selbst ein oder lässt sie von deinem werkright-Agent eintragen. Der Agent läuft auf deinem eigenen Computer. Liest er dein Postfach, schickt er uns nur den gefundenen Schritt mit einer kurzen Zusammenfassung und einem Hash der Message-ID der Mail, nie die Mail selbst. Vom Agent eingetragene Schritte sind als solche gekennzeichnet. Um einen Agent zu verbinden, bestätigst du ihn auf dieser Website. Wir speichern dann einen Hash seines Zugangsschlüssels, seinen Namen und wann er zuletzt genutzt wurde. Während du ihn verbindest, speichern wir außerdem den Hash eines Einmalcodes, der fünf Minuten gültig ist. Du kannst ihn jederzeit in den Einstellungen trennen, sein Schlüssel funktioniert dann sofort nicht mehr. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.\n\nWenn der Agent ein Bewerbungsformular liest oder ausfüllt, fragt er bei uns die Anleitung für diese Website ab und nennt dafür die Nummer des Jobs oder den Hostnamen der Website. Deine Antworten und Dateien schickt er von deinem Computer an den Anbieter des Formulars, nicht an uns. Damit niemand alle Anleitungen kopiert, zählen wir je Konto, für welche Websites in den letzten 24 Stunden angefragt wurde. Diese Zählung liegt nur im Arbeitsspeicher unseres Servers und nie in der Datenbank. Rechtsgrundlage dafür ist unser berechtigtes Interesse am Schutz vor Missbrauch nach Art. 6 Abs. 1 lit. f DSGVO. Den Agent lädst du bei GitHub herunter, dort gilt dessen Datenschutzerklärung.\n\nWenn ein Formular nicht funktioniert, kann der Agent dir anbieten, uns das Problem zu melden. Der Bericht entsteht auf deinem Computer und enthält die Website und die Adresse des Formulars ohne ihre Parameter, die Version unserer Anleitung, den fehlgeschlagenen Schritt, die Fehlermeldung, die Version des Agents, dein Betriebssystem und den Namen deines Browsers. Aus der Meldung entfernt der Agent deine Antworten, Dateinamen, E-Mail-Adressen und längere Zahlen. Du siehst zuerst den vollständigen Text, und erst wenn du den Knopf drückst, wird er gesendet. Rechtsgrundlage ist deshalb deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Wir speichern den Bericht ohne dein Konto und nutzen ihn nur, um das Formular zu reparieren. Um die Zahl der Berichte zu begrenzen, zählen wir sie je Konto für 24 Stunden im Arbeitsspeicher unseres Servers. Jeden Bericht löschen wir nach 90 Tagen. Da ein gespeicherter Bericht nicht erkennen lässt, von wem er kommt, können wir einen einzelnen nach dem Senden nicht wiederfinden.",
     "STORAGE_TITLE": "5. Cookies und lokaler Speicher",
-    "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\nsidebar_collapsed: ob du die Seitenleiste eingeklappt hast, 1 Jahr, nur wenn du sie ein- oder ausklappst.\ncollections im localStorage: gemerkte Jobs und Bewerbungen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
+    "STORAGE_BODY": "Wir speichern auf deinem Gerät nur, was die Website zum Funktionieren braucht:\nsession: hält dich angemeldet, 30 Tage, nur nach der Anmeldung.\noauth_state: schützt die Anmeldung vor Fälschung und merkt sich die Seite, auf die du danach zurückkehrst, 10 Minuten.\nlanguage: deine gewählte Sprache, 1 Jahr, nur wenn du eine auswählst.\ntheme: dein gewähltes Farbschema, 1 Jahr, nur wenn du eines auswählst.\nsidebar_collapsed: ob du die Seitenleiste eingeklappt hast, 1 Jahr, nur wenn du sie ein- oder ausklappst.\ncollections im localStorage: gemerkte Jobs, Bewerbungen und gespeicherte Suchen ohne Konto.\nDiese Speicherungen sind für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Cookies für Analyse oder Werbung. Schriften und Symbole liefern wir selbst aus.",
     "JOBS_TITLE": "6. Stellenanzeigen",
-    "JOBS_BODY": "Die Stellenanzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen. Wir zeigen sie so, wie der Arbeitgeber sie veröffentlicht hat, und verlinken die Originalanzeige. Manche Anzeigen nennen Ansprechpersonen. Rechtsgrundlage ist das berechtigte Interesse der Suchenden und unser Interesse an einer vollständigen Stellenübersicht nach Art. 6 Abs. 1 lit. f DSGVO. Wenn du in einer Anzeige genannt bist und das nicht möchtest, schreib an {{ email }}, dann entfernen wir die Angabe. Für Besucher, die {{ app }} auf Englisch lesen, lassen wir deutsche Anzeigen vom Dienst Azure Translator der Microsoft Ireland Operations Limited, One Microsoft Place, Dublin 18, Irland, übersetzen. Der Dienst erhält nur den Text der Anzeige ohne E-Mail-Adressen und Telefonnummern und keine Daten über dich.",
+    "JOBS_BODY": "Die Stellenanzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen. Wir zeigen ihren Text, blenden darin Telefonnummern und E-Mail-Adressen aus und verlinken die Originalanzeige. Manche Anzeigen nennen Ansprechpersonen. Rechtsgrundlage ist das berechtigte Interesse der Suchenden und unser Interesse an einer vollständigen Stellenübersicht nach Art. 6 Abs. 1 lit. f DSGVO. Wenn du in einer Anzeige genannt bist und das nicht möchtest, schreib an {{ email }}, dann entfernen wir die Angabe. Für Besucher, die {{ app }} auf Englisch lesen, lassen wir deutsche Anzeigen vom Dienst Azure Translator der Microsoft Ireland Operations Limited, One Microsoft Place, Dublin 18, Irland, übersetzen. Der Dienst erhält nur den Text der Anzeige ohne E-Mail-Adressen und Telefonnummern und keine Daten über dich.",
     "EMAIL_TITLE": "7. Kontakt per E-Mail",
-    "EMAIL_BODY": "Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und deine Nachricht, um zu antworten. Das Postfach liegt bei der netcup GmbH in Deutschland, ebenfalls mit Vertrag zur Auftragsverarbeitung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zu deinem Konto Art. 6 Abs. 1 lit. b DSGVO. Wir löschen Nachrichten, wenn sie erledigt sind und keine gesetzliche Aufbewahrungspflicht besteht.\nGespeicherte Suchen per E-Mail: Wenn du angemeldet bist und bei einer gespeicherten Suche die E-Mail einschaltest, schicken wir dir höchstens einmal am Tag eine E-Mail mit den neuen Jobs dieser Suche an die E-Mail-Adresse deines Kontos. Dafür speichern wir die Suche, ihre Sprache und den Zeitpunkt der letzten E-Mail. Versendet wird über das Postfach bei der netcup GmbH. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst die E-Mail jederzeit auf der Seite Gespeichert abschalten, danach schicken wir keine mehr.",
+    "EMAIL_BODY": "Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und deine Nachricht, um zu antworten. Das Postfach liegt bei der netcup GmbH in Deutschland, ebenfalls mit Vertrag zur Auftragsverarbeitung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zu deinem Konto Art. 6 Abs. 1 lit. b DSGVO. Wir löschen Nachrichten, wenn sie erledigt sind und keine gesetzliche Aufbewahrungspflicht besteht.\nGespeicherte Suchen per E-Mail: Wenn du angemeldet bist und bei einer gespeicherten Suche die E-Mail einschaltest, schicken wir dir höchstens einmal am Tag eine E-Mail mit den neuen Jobs dieser Suche an die E-Mail-Adresse deines Kontos. Dafür speichern wir die Suche, ihre Sprache und den Zeitpunkt der letzten E-Mail. Versendet wird über das Postfach bei der netcup GmbH. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst die E-Mail jederzeit auf der Seite Gemerkt im Tab Suchen abschalten, danach schicken wir keine mehr.",
     "RECIPIENTS_TITLE": "8. Empfänger",
     "RECIPIENTS_BODY": "Personenbezogene Daten erhalten nur die genannten Dienstleister, netcup für Server und E-Mail und Cloudflare für die Auslieferung. Bei der Anmeldung über Google, GitHub oder Discord tauschen wir mit dem Anbieter nur die für die Anmeldung nötigen Angaben aus. Wir verkaufen keine Daten und geben sie nicht für Werbung weiter.",
     "RIGHTS_TITLE": "9. Deine Rechte",
@@ -458,14 +500,14 @@
   },
   "TERMS": {
     "TITLE": "Nutzungsbedingungen",
-    "UPDATED": "Stand: 16. Dezember 2026",
+    "UPDATED": "Stand: 23. Dezember 2026",
     "INTRO": "Diese Bedingungen gelten für die Nutzung von {{ app }}. Anbieter ist der im Impressum genannte Betreiber. Mit der Nutzung der Website oder eines Kontos stimmst du ihnen zu.",
     "SERVICE_TITLE": "1. Was {{ app }} ist",
     "SERVICE_BODY": "{{ app }} ist eine Software zum Suchen, Merken und Verfolgen von Stellenangeboten. Wir sind keine Arbeitsvermittlung, vermitteln niemanden, schließen keine Verträge mit Arbeitgebern in deinem Namen und schulden weder ein Vorstellungsgespräch noch eine Stelle. Die Grundfunktionen sind kostenlos.",
     "NEUTRAL_TITLE": "2. Neutralität",
     "NEUTRAL_BODY": "Wir handeln nur für dich. Arbeitgeber können bei uns weder Sichtbarkeit noch Platzierung oder Zugriff auf Nutzer kaufen, und wir geben deine Daten nicht an Arbeitgeber weiter.",
     "SOURCES_TITLE": "3. Stellenanzeigen und Quellen",
-    "SOURCES_BODY": "Die Anzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen und verlinken auf das Original. Maßgeblich ist immer die Originalanzeige. Wir machen uns fremde Inhalte nicht zu eigen und prüfen sie nicht auf Richtigkeit, Aktualität oder Verfügbarkeit der Stelle. Gehaltsangaben stammen aus der Anzeige, Auswertungen wie Gehaltsspannen sind unverbindliche Orientierung. Wir können Quellen aus rechtlichen, technischen, wirtschaftlichen oder vertraglichen Gründen hinzufügen, ändern oder entfernen, ohne dass darin ein Mangel liegt. Einige Anzeigen aus dem Vereinigten Königreich stammen aus öffentlichen Quellen und stehen unter der Open Government Licence v3.0: „Contains public sector information licensed under the Open Government Licence v3.0.“ Die britischen Regionen beruhen auf Daten von ONS und Ordnance Survey unter derselben Lizenz: „Contains OS data © Crown copyright and database right.“",
+    "SOURCES_BODY": "Die Anzeigen stammen aus öffentlich zugänglichen Quellen wie Karriereseiten von Arbeitgebern und Jobbörsen und verlinken auf das Original. Maßgeblich ist immer die Originalanzeige. Wir machen uns fremde Inhalte nicht zu eigen und prüfen sie nicht auf Richtigkeit, Aktualität oder Verfügbarkeit der Stelle. Gehaltsangaben stammen aus der Anzeige. Nennt sie keine, zeigen wir teils eine eigene, als solche gekennzeichnete Schätzung. Schätzungen und Auswertungen wie Gehaltsspannen sind unverbindliche Orientierung ohne Gewähr. Wir können Quellen aus rechtlichen, technischen, wirtschaftlichen oder vertraglichen Gründen hinzufügen, ändern oder entfernen, ohne dass darin ein Mangel liegt. Einige Anzeigen aus dem Vereinigten Königreich stammen aus öffentlichen Quellen und stehen unter der Open Government Licence v3.0: „Contains public sector information licensed under the Open Government Licence v3.0.“ Die britischen Regionen beruhen auf Daten von ONS und Ordnance Survey unter derselben Lizenz: „Contains OS data © Crown copyright and database right.“",
     "THIRD_TITLE": "4. Seiten Dritter",
     "THIRD_BODY": "Wenn du über einen Link eine fremde Seite besuchst oder dich dort bewirbst, gelten deren Bedingungen und Datenschutzbestimmungen. Für die Datenerhebung auf {{ app }} bleiben wir verantwortlich.",
     "ACCOUNT_TITLE": "5. Konto",
@@ -486,10 +528,7 @@
   "SIDEBAR": {
     "COLLAPSE": "Seitenleiste einklappen",
     "EXPAND": "Seitenleiste ausklappen",
-    "MORE": "Mehr",
-    "SYNC_TITLE": "Auf jedem Gerät nutzen",
-    "SYNC_TEXT": "Melde dich an, dann hast du gemerkte Jobs und Bewerbungen überall.",
-    "OPEN_TEXT": "Den Code hinter {{ app }} findest du auf GitHub."
+    "MORE": "Mehr"
   },
   "USER": {
     "GUEST": "Gast",
@@ -515,7 +554,8 @@
     "LEAD": "Lead",
     "HEAD": "Leitung",
     "EXECUTIVE": "Geschäftsführung",
-    "EXPERIENCE": "Ab {{ n }} Jahren Erfahrung"
+    "EXPERIENCE_ONE": "Ab {{ n }} Jahr Erfahrung",
+    "EXPERIENCE_OTHER": "Ab {{ n }} Jahren Erfahrung"
   },
   "LICENCE": {
     "OGL": "Enthält Informationen des öffentlichen Sektors, lizenziert unter der Open Government Licence v3.0 („Contains public sector information licensed under the Open Government Licence v3.0.“)."
@@ -630,41 +670,45 @@
     "BY_AGENT": "Agent"
   },
   "AGENT": {
-    "CONNECT_TITLE": "werkright Agent verbinden",
-    "CONNECT_TEXT": "Der Agent auf {{ name }} möchte deine Bewerbungen und gespeicherten Jobs lesen und aktualisieren. Er kann keine weiteren Agents verbinden und dein Konto nicht ändern.",
+    "CONNECT_TITLE": "werkright-Agent verbinden",
+    "CONNECT_TEXT": "Der Agent auf {{ name }} möchte deine Bewerbungen und gemerkten Jobs lesen und aktualisieren. Er kann keine weiteren Agents verbinden und dein Konto nicht ändern.",
     "CONNECT_APPROVE": "Verbinden",
     "CONNECT_DENY": "Abbrechen",
-    "CONNECT_INVALID": "Dieser Link ist unvollständig. Starte die Anmeldung im Agent neu.",
+    "CONNECT_INVALID": "Dieser Link ist unvollständig. Führe werkright login auf deinem Computer noch einmal aus.",
     "CONNECT_DONE": "Verbunden. Du kannst diesen Tab schließen und zum Agent zurückkehren.",
     "CONNECT_SIGN_IN": "Melde dich zuerst an, dann kann sich der Agent verbinden.",
     "TITLE": "Verbundene Agents",
     "TEXT": "Agents auf deinen Computern, die mit dir Bewerbungsformulare ausfüllen und deine Bewerbungen verfolgen. Trennst du einen, hört er sofort auf.",
-    "EMPTY": "Kein Agent verbunden.",
     "CONNECTED_ON": "Verbunden am {{ date }}",
     "LAST_USED": "zuletzt genutzt am {{ date }}",
     "DISCONNECT": "Trennen",
     "DISCONNECT_TITLE": "{{ name }} trennen?",
-    "DISCONNECT_TEXT": "Der Agent kann sofort nicht mehr mit deinem Konto arbeiten. Um ihn wieder zu nutzen, führe auf diesem Computer werkright login aus."
+    "DISCONNECT_TEXT": "Der Agent kann sofort nicht mehr mit deinem Konto arbeiten. Um ihn wieder zu nutzen, führe auf diesem Computer werkright login aus.",
+    "CONNECT_FAILED": "Das hat nicht geklappt. Versuche es noch einmal oder melde dich neu an.",
+    "DISCONNECT_FAILED": "Trennen fehlgeschlagen. Der Agent hat noch Zugriff, versuche es noch einmal."
   },
   "TRACK": {
     "LABEL": "Schritte dieser Bewerbung",
     "EMPTY": "Noch keine Schritte.",
     "TODAY": "Heute",
-    "SAME_DAY": "am selben Tag",
-    "DAYS": "+{{ n }} Tage"
+    "DAYS_ONE": "+{{ n }} Tag",
+    "DAYS_OTHER": "+{{ n }} Tage",
+    "EARLIER_ONE": "{{ n }} früherer Schritt",
+    "EARLIER_OTHER": "{{ n }} frühere Schritte",
+    "LESS": "Weniger zeigen"
   },
   "GET_AGENT": {
     "NAV": "Agent",
     "TITLE": "Agent installieren",
-    "DESCRIPTION": "Der {{ app }} Agent verbindet deinen eigenen KI-Assistenten mit {{ app }}. Er füllt Bewerbungsformulare auf deinem Computer aus und sendet sie erst nach deiner Freigabe ab.",
+    "DESCRIPTION": "Der {{ app }}-Agent verbindet deinen eigenen KI-Assistenten mit {{ app }}. Er füllt Bewerbungsformulare auf deinem Computer aus und sendet sie erst nach deiner Freigabe ab.",
     "HEADLINE": "Dein KI-Assistent füllt die Bewerbung aus, du gibst sie frei",
-    "INTRO": "Der {{ app }} Agent ist ein kleines Open-Source-Programm für deinen Computer. Er verbindet den KI-Assistenten, den du schon nutzt, mit {{ app }}. Du nennst einen Job, dein Assistent bereitet die Antworten mit dir vor, und der Agent trägt sie in einem Browser auf deinem Computer in das Bewerbungsformular ein. Abgeschickt wird die Bewerbung erst, wenn du auf den Knopf drückst.",
+    "INTRO": "Der {{ app }}-Agent ist ein kleines Open-Source-Programm für deinen Computer. Er verbindet den KI-Assistenten, den du schon nutzt, mit {{ app }}. Du nennst einen Job, dein Assistent bereitet die Antworten mit dir vor, und der Agent trägt sie in einem Browser auf deinem Computer in das Bewerbungsformular ein. Abgeschickt wird die Bewerbung erst, wenn du auf den Knopf drückst.",
     "DOWNLOAD": "Für {{ system }} herunterladen",
     "CHIP_X64": "x64",
     "CHIP_APPLE": "Apple-Chips",
     "NEWEST": "Immer die neueste Version, direkt von GitHub.",
     "RELEASE": "Quellcode und Prüfsummen",
-    "NEEDS": "Du brauchst ein {{ app }} Konto und Chrome, Edge, Brave oder Chromium. Unter Linux läuft das Programm ab Ubuntu 22.04 oder einer mindestens so aktuellen Distribution.",
+    "NEEDS": "Du brauchst ein {{ app }}-Konto und Chrome, Edge, Brave oder Chromium. Unter Linux läuft das Programm ab Ubuntu 22.04 oder einer mindestens so aktuellen Distribution.",
     "HOW_TITLE": "So läuft eine Bewerbung ab",
     "READ_TITLE": "Formular lesen",
     "READ_TEXT": "Der Agent schaut nach, was das Bewerbungsformular des Jobs abfragt. Dein Assistent sieht jede Frage und welche davon Pflicht sind.",
@@ -705,5 +749,11 @@
     "NOTE_BROWSER_TITLE": "Ein eigenes Browserprofil",
     "NOTE_BROWSER_TEXT": "Der Agent startet deinen installierten Browser mit einem getrennten Profil. Tabs, Anmeldungen und Passwörter aus deinem normalen Profil nutzt er nicht.",
     "EMPTY_LINK": "Oder lass deinen KI-Assistenten Bewerbungen ausfüllen"
+  },
+  "COLLECTIONS": {
+    "NOT_SAVED": "Nicht gespeichert, bitte versuche es noch einmal.",
+    "SIGNED_OUT": "Nicht gespeichert, deine Sitzung ist abgelaufen.",
+    "SIGN_IN": "Schon ein Konto? Melde dich an, dann siehst du hier deine Einträge.",
+    "SIGN_OUT_FAILED": "Abmelden hat nicht geklappt, bitte versuche es noch einmal."
   }
 }

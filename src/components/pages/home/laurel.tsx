@@ -17,13 +17,13 @@ const LEAVES = [
 /** One of the badges between two laurel branches, 144 by 40 on desktop like Jobright's. */
 export function Laurel(props: { top: string; main: string }) {
   return (
-    <div class="flex h-7.5 items-center gap-1 lg:h-10 lg:gap-1.5">
+    <div class="flex h-7.5 items-center gap-1 sm:h-10 sm:gap-1.5">
       <Branch class="" />
       <div class="min-w-0 text-center leading-none">
-        <div class="text-[8px] font-medium whitespace-nowrap lg:text-[11px]">
+        <div class="text-[8px] font-medium whitespace-nowrap min-[360px]:text-[10px] sm:text-[11px]">
           {props.top}
         </div>
-        <div class="mt-0.5 text-[11px] font-extrabold whitespace-nowrap lg:text-base/5">
+        <div class="mt-0.5 text-[11px] font-extrabold whitespace-nowrap sm:text-base/5">
           {props.main}
         </div>
       </div>

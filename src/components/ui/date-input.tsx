@@ -38,7 +38,13 @@ function DateInput(props: {
         value={props.value}
         class="absolute inset-0 cursor-pointer opacity-0"
         onClick={(event) => event.currentTarget.showPicker()}
-        onInput={(event) => props.onChange(event.currentTarget.value)}
+        min="2000-01-01"
+        onInput={(event) => {
+          // A year typed digit by digit passes through 0002 and 0020.
+          const input = event.currentTarget;
+          if (!input.validity.badInput && !input.validity.rangeUnderflow)
+            props.onChange(input.value);
+        }}
       />
     </span>
   );

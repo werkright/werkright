@@ -5,6 +5,7 @@ import { shown, type Frame, type Track } from "@/hooks/ui/use-film";
 import {
   FILM_FORM,
   FILM_STATUSES,
+  PERIOD_LABELS,
   SALARY_KIND_KEYS,
   STATUS_LABELS,
 } from "@/lib/config/constants";
@@ -33,6 +34,7 @@ const pressed = (at: number): Frame[] => [
   [at, { scale: 0.88 }],
   [at + 0.16, { scale: 1 }],
 ];
+/** The pointer glides in from below the frame, presses at `at` and fades at `to`. */
 const cursor = (
   from: number,
   at: number,
@@ -40,14 +42,9 @@ const cursor = (
   start: string,
   target: string,
 ): Frame[] => [
-  [from, { opacity: 0, translate: start }],
-  [
-    from + 0.2,
-    { opacity: 1, translate: start },
-    "cubic-bezier(0.3, 0, 0.1, 1)",
-  ],
-  [at - 0.25, { opacity: 1, translate: target }],
-  [to - 0.1, { opacity: 1, translate: target }],
+  [from, { opacity: 1, translate: start }, "cubic-bezier(0.45, 0, 0.15, 1)"],
+  [at - 0.2, { opacity: 1, translate: target }],
+  [to - 0.2, { opacity: 1, translate: target }],
   [to, { opacity: 0, translate: target }],
 ];
 
@@ -153,7 +150,7 @@ export function PayScene(props: Scene & { pay: Salaries }) {
       </div>
       <FilmCursor
         move={props.track(() =>
-          cursor(3.3, 4.6, 5.2, "52em 38em", "36em 20.6em"),
+          cursor(3.2, 4.6, 5.2, "54em 38em", "41.6em 21.6em"),
         )}
         press={props.track(() => pressed(4.6))}
       />
@@ -305,7 +302,7 @@ export function ListScene(props: Scene) {
       </div>
       <FilmCursor
         move={props.track(() =>
-          cursor(12, 13.2, 13.8, "58em 34em", "32em 20.4em"),
+          cursor(11.9, 13.2, 13.8, "50em 38em", "35.6em 22.1em"),
         )}
         press={props.track(() => pressed(13.2))}
       />
@@ -343,9 +340,18 @@ export function FormScene(props: Scene) {
   const t = useT();
   const locale = useLocale();
   const job = () => props.jobs[1];
+  const wish = () => {
+    const pay = job()?.pay;
+    const amount = pay?.max ?? pay?.min;
+    if (amount == null || !pay?.currency) return money(62000, "EUR", locale());
+    const figure = money(amount, pay.currency, locale());
+    return pay.period
+      ? `${figure} ${t("PAY.PER", { period: t(PERIOD_LABELS[pay.period]) })}`
+      : figure;
+  };
   const value = (field: (typeof FILM_FORM)[number]) =>
     field.id === "pay"
-      ? money(62000, "EUR", locale())
+      ? wish()
       : field.id === "start"
         ? formatDay("2027-03-01", locale())
         : t(field.value);
@@ -433,7 +439,7 @@ export function FormScene(props: Scene) {
       </FilmCaption>
       <FilmCursor
         move={props.track(() =>
-          cursor(16.8, 17.8, 18.2, "56em 36em", "26em 25.2em"),
+          cursor(16.6, 17.8, 18.2, "50em 38em", "36.2em 25.6em"),
         )}
         press={props.track(() => pressed(17.8))}
       />

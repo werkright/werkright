@@ -1,14 +1,11 @@
-import { useLocation } from "@solidjs/router";
 import { For, Show } from "solid-js";
-import { useTheme } from "@/components/provider/app/theme-provider";
+import { env } from "virtual:solid-env/client";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -17,17 +14,17 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useLocale, useT } from "@/i18n";
-import { switchLocaleHref, useHref } from "@/i18n/routing";
-import { LANGUAGES, SETTINGS_NAV, THEME_OPTIONS } from "@/lib/config/constants";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
+import { useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { LEGAL_NAV, SETTINGS_NAV } from "@/lib/config/constants";
+import { PreferenceItems } from "../preference-items";
 
 /** Jobright's "..." at the foot of the icon rail, account, language, theme and settings in one menu. */
 export function SidebarMoreMenu() {
   const t = useT();
   const href = useHref();
-  const locale = useLocale();
-  const location = useLocation();
-  const theme = useTheme();
+  const signinHref = useSigninHref();
   const collections = useCollections();
   return (
     <DropdownMenu>
@@ -45,16 +42,14 @@ export function SidebarMoreMenu() {
             </DropdownMenuTrigger>
           )}
         />
-        <TooltipContent side="right" variant="pill">
-          {t("SIDEBAR.MORE")}
-        </TooltipContent>
+        <TooltipContent side="right">{t("SIDEBAR.MORE")}</TooltipContent>
       </Tooltip>
-      <DropdownMenuContent side="right" align="end" class="min-w-48">
+      <DropdownMenuContent side="right" align="end" class="min-w-52">
         <Show
           when={collections.me()}
           fallback={
             <DropdownMenuItem
-              render={(item) => <a {...item} href={href("/signin")} />}
+              render={(item) => <a {...item} href={signinHref()} />}
             >
               <span class="icon-[lucide--log-in] size-4" aria-hidden="true" />
               {t("TOP.SIGN_IN")}
@@ -71,7 +66,7 @@ export function SidebarMoreMenu() {
               )}
             >
               <span
-                class="icon-[lucide--circle-user-round] size-4"
+                class="icon-[lucide--circle-user-round] size-4 shrink-0"
                 aria-hidden="true"
               />
               <span class="truncate">
@@ -81,68 +76,40 @@ export function SidebarMoreMenu() {
           )}
         </Show>
         <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>{t("SETTINGS.LANGUAGE")}</DropdownMenuLabel>
-          <For each={LANGUAGES}>
-            {(language) => (
-              <DropdownMenuItem
-                render={(item) => (
-                  <a
-                    {...item}
-                    hreflang={language.locale}
-                    aria-current={
-                      language.locale === locale() ? "true" : undefined
-                    }
-                    href={switchLocaleHref(
-                      location.pathname,
-                      location.search,
-                      locale(),
-                      language.locale,
-                    )}
-                  />
-                )}
-              >
-                <span
-                  class={[language.flag, "h-3.5 w-5 rounded-sm"]}
-                  aria-hidden="true"
-                />
-                <span class="flex-1">{t(language.label)}</span>
-                <Show when={language.locale === locale()}>
-                  <span
-                    class="icon-[lucide--check] size-4"
-                    aria-hidden="true"
-                  />
-                </Show>
-              </DropdownMenuItem>
-            )}
-          </For>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>{t("SETTINGS.THEME")}</DropdownMenuLabel>
-          <For each={THEME_OPTIONS}>
-            {(option) => (
-              <DropdownMenuItem
-                onClick={(event) => theme.choose(option.theme, event)}
-              >
-                <span class={[option.icon, "size-4"]} aria-hidden="true" />
-                <span class="flex-1">{t(option.label)}</span>
-                <Show when={option.theme === theme.theme()}>
-                  <span
-                    class="icon-[lucide--check] size-4"
-                    aria-hidden="true"
-                  />
-                </Show>
-              </DropdownMenuItem>
-            )}
-          </For>
-        </DropdownMenuGroup>
+        <PreferenceItems />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           render={(item) => <a {...item} href={href(SETTINGS_NAV.path)} />}
         >
           <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
           {t(SETTINGS_NAV.key)}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <For each={LEGAL_NAV}>
+          {(legal) => (
+            <DropdownMenuItem
+              render={(item) => <a {...item} href={href(legal.path)} />}
+            >
+              <span
+                class={[legal.icon, "size-4 shrink-0"]}
+                aria-hidden="true"
+              />
+              {t(legal.key)}
+            </DropdownMenuItem>
+          )}
+        </For>
+        <DropdownMenuItem
+          render={(item) => (
+            <a
+              {...item}
+              href={env.VITE_GITHUB_URL}
+              target="_blank"
+              rel="noopener"
+            />
+          )}
+        >
+          <span class="icon-[lucide--github] size-4" aria-hidden="true" />
+          {t("FOOTER.OPEN_SOURCE")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -4,6 +4,7 @@ import { env } from "virtual:solid-env/client";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
 import { searches, useHref, useRouteSearch } from "@/i18n/routing";
 import { approveAgent } from "@/lib/api/queries";
@@ -24,33 +25,38 @@ function loopback(uri: string): boolean {
 export default function Agent() {
   const t = useT();
   const href = useHref();
+  const signinHref = useSigninHref();
   const collections = useCollections();
   const search = useRouteSearch(searches["/agent"]);
-  const [state, setState] = createSignal<"ask" | "busy" | "done">("ask");
+  const [state, setState] = createSignal<"ask" | "busy" | "failed" | "done">(
+    "ask",
+  );
   const valid = () =>
     search().code_challenge.length === 43 &&
     loopback(search().redirect_uri) &&
-    search().name !== "";
-  const here = () =>
-    href("/agent", undefined, {
-      code_challenge: search().code_challenge,
-      redirect_uri: search().redirect_uri,
-      state: search().state,
-      name: search().name,
-    });
+    search().name.trim() !== "";
+
+  const answer = (params: Record<string, string>) => {
+    const target = new URL(search().redirect_uri);
+    for (const [key, value] of Object.entries(params))
+      target.searchParams.set(key, value);
+    target.searchParams.set("state", search().state);
+    window.location.assign(target.toString());
+  };
 
   const approve = async () => {
     setState("busy");
-    const grant = await approveAgent({
-      code_challenge: search().code_challenge,
-      redirect_uri: search().redirect_uri,
-      name: search().name,
-    });
-    const target = new URL(search().redirect_uri);
-    target.searchParams.set("code", grant.code);
-    target.searchParams.set("state", search().state);
-    setState("done");
-    window.location.assign(target.toString());
+    try {
+      const grant = await approveAgent({
+        code_challenge: search().code_challenge,
+        redirect_uri: search().redirect_uri,
+        name: search().name,
+      });
+      setState("done");
+      answer({ code: grant.code });
+    } catch {
+      setState("failed");
+    }
   };
 
   return (
@@ -63,7 +69,17 @@ export default function Agent() {
         <Show
           when={valid()}
           fallback={
-            <p class="text-center text-sm">{t("AGENT.CONNECT_INVALID")}</p>
+            <>
+              <p class="text-center text-sm text-balance">
+                {t("AGENT.CONNECT_INVALID")}
+              </p>
+              <a
+                href={href("/get-agent")}
+                class={cn(buttonVariants({ variant: "outline" }))}
+              >
+                {t("GET_AGENT.TITLE")}
+              </a>
+            </>
           }
         >
           <Show
@@ -72,7 +88,7 @@ export default function Agent() {
               <>
                 <p class="text-center text-sm">{t("AGENT.CONNECT_SIGN_IN")}</p>
                 <a
-                  href={href("/signin", undefined, { return_to: here() })}
+                  href={signinHref()}
                   class={cn(buttonVariants({ size: "provider" }))}
                 >
                   {t("TOP.SIGN_IN")}
@@ -86,16 +102,32 @@ export default function Agent() {
                 <p class="text-center text-sm">{t("AGENT.CONNECT_DONE")}</p>
               }
             >
-              <p class="text-center text-sm/5">
-                {t("AGENT.CONNECT_TEXT", { name: search().name })}
+              <p class="text-center text-sm/5 wrap-anywhere">
+                {t("AGENT.CONNECT_TEXT", {
+                  name: search().name.trim().slice(0, 100),
+                })}
               </p>
+              <Show when={state() === "failed"}>
+                <p role="alert" class="text-center text-sm text-destructive">
+                  {t("AGENT.CONNECT_FAILED")}{" "}
+                  <a
+                    // A full load, the page still holds the user of the session that may have ended.
+                    rel="external"
+                    href={signinHref()}
+                    class="underline underline-offset-2"
+                  >
+                    {t("TOP.SIGN_IN")}
+                  </a>
+                </p>
+              </Show>
               <div class="flex justify-center gap-2">
-                <a
-                  href={href("/applications")}
-                  class={cn(buttonVariants({ variant: "outline" }))}
+                <Button
+                  variant="outline"
+                  disabled={state() === "busy"}
+                  onClick={() => answer({ error: "access_denied" })}
                 >
                   {t("AGENT.CONNECT_DENY")}
-                </a>
+                </Button>
                 <Button
                   disabled={state() === "busy"}
                   onClick={() => void approve()}

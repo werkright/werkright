@@ -3,12 +3,14 @@ import { Show } from "solid-js";
 import {
   useEstimateParts,
   usePayParts,
+  usePayTitle,
   useStatedPay,
 } from "@/hooks/jobs/use-stated-pay";
 import { useLocale, useT } from "@/i18n";
 import { ago, sourceName } from "@/lib/utils/format";
 import type { Track } from "@/hooks/ui/use-film";
 import type { Job } from "@/openapi";
+import { ProviderLogo } from "@/components/elements/job/provider-logo";
 import { titles } from "@/lib/utils/translation";
 
 // Every length of the film is in em of its stage, 64em wide and 36em high, so it scales with the window.
@@ -21,9 +23,8 @@ export function FilmLogo(props: { job: Job; class: string }) {
         props.class,
       ]}
     >
-      <img
-        src={`/providers/${props.job.source}.svg`}
-        alt=""
+      <ProviderLogo
+        source={props.job.source}
         class="size-full object-contain"
       />
     </span>
@@ -59,6 +60,7 @@ export function FilmCard(props: {
   const locale = useLocale();
   const stated = usePayParts(() => props.job);
   const text = useStatedPay(() => props.job);
+  const title = usePayTitle(() => props.job);
   const estimate = useEstimateParts(() => props.job);
   const low = () => stated()?.low ?? estimate()?.low ?? "?";
   // A stated pay stands alone, its month or hour never next to our yearly estimate.
@@ -77,7 +79,7 @@ export function FilmCard(props: {
             {titles(props.job, locale()).shown}
           </div>
           <div class="truncate text-[0.9em] text-black/55">
-            {props.job.company ?? sourceName(props.job.source)}
+            {props.job.company ?? sourceName(props.job.source, t)}
           </div>
         </div>
       </div>
@@ -114,44 +116,39 @@ export function FilmCard(props: {
           </Show>
         </div>
         <div class="mt-[0.6em] w-[9.5em] text-center text-[0.85em] font-semibold uppercase">
-          {t(
-            text()
-              ? "SALARY.TITLE"
-              : estimate()?.day
-                ? "SALARY.ESTIMATED_DAY"
-                : "SALARY.ESTIMATED",
-          )}
+          {title()}
         </div>
       </div>
     </div>
   );
 }
 
-/** The film's own pointer, it moves and presses by its two tracks. */
+/** The film's own pointer, it moves and presses by its two tracks. Both hold its tip, the top left corner. */
 export function FilmCursor(props: {
   move: (el: Element) => void;
   press: (el: Element) => void;
 }) {
   return (
-    <div ref={props.move} class="absolute top-0 left-0 z-20 opacity-0">
+    <div
+      ref={props.move}
+      class="absolute top-0 left-0 z-20 opacity-0 will-change-[translate]"
+    >
       <svg
         ref={props.press}
-        viewBox="0 0 24 24"
-        class="size-[4.6em] drop-shadow-[0_0.3em_0.5em_rgb(0_0_0/0.25)]"
+        viewBox="0 0 20 28"
+        class="block h-[4.2em] w-[3em] origin-top-left overflow-visible"
         aria-hidden="true"
       >
         <path
-          d="M3 2.5 20.5 10l-7.4 2.7L10.2 20z"
-          fill="#fff"
-          stroke="#000"
-          stroke-width="1.3"
-          stroke-linejoin="round"
+          d="M1 1v20.5l4.7-4.4 3 7.3 4-1.7-3-7.1h6.5z"
+          transform="translate(0.8 1.6)"
+          class="fill-black/20"
         />
         <path
-          d="m13.1 12.7 4.6 5.6-3 2.4-4.5-5.3z"
-          fill="var(--color-brand)"
-          stroke="#000"
-          stroke-width="1.3"
+          d="M1 1v20.5l4.7-4.4 3 7.3 4-1.7-3-7.1h6.5z"
+          fill="#000"
+          stroke="#fff"
+          stroke-width="1.6"
           stroke-linejoin="round"
         />
       </svg>

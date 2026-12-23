@@ -13,6 +13,7 @@ import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
   COUNTRY_FILTERS,
+  LANDING_KIND_KEYS,
   SENIORITY_FILTERS,
   SENIORITY_LABELS,
   WORKING_TIME_FILTERS,
@@ -21,13 +22,13 @@ import {
   WORKPLACE_LABELS,
 } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
-import type { Page } from "@/openapi";
-import { For } from "solid-js";
+import { JobKind } from "@/openapi";
+import { For, Show } from "solid-js";
 import { DeskScene } from "./art";
 import { env } from "virtual:solid-env/client";
 
 /** Line drawing with the black speech bubble and the mint call to action, then the one line job search. */
-export function ClosingSection(props: { jobs: Page }) {
+export function ClosingSection() {
   const t = useT();
   const href = useHref();
   const landing = useLandingKind();
@@ -68,14 +69,14 @@ export function ClosingSection(props: { jobs: Page }) {
       ],
     },
   ];
-  const titles = () => [...new Set(props.jobs.jobs.map((job) => job.title))];
   return (
     <Container class="pt-14 lg:pt-20">
       <div class="relative hidden h-93 lg:block">
         <DeskScene class="absolute inset-x-0 bottom-0 w-full" />
         <p class="absolute top-0 left-147.25 flex h-27.5 w-101 items-center rounded-4xl bg-foreground px-6 font-display text-4xl/9 text-background">
           <span>
-            {t("HOME.BUBBLE")} <b>{env.VITE_APP_NAME}</b>
+            {t(LANDING_KIND_KEYS[landing.kind()].bubble)}{" "}
+            <b>{env.VITE_APP_NAME}</b>
           </span>
         </p>
         <a
@@ -91,55 +92,48 @@ export function ClosingSection(props: { jobs: Page }) {
 
       <section class="pt-6 lg:mt-12">
         <h2 class="text-center font-display text-2xl/8 font-bold uppercase lg:text-[32px]">
-          {t("HOME.SEARCH_TITLE")}
+          {t(LANDING_KIND_KEYS[landing.kind()].search)}
         </h2>
         <form
           action={href(landing.list())}
           method="get"
-          class="mt-6 hidden gap-2 lg:flex"
+          class="mt-6 flex gap-2"
         >
           <Input
             name="q"
             variant="fill"
             placeholder={t("SEARCH.PLACEHOLDER")}
-            class="flex-1"
+            class="min-w-0 flex-1 max-lg:px-2 max-sm:placeholder:text-sm"
           />
           <For each={choices()}>
             {(choice) => (
-              <Select name={choice.name} defaultValue="" items={choice.items}>
-                <SelectTrigger
-                  variant="fill"
-                  aria-label={choice.items[0]?.label}
-                  class="w-52"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <For each={choice.items}>
-                    {(item) => (
-                      <SelectItem value={item.value}>{item.label}</SelectItem>
-                    )}
-                  </For>
-                </SelectContent>
-              </Select>
+              // The project list has no working time filter.
+              <Show
+                when={choice.name !== "time" || landing.kind() === JobKind.job}
+              >
+                <Select name={choice.name} defaultValue="" items={choice.items}>
+                  <SelectTrigger
+                    variant="fill"
+                    aria-label={choice.items[0]?.label}
+                    class="hidden w-39.5 lg:flex xl:w-52"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <For each={choice.items}>
+                      {(item) => (
+                        <SelectItem value={item.value}>{item.label}</SelectItem>
+                      )}
+                    </For>
+                  </SelectContent>
+                </Select>
+              </Show>
             )}
           </For>
           <Button type="submit" size="go">
             {t("HOME.GO")}
           </Button>
         </form>
-        <div class="mt-6 flex flex-col items-center gap-2 lg:hidden">
-          <For each={titles().slice(0, 10)}>
-            {(title) => (
-              <a
-                href={href(landing.list(), undefined, { q: title })}
-                class={cn(buttonVariants({ size: "cta" }), "max-w-full")}
-              >
-                <span class="truncate">{title}</span>
-              </a>
-            )}
-          </For>
-        </div>
       </section>
     </Container>
   );

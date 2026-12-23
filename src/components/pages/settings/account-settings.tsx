@@ -1,16 +1,20 @@
 import { Show } from "solid-js";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
 import { cn } from "@/lib/utils/cn";
 import { AgentSettings } from "./agent-settings";
 import { SettingsRow } from "./settings-row";
 
 export function AccountSettings() {
   const t = useT();
-  const href = useHref();
+  const signinHref = useSigninHref();
   const collections = useCollections();
+  const title = () => {
+    const name = collections.me()?.name ?? collections.me()?.email;
+    return name ? t("SIGNIN.SIGNED_IN", { name }) : t("SIGNIN.SIGNED_IN_PLAIN");
+  };
   return (
     <Show
       when={collections.me()}
@@ -19,10 +23,7 @@ export function AccountSettings() {
           title={t("SETTINGS.SIGNED_OUT")}
           text={t("SETTINGS.SIGNED_OUT_TEXT")}
         >
-          <a
-            href={href("/signin", undefined, { return_to: href("/settings") })}
-            class={cn(buttonVariants({ size: "cta" }))}
-          >
+          <a href={signinHref()} class={cn(buttonVariants({ size: "cta" }))}>
             {t("TOP.SIGN_IN")}
           </a>
         </SettingsRow>
@@ -31,9 +32,7 @@ export function AccountSettings() {
       {(me) => (
         <>
           <SettingsRow
-            title={t("SIGNIN.SIGNED_IN", {
-              name: me().name ?? me().email ?? "",
-            })}
+            title={title()}
             text={me().email ?? t("SIDE.SYNCED_NOTE")}
           >
             <Button

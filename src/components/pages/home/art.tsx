@@ -1,38 +1,5 @@
 import { For } from "solid-js";
 
-/** Someone on the way to work with a briefcase, for the job numbers. */
-export function Runner(props: { class: string }) {
-  return (
-    <svg
-      viewBox="0 0 96 96"
-      class={props.class}
-      fill="none"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="61" cy="14" r="8.5" fill="currentColor" stroke="none" />
-      <path d="M54 31 43 55" stroke-width="13" />
-      <path d="M55 32 66 45l14-4" stroke-width="7" />
-      <path d="M50 31 33 34 25 47" stroke-width="7" />
-      <path d="M44 56 60 65l-3 20" stroke-width="8.5" />
-      <path d="M42 57 34 73 16 74" stroke-width="8.5" />
-      <rect
-        x="10"
-        y="49"
-        width="26"
-        height="18"
-        rx="3"
-        fill="currentColor"
-        stroke="none"
-      />
-      <path d="M18 49v-3.5h10V49" stroke-width="3" />
-      <path d="M4 92h88" stroke-width="3" />
-    </svg>
-  );
-}
-
 const HEART = [
   "0011000110",
   "0111101111",

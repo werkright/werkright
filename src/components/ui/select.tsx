@@ -1,6 +1,7 @@
 import type { ComponentProps } from "@solidjs/web";
 import { Select as SelectPrimitive } from "@werkright/solid-base-ui/select";
 import { omit } from "solid-js";
+import { Caret } from "@/components/elements/feedback/caret";
 import { cn } from "@/lib/utils/cn";
 
 const Select = SelectPrimitive.Root;
@@ -34,9 +35,9 @@ function SelectValue(
 // Jobright's white select with a hairline inset border.
 const selectTriggerVariants = {
   default: "",
-  chip: "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] dark:bg-card",
+  chip: "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] data-placeholder:text-foreground dark:bg-card",
   status:
-    "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] data-[size=sm]:h-8 w-40 dark:bg-card focus-visible:ring-1 focus-visible:ring-input focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-ring",
+    "border-0 bg-card ring-1 ring-input ring-inset shadow-none rounded-lg text-[13px] data-[size=sm]:h-8 w-40 dark:bg-card data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-ring",
   fill: "data-[size=default]:h-12 rounded-[12px] border-transparent bg-foreground/4 px-3 font-medium shadow-none data-placeholder:text-foreground dark:bg-foreground/4 dark:hover:bg-foreground/8",
 };
 
@@ -64,7 +65,11 @@ function SelectTrigger(
         render={(icon) => {
           // An svg drops Base UI's text glyph child, a masked span would draw it.
           const iconProps = omit(icon, "children");
-          return (
+          return props.variant === "chip" || props.variant === "status" ? (
+            <span {...iconProps} class="pointer-events-none flex">
+              <Caret />
+            </span>
+          ) : (
             <span
               {...iconProps}
               class="pointer-events-none icon-[lucide--chevron-down] size-4 text-muted-foreground"
@@ -108,7 +113,7 @@ function SelectContent(
           data-slot="select-content"
           data-align-trigger={props.alignItemWithTrigger ?? true}
           class={cn(
-            "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 relative isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+            "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-[max(9rem,var(--anchor-width))] rounded-md shadow-md ring-1 duration-100 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 relative isolate z-50 max-h-(--available-height) w-max max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
             props.class,
           )}
           {...rest}

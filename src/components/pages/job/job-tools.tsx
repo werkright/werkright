@@ -2,7 +2,7 @@ import { Errored, Show, createMemo } from "solid-js";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { getSalaries } from "@/lib/api/queries";
-import { money, sourceName } from "@/lib/utils/format";
+import { money } from "@/lib/utils/format";
 import { ContractKind, JobKind, type JobDetail } from "@/openapi";
 import { SALARY_KIND_KEYS, marketsFirst } from "@/lib/config/constants";
 import { useCollections } from "@/components/provider/state/collections-provider";
@@ -17,7 +17,7 @@ const titleWords = (title: string) =>
     .slice(0, 2)
     .join(" ");
 
-/** Jobright's "AI Tools" column, ours links to the posting, the tracker and the pay of similar jobs. */
+/** Jobright's "AI Tools" column, ours links to the tracker and the pay of similar jobs. */
 export function JobTools(props: { job: JobDetail }) {
   const t = useT();
   const locale = useLocale();
@@ -25,7 +25,11 @@ export function JobTools(props: { job: JobDetail }) {
   const collections = useCollections();
   const words = () => titleWords(props.job.title);
   const country = () => marketsFirst(props.job.countries)[0] ?? "";
-  const currency = () => props.job.pay?.currency ?? "";
+  const currency = () =>
+    props.job.pay?.currency ??
+    props.job.pay_elsewhere?.pay.currency ??
+    props.job.pay_estimate?.currency ??
+    "";
   const kind = () =>
     props.job.contract === ContractKind.freelance
       ? JobKind.freelance
@@ -41,21 +45,11 @@ export function JobTools(props: { job: JobDetail }) {
       </h2>
       <div class="flex flex-col gap-3">
         <ToolCard
-          active
-          external
-          href={props.job.url}
-          icon="icon-[lucide--external-link]"
-          title={t("JOB.ORIGINAL")}
-          text={t("DETAIL.TOOL_ORIGINAL", {
-            source: sourceName(props.job.source),
-          })}
-        />
-        <ToolCard
           href={href("/applications")}
           icon="icon-[lucide--list-checks]"
           title={t("DETAIL.TOOL_TRACK")}
           text={
-            collections.isApplied(props.job.id)
+            collections.isApplied(props.job)
               ? t("DETAIL.TOOL_TRACKED")
               : t("DETAIL.TOOL_TRACK_TEXT")
           }

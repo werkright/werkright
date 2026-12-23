@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT, type MessageKey } from "@/i18n";
-import { useHref } from "@/i18n/routing";
+import { useNavHref } from "@/hooks/jobs/use-nav-href";
 import type { NavItem } from "@/lib/types";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { SidebarLink } from "./sidebar-link";
@@ -13,7 +13,7 @@ export function SidebarSection(props: {
   rail: boolean;
 }) {
   const t = useT();
-  const href = useHref();
+  const href = useNavHref();
   const route = useCurrentRoute();
   const collections = useCollections();
   return (

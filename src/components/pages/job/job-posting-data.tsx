@@ -6,6 +6,7 @@ import {
   WorkingTime,
   Workplace,
 } from "@/openapi";
+import { markdownHtml } from "@/lib/utils/markdown";
 
 const UNIT = {
   hour: "HOUR",
@@ -61,7 +62,7 @@ function jobPosting(job: JobDetail) {
     "@context": "https://schema.org/",
     "@type": "JobPosting",
     title: job.title,
-    description: job.description ?? job.title,
+    description: job.description ? markdownHtml(job.description) : job.title,
     datePosted: (job.posted_at ?? job.first_seen).slice(0, 10),
     identifier: { "@type": "PropertyValue", name: "werkright", value: job.id },
     hiringOrganization: job.company

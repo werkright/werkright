@@ -1,13 +1,13 @@
 import { Show } from "solid-js";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Badge } from "@/components/ui/badge";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
-import { useHref } from "@/i18n/routing";
 
 /** Top of Jobright's right column, initial avatar, name and the plan chip, ours the sync state. */
 export function UserRow() {
   const t = useT();
-  const href = useHref();
+  const signinHref = useSigninHref();
   const collections = useCollections();
   const name = () => {
     const me = collections.me();
@@ -27,7 +27,7 @@ export function UserRow() {
           <Badge
             variant="mint"
             size="tag-lg"
-            render={(badge) => <a {...badge} href={href("/signin")} />}
+            render={(badge) => <a {...badge} href={signinHref()} />}
           >
             {t("TOP.SIGN_IN")}
           </Badge>

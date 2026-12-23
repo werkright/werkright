@@ -119,7 +119,7 @@ function JobArt(props: Art) {
                       ),
                     },
                     {
-                      icon: "icon-[lucide--euro]",
+                      icon: "icon-[lucide--banknote]",
                       text: pay()?.period ?? t("SALARY.TITLE"),
                     },
                   ]}

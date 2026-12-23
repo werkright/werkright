@@ -20,18 +20,21 @@ export default function App() {
         <Loading fallback={<Spinner />}>
           <LocalizedProvider>
             <ThemeProvider>
-              <CollectionsProvider>
-                <Shell>
-                  {/* A failed API read shows the not found page for a missing job, else a retry, instead of halting the app. */}
-                  <Errored
-                    fallback={(error) =>
-                      isNotFound(error()) ? <NotFound /> : <Unavailable />
-                    }
-                  >
-                    <Loading fallback={<Spinner />}>{props.children}</Loading>
-                  </Errored>
-                </Shell>
-              </CollectionsProvider>
+              {/* The account's own reads fail outside the shell, which needs them. */}
+              <Errored fallback={() => <Unavailable />}>
+                <CollectionsProvider>
+                  <Shell>
+                    {/* A failed API read shows the not found page for a missing job, else a retry, instead of halting the app. */}
+                    <Errored
+                      fallback={(error) =>
+                        isNotFound(error()) ? <NotFound /> : <Unavailable />
+                      }
+                    >
+                      <Loading fallback={<Spinner />}>{props.children}</Loading>
+                    </Errored>
+                  </Shell>
+                </CollectionsProvider>
+              </Errored>
             </ThemeProvider>
           </LocalizedProvider>
         </Loading>

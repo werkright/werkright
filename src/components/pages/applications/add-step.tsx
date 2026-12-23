@@ -1,4 +1,4 @@
-import { For, createSignal, createUniqueId } from "solid-js";
+import { For, Show, createSignal, createUniqueId } from "solid-js";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button } from "@/components/ui/button";
 import { DateInput } from "@/components/ui/date-input";
@@ -18,8 +18,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useT } from "@/i18n";
-import { EVENT_KINDS } from "@/lib/config/constants";
-import { today } from "@/lib/utils/format";
+import { EVENT_KINDS, MAX_NOTE } from "@/lib/config/constants";
+import { dayStamp, today } from "@/lib/utils/format";
 import { EventKind } from "@/openapi";
 
 /** A small button that opens the form for one more step of an application. */
@@ -34,31 +34,42 @@ export function AddStep(props: { id: number }) {
   const kinds = () =>
     EVENT_KINDS.map((e) => ({ value: e.kind, label: t(e.key) }));
 
+  const [failed, setFailed] = createSignal(false);
+  const [busy, setBusy] = createSignal(false);
+
   const add = async () => {
-    const at = Temporal.PlainDate.from(date())
-      .toZonedDateTime({
-        timeZone: Temporal.Now.timeZoneId(),
-        plainTime: "12:00",
-      })
-      .toString({ timeZoneName: "never" });
-    await collections.addEvent(props.id, {
-      at,
-      kind: kind(),
-      text: text().trim(),
-    });
-    setText("");
-    setOpen(false);
+    if (busy()) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await collections.addEvent(props.id, {
+        at: dayStamp(date()),
+        kind: kind(),
+        text: text().trim(),
+      });
+      setKind(EventKind.message_in);
+      setDate(today());
+      setText("");
+      setOpen(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <Popover open={open()} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={(trigger) => <Button {...trigger} variant="ghost" size="sm" />}
+        aria-label={t("APPLICATIONS.ADD_EVENT")}
+        render={(trigger) => (
+          <Button {...trigger} variant="ghost" size="sm" class="text-[13px]" />
+        )}
       >
         <span class="icon-[lucide--plus] size-4" aria-hidden="true" />
-        {t("APPLICATIONS.ADD_EVENT")}
+        {t("APPLICATIONS.EVENT_KIND")}
       </PopoverTrigger>
-      <PopoverContent align="start" class="w-80">
+      <PopoverContent align="start" class="w-80 max-w-[calc(100vw-2rem)]">
         <PopoverTitle>{t("APPLICATIONS.ADD_EVENT")}</PopoverTitle>
         <form
           class="flex flex-col gap-3"
@@ -67,7 +78,7 @@ export function AddStep(props: { id: number }) {
             void add();
           }}
         >
-          <div class="flex gap-2">
+          <div class="flex flex-col gap-2">
             <Select
               value={kind()}
               items={kinds()}
@@ -78,7 +89,7 @@ export function AddStep(props: { id: number }) {
             >
               <SelectTrigger
                 size="sm"
-                class="flex-1"
+                class="w-full"
                 aria-label={t("APPLICATIONS.EVENT_KIND")}
               >
                 <SelectValue />
@@ -107,10 +118,16 @@ export function AddStep(props: { id: number }) {
           <Textarea
             aria-label={t("APPLICATIONS.EVENT_TEXT")}
             placeholder={t("APPLICATIONS.EVENT_TEXT")}
+            maxlength={MAX_NOTE}
             rows={2}
             value={text()}
             onInput={(event) => setText(event.currentTarget.value)}
           />
+          <Show when={failed()}>
+            <p role="alert" class="text-[13px] text-destructive">
+              {t("APPLICATIONS.SAVE_FAILED")}
+            </p>
+          </Show>
           <Button type="submit" size="sm" class="self-end">
             {t("APPLICATIONS.ADD_EVENT")}
           </Button>

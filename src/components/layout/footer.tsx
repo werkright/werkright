@@ -3,8 +3,9 @@ import { env } from "virtual:solid-env/client";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { FOOTER_COLUMNS } from "@/lib/config/constants";
+import { FOOTER_COLUMNS, SIGNIN_NAV } from "@/lib/config/constants";
 import { Logo } from "@/components/elements/brand/logo";
+import { useCollections } from "@/components/provider/state/collections-provider";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 
@@ -13,6 +14,7 @@ export function Footer() {
   const t = useT();
   const href = useHref();
   const route = useCurrentRoute();
+  const collections = useCollections();
   const landing = () => route.current() === "/";
   return (
     <footer
@@ -47,13 +49,17 @@ export function Footer() {
                 <h3 class="text-base/5 font-semibold lg:text-sm">
                   {t(column.title)}
                 </h3>
-                <ul class="mt-3 flex flex-col gap-1">
-                  <For each={column.links}>
+                <ul class="mt-3 flex flex-col lg:gap-1">
+                  <For
+                    each={column.links.filter(
+                      (link) => link !== SIGNIN_NAV || !collections.me(),
+                    )}
+                  >
                     {(link) => (
                       <li>
                         <a
                           href={href(link.path)}
-                          class="block text-[13px]/4 hover:underline lg:text-xs"
+                          class="block py-1.5 text-[13px]/4 hover:underline lg:py-0 lg:text-xs"
                         >
                           {t(link.key)}
                         </a>
@@ -68,13 +74,13 @@ export function Footer() {
             <h3 class="text-base/5 font-semibold lg:text-sm">
               {t("FOOTER.OPEN_SOURCE")}
             </h3>
-            <ul class="mt-3 flex flex-col gap-1">
+            <ul class="mt-3 flex flex-col lg:gap-1">
               <li>
                 <a
                   href={env.VITE_GITHUB_URL}
                   target="_blank"
                   rel="noopener"
-                  class="block text-[13px]/4 hover:underline lg:text-xs"
+                  class="block py-1.5 text-[13px]/4 hover:underline lg:py-0 lg:text-xs"
                 >
                   {t("FOOTER.GITHUB")}
                 </a>

@@ -37,6 +37,8 @@ async function fromPeer(request, path) {
 const server = Bun.serve({
   port,
   hostname: process.env.HOST,
+  // Above two API reads in a row, each gives up after 8 seconds.
+  idleTimeout: 30,
   routes: {
 ${files.map((file, i) => `    '/${file}': new Response(Bun.file(f${i}), { headers: { 'cache-control': '${cache(file)}' } }),`).join("\n")}
     '/health': new Response('ok'),
