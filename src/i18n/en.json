@@ -460,7 +460,7 @@
   },
   "IMPRINT": {
     "TITLE": "Imprint",
-    "UPDATED": "Last updated: 16 December 2026",
+    "UPDATED": "Last updated: 23 December 2026",
     "INTRO": "This imprint names the provider of {{ app }}. The provider is a sole proprietorship and not entered in the commercial register.",
     "PROVIDER_TITLE": "Information according to § 5 DDG",
     "PROVIDER_BODY": "{{ name }}, trading as {{ app }} (sole proprietorship)\n{{ address }}\nGermany",

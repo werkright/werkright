@@ -43,6 +43,25 @@ const localeRedirect: StartMiddleware = (event, next) => {
   );
 };
 
+// Crawlers for AI models get one page at a time in this many milliseconds, robots.txt asks for the same. Every job page
+// is a random read on a slow disk, and one of them asked for ten a second.
+const CRAWLER =
+  /ClaudeBot|GPTBot|CCBot|Bytespider|Amazonbot|meta-externalagent/;
+const CRAWLER_PAUSE = 10_000;
+const crawlers = new Map<string, number>();
+const slowCrawlers: StartMiddleware = (event, next) => {
+  const name = CRAWLER.exec(event.request.headers.get("user-agent") ?? "")?.[0];
+  if (!name || new URL(event.request.url).pathname.includes(".")) return next();
+  const now = performance.now();
+  if (now < (crawlers.get(name) ?? 0))
+    return new Response(null, {
+      status: 429,
+      headers: { "retry-after": String(CRAWLER_PAUSE / 1000) },
+    });
+  crawlers.set(name, now + CRAWLER_PAUSE);
+  return next();
+};
+
 // Sign in runs in the API. Forwarding /auth here keeps its cookies first party on this site,
 // and the browser still never talks to the API directly.
 const authProxy: StartMiddleware = async (event, next) => {
@@ -130,6 +149,7 @@ const privatePages: StartMiddleware = async (event, next) => {
 };
 
 export default [
+  slowCrawlers,
   privatePages,
   createAPIHandler(routes),
   permanentJobRedirect,

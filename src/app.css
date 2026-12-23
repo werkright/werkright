@@ -92,6 +92,7 @@
 @layer base {
   html {
     color-scheme: light dark;
+    scrollbar-gutter: stable;
   }
 
   /* Raw names some shadcn classes read through var(). */

@@ -460,7 +460,7 @@
   },
   "IMPRINT": {
     "TITLE": "Impressum",
-    "UPDATED": "Stand: 16. Dezember 2026",
+    "UPDATED": "Stand: 23. Dezember 2026",
     "INTRO": "Dieses Impressum nennt den Anbieter von {{ app }}. Der Anbieter ist ein Einzelunternehmen und nicht im Handelsregister eingetragen.",
     "PROVIDER_TITLE": "Angaben gemäß § 5 DDG",
     "PROVIDER_BODY": "{{ name }}, handelnd unter {{ app }} (Einzelunternehmen)\n{{ address }}\nDeutschland",
