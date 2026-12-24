@@ -849,6 +849,66 @@ export type JobSitemapParams = {
   page?: number;
 };
 
+export type SearchJobsParams = {
+  /** Words that must all appear in title or company, a word written `-word` must not. */
+  q?: string;
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
+  country?: string;
+  /** Freelance projects or employment, both when empty. */
+  kind?: JobKind;
+  /**
+   * Contract kinds (`ContractKind`), comma separated, any of them, as the job rules read them from the stated type
+   * and the title.
+   */
+  contract?: string;
+  /** Full or part time, as the job rules read it from the stated type and the title. */
+  time?: WorkingTime;
+  /**
+   * Seniority levels (`Seniority`), comma separated, any of them, as the job rules read them from the stated level
+   * and the title.
+   */
+  level?: string;
+  /**
+   * Region codes (`services::jobs::region`), comma separated, any of them: German states, Austrian Bundesländer,
+   * Swiss cantons, UK ITL 1 regions.
+   */
+  region?: string;
+  /** Remote, hybrid or on site, as the job rules read it. */
+  workplace?: Workplace;
+  /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
+  field?: string;
+  /**
+   * Posted within this many days (1, 7 or 30), by the stated posting date, else the day it was first found.
+   * @minimum 0
+   */
+  posted?: number;
+  /**
+   * Pay at least this much, stated or else estimated, in the market's currency (CHF in CH, GBP in GB, else EUR), pay
+   * in other currencies converted and rounded as `Job::pay_converted` shows it: a day rate for freelance, a yearly
+   * salary otherwise. The steps of `Facets::pay` keep the counts.
+   * @minimum 0
+   */
+  pay?: number;
+  /** First found after this time, for the new jobs of a saved search. */
+  since?: string;
+  /** The visitor's language. `en` lists UK and English language ads first, each part newest first. */
+  lang?: string;
+  /**
+   * With `lang=en`, translate the page's German titles that have no translation yet. Not set for crawlers, the
+   * translator's free characters are for readers.
+   */
+  translate?: boolean;
+  /**
+   * A choice for the landing page instead of the newest: from the employers' own systems and agencies, one ad per
+   * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
+   */
+  mixed?: boolean;
+  /** @minimum 0 */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
 export type DeleteSearchParams = {
   key: string;
 };
@@ -1264,6 +1324,52 @@ export const importCollections = async (
   return apiFetch<void>(getImportCollectionsUrl(), {
     ...options,
     ...jsonRequestOptions("POST", importInput, options?.headers),
+  });
+};
+
+export const getSearchJobsUrl = (params?: SearchJobsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/me/jobs?${stringifiedParams}`
+    : `/v1/me/jobs`;
+};
+
+/**
+ * @summary The job list for the user's agent, as `/v1/jobs`, with a daily limit per account.
+ */
+export const searchJobs = async (
+  params?: SearchJobsParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Page> => {
+  return apiFetch<Page>(getSearchJobsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getReadJobUrl = (id: number) => {
+  return `/v1/me/jobs/${id}`;
+};
+
+/**
+ * @summary One job with its description for the user's agent, under the same daily limit.
+ */
+export const readJob = async (
+  id: number,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<JobDetail> => {
+  return apiFetch<JobDetail>(getReadJobUrl(id), {
+    ...options,
+    method: "GET",
   });
 };
 
