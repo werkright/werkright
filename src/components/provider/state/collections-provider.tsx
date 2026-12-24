@@ -34,6 +34,7 @@ import type { StaticPathname } from "@/i18n/routing";
 import {
   COLLECTIONS_STORAGE_KEY,
   EVENT_STATUS,
+  PLAN_LIMIT,
   STATUS_EVENT,
   STATUSES,
 } from "@/lib/config/constants";
@@ -83,7 +84,7 @@ type CollectionsState = {
   /** The badge count of a nav entry, undefined for pages that are not a collection. */
   count: (path: StaticPathname) => number | undefined;
   /** The last change did not reach the account and was taken back. */
-  failed: () => "change" | "signOut" | undefined;
+  failed: () => "change" | "limit" | "signOut" | undefined;
   dismissFailed: () => void;
   /** Whether this ad or another one of the same job is saved. */
   isSaved: (job: Job) => boolean;
@@ -312,7 +313,7 @@ export function CollectionsProvider(props: ParentProps) {
     };
   }, EMPTY());
 
-  const [failed, setFailed] = createSignal<"change" | "signOut">();
+  const [failed, setFailed] = createSignal<"change" | "limit" | "signOut">();
   /** What the API makes of an application shown under a negative id until it answers. */
   const created = new Map<number, Promise<number>>();
 
@@ -376,7 +377,13 @@ export function CollectionsProvider(props: ParentProps) {
   /** A write without a form of its own, the app shell says when it failed. */
   const report = (write: Promise<void>) => {
     setFailed(undefined);
-    void write.catch(() => setFailed("change"));
+    void write.catch((error: unknown) =>
+      setFailed(
+        error instanceof Error && error.message === PLAN_LIMIT
+          ? "limit"
+          : "change",
+      ),
+    );
   };
 
   const dropSaved = (id: number) =>

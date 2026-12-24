@@ -1,0 +1,168 @@
+import {
+  Errored,
+  For,
+  Loading,
+  Match,
+  Show,
+  Switch,
+  createMemo,
+  createSignal,
+} from "solid-js";
+import { env } from "virtual:solid-env/client";
+import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
+import { useCollections } from "@/components/provider/state/collections-provider";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { useSigninHref } from "@/hooks/ui/use-signin-href";
+import { useLocale, useT } from "@/i18n";
+import { useHref } from "@/i18n/routing";
+import { endPlan, getPlan, startCheckout } from "@/lib/api/queries";
+import { PLAN_ROWS } from "@/lib/config/constants";
+import { cn } from "@/lib/utils/cn";
+import { formatDay } from "@/lib/utils/format";
+import type { Plan } from "@/openapi";
+import { SettingsRow } from "./settings-row";
+
+const APP = { app: env.VITE_APP_NAME };
+
+/** What the free and the paid plan hold, and the way in and out of the paid one. */
+export function PlanSettings() {
+  const t = useT();
+  const locale = useLocale();
+  const href = useHref();
+  const signinHref = useSigninHref();
+  const collections = useCollections();
+  const loaded = createMemo(() =>
+    collections.me() ? getPlan(true) : undefined,
+  );
+  const [changed, setChanged] = createSignal<Plan>();
+  const plan = () => changed() ?? loaded();
+  const [busy, setBusy] = createSignal(false);
+  const [failed, setFailed] = createSignal(false);
+  const run = async (work: () => Promise<void>) => {
+    if (busy()) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await work();
+    } catch {
+      setFailed(true);
+    }
+    setBusy(false);
+  };
+  const buy = () =>
+    run(async () => {
+      window.location.assign(await startCheckout(locale()));
+    });
+  const change = (ends: boolean) =>
+    run(async () => {
+      setChanged(await endPlan(ends));
+    });
+  const day = (value: string | null | undefined) =>
+    value ? formatDay(value, locale()) : "";
+  const error = () => (failed() ? t("PLAN.FAILED") : undefined);
+  return (
+    <>
+      <div class="mb-4 grid grid-cols-[1fr_auto_auto] gap-x-6 gap-y-2 text-[13px]/5">
+        <span />
+        <span class="font-semibold">{t("PLAN.FREE")}</span>
+        <span class="font-semibold">{t("PLAN.PRO")}</span>
+        <For each={PLAN_ROWS}>
+          {(row) => (
+            <>
+              <span>{t(row.label)}</span>
+              <span class="text-muted-foreground">{t(row.free)}</span>
+              <span>{t(row.pro)}</span>
+            </>
+          )}
+        </For>
+      </div>
+      <Errored fallback={<p class="text-[13px]/5">{t("PLAN.FAILED")}</p>}>
+        <Loading fallback={null}>
+          <Switch>
+            <Match when={!collections.me()}>
+              <SettingsRow
+                title={t("PLAN.PRO_NAME", APP)}
+                text={t("PLAN.SIGN_IN")}
+              >
+                <a
+                  href={signinHref()}
+                  class={cn(buttonVariants({ size: "cta" }))}
+                >
+                  {t("TOP.SIGN_IN")}
+                </a>
+              </SettingsRow>
+            </Match>
+            <Match when={plan()?.pro}>
+              <SettingsRow
+                title={t("PLAN.PRO_NAME", APP)}
+                text={
+                  plan()?.ends_at
+                    ? t("PLAN.ENDS", { date: day(plan()?.ends_at) })
+                    : plan()?.status === "past_due"
+                      ? t("PLAN.PAST_DUE")
+                      : t("PLAN.RENEWS", { date: day(plan()?.paid_until) })
+                }
+                error={error()}
+              >
+                <Show
+                  when={!plan()?.ends_at}
+                  fallback={
+                    <Button
+                      variant="chip"
+                      size="chip"
+                      disabled={busy()}
+                      onClick={() => void change(false)}
+                    >
+                      {t("PLAN.RESUME")}
+                    </Button>
+                  }
+                >
+                  <ConfirmAction
+                    variant="chip"
+                    size="chip"
+                    title={t("PLAN.CANCEL_TITLE", APP)}
+                    text={t("PLAN.CANCEL_TEXT", {
+                      date: day(plan()?.paid_until),
+                    })}
+                    confirm={t("PLAN.CANCEL")}
+                    onConfirm={() => void change(true)}
+                  >
+                    {t("PLAN.CANCEL")}
+                  </ConfirmAction>
+                </Show>
+              </SettingsRow>
+            </Match>
+            <Match when={plan()?.available}>
+              <SettingsRow
+                title={t("PLAN.PRICE", APP)}
+                text={t("PLAN.PRICE_TEXT")}
+                error={error()}
+              >
+                <Button
+                  variant="brand"
+                  size="cta"
+                  disabled={busy()}
+                  onClick={() => void buy()}
+                >
+                  {t("PLAN.BUY")}
+                </Button>
+              </SettingsRow>
+              <p class="text-[13px]/5 text-muted-foreground">
+                {t("PLAN.TERMS")}{" "}
+                <a href={href("/terms")} class="underline underline-offset-2">
+                  {t("TERMS.TITLE")}
+                </a>
+              </p>
+            </Match>
+            <Match when={plan()}>
+              <SettingsRow
+                title={t("PLAN.NOT_YET", APP)}
+                text={t("PLAN.NOT_YET_TEXT")}
+              />
+            </Match>
+          </Switch>
+        </Loading>
+      </Errored>
+    </>
+  );
+}

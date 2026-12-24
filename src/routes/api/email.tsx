@@ -1,5 +1,13 @@
 import * as v from "valibot";
 import {
+  DeclarationMailInput,
+  declarationMail,
+} from "@/components/email/declaration";
+import {
+  PlanStartedInput,
+  planStartedMail,
+} from "@/components/email/plan-started";
+import {
   SavedSearchInput,
   savedSearchMail,
 } from "@/components/email/saved-search";
@@ -7,6 +15,8 @@ import type { Email } from "@/openapi";
 
 const Input = v.variant("kind", [
   SavedSearchInput,
+  PlanStartedInput,
+  DeclarationMailInput,
 ]) satisfies v.GenericSchema<Email>;
 
 /** Writes the mail the API asks for, by its `kind`, with the site's wording and links. Only for calls from inside
@@ -21,5 +31,9 @@ export async function POST(event: { request: Request }) {
   switch (mail.kind) {
     case "saved_search":
       return Response.json(await savedSearchMail(mail));
+    case "plan_started":
+      return Response.json(await planStartedMail(mail));
+    case "declaration":
+      return Response.json(await declarationMail(mail));
   }
 }

@@ -5,6 +5,7 @@ import { AccountSettings } from "@/components/pages/settings/account-settings";
 import { AppearanceSettings } from "@/components/pages/settings/appearance-settings";
 import { DataSettings } from "@/components/pages/settings/data-settings";
 import { LanguageSettings } from "@/components/pages/settings/language-settings";
+import { PlanSettings } from "@/components/pages/settings/plan-settings";
 import { SettingsNav } from "@/components/pages/settings/settings-nav";
 import { SettingsHeading } from "@/components/pages/settings/settings-row";
 import { Card } from "@/components/ui/card";
@@ -61,6 +62,10 @@ export default function Settings() {
             <TabsContent value="account">
               <SettingsHeading title={t("SETTINGS.ACCOUNT")} />
               <AccountSettings />
+            </TabsContent>
+            <TabsContent value="plan">
+              <SettingsHeading title={t("PLAN.TITLE")} />
+              <PlanSettings />
             </TabsContent>
           </div>
         </Tabs>

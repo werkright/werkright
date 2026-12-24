@@ -21,9 +21,15 @@ import {
   listJobs,
   listSaved,
   listSearches,
+  cancelPlan,
+  getPlan as fetchPlan,
+  refreshPlan,
+  resumePlan,
+  subscribe,
   patchApplication,
   postApplication,
   postContact,
+  postDeclaration,
   postEvents,
   putSearch,
   deleteSearch,
@@ -33,13 +39,14 @@ import {
 import type {
   ApplicationInput,
   ApplicationPatch,
+  DeclarationInput,
   EventInput,
   GrantInput,
   ImportInput,
   JobKind,
   SavedSearch,
 } from "@/openapi";
-import { PAGE_SIZE } from "@/lib/config/constants";
+import { PAGE_SIZE, PLAN_LIMIT } from "@/lib/config/constants";
 import {
   localizedHref,
   readSearch,
@@ -154,7 +161,14 @@ export const getSearches = query(async () => {
 
 export async function setSearch(search: SavedSearch | null, key: string) {
   "use server";
-  await (search ? putSearch(search) : deleteSearch({ key }));
+  try {
+    await (search ? putSearch(search) : deleteSearch({ key }));
+  } catch (error) {
+    // Marked safe, else a production server function replaces the message.
+    if (error instanceof ApiError && error.status === 402)
+      throw markSafeError(new Error(PLAN_LIMIT));
+    throw error;
+  }
 }
 
 /** Jobs of a saved search first found after `since`, a lower bound when `capped`. */
@@ -236,6 +250,45 @@ export async function importLocal(input: ImportInput) {
   await importCollections(input);
 }
 
+/** The user's plan. `returned` reads it from Stripe again, the person may come from the payment page. */
+export const getPlan = query(async (returned: boolean) => {
+  "use server";
+  return returned ? refreshPlan().catch(() => fetchPlan()) : fetchPlan();
+}, "plan");
+
+/** The address of the payment page. */
+export async function startCheckout(locale: Locale) {
+  "use server";
+  return (await subscribe({ locale })).url;
+}
+
+/** Ends the plan after the paid month or takes that back. */
+export async function endPlan(end: boolean) {
+  "use server";
+  return end ? cancelPlan() : resumePlan();
+}
+
+const visitor = () =>
+  getRequestEvent()?.request.headers.get("cf-connecting-ip") ?? "unknown";
+
+/** A cancellation or withdrawal by anyone, confirmed by mail. A filled trap is a program, it gets no error. */
+export async function sendDeclaration(
+  input: Omit<DeclarationInput, "visitor"> & { trap: string },
+) {
+  "use server";
+  if (input.trap) return;
+  await postDeclaration({
+    kind: input.kind,
+    locale: input.locale,
+    name: input.name,
+    email: input.email,
+    contract: input.contract,
+    reason: input.reason,
+    ends: input.ends,
+    visitor: visitor(),
+  });
+}
+
 /** A message to the operator. A filled trap is a program, it gets no error. */
 export async function sendContact(input: {
   email: string;
@@ -247,8 +300,7 @@ export async function sendContact(input: {
   await postContact({
     email: input.email,
     message: input.message,
-    visitor:
-      getRequestEvent()?.request.headers.get("cf-connecting-ip") ?? "unknown",
+    visitor: visitor(),
   });
 }
 

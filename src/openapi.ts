@@ -184,6 +184,8 @@ export interface Job {
   first_seen: string;
   id: number;
   ir35?: Ir35 | null;
+  /** When its source last listed it. */
+  last_seen: string;
   /**
    * The group's lead ad, this one when it leads, the page search engines should index. Two ads of the same job have
    * the same.
@@ -379,12 +381,66 @@ export interface ApplicationPatch {
   url?: string | null;
 }
 
+/**
+ * The payment page. Only the person's click there starts the plan.
+ */
+export interface Checkout {
+  url: string;
+}
+
 export interface ContactInput {
   /** Where the answer goes. */
   email: string;
   message: string;
   /** The visitor's address as the website saw it, only to limit how often one writes. */
   visitor: string;
+}
+
+export type DeclarationKind =
+  (typeof DeclarationKind)[keyof typeof DeclarationKind];
+
+export const DeclarationKind = {
+  cancel: "cancel",
+  withdraw: "withdraw",
+} as const;
+
+export interface DeclarationInput {
+  /** The contract as the person names it. */
+  contract: string;
+  /** Where the confirmation goes, the account's address when there is one. */
+  email: string;
+  /**
+   * When a cancellation takes effect as the person wishes it, the next possible day when left out.
+   * @nullable
+   */
+  ends?: string | null;
+  kind: DeclarationKind;
+  /** `de` or `en`, the confirmation's language. */
+  locale: string;
+  name: string;
+  /**
+   * Why, for a cancellation for cause.
+   * @nullable
+   */
+  reason?: string | null;
+  /** The visitor's address as the website saw it, only to limit how often one writes. */
+  visitor: string;
+}
+
+/**
+ * What the confirmation repeats.
+ */
+export interface DeclarationMail {
+  contract: string;
+  declared: DeclarationKind;
+  email: string;
+  /** @nullable */
+  ends?: string | null;
+  locale: string;
+  name: string;
+  /** @nullable */
+  reason?: string | null;
+  received_at: string;
 }
 
 export interface MailJob {
@@ -421,11 +477,30 @@ export interface SavedSearchMail {
 }
 
 /**
+ * The confirmation of a new plan, which the law wants in the buyer's hands with the terms.
+ */
+export interface PlanMail {
+  locale: string;
+  /**
+   * The end of the first paid month.
+   * @nullable
+   */
+  paid_until?: string | null;
+}
+
+/**
  * One mail the website writes, by kind.
  */
-export type Email = SavedSearchMail & {
-  kind: "saved_search";
-};
+export type Email =
+  | (SavedSearchMail & {
+      kind: "saved_search";
+    })
+  | (PlanMail & {
+      kind: "plan_started";
+    })
+  | (DeclarationMail & {
+      kind: "declaration";
+    });
 
 /**
  * One event. An `external_ref` (a hash of a mail's Message-ID, the agent's id of the event) is kept once per
@@ -647,6 +722,41 @@ export interface Percentiles {
 }
 
 /**
+ * The user's plan and what it still allows. A limit of none means there is none.
+ */
+export interface Plan {
+  /**
+   * Applications the agent may still send in the running 24 hours.
+   * @minimum 0
+   * @nullable
+   */
+  applies_left?: number | null;
+  /** Whether a paid plan can be bought here. */
+  available: boolean;
+  /**
+   * When a cancelled plan ends.
+   * @nullable
+   */
+  ends_at?: string | null;
+  /**
+   * The end of the paid month, the next one is charged then unless `ends_at` is set.
+   * @nullable
+   */
+  paid_until?: string | null;
+  pro: boolean;
+  /**
+   * @minimum 0
+   * @nullable
+   */
+  searches_max?: number | null;
+  /**
+   * The state in Stripe's words, for example `active` or `past_due`.
+   * @nullable
+   */
+  status?: string | null;
+}
+
+/**
  * A mail as the website wrote it.
  */
 export interface RenderedMail {
@@ -692,6 +802,11 @@ export interface SitemapPage {
   jobs: SitemapJob[];
   /** @minimum 0 */
   pages: number;
+}
+
+export interface SubscribeInput {
+  /** `de` or `en`, the payment page's language. */
+  locale: string;
 }
 
 /**
@@ -986,6 +1101,23 @@ export const postContact = async (
   return apiFetch<void>(getPostContactUrl(), {
     ...options,
     ...jsonRequestOptions("POST", contactInput, options?.headers),
+  });
+};
+
+export const getPostDeclarationUrl = () => {
+  return `/v1/declarations`;
+};
+
+/**
+ * @summary A cancellation or withdrawal declared on the website, confirmed by mail.
+ */
+export const postDeclaration = async (
+  declarationInput: DeclarationInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getPostDeclarationUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", declarationInput, options?.headers),
   });
 };
 
@@ -1370,6 +1502,87 @@ export const readJob = async (
   return apiFetch<JobDetail>(getReadJobUrl(id), {
     ...options,
     method: "GET",
+  });
+};
+
+export const getGetPlanUrl = () => {
+  return `/v1/me/plan`;
+};
+
+/**
+ * @summary The user's plan and what it still allows.
+ */
+export const getPlan = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Plan> => {
+  return apiFetch<Plan>(getGetPlanUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getCancelPlanUrl = () => {
+  return `/v1/me/plan/cancel`;
+};
+
+/**
+ * @summary Ends the plan after the paid month.
+ */
+export const cancelPlan = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Plan> => {
+  return apiFetch<Plan>(getCancelPlanUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getSubscribeUrl = () => {
+  return `/v1/me/plan/checkout`;
+};
+
+/**
+ * @summary The payment page for the paid plan. Nothing is bought before the person pays there.
+ */
+export const subscribe = async (
+  subscribeInput: SubscribeInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Checkout> => {
+  return apiFetch<Checkout>(getSubscribeUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", subscribeInput, options?.headers),
+  });
+};
+
+export const getRefreshPlanUrl = () => {
+  return `/v1/me/plan/refresh`;
+};
+
+/**
+ * @summary The plan read from Stripe again, on the way back from the payment page.
+ */
+export const refreshPlan = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Plan> => {
+  return apiFetch<Plan>(getRefreshPlanUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getResumePlanUrl = () => {
+  return `/v1/me/plan/resume`;
+};
+
+/**
+ * @summary Takes a cancellation back while the paid month runs. Only the person, it leads to further charges.
+ */
+export const resumePlan = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Plan> => {
+  return apiFetch<Plan>(getResumePlanUrl(), {
+    ...options,
+    method: "POST",
   });
 };
 

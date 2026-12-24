@@ -553,7 +553,12 @@ export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
 
 export const SAVED_TAB_VALUES = ["all", "open", "searches"] as const;
 
-export const SETTINGS_TAB_VALUES = ["appearance", "data", "account"] as const;
+export const SETTINGS_TAB_VALUES = [
+  "appearance",
+  "data",
+  "account",
+  "plan",
+] as const;
 type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
 
 export const SETTINGS_TABS: {
@@ -572,6 +577,7 @@ export const SETTINGS_TABS: {
     icon: "icon-[lucide--user-round]",
     key: "SETTINGS.ACCOUNT",
   },
+  { value: "plan", icon: "icon-[lucide--gem]", key: "PLAN.TITLE" },
 ];
 
 /** Every page link, for the footer and the phone tab bar. */
@@ -597,6 +603,8 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/imprint": "IMPRINT.TITLE",
   "/contact": "CONTACT.TITLE",
   "/terms": "TERMS.TITLE",
+  "/cancel": "DECLARATION.CANCEL_TITLE",
+  "/withdraw": "DECLARATION.WITHDRAW_TITLE",
   "/agent": "GET_AGENT.NAV",
   "/get-agent": "GET_AGENT.NAV",
 };
@@ -620,14 +628,45 @@ const IMPRINT_NAV: NavItem = {
   path: "/imprint",
 };
 
+/** The message of a write the free plan does not allow. */
+export const PLAN_LIMIT = "plan limit";
+
 /** Characters of a contact message, the API refuses longer ones. */
 export const MAX_CONTACT = 5000;
+/** Characters of the reason of a cancellation, the API refuses longer ones. */
+export const MAX_REASON = 2000;
+
+/** What each plan allows, the numbers are the API's `users::plan`. */
+export const PLAN_ROWS: {
+  label: MessageKey;
+  free: MessageKey;
+  pro: MessageKey;
+}[] = [
+  { label: "PLAN.ROW_JOBS", free: "PLAN.YES", pro: "PLAN.YES" },
+  { label: "PLAN.ROW_APPLY", free: "PLAN.APPLY_FREE", pro: "PLAN.UNLIMITED" },
+  {
+    label: "PLAN.ROW_SEARCHES",
+    free: "PLAN.SEARCHES_FREE",
+    pro: "PLAN.UNLIMITED",
+  },
+  { label: "PLAN.ROW_MAIL", free: "PLAN.MAIL_FREE", pro: "PLAN.MAIL_PRO" },
+];
 
 /** Footer links every page must carry, the imprint by law. */
 export const LEGAL_NAV: NavItem[] = [
   PRIVACY_NAV,
   { icon: "icon-[lucide--file-text]", key: "TERMS.TITLE", path: "/terms" },
   IMPRINT_NAV,
+  {
+    icon: "icon-[lucide--file-x]",
+    key: "DECLARATION.CANCEL_LINK",
+    path: "/cancel",
+  },
+  {
+    icon: "icon-[lucide--undo-2]",
+    key: "DECLARATION.WITHDRAW_LINK",
+    path: "/withdraw",
+  },
 ];
 
 export const IMPRINT_SECTIONS: LegalSection[] = [
@@ -648,6 +687,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   { title: "PRIVACY.ACCOUNT_TITLE", body: "PRIVACY.ACCOUNT_BODY" },
   { title: "PRIVACY.COLLECTIONS_TITLE", body: "PRIVACY.COLLECTIONS_BODY" },
   { title: "PRIVACY.STORAGE_TITLE", body: "PRIVACY.STORAGE_BODY" },
+  { title: "PRIVACY.PLAN_TITLE", body: "PRIVACY.PLAN_BODY" },
   { title: "PRIVACY.JOBS_TITLE", body: "PRIVACY.JOBS_BODY" },
   { title: "PRIVACY.EMAIL_TITLE", body: "PRIVACY.EMAIL_BODY" },
   { title: "PRIVACY.RECIPIENTS_TITLE", body: "PRIVACY.RECIPIENTS_BODY" },
@@ -666,6 +706,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
   { title: "TERMS.SOURCES_TITLE", body: "TERMS.SOURCES_BODY" },
   { title: "TERMS.THIRD_TITLE", body: "TERMS.THIRD_BODY" },
   { title: "TERMS.ACCOUNT_TITLE", body: "TERMS.ACCOUNT_BODY" },
+  { title: "TERMS.PLAN_TITLE", body: "TERMS.PLAN_BODY" },
+  {
+    title: "TERMS.WITHDRAWAL_TITLE",
+    body: "TERMS.WITHDRAWAL_BODY",
+    link: { key: "DECLARATION.WITHDRAW_LINK", path: "/withdraw" },
+  },
   { title: "TERMS.FAIR_TITLE", body: "TERMS.FAIR_BODY" },
   { title: "TERMS.AVAILABILITY_TITLE", body: "TERMS.AVAILABILITY_BODY" },
   { title: "TERMS.LIABILITY_TITLE", body: "TERMS.LIABILITY_BODY" },

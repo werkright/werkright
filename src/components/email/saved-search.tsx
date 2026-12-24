@@ -1,21 +1,12 @@
 import { For, Show } from "solid-js";
 import * as v from "valibot";
-import {
-  Body,
-  Container,
-  Head,
-  Hr,
-  Html,
-  Link,
-  Preview,
-  Section,
-  Text,
-} from "@werkright/solid-email";
+import { Hr, Link, Section, Text } from "@werkright/solid-email";
 import { LOCALES } from "@/i18n";
 import { localizedHref, readSearch, searches } from "@/i18n/routing";
 import type { RenderedMail, SavedSearchMail } from "@/openapi";
 import { mailContext, renderMail } from "@/server/email";
 import { jobParam } from "@/lib/utils/slug";
+import { MailFrame } from "./mail-frame";
 
 export const SavedSearchInput = v.object({
   kind: v.literal("saved_search"),
@@ -77,52 +68,38 @@ export async function savedSearchMail(
     })),
   }));
   const html = await renderMail(() => (
-    <Html lang={c.locale}>
-      <Head />
-      <Body class="bg-zinc-100 py-10 font-sans text-zinc-900">
-        <Preview>{subject}</Preview>
-        <Container class="max-w-140 rounded-lg bg-white">
-          <Section class="border-b-4 border-brand px-10 pt-8 pb-6">
-            <Text class="m-0 text-xl font-bold">{c.app}</Text>
-          </Section>
-          <Section class="px-10 py-8">
-            <For each={sections}>
-              {(s) => (
-                <Section class="mb-7">
-                  <Text class="mt-0 mb-3 text-base font-bold">{s.heading}</Text>
-                  <For each={s.jobs}>
-                    {(job) => (
-                      <Text class="my-2">
-                        <Link
-                          href={job.url}
-                          class="font-semibold text-emerald-700"
-                        >
-                          {job.title}
-                        </Link>
-                        <Show when={job.company}>
-                          {(company) => (
-                            <span class="text-zinc-500"> ({company()})</span>
-                          )}
-                        </Show>
-                      </Text>
-                    )}
-                  </For>
-                  <Link href={s.list} class="text-emerald-700 underline">
-                    {c.t("MAIL.ALL")}
+    <MailFrame locale={c.locale} app={c.app} preview={subject}>
+      <For each={sections}>
+        {(s) => (
+          <Section class="mb-7">
+            <Text class="mt-0 mb-3 text-base font-bold">{s.heading}</Text>
+            <For each={s.jobs}>
+              {(job) => (
+                <Text class="my-2">
+                  <Link href={job.url} class="font-semibold text-emerald-700">
+                    {job.title}
                   </Link>
-                </Section>
+                  <Show when={job.company}>
+                    {(company) => (
+                      <span class="text-zinc-500"> ({company()})</span>
+                    )}
+                  </Show>
+                </Text>
               )}
             </For>
-            <Hr class="my-6 border-zinc-200" />
-            <Text class="m-0 text-xs text-zinc-500">
-              {c.t("MAIL.FOOTER", {
-                link: c.url(localizedHref(c.locale, "/saved")),
-              })}
-            </Text>
+            <Link href={s.list} class="text-emerald-700 underline">
+              {c.t("MAIL.ALL")}
+            </Link>
           </Section>
-        </Container>
-      </Body>
-    </Html>
+        )}
+      </For>
+      <Hr class="my-6 border-zinc-200" />
+      <Text class="m-0 text-xs text-zinc-500">
+        {c.t("MAIL.FOOTER", {
+          link: c.url(localizedHref(c.locale, "/saved")),
+        })}
+      </Text>
+    </MailFrame>
   ));
   return { subject, html };
 }

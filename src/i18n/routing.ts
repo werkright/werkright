@@ -37,6 +37,8 @@ const pathnames = {
   "/imprint": { en: "/imprint", de: "/impressum" },
   "/contact": { en: "/contact", de: "/kontakt" },
   "/terms": { en: "/terms", de: "/nutzungsbedingungen" },
+  "/cancel": { en: "/cancel", de: "/kuendigen" },
+  "/withdraw": { en: "/withdraw", de: "/widerrufen" },
   "/agent": { en: "/agent", de: "/agent" },
   "/get-agent": { en: "/get-agent", de: "/agent-installieren" },
 } as const satisfies Record<string, Record<Locale, string>>;

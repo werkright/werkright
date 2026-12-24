@@ -21,6 +21,14 @@ export const dayOf = (value: string) =>
 export const formatDay = (value: string, locale: Locale) =>
   dayOf(value).toLocaleString(intlLocale(locale), { dateStyle: "medium" });
 
+/** A timestamp with its time for a receipt, on the operator's clock as the server has no other. */
+export const formatMoment = (value: string, locale: Locale) =>
+  Temporal.Instant.from(value).toLocaleString(intlLocale(locale), {
+    dateStyle: "long",
+    timeStyle: "long",
+    timeZone: "Europe/Berlin",
+  });
+
 export function ago(iso: string, locale: Locale): string {
   const then = Temporal.Instant.from(iso);
   const minutes = then.since(Temporal.Now.instant()).total("minutes");
