@@ -207,6 +207,11 @@ export interface Job {
   posted_at?: string | null;
   seniority?: Seniority | null;
   source: string;
+  /**
+   * The ad's text with contact details masked, only when asked for with `texts`.
+   * @nullable
+   */
+  text?: string | null;
   title: string;
   /**
    * The title in English when the ad is German, a machine translation.
@@ -890,6 +895,8 @@ export type ListJobsParams = {
    * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
    */
   mixed?: boolean;
+  /** Give each job its ad text (`Job::text`), for a comparison with a profile that stays in the visitor's browser. */
+  texts?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -950,6 +957,8 @@ export type JobFacetsParams = {
    * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
    */
   mixed?: boolean;
+  /** Give each job its ad text (`Job::text`), for a comparison with a profile that stays in the visitor's browser. */
+  texts?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */
@@ -1018,6 +1027,8 @@ export type SearchJobsParams = {
    * company, in the visitor's language, spread over the sources, ads that state their pay first. Only without `q`, `offset` does not apply.
    */
   mixed?: boolean;
+  /** Give each job its ad text (`Job::text`), for a comparison with a profile that stays in the visitor's browser. */
+  texts?: boolean;
   /** @minimum 0 */
   limit?: number;
   /** @minimum 0 */

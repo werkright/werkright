@@ -35,6 +35,7 @@ import {
   deleteSearch,
   saveJob,
   unsaveJob,
+  Workplace,
 } from "@/openapi";
 import type {
   ApplicationInput,
@@ -46,7 +47,13 @@ import type {
   JobKind,
   SavedSearch,
 } from "@/openapi";
-import { PAGE_SIZE, PLAN_LIMIT } from "@/lib/config/constants";
+import {
+  MATCH_LIMIT,
+  MATCH_TEXT,
+  MATCH_TITLES,
+  PAGE_SIZE,
+  PLAN_LIMIT,
+} from "@/lib/config/constants";
 import {
   localizedHref,
   readSearch,
@@ -248,6 +255,47 @@ export async function approveAgent(input: GrantInput) {
 export async function importLocal(input: ImportInput) {
   "use server";
   await importCollections(input);
+}
+
+/** What leaves the browser of a CV comparison: job titles and filters, never the CV or the skills. */
+export type MatchSearch = {
+  titles: string[];
+  kind: JobKind;
+  country: string;
+  region: string;
+  remote: boolean;
+};
+
+/** Jobs for a CV comparison with their ad texts, the comparison itself runs in the browser. Sent as a body, so nothing stands in an address or a log. */
+export async function findMatches(search: MatchSearch) {
+  "use server";
+  const pages = await Promise.all(
+    search.titles.slice(0, MATCH_TITLES).map((q) =>
+      listJobs({
+        q: q.slice(0, 80),
+        kind: search.kind,
+        country: search.country || undefined,
+        region: search.region || undefined,
+        workplace: search.remote ? Workplace.remote : undefined,
+        texts: true,
+        limit: MATCH_LIMIT,
+      }),
+    ),
+  );
+  const seen = new Set<number>();
+  const jobs = [];
+  // The best hit of every title first, then the second ones.
+  for (let rank = 0; rank < MATCH_LIMIT; rank++)
+    for (const page of pages) {
+      const job = page.jobs[rank];
+      if (!job || seen.has(job.lead_id)) continue;
+      seen.add(job.lead_id);
+      jobs.push({ ...job, text: job.text?.slice(0, MATCH_TEXT) ?? null });
+    }
+  return {
+    total: pages.reduce((sum, page) => sum + page.total, 0),
+    jobs: jobs.slice(0, 100),
+  };
 }
 
 /** The user's plan. `returned` reads it from Stripe again, the person may come from the payment page. */

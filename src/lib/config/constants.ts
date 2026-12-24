@@ -11,6 +11,7 @@ import {
   Seniority,
   Workplace,
 } from "@/openapi";
+import type { Fit } from "@/lib/match/rate";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
 
 /** Sources whose id does not read as the site's own name. */
@@ -487,7 +488,13 @@ export const SALARIES_NAV: NavItem = {
   path: "/salaries",
 };
 
-const EXPLORE_NAV: NavItem[] = [...KIND_NAV, SALARIES_NAV];
+const MATCH_NAV: NavItem = {
+  icon: "icon-[lucide--file-search]",
+  key: "MATCH.NAV",
+  path: "/match",
+};
+
+const EXPLORE_NAV: NavItem[] = [...KIND_NAV, MATCH_NAV, SALARIES_NAV];
 
 /** Result count above a list, by category and plural form. */
 export const COUNT_KEYS = {
@@ -596,6 +603,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/freelance/:id": "NAV.FREELANCE",
   "/saved": "NAV.SAVED",
   "/applications": "NAV.APPLICATIONS",
+  "/match": "MATCH.NAV",
   "/salaries": "NAV.SALARIES",
   "/settings": "NAV.SETTINGS",
   "/signin": null,
@@ -613,6 +621,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
 export const PAGE_DESCRIPTIONS: Partial<Record<Pathname, MessageKey>> = {
   "/jobs": "META.JOBS",
   "/freelance": "META.FREELANCE",
+  "/match": "META.MATCH",
   "/salaries": "META.SALARIES",
 };
 
@@ -635,6 +644,25 @@ export const PLAN_LIMIT = "plan limit";
 export const MAX_CONTACT = 5000;
 /** Characters of the reason of a cancellation, the API refuses longer ones. */
 export const MAX_REASON = 2000;
+
+/** A CV comparison: titles it searches, jobs per title and characters of each ad. */
+export const MATCH_TITLES = 4;
+export const MATCH_LIMIT = 40;
+export const MATCH_TEXT = 6000;
+/** Matches shown at once. */
+export const MATCH_SHOWN = 15;
+/** Where a remembered profile stays, only in this browser and only when the person asks for it. */
+export const MATCH_STORAGE_KEY = "match_profile";
+
+export const FIT_LABELS: Record<
+  Fit,
+  { key: MessageKey; variant: "brand" | "secondary" | "outline" }
+> = {
+  strong: { key: "MATCH.STRONG", variant: "brand" },
+  good: { key: "MATCH.GOOD", variant: "secondary" },
+  stretch: { key: "MATCH.STRETCH", variant: "outline" },
+  unknown: { key: "MATCH.UNKNOWN", variant: "outline" },
+};
 
 /** What each plan allows, the numbers are the API's `users::plan`. */
 export const PLAN_ROWS: {
