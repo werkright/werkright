@@ -1,6 +1,12 @@
 import { Meta, Title } from "@solidjs/meta";
 import type { RouteDefinition } from "@solidjs/router";
-import { Show, createMemo, createSignal, createUniqueId } from "solid-js";
+import {
+  Show,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  onSettled,
+} from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { AppPage } from "@/components/layout/app/app-page";
 import { useCollections } from "@/components/provider/state/collections-provider";
@@ -25,6 +31,9 @@ export default function Contact() {
   const [state, setState] = createSignal<"ask" | "busy" | "failed" | "sent">(
     "ask",
   );
+  // Before the page is ready the browser would send the form itself, with the message in the address.
+  const [ready, setReady] = createSignal(false);
+  onSettled(() => void setReady(true));
   const emailId = createUniqueId();
   const messageId = createUniqueId();
 
@@ -62,6 +71,7 @@ export default function Contact() {
             {t("CONTACT.TEXT", { email: legal().email })}
           </p>
           <form
+            method="post"
             class="mt-6 flex max-w-140 flex-col gap-4"
             onSubmit={(event) => {
               event.preventDefault();
@@ -104,7 +114,7 @@ export default function Contact() {
               variant="brand"
               size="cta"
               class="self-start"
-              disabled={state() === "busy"}
+              disabled={!ready() || state() === "busy"}
             >
               {t("CONTACT.SEND")}
             </Button>
