@@ -117,6 +117,23 @@ const agentProxy: StartMiddleware = async (event, next) => {
   });
 };
 
+// Stripe's events. The API checks the signature over the exact bytes, so they pass through untouched.
+const stripeProxy: StartMiddleware = async (event, next) => {
+  const request = event.request;
+  if (
+    request.method !== "POST" ||
+    new URL(request.url).pathname !== "/stripe/events"
+  )
+    return next();
+  return fetch(`${env.WR_API_URL}/stripe/events`, {
+    method: "POST",
+    headers: {
+      "stripe-signature": request.headers.get("stripe-signature") ?? "",
+    },
+    body: await request.arrayBuffer(),
+  });
+};
+
 // A job page answers another title after the id, or the other detail route, with a redirect to its own
 // address. The router writes every server render redirect as 302, a job's address change is permanent.
 const JOB_PAGE =
@@ -155,5 +172,6 @@ export default [
   permanentJobRedirect,
   authProxy,
   agentProxy,
+  stripeProxy,
   localeRedirect,
 ] satisfies StartMiddleware[];
