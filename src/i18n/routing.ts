@@ -35,6 +35,7 @@ const pathnames = {
   "/signin": { en: "/signin", de: "/anmelden" },
   "/privacy": { en: "/privacy", de: "/datenschutz" },
   "/imprint": { en: "/imprint", de: "/impressum" },
+  "/contact": { en: "/contact", de: "/kontakt" },
   "/terms": { en: "/terms", de: "/nutzungsbedingungen" },
   "/agent": { en: "/agent", de: "/agent" },
   "/get-agent": { en: "/get-agent", de: "/agent-installieren" },

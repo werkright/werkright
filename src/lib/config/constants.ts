@@ -595,6 +595,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/signin": null,
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",
+  "/contact": "CONTACT.TITLE",
   "/terms": "TERMS.TITLE",
   "/agent": "GET_AGENT.NAV",
   "/get-agent": "GET_AGENT.NAV",
@@ -619,6 +620,9 @@ const IMPRINT_NAV: NavItem = {
   path: "/imprint",
 };
 
+/** Characters of a contact message, the API refuses longer ones. */
+export const MAX_CONTACT = 5000;
+
 /** Footer links every page must carry, the imprint by law. */
 export const LEGAL_NAV: NavItem[] = [
   PRIVACY_NAV,
@@ -628,7 +632,11 @@ export const LEGAL_NAV: NavItem[] = [
 
 export const IMPRINT_SECTIONS: LegalSection[] = [
   { title: "IMPRINT.PROVIDER_TITLE", body: "IMPRINT.PROVIDER_BODY" },
-  { title: "IMPRINT.CONTACT_TITLE", body: "IMPRINT.CONTACT_BODY" },
+  {
+    title: "IMPRINT.CONTACT_TITLE",
+    body: "IMPRINT.CONTACT_BODY",
+    link: { key: "CONTACT.LINK", path: "/contact" },
+  },
   { title: "IMPRINT.VAT_TITLE", body: "IMPRINT.VAT_BODY" },
   { title: "IMPRINT.RESPONSIBLE_TITLE", body: "IMPRINT.RESPONSIBLE_BODY" },
   { title: "IMPRINT.DISPUTE_TITLE", body: "IMPRINT.DISPUTE_BODY" },

@@ -1,7 +1,8 @@
-import { For, createMemo } from "solid-js";
+import { For, Show, createMemo } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { Card } from "@/components/ui/card";
 import { useT, type MessageKey } from "@/i18n";
+import { useHref } from "@/i18n/routing";
 import { getLegal } from "@/lib/api/queries";
 import type { LegalSection } from "@/lib/types";
 
@@ -12,6 +13,7 @@ export function LegalDoc(props: {
   sections: LegalSection[];
 }) {
   const t = useT();
+  const href = useHref();
   const legal = createMemo(() => getLegal());
   const or = (value: string) => value || t("COMMON.PENDING");
   const values = () => ({
@@ -40,6 +42,16 @@ export function LegalDoc(props: {
             <p class="text-sm/5.25 whitespace-pre-line">
               {t(section.body, values())}
             </p>
+            <Show when={section.link}>
+              {(link) => (
+                <a
+                  href={href(link().path)}
+                  class="text-sm/5.25 underline underline-offset-2"
+                >
+                  {t(link().key)}
+                </a>
+              )}
+            </Show>
           </section>
         )}
       </For>

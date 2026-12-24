@@ -379,6 +379,14 @@ export interface ApplicationPatch {
   url?: string | null;
 }
 
+export interface ContactInput {
+  /** Where the answer goes. */
+  email: string;
+  message: string;
+  /** The visitor's address as the website saw it, only to limit how often one writes. */
+  visitor: string;
+}
+
 export interface MailJob {
   /** @nullable */
   company?: string | null;
@@ -903,6 +911,23 @@ const jsonRequestOptions = <Method extends string>(
   headers: getHeaders({ "Content-Type": "application/json" }, headers),
   body: JSON.stringify(body),
 });
+
+export const getPostContactUrl = () => {
+  return `/v1/contact`;
+};
+
+/**
+ * @summary A message from the website's contact form.
+ */
+export const postContact = async (
+  contactInput: ContactInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getPostContactUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", contactInput, options?.headers),
+  });
+};
 
 export const getListJobsUrl = (params?: ListJobsParams) => {
   const normalizedParams = new URLSearchParams();

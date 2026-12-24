@@ -1,5 +1,5 @@
 import { query } from "@solidjs/router";
-import { markSafeError, redirect } from "@solidjs/web";
+import { getRequestEvent, markSafeError, redirect } from "@solidjs/web";
 import type { Locale } from "@/i18n";
 import { isReader } from "@/server/reader";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
@@ -23,6 +23,7 @@ import {
   listSearches,
   patchApplication,
   postApplication,
+  postContact,
   postEvents,
   putSearch,
   deleteSearch,
@@ -233,6 +234,22 @@ export async function approveAgent(input: GrantInput) {
 export async function importLocal(input: ImportInput) {
   "use server";
   await importCollections(input);
+}
+
+/** A message to the operator. A filled trap is a program, it gets no error. */
+export async function sendContact(input: {
+  email: string;
+  message: string;
+  trap: string;
+}) {
+  "use server";
+  if (input.trap) return;
+  await postContact({
+    email: input.email,
+    message: input.message,
+    visitor:
+      getRequestEvent()?.request.headers.get("cf-connecting-ip") ?? "unknown",
+  });
 }
 
 /** Who runs the site, for the imprint and the privacy policy. */

@@ -460,7 +460,7 @@
   },
   "IMPRINT": {
     "TITLE": "Imprint",
-    "UPDATED": "Last updated: 23 December 2026",
+    "UPDATED": "Last updated: 24 December 2026",
     "INTRO": "This imprint names the provider of {{ app }}. The provider is a sole proprietorship and not entered in the commercial register.",
     "PROVIDER_TITLE": "Information according to § 5 DDG",
     "PROVIDER_BODY": "{{ name }}, trading as {{ app }} (sole proprietorship)\n{{ address }}\nGermany",
@@ -475,7 +475,7 @@
   },
   "PRIVACY": {
     "TITLE": "Privacy",
-    "UPDATED": "Last updated: 23 December 2026",
+    "UPDATED": "Last updated: 24 December 2026",
     "INTRO": "This policy explains which personal data {{ app }} processes when you use the website, for what purpose and on which legal basis. {{ app }} runs without analytics, advertising or tracking.",
     "CONTROLLER_TITLE": "1. Controller",
     "CONTROLLER_BODY": "{{ name }}, trading as {{ app }}\n{{ address }}\nGermany\nEmail: {{ email }}",
@@ -489,8 +489,8 @@
     "STORAGE_BODY": "We store on your device only what the website needs to work:\nsession: keeps you signed in, 30 days, only after you sign in.\noauth_state: protects the sign in against forgery and remembers the page you return to afterwards, 10 minutes.\nlanguage: your chosen language, 1 year, only if you pick one.\ntheme: your chosen colour scheme, 1 year, only if you pick one.\nsidebar_collapsed: whether you collapsed the side menu, 1 year, only once you collapse or expand it.\ncollections in localStorage: saved jobs, applications and saved searches without an account.\nThese are strictly necessary for the service you asked for (§ 25 (2) no. 2 TDDDG). There are no cookies for analytics or advertising. We serve fonts and icons ourselves.",
     "JOBS_TITLE": "6. Job ads",
     "JOBS_BODY": "The job ads come from publicly accessible sources such as employers' career pages and job boards. We show their text with phone numbers and email addresses hidden and link to the original ad. Some ads name contact persons. The legal basis is the legitimate interest of job seekers and our own in a complete overview of open jobs under Art. 6 (1) (f) GDPR. If an ad names you and you do not want that, write to {{ email }} and we will remove it. For visitors who read {{ app }} in English we have German ads translated by the Azure Translator service of Microsoft Ireland Operations Limited, One Microsoft Place, Dublin 18, Ireland. It receives only the text of the ad, without email addresses and phone numbers, and nothing about you.",
-    "EMAIL_TITLE": "7. Contact by email",
-    "EMAIL_BODY": "When you write to us, we process your email address and your message to reply. The mailbox is hosted by netcup GmbH in Germany, also under a data processing agreement. The legal basis is Art. 6 (1) (f) GDPR, for questions about your account Art. 6 (1) (b) GDPR. We delete messages once they are settled and no legal retention duty applies.\nSaved searches by email: when you are signed in and turn on the email of a saved search, we send at most one email a day with the new jobs of that search to your account's email address. For this we store the search, its language and the time of the last email. Emails are sent through the mailbox at netcup GmbH. The legal basis is your consent under Art. 6 (1) (a) GDPR. You can turn the email off at any time on the Saved page in the Searches tab, after that we send none.",
+    "EMAIL_TITLE": "7. Contact and emails",
+    "EMAIL_BODY": "When you write to us by email or through the contact form, we process your email address and your message to reply. The form only forwards both as an email to our mailbox. Against abuse our server remembers your IP address for one hour, in memory only. The mailbox is hosted by netcup GmbH in Germany, also under a data processing agreement. The legal basis is Art. 6 (1) (f) GDPR, for questions about your account Art. 6 (1) (b) GDPR. We delete messages once they are settled and no legal retention duty applies.\nSaved searches by email: when you are signed in and turn on the email of a saved search, we send at most one email a day with the new jobs of that search to your account's email address. For this we store the search, its language and the time of the last email. Emails are sent through the mailbox at netcup GmbH. The legal basis is your consent under Art. 6 (1) (a) GDPR. You can turn the email off at any time on the Saved page in the Searches tab, after that we send none.",
     "RECIPIENTS_TITLE": "8. Recipients",
     "RECIPIENTS_BODY": "Only the service providers named above receive personal data, netcup for the server and email and Cloudflare for delivery. When you sign in with Google, GitHub or Discord, we exchange only what the sign in needs with that provider. We do not sell data or share it for advertising.",
     "RIGHTS_TITLE": "9. Your rights",
@@ -754,5 +754,15 @@
     "SIGNED_OUT": "Not saved, your session has ended.",
     "SIGN_IN": "Have an account? Sign in to see your entries here.",
     "SIGN_OUT_FAILED": "Signing out did not work, please try again."
+  },
+  "CONTACT": {
+    "TITLE": "Contact",
+    "LINK": "Open the contact form",
+    "TEXT": "Write to us, we answer by email. You can also write directly to {{ email }}.",
+    "EMAIL": "Your email address",
+    "MESSAGE": "Your message",
+    "SEND": "Send",
+    "SENT": "Thank you, your message has arrived. We will answer you by email.",
+    "FAILED": "That did not work. Please write to us directly at {{ email }}."
   }
 }
