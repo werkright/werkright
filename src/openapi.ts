@@ -226,6 +226,7 @@ export interface Job {
 export type EventKind = (typeof EventKind)[keyof typeof EventKind];
 
 export const EventKind = {
+  draft: "draft",
   received: "received",
   applied: "applied",
   message_in: "message_in",
@@ -265,6 +266,7 @@ export type ApplicationStatus =
   (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
 
 export const ApplicationStatus = {
+  draft: "draft",
   received: "received",
   applied: "applied",
   in_contact: "in_contact",
@@ -705,6 +707,11 @@ export interface Page {
   capped: boolean;
   jobs: Job[];
   /**
+   * Matches left out of a word search because the user tracks them already (`JobFilter::tracked`).
+   * @minimum 0
+   */
+  left_out: number;
+  /**
    * The day of the exchange rates of `Job::pay_converted`, none for the fixed fallback rates.
    * @nullable
    */
@@ -842,7 +849,10 @@ export interface Translation {
 }
 
 export type ListJobsParams = {
-  /** Words that must all appear in title or company, a word written `-word` must not. */
+  /**
+   * Words that must all appear in the ad, best title matches first. `OR` parts whole titles (`Full Stack Engineer OR
+   * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
+   */
   q?: string;
   /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
   country?: string;
@@ -867,6 +877,8 @@ export type ListJobsParams = {
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
+  /** With `workplace`, also the ads that do not state one, more than a quarter of all. */
+  workplace_unstated?: boolean;
   /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
   field?: string;
   /**
@@ -901,10 +913,15 @@ export type ListJobsParams = {
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+  /** For the user's agent, also the jobs in the user's application tracker, left out otherwise. */
+  tracked?: boolean;
 };
 
 export type JobFacetsParams = {
-  /** Words that must all appear in title or company, a word written `-word` must not. */
+  /**
+   * Words that must all appear in the ad, best title matches first. `OR` parts whole titles (`Full Stack Engineer OR
+   * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
+   */
   q?: string;
   /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
   country?: string;
@@ -929,6 +946,8 @@ export type JobFacetsParams = {
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
+  /** With `workplace`, also the ads that do not state one, more than a quarter of all. */
+  workplace_unstated?: boolean;
   /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
   field?: string;
   /**
@@ -963,6 +982,8 @@ export type JobFacetsParams = {
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+  /** For the user's agent, also the jobs in the user's application tracker, left out otherwise. */
+  tracked?: boolean;
 };
 
 export type JobSitemapParams = {
@@ -974,7 +995,10 @@ export type JobSitemapParams = {
 };
 
 export type SearchJobsParams = {
-  /** Words that must all appear in title or company, a word written `-word` must not. */
+  /**
+   * Words that must all appear in the ad, best title matches first. `OR` parts whole titles (`Full Stack Engineer OR
+   * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
+   */
   q?: string;
   /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB). */
   country?: string;
@@ -999,6 +1023,8 @@ export type SearchJobsParams = {
   region?: string;
   /** Remote, hybrid or on site, as the job rules read it. */
   workplace?: Workplace;
+  /** With `workplace`, also the ads that do not state one, more than a quarter of all. */
+  workplace_unstated?: boolean;
   /** Job fields (`services::jobs::field::FIELDS`, `it` for the IT group), comma separated, any of them. */
   field?: string;
   /**
@@ -1033,6 +1059,8 @@ export type SearchJobsParams = {
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+  /** For the user's agent, also the jobs in the user's application tracker, left out otherwise. */
+  tracked?: boolean;
 };
 
 export type DeleteSearchParams = {
@@ -1325,7 +1353,7 @@ export const getListApplicationsUrl = () => {
 };
 
 /**
- * @summary Applications and enquiries with their timelines, the most recently changed first.
+ * @summary Applications and enquiries with their timelines, the one with the newest step first.
  */
 export const listApplications = async (
   options?: Parameters<typeof apiFetch>[1],
@@ -1487,7 +1515,8 @@ export const getSearchJobsUrl = (params?: SearchJobsParams) => {
 };
 
 /**
- * @summary The job list for the user's agent, as `/v1/jobs`, with a daily limit per account.
+ * @summary The job list for the user's agent, as `/v1/jobs`, without the jobs in the user's application tracker and with a daily
+limit per account.
  */
 export const searchJobs = async (
   params?: SearchJobsParams,

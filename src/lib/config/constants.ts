@@ -79,6 +79,7 @@ export const THEME_OPTIONS: {
 export const STATUSES = Object.values(ApplicationStatus);
 
 export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
+  draft: "STATUS.DRAFT",
   received: "STATUS.RECEIVED",
   applied: "STATUS.APPLIED",
   in_contact: "STATUS.IN_CONTACT",
@@ -92,6 +93,7 @@ export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
 
 /** The step a stage set by hand records, as the API does (archiving records none). */
 export const STATUS_EVENT: Record<ApplicationStatus, EventKind | null> = {
+  draft: "draft",
   received: "received",
   applied: "applied",
   in_contact: "message_in",
@@ -114,6 +116,7 @@ export const STATUS_TINTS: Partial<Record<ApplicationStatus, string>> = {
 };
 
 export const EVENT_STATUS: Record<EventKind, ApplicationStatus | null> = {
+  draft: "draft",
   received: "received",
   applied: "applied",
   message_out: "applied",
@@ -129,6 +132,7 @@ export const EVENT_STATUS: Record<EventKind, ApplicationStatus | null> = {
 /** Event kinds in timeline order, the label and icon each shows. */
 export const EVENT_KINDS: { kind: EventKind; key: MessageKey; icon: string }[] =
   [
+    { kind: "draft", key: "EVENT.DRAFT", icon: "icon-[lucide--pencil]" },
     { kind: "received", key: "EVENT.RECEIVED", icon: "icon-[lucide--inbox]" },
     { kind: "applied", key: "EVENT.APPLIED", icon: "icon-[lucide--send]" },
     {

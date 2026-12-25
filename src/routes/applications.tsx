@@ -18,7 +18,7 @@ import {
 import { useSignInLink } from "@/hooks/ui/use-sign-in-link";
 import { STATUS_LABELS } from "@/lib/config/constants";
 import { Direction, type ApplicationDetail } from "@/openapi";
-import { applicationsCsv, isOverdue } from "@/lib/utils/applications";
+import { applicationsCsv, isOverdue, movedAt } from "@/lib/utils/applications";
 import { downloadFile } from "@/lib/utils/download";
 import { sourceName } from "@/lib/utils/format";
 
@@ -60,7 +60,7 @@ export default function Applications() {
         .toSorted(
           (a, b) =>
             Number(isOverdue(b)) - Number(isOverdue(a)) ||
-            b.updated_at.localeCompare(a.updated_at),
+            movedAt(b) - movedAt(a),
         ),
     );
     return { view, ids: [...fresh.map((a) => String(a.id)), ...kept] };

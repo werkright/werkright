@@ -284,6 +284,7 @@
     "EVENT_REMOVE_TEXT": "{{ step }} on {{ date }} will be deleted from this application."
   },
   "STATUS": {
+    "DRAFT": "Draft",
     "APPLIED": "Applied",
     "INTERVIEWING": "Interviewing",
     "OFFER": "Offer",
@@ -663,6 +664,7 @@
     "FIXED": "Pay in other currencies is converted approximately at fixed reference rates."
   },
   "EVENT": {
+    "DRAFT": "Draft prepared",
     "RECEIVED": "Enquiry received",
     "APPLIED": "Applied",
     "MESSAGE_IN": "Message from employer",

@@ -586,7 +586,6 @@ export function CollectionsProvider(props: ParentProps) {
       const key = String(id);
       const current = state.store.applications[key];
       if (current === undefined) return;
-      const updatedAt = current.updated_at;
       const moved = patch.status && patch.status !== current.status;
       const change = (entries: Record<string, ApplicationDetail>) => {
         const entry = entries[key];
@@ -603,11 +602,7 @@ export function CollectionsProvider(props: ParentProps) {
         if (real !== undefined) await state.save(real, patch);
         return;
       }
-      await writeApplication(key, change, async () => ({
-        ...(await updateApplication(id, patch)),
-        // The list is sorted by it, a row must not jump away while it is edited.
-        updated_at: updatedAt,
-      }));
+      await writeApplication(key, change, () => updateApplication(id, patch));
     },
     remove: (id) =>
       report(

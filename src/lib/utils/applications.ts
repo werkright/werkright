@@ -1,4 +1,10 @@
-import { ApplicationStatus, type Application, type Direction } from "@/openapi";
+import {
+  ApplicationStatus,
+  EventKind,
+  type Application,
+  type ApplicationDetail,
+  type Direction,
+} from "@/openapi";
 import { today } from "@/lib/utils/format";
 
 const OPEN: ApplicationStatus[] = [
@@ -14,6 +20,12 @@ export const isOpen = (status: ApplicationStatus) => OPEN.includes(status);
 /** An open application whose follow up date has come. */
 export const isOverdue = (a: Application) =>
   isOpen(a.status) && !!a.follow_up && a.follow_up <= today();
+
+/** When the application last moved, a note is no step. */
+export const movedAt = (a: ApplicationDetail) =>
+  Date.parse(
+    a.timeline.findLast((e) => e.kind !== EventKind.note)?.at ?? a.created_at,
+  );
 
 // A spreadsheet runs a cell that starts like a formula, the quote keeps it text.
 const cell = (value: string) =>

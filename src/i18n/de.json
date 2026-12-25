@@ -284,6 +284,7 @@
     "EVENT_REMOVE_TEXT": "{{ step }} vom {{ date }} wird aus der Bewerbung gelöscht."
   },
   "STATUS": {
+    "DRAFT": "Entwurf",
     "APPLIED": "Beworben",
     "INTERVIEWING": "Im Gespräch",
     "OFFER": "Angebot",
@@ -663,6 +664,7 @@
     "FIXED": "Bezahlung in anderen Währungen ist näherungsweise zu festen Referenzkursen umgerechnet."
   },
   "EVENT": {
+    "DRAFT": "Entwurf vorbereitet",
     "RECEIVED": "Anfrage erhalten",
     "APPLIED": "Beworben",
     "MESSAGE_IN": "Nachricht vom Arbeitgeber",
