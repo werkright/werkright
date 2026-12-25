@@ -773,14 +773,17 @@ export const AGENT_REPO = "werkright-agent";
 
 export type AgentSystem = "windows" | "macos" | "linux";
 
-/** The agent's release file per system, how to put it on the path and the command an assistant starts. */
+/**
+ * The agent's release file per system, the command that downloads it to the path and the command an assistant starts.
+ * Windows and macOS warn about programs a browser downloaded, not about ones a terminal did.
+ */
 export const AGENT_DOWNLOADS: {
   system: AgentSystem;
   name: string;
   chip: MessageKey;
   file: string;
-  unpack: MessageKey;
-  install: string;
+  terminal: MessageKey;
+  install: (url: string) => string;
   warning: MessageKey | null;
   command: string;
 }[] = [
@@ -789,9 +792,10 @@ export const AGENT_DOWNLOADS: {
     name: "Windows",
     chip: "GET_AGENT.CHIP_X64",
     file: "werkright-windows-x64.zip",
-    unpack: "GET_AGENT.UNPACK_WINDOWS",
-    install:
-      'Move-Item werkright.exe "$env:LOCALAPPDATA\\Microsoft\\WindowsApps"',
+    terminal: "GET_AGENT.INSTALL_WINDOWS",
+    install: (url) => `irm ${url} -OutFile "$env:TEMP\\werkright.zip"
+Expand-Archive "$env:TEMP\\werkright.zip" "$env:TEMP\\werkright" -Force
+Move-Item "$env:TEMP\\werkright\\werkright.exe" "$env:LOCALAPPDATA\\Microsoft\\WindowsApps" -Force`,
     warning: "GET_AGENT.WARNING_WINDOWS",
     command: "werkright",
   },
@@ -800,9 +804,9 @@ export const AGENT_DOWNLOADS: {
     name: "macOS",
     chip: "GET_AGENT.CHIP_APPLE",
     file: "werkright-macos-arm64.tar.gz",
-    unpack: "GET_AGENT.UNPACK_UNIX",
-    install:
-      "sudo mkdir -p /usr/local/bin && sudo mv werkright /usr/local/bin/",
+    terminal: "GET_AGENT.INSTALL_UNIX",
+    install: (url) =>
+      `sudo mkdir -p /usr/local/bin && curl -fL ${url} | sudo tar xzo -C /usr/local/bin werkright`,
     warning: "GET_AGENT.WARNING_MACOS",
     // Apps started from the dock do not search /usr/local/bin.
     command: "/usr/local/bin/werkright",
@@ -812,8 +816,9 @@ export const AGENT_DOWNLOADS: {
     name: "Linux",
     chip: "GET_AGENT.CHIP_X64",
     file: "werkright-linux-x64.tar.gz",
-    unpack: "GET_AGENT.UNPACK_UNIX",
-    install: "sudo mv werkright /usr/local/bin/",
+    terminal: "GET_AGENT.INSTALL_UNIX",
+    install: (url) =>
+      `curl -fL ${url} | sudo tar xzo -C /usr/local/bin werkright`,
     warning: null,
     command: "/usr/local/bin/werkright",
   },

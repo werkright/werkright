@@ -727,11 +727,8 @@
     "TRACK_TITLE": "Send and track",
     "TRACK_TEXT": "After your approval the agent sends the application and your assistant can add it to your applications. If it can read your mailbox, it can also add the replies there as further steps.",
     "SETUP_TITLE": "Set it up",
-    "UNPACK_TITLE": "Unpack the program",
-    "UNPACK_WINDOWS": "Unpack the ZIP file, open PowerShell in that folder and move the program to where Windows finds it.",
-    "UNPACK_UNIX": "Unpack the archive, open a terminal in that folder and move the program to where your system finds it.",
-    "WARNING_WINDOWS": "If Windows shows a warning when you start it, choose More info and then Run anyway.",
-    "WARNING_MACOS": "If macOS blocks the first start, allow the program in System Settings under Privacy & Security with Open Anyway.",
+    "WARNING_WINDOWS": "If you downloaded the file in the browser instead, Windows shows a warning at the first start. Choose More info and then Run anyway.",
+    "WARNING_MACOS": "If you downloaded the file in the browser instead, macOS blocks the first start. Allow the program in System Settings under Privacy & Security with Open Anyway.",
     "LOGIN_TITLE": "Connect your account",
     "LOGIN_TEXT": "This command opens {{ app }} in your browser, where you approve the agent once.",
     "ADD_TITLE": "Add it to your assistant",
@@ -756,7 +753,11 @@
     "NOTE_SIGNED_TEXT": "Windows and macOS therefore warn about an unknown developer. The source code is public and every release comes with checksums to compare.",
     "NOTE_BROWSER_TITLE": "A browser of its own",
     "NOTE_BROWSER_TEXT": "The agent starts your installed browser with a separate profile. It does not use the tabs, sign ins and passwords of your everyday profile.",
-    "EMPTY_LINK": "Or let your AI assistant fill in applications"
+    "EMPTY_LINK": "Or let your AI assistant fill in applications",
+    "TO_SETUP": "Set it up",
+    "INSTALL_TITLE": "Install the agent",
+    "INSTALL_WINDOWS": "Open PowerShell and paste these lines. They download the newest version from GitHub and put the program where Windows finds it.",
+    "INSTALL_UNIX": "Open a terminal and paste this command. It downloads the newest version from GitHub and puts the program where your system finds it. It asks for your password to do that."
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Not saved, please try again.",

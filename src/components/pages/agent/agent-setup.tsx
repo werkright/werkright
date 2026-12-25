@@ -9,7 +9,7 @@ import {
   AGENT_LOGIN,
   type AgentSystem,
 } from "@/lib/config/constants";
-import { downloadsFor } from "@/lib/utils/system";
+import { downloadsFor, releaseFile } from "@/lib/utils/system";
 import { AgentSection } from "./agent-section";
 import { SetupStep } from "./setup-step";
 
@@ -23,7 +23,7 @@ const mcpConfig = (command: string) => `{
 export function AgentSetup(props: { system: AgentSystem | null }) {
   const t = useT();
   return (
-    <AgentSection title={t("GET_AGENT.SETUP_TITLE")}>
+    <AgentSection id="setup" title={t("GET_AGENT.SETUP_TITLE")}>
       <Tabs defaultValue={props.system ?? "windows"} class="gap-6">
         <TabsList>
           <For each={downloadsFor(props.system)}>
@@ -40,10 +40,12 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
               <ol class="flex flex-col gap-6">
                 <SetupStep
                   n={1}
-                  title={t("GET_AGENT.UNPACK_TITLE")}
-                  text={t(download.unpack)}
+                  title={t("GET_AGENT.INSTALL_TITLE")}
+                  text={t(download.terminal)}
                 >
-                  <CodeBlock code={download.install} />
+                  <CodeBlock
+                    code={download.install(releaseFile(download.file))}
+                  />
                   <Show when={download.warning}>
                     {(warning) => (
                       <p class="max-w-180 text-[13px]/5 text-muted-foreground">

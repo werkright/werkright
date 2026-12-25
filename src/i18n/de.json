@@ -727,11 +727,8 @@
     "TRACK_TITLE": "Senden und verfolgen",
     "TRACK_TEXT": "Nach deiner Freigabe schickt der Agent die Bewerbung ab, und dein Assistent kann sie in deine Bewerbungen eintragen. Kann er dein Postfach lesen, ergänzt er dort auf Wunsch auch die Antworten als weitere Schritte.",
     "SETUP_TITLE": "Einrichten",
-    "UNPACK_TITLE": "Programm entpacken",
-    "UNPACK_WINDOWS": "Entpacke die ZIP-Datei, öffne PowerShell in diesem Ordner und verschiebe das Programm dorthin, wo Windows es findet.",
-    "UNPACK_UNIX": "Entpacke das Archiv, öffne ein Terminal in diesem Ordner und verschiebe das Programm dorthin, wo dein System es findet.",
-    "WARNING_WINDOWS": "Zeigt Windows beim Start eine Warnung, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.",
-    "WARNING_MACOS": "Blockiert macOS den ersten Start, erlaube das Programm in den Systemeinstellungen unter „Datenschutz & Sicherheit“ mit „Dennoch öffnen“.",
+    "WARNING_WINDOWS": "Hast du die Datei stattdessen im Browser heruntergeladen, zeigt Windows beim ersten Start eine Warnung. Wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.",
+    "WARNING_MACOS": "Hast du die Datei stattdessen im Browser heruntergeladen, blockiert macOS den ersten Start. Erlaube das Programm dann in den Systemeinstellungen unter „Datenschutz & Sicherheit“ mit „Dennoch öffnen“.",
     "LOGIN_TITLE": "Konto verbinden",
     "LOGIN_TEXT": "Der Befehl öffnet {{ app }} in deinem Browser, dort bestätigst du den Agent einmal.",
     "ADD_TITLE": "Zum Assistenten hinzufügen",
@@ -756,7 +753,11 @@
     "NOTE_SIGNED_TEXT": "Windows und macOS warnen deshalb vor einem unbekannten Entwickler. Der Quellcode ist öffentlich, und zu jeder Version gibt es Prüfsummen zum Vergleichen.",
     "NOTE_BROWSER_TITLE": "Ein eigenes Browserprofil",
     "NOTE_BROWSER_TEXT": "Der Agent startet deinen installierten Browser mit einem getrennten Profil. Tabs, Anmeldungen und Passwörter aus deinem normalen Profil nutzt er nicht.",
-    "EMPTY_LINK": "Oder lass deinen KI-Assistenten Bewerbungen ausfüllen"
+    "EMPTY_LINK": "Oder lass deinen KI-Assistenten Bewerbungen ausfüllen",
+    "TO_SETUP": "Einrichten",
+    "INSTALL_TITLE": "Agent installieren",
+    "INSTALL_WINDOWS": "Öffne PowerShell und füge diese Zeilen ein. Sie laden die neueste Version von GitHub und legen das Programm dorthin, wo Windows es findet.",
+    "INSTALL_UNIX": "Öffne ein Terminal und füge diesen Befehl ein. Er lädt die neueste Version von GitHub und legt das Programm dorthin, wo dein System es findet. Dafür fragt er nach deinem Passwort."
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Nicht gespeichert, bitte versuche es noch einmal.",
