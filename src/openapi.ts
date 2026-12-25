@@ -193,6 +193,11 @@ export interface Job {
   lead_id: number;
   locations: string[];
   /**
+   * The employer's logo at `/logos/{hash}.png`, none where only the source's is known.
+   * @nullable
+   */
+  logo?: string | null;
+  /**
    * Other places the same employer job is posted for (services::jobs::dedup), counted by their first location.
    * @minimum 0
    */

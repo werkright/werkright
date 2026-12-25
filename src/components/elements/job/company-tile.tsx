@@ -9,7 +9,7 @@ const TILE_SIZES = {
   ticker: "size-9 rounded-[7px] p-1.5 lg:size-12 lg:rounded-[10px] lg:p-2",
 };
 
-/** Where Jobright shows the company logo, the logo of the board or ATS the job comes from, until sources give company logos. */
+/** The employer's logo, or the logo of the board or ATS the job comes from where we have none. */
 export function CompanyTile(props: {
   job: Job;
   size: keyof typeof TILE_SIZES;
@@ -23,6 +23,7 @@ export function CompanyTile(props: {
     >
       <ProviderLogo
         source={props.job.source}
+        logo={props.job.logo}
         class="size-full object-contain"
       />
     </div>

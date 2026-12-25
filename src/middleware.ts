@@ -134,6 +134,13 @@ const stripeProxy: StartMiddleware = async (event, next) => {
   });
 };
 
+// The employers' logos lie in the API's database.
+const logoProxy: StartMiddleware = async (event, next) => {
+  const path = new URL(event.request.url).pathname;
+  if (!/^\/logos\/[0-9a-f]{64}\.png$/.test(path)) return next();
+  return fetch(`${env.WR_API_URL}${path}`);
+};
+
 // A job page answers another title after the id, or the other detail route, with a redirect to its own
 // address. The router writes every server render redirect as 302, a job's address change is permanent.
 const JOB_PAGE =
@@ -173,5 +180,6 @@ export default [
   authProxy,
   agentProxy,
   stripeProxy,
+  logoProxy,
   localeRedirect,
 ] satisfies StartMiddleware[];
