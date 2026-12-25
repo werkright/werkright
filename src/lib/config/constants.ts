@@ -791,54 +791,75 @@ export const AGENT_REPO = "werkright-agent";
 
 export type AgentSystem = "windows" | "macos" | "linux";
 
-/**
- * The agent's release file per system, the command that downloads it to the path and the command an assistant starts.
- * Windows and macOS warn about programs a browser downloaded, not about ones a terminal did.
- */
+/** The agent per system: the ways to install it, its files and the command an assistant without a shell starts. */
 export const AGENT_DOWNLOADS: {
   system: AgentSystem;
   name: string;
-  chip: MessageKey;
-  file: string;
-  terminal: MessageKey;
-  install: (url: string) => string;
-  warning: MessageKey | null;
+  /** `run` gets the address of the newest release. */
+  ways: { name: string; run: (release: string) => string }[];
+  files: { name: string; file: string }[];
   command: string;
 }[] = [
   {
     system: "windows",
     name: "Windows",
-    chip: "GET_AGENT.CHIP_X64",
-    file: "werkright-windows-x64.zip",
-    terminal: "GET_AGENT.INSTALL_WINDOWS",
-    install: (url) => `irm ${url} -OutFile "$env:TEMP\\werkright.zip"
+    ways: [
+      {
+        name: "PowerShell",
+        run: (
+          release,
+        ) => `irm ${release}/download/werkright-windows-x64.zip -OutFile "$env:TEMP\\werkright.zip"
 Expand-Archive "$env:TEMP\\werkright.zip" "$env:TEMP\\werkright" -Force
 Move-Item "$env:TEMP\\werkright\\werkright.exe" "$env:LOCALAPPDATA\\Microsoft\\WindowsApps" -Force`,
-    warning: "GET_AGENT.WARNING_WINDOWS",
+      },
+      {
+        name: "Scoop",
+        run: () =>
+          `scoop bucket add werkright https://github.com/werkright/scoop-bucket
+scoop install werkright`,
+      },
+    ],
+    files: [
+      { name: "x64", file: "werkright-windows-x64.zip" },
+      { name: "ARM64", file: "werkright-windows-arm64.zip" },
+    ],
     command: "werkright",
   },
   {
     system: "macos",
     name: "macOS",
-    chip: "GET_AGENT.CHIP_APPLE",
-    file: "werkright-macos-arm64.tar.gz",
-    terminal: "GET_AGENT.INSTALL_UNIX",
-    install: (url) =>
-      `sudo mkdir -p /usr/local/bin && curl -fL ${url} | sudo tar xzo -C /usr/local/bin werkright`,
-    warning: "GET_AGENT.WARNING_MACOS",
-    // Apps started from the dock do not search /usr/local/bin.
-    command: "/usr/local/bin/werkright",
+    ways: [
+      { name: "Homebrew", run: () => "brew install werkright/tap/werkright" },
+    ],
+    files: [
+      { name: "Apple", file: "werkright-macos-arm64.tar.gz" },
+      { name: "Intel", file: "werkright-macos-x64.tar.gz" },
+    ],
+    // Apps started from the dock do not search Homebrew's folder.
+    command: "/opt/homebrew/bin/werkright",
   },
   {
     system: "linux",
     name: "Linux",
-    chip: "GET_AGENT.CHIP_X64",
-    file: "werkright-linux-x64.tar.gz",
-    terminal: "GET_AGENT.INSTALL_UNIX",
-    install: (url) =>
-      `curl -fL ${url} | sudo tar xzo -C /usr/local/bin werkright`,
-    warning: null,
-    command: "/usr/local/bin/werkright",
+    ways: [
+      {
+        name: "Debian, Ubuntu",
+        run: (release) =>
+          `curl -fLO ${release}/download/werkright-linux-x64.deb
+sudo apt install ./werkright-linux-x64.deb`,
+      },
+      {
+        name: "Fedora",
+        run: (release) =>
+          `sudo dnf install ${release}/download/werkright-linux-x64.rpm`,
+      },
+      { name: "Arch", run: () => "yay -S werkright-bin" },
+    ],
+    files: [
+      { name: "x64", file: "werkright-linux-x64.tar.gz" },
+      { name: "ARM64", file: "werkright-linux-arm64.tar.gz" },
+    ],
+    command: "werkright",
   },
 ];
 
@@ -846,8 +867,8 @@ export const AGENT_LOGIN = "werkright login";
 
 /** Assistants with a command that adds a local MCP server. */
 export const AGENT_ASSISTANTS = [
-  { name: "Claude Code", add: "claude mcp add werkright -- werkright mcp" },
-  { name: "Codex", add: "codex mcp add werkright -- werkright mcp" },
+  { name: "Claude Code", code: "claude mcp add werkright -- werkright mcp" },
+  { name: "Codex", code: "codex mcp add werkright -- werkright mcp" },
 ] as const;
 
 /** How one application runs, from the form to the tracker. */

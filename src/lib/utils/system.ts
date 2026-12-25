@@ -24,7 +24,3 @@ export const downloadsFor = (own: AgentSystem | null) =>
   );
 
 export const AGENT_RELEASE = `${env.VITE_GITHUB_URL}/${AGENT_REPO}/releases/latest`;
-
-/** A file of the agent's newest release. */
-export const releaseFile = (file: string) =>
-  `${AGENT_RELEASE}/download/${file}`;

@@ -1,6 +1,7 @@
-import { For, Show } from "solid-js";
+import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { CodeBlock } from "@/components/elements/code/code-block";
+import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
 import {
@@ -9,9 +10,9 @@ import {
   AGENT_LOGIN,
   type AgentSystem,
 } from "@/lib/config/constants";
-import { downloadsFor, releaseFile } from "@/lib/utils/system";
-import { AgentSection } from "./agent-section";
+import { AGENT_RELEASE, downloadsFor } from "@/lib/utils/system";
 import { SetupStep } from "./setup-step";
+import { WayTabs } from "./way-tabs";
 
 const mcpConfig = (command: string) => `{
   "mcpServers": {
@@ -19,12 +20,18 @@ const mcpConfig = (command: string) => `{
   }
 }`;
 
-/** The setup per system, opened on the visitor's own. */
+/** What the agent is and its setup, opened on the visitor's own system. */
 export function AgentSetup(props: { system: AgentSystem | null }) {
   const t = useT();
   return (
-    <AgentSection id="setup" title={t("GET_AGENT.SETUP_TITLE")}>
-      <Tabs defaultValue={props.system ?? "windows"} class="gap-6">
+    <Card variant="flat" class="gap-0 p-6">
+      <h2 class="max-w-160 text-2xl/8 font-bold text-balance">
+        {t("GET_AGENT.HEADLINE")}
+      </h2>
+      <p class="mt-3 max-w-180 text-sm/5.5">
+        {t("GET_AGENT.INTRO", { app: env.VITE_APP_NAME })}
+      </p>
+      <Tabs defaultValue={props.system ?? "windows"} class="mt-6 gap-6">
         <TabsList>
           <For each={downloadsFor(props.system)}>
             {(download) => (
@@ -41,18 +48,35 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
                 <SetupStep
                   n={1}
                   title={t("GET_AGENT.INSTALL_TITLE")}
-                  text={t(download.terminal)}
+                  text={t("GET_AGENT.INSTALL_TEXT")}
                 >
-                  <CodeBlock
-                    code={download.install(releaseFile(download.file))}
+                  <WayTabs
+                    ways={download.ways.map((way) => ({
+                      name: way.name,
+                      code: way.run(AGENT_RELEASE),
+                    }))}
                   />
-                  <Show when={download.warning}>
-                    {(warning) => (
-                      <p class="max-w-180 text-[13px]/5 text-muted-foreground">
-                        {t(warning())}
-                      </p>
-                    )}
-                  </Show>
+                  <p class="flex flex-wrap gap-x-3 text-[13px]/5 text-muted-foreground">
+                    {t("GET_AGENT.DOWNLOAD")}
+                    <For each={download.files}>
+                      {(file) => (
+                        <a
+                          href={`${AGENT_RELEASE}/download/${file.file}`}
+                          class="underline underline-offset-2"
+                        >
+                          {file.name}
+                        </a>
+                      )}
+                    </For>
+                    <a
+                      href={AGENT_RELEASE}
+                      target="_blank"
+                      rel="noopener"
+                      class="underline underline-offset-2"
+                    >
+                      {t("GET_AGENT.RELEASE")}
+                    </a>
+                  </p>
                 </SetupStep>
                 <SetupStep
                   n={2}
@@ -66,20 +90,16 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
                   title={t("GET_AGENT.ADD_TITLE")}
                   text={t("GET_AGENT.ADD_TEXT")}
                 >
-                  <For each={AGENT_ASSISTANTS}>
-                    {(assistant) => (
-                      <>
-                        <h4 class="mt-1 text-[13px]/5 font-medium">
-                          {assistant.name}
-                        </h4>
-                        <CodeBlock code={assistant.add} />
-                      </>
-                    )}
-                  </For>
-                  <h4 class="mt-1 text-[13px]/5 font-medium">
-                    {t("GET_AGENT.ADD_OTHER")}
-                  </h4>
-                  <CodeBlock code={mcpConfig(download.command)} />
+                  <WayTabs
+                    ways={[
+                      ...AGENT_ASSISTANTS,
+                      {
+                        name: t("GET_AGENT.ADD_OTHER"),
+                        code: mcpConfig(download.command),
+                        note: t("GET_AGENT.ADD_OTHER_TEXT"),
+                      },
+                    ]}
+                  />
                 </SetupStep>
                 <SetupStep
                   n={4}
@@ -97,6 +117,9 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
           )}
         </For>
       </Tabs>
-    </AgentSection>
+      <p class="mt-6 max-w-180 text-[13px]/5 text-muted-foreground">
+        {t("GET_AGENT.NEEDS", { app: env.VITE_APP_NAME })}
+      </p>
+    </Card>
   );
 }
