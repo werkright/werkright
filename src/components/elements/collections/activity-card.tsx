@@ -41,7 +41,7 @@ export default function ActivityCard() {
         <Show when={overdue()}>
           {(n) => (
             <a
-              href={href("/applications", undefined, { status: "due" })}
+              href={href("/applications", undefined, { group: "now" })}
               class="flex h-8 items-center gap-2 text-[13px] hover:underline"
             >
               <span class="icon-[lucide--bell] size-4" aria-hidden="true" />

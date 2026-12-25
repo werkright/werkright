@@ -1,13 +1,16 @@
 import { useNavigate } from "@solidjs/router";
-import { For, Show, createMemo, createSignal, untrack } from "solid-js";
+import { For, Show, createMemo, createSignal } from "solid-js";
 import { AccountAside } from "@/components/elements/collections/account-aside";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
+import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { AppPage } from "@/components/layout/app/app-page";
 import { AddApplication } from "@/components/pages/applications/add-application";
-import { ApplicationRow } from "@/components/pages/applications/application-row";
+import { ApplicationGroup } from "@/components/pages/applications/application-group";
+import { ApplicationPanel } from "@/components/pages/applications/application-panel";
 import { ApplicationsToolbar } from "@/components/pages/applications/applications-toolbar";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useLocale, useT } from "@/i18n";
 import {
   searches,
@@ -16,13 +19,22 @@ import {
   type RouteSearch,
 } from "@/i18n/routing";
 import { useSignInLink } from "@/hooks/ui/use-sign-in-link";
-import { STATUS_LABELS } from "@/lib/config/constants";
-import { Direction, type ApplicationDetail } from "@/openapi";
-import { applicationsCsv, isOverdue, movedAt } from "@/lib/utils/applications";
+import { APPLICATION_GROUPS, STATUS_LABELS } from "@/lib/config/constants";
+import {
+  ApplicationStatus,
+  Direction,
+  type ApplicationDetail,
+} from "@/openapi";
+import {
+  applicationsCsv,
+  groupOf,
+  isOverdue,
+  movedAt,
+} from "@/lib/utils/applications";
 import { downloadFile } from "@/lib/utils/download";
 import { sourceName } from "@/lib/utils/format";
 
-/** Jobright's Applied page, toolbar, rows with a status select, plus notes and follow ups. */
+/** The tracker: one line per application, grouped by what needs the user, the details in a panel beside the list. */
 export default function Applications() {
   const t = useT();
   const href = useHref();
@@ -32,39 +44,19 @@ export default function Applications() {
   const navigate = useNavigate();
   const search = useRouteSearch(searches["/applications"]);
   const [query, setQuery] = createSignal(() => search().q);
-  const filter = () => search().status;
+  const group = () => search().group;
   const show = (next: Partial<RouteSearch<"/applications">>) =>
     navigate(
       href("/applications", undefined, {
         q: query(),
-        status: filter(),
+        group: group(),
+        id: search().id,
         ...next,
       }),
       { replace: true, scroll: false },
     );
 
   const all = () => Object.values(collections.store.applications);
-  const inFilter = (status: RouteSearch<"/applications">["status"]) =>
-    all().filter(
-      (a) => !status || (status === "due" ? isOverdue(a) : a.status === status),
-    );
-  /** The ids in list order, new ones first. An edit moves no row, only a new search or filter sorts again. */
-  const order = createMemo<{ view: string; ids: string[] }>((last) => {
-    const view = `${filter()} ${query()}`;
-    const ids = Object.keys(collections.store.applications);
-    const kept =
-      last?.view === view ? last.ids.filter((id) => ids.includes(id)) : [];
-    const fresh = untrack(() =>
-      all()
-        .filter((a) => !kept.includes(String(a.id)))
-        .toSorted(
-          (a, b) =>
-            Number(isOverdue(b)) - Number(isOverdue(a)) ||
-            movedAt(b) - movedAt(a),
-        ),
-    );
-    return { view, ids: [...fresh.map((a) => String(a.id)), ...kept] };
-  });
   const matches = (a: ApplicationDetail) => {
     const text = [a.title, a.company, a.note, a.location, a.source]
       .filter(Boolean)
@@ -75,13 +67,39 @@ export default function Applications() {
       .split(/\s+/)
       .every((word) => text.includes(word));
   };
-  const visible = () => {
-    const ids = order().ids;
-    return inFilter(filter())
+  /** The matches by group, what moved last first, overdue follow ups before everything. */
+  const groups = createMemo(() => {
+    const found = all()
       .filter(matches)
       .toSorted(
-        (a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id)),
+        (a, b) =>
+          Number(isOverdue(b)) - Number(isOverdue(a)) ||
+          movedAt(b) - movedAt(a),
       );
+    return Map.groupBy(found, groupOf);
+  });
+  const inGroup = (id: RouteSearch<"/applications">["group"]) =>
+    id ? (groups().get(id) ?? []) : [...groups().values()].flat();
+  const visible = () => inGroup(group());
+  const parts = () =>
+    APPLICATION_GROUPS.filter(
+      (id) => (!group() || id === group()) && inGroup(id).length,
+    );
+  const opened = () => collections.store.applications[search().id];
+  /** Closes the details, the focus goes back to the line they belong to. */
+  const close = () => {
+    const id = search().id;
+    show({ id: "" });
+    setTimeout(() =>
+      (
+        document.getElementById(`line-${id}`) ??
+        document.querySelector<HTMLElement>("main input")
+      )?.focus(),
+    );
+  };
+  const shelve = () => {
+    for (const a of inGroup("quiet"))
+      collections.update(a.id, { status: ApplicationStatus.archived });
   };
   const exportCsv = () =>
     downloadFile(
@@ -148,9 +166,9 @@ export default function Applications() {
             setQuery(q);
             show({ q });
           }}
-          filter={filter()}
-          onFilter={(status) => show({ status })}
-          count={(status) => inFilter(status).filter(matches).length}
+          filter={group()}
+          onFilter={(next) => show({ group: next })}
+          count={(id) => inGroup(id).length}
           canAdd={collections.me() !== null}
           onExport={exportCsv}
         />
@@ -162,20 +180,70 @@ export default function Applications() {
               <Button
                 variant="chip"
                 size="chip"
-                onClick={() => show({ q: "", status: "" })}
+                onClick={() => {
+                  setQuery("");
+                  show({ q: "", group: "" });
+                }}
               >
                 {t("FILTER.RESET")}
               </Button>
             </div>
           }
         >
-          <div class="flex flex-col gap-3">
-            <For each={visible()}>
-              {(application) => <ApplicationRow application={application} />}
+          <div class="flex flex-col gap-4">
+            <For each={parts()}>
+              {(id) => (
+                <ApplicationGroup
+                  group={id}
+                  applications={inGroup(id)}
+                  open={group() === id || query().trim() !== ""}
+                  selected={search().id}
+                  onOpen={(application) => show({ id: String(application) })}
+                  action={
+                    id === "quiet" ? (
+                      <ConfirmAction
+                        variant="ghost"
+                        size="chip"
+                        title={t("APPLICATIONS.SHELVE_TITLE", {
+                          n: inGroup(id).length,
+                        })}
+                        text={t("APPLICATIONS.SHELVE_TEXT")}
+                        confirm={t("APPLICATIONS.SHELVE")}
+                        onConfirm={shelve}
+                      >
+                        <span
+                          class="icon-[lucide--archive] size-4"
+                          aria-hidden="true"
+                        />
+                        {t("APPLICATIONS.SHELVE")}
+                      </ConfirmAction>
+                    ) : undefined
+                  }
+                />
+              )}
             </For>
           </div>
         </Show>
       </Show>
+      <Sheet
+        open={opened() !== undefined}
+        modal={false}
+        disablePointerDismissal
+        onOpenChange={(open) => !open && close()}
+      >
+        <SheetContent
+          closeLabel={t("APPLICATIONS.CLOSE")}
+          showOverlay={false}
+          class="overflow-y-auto p-4 data-[side=right]:sm:max-w-md"
+        >
+          <SheetTitle class="sr-only">{opened()?.title}</SheetTitle>
+          <Show when={opened()}>
+            {(application) => (
+              <ApplicationPanel application={application()} onRemoved={close} />
+            )}
+          </Show>
+        </SheetContent>
+      </Sheet>
     </AppPage>
   );
 }

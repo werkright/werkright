@@ -8,12 +8,12 @@ import {
 } from "@/components/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useT } from "@/i18n";
-import { STATUSES, STATUS_LABELS } from "@/lib/config/constants";
+import { APPLICATION_GROUPS, GROUP_LABELS } from "@/lib/config/constants";
 import type { RouteSearch } from "@/i18n/routing";
 
-type Filter = RouteSearch<"/applications">["status"];
+type Filter = RouteSearch<"/applications">["group"];
 
-/** Jobright's applied toolbar, search and Export, plus add by hand and chips for the stages in use. */
+/** Jobright's applied toolbar, search and Export, plus add by hand and chips for the groups in use. */
 export function ApplicationsToolbar(props: {
   query: string;
   onQuery: (value: string) => void;
@@ -25,11 +25,8 @@ export function ApplicationsToolbar(props: {
   canAdd: boolean;
 }) {
   const t = useT();
-  // Only the filters in use, the stages after the due follow ups.
   const filters = () =>
-    (["due", ...STATUSES] as const).filter(
-      (f) => props.count(f) > 0 || f === props.filter,
-    );
+    APPLICATION_GROUPS.filter((f) => props.count(f) > 0 || f === props.filter);
   const pick = (value: string[]) =>
     props.onFilter(filters().find((f) => f === value[0]) ?? "");
   return (
@@ -81,9 +78,7 @@ export function ApplicationsToolbar(props: {
         <For each={filters()}>
           {(filter) => (
             <ToggleGroupItem value={filter}>
-              {filter === "due"
-                ? t("APPLICATIONS.OVERDUE")
-                : t(STATUS_LABELS[filter])}
+              {t(GROUP_LABELS[filter])}
               <span class="text-muted-foreground">{props.count(filter)}</span>
             </ToggleGroupItem>
           )}

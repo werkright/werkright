@@ -91,6 +91,24 @@ export const STATUS_LABELS: Record<ApplicationStatus, MessageKey> = {
   archived: "STATUS.ARCHIVED",
 };
 
+/** The parts of the tracker page in their order, what needs the user first. */
+export const APPLICATION_GROUPS = [
+  "now",
+  "active",
+  "waiting",
+  "quiet",
+  "closed",
+] as const;
+export type ApplicationGroupId = (typeof APPLICATION_GROUPS)[number];
+
+export const GROUP_LABELS: Record<ApplicationGroupId, MessageKey> = {
+  now: "APPLICATIONS.GROUP_NOW",
+  active: "APPLICATIONS.GROUP_ACTIVE",
+  waiting: "APPLICATIONS.GROUP_WAITING",
+  quiet: "APPLICATIONS.GROUP_QUIET",
+  closed: "APPLICATIONS.GROUP_CLOSED",
+};
+
 /** The step a stage set by hand records, as the API does (archiving records none). */
 export const STATUS_EVENT: Record<ApplicationStatus, EventKind | null> = {
   draft: "draft",

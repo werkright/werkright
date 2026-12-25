@@ -5,7 +5,8 @@ import {
   type ApplicationDetail,
   type Direction,
 } from "@/openapi";
-import { today } from "@/lib/utils/format";
+import type { ApplicationGroupId } from "@/lib/config/constants";
+import { dayOf, today } from "@/lib/utils/format";
 
 const OPEN: ApplicationStatus[] = [
   ApplicationStatus.received,
@@ -16,6 +17,28 @@ const OPEN: ApplicationStatus[] = [
 ];
 
 export const isOpen = (status: ApplicationStatus) => OPEN.includes(status);
+
+/** Three weeks without a word, employers who answer mostly do so before. */
+const QUIET_DAYS = 21;
+
+/** Whole days since the application last moved. */
+export const daysQuiet = (a: ApplicationDetail) =>
+  dayOf(Temporal.Instant.fromEpochMilliseconds(movedAt(a)).toString()).until(
+    Temporal.Now.plainDateISO(),
+  ).days;
+
+/** Where an application stands on the tracker page. */
+export function groupOf(a: ApplicationDetail): ApplicationGroupId {
+  if (a.status === ApplicationStatus.draft || isOverdue(a)) return "now";
+  if (!isOpen(a.status)) return "closed";
+  if (
+    a.status === ApplicationStatus.received ||
+    a.status === ApplicationStatus.offer
+  )
+    return "now";
+  if (a.status !== ApplicationStatus.applied) return "active";
+  return a.follow_up || daysQuiet(a) < QUIET_DAYS ? "waiting" : "quiet";
+}
 
 /** An open application whose follow up date has come. */
 export const isOverdue = (a: Application) =>

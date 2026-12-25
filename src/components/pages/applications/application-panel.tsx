@@ -10,7 +10,6 @@ import {
 import { ApplicationTrack } from "@/components/pages/applications/application-track";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { DateInput } from "@/components/ui/date-input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
@@ -33,8 +32,11 @@ import { isOpen, isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 
-/** One tracked application: its stage, its steps as a time line, the note, and a quiet line of actions. */
-export function ApplicationRow(props: { application: ApplicationDetail }) {
+/** Everything about one application: its stage, the next date, its steps, the note, and a quiet line of actions. */
+export function ApplicationPanel(props: {
+  application: ApplicationDetail;
+  onRemoved: () => void;
+}) {
   const t = useT();
   const locale = useLocale();
   const href = useHref();
@@ -47,16 +49,9 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
       value: status,
       label: t(STATUS_LABELS[status]),
     }));
-  // The focus moves on to a neighbour, it was inside the row that goes away.
   const remove = () => {
-    const row = document.getElementById(`application-${a().id}`);
-    const next = row?.nextElementSibling ?? row?.previousElementSibling;
     collections.remove(a().id);
-    setTimeout(() =>
-      (next ?? document.querySelector("main"))
-        ?.querySelector<HTMLElement>("a, button, input")
-        ?.focus(),
-    );
+    props.onRemoved();
   };
   const inbound = () => a().direction === Direction.inbound;
   const hasFollowUp = () => isOpen(a().status) || a().follow_up !== null;
@@ -84,13 +79,8 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
       .join(" · ");
   };
   return (
-    <Card
-      role="article"
-      variant="flat"
-      class="scroll-mt-20 gap-4 p-4"
-      id={`application-${a().id}`}
-    >
-      <div class="flex flex-wrap items-start gap-3">
+    <div class="flex flex-col gap-4" id={`application-${a().id}`}>
+      <div class="flex flex-wrap items-start gap-3 pr-8">
         <Show
           when={a().job}
           fallback={
@@ -108,11 +98,11 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
         >
           {(job) => <CompanyTile job={job()} size="sm" />}
         </Show>
-        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-3.5rem)]">
+        <div class="min-w-0 flex-1 basis-[calc(100%-3.5rem)]">
           <Show
             when={link()}
             fallback={
-              <span class="line-clamp-2 text-base/5 font-semibold wrap-anywhere">
+              <span class="text-base/5 font-semibold wrap-anywhere">
                 {a().title}
               </span>
             }
@@ -122,13 +112,13 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
                 href={url()}
                 target={a().job ? undefined : "_blank"}
                 rel={a().job ? undefined : "noopener noreferrer"}
-                class="line-clamp-2 text-base/5 font-semibold wrap-anywhere hover:underline"
+                class="text-base/5 font-semibold wrap-anywhere hover:underline"
               >
                 {a().title}
               </a>
             )}
           </Show>
-          <p class="mt-1 line-clamp-4 text-[13px]/4.5 wrap-anywhere text-muted-foreground">
+          <p class="mt-1 text-[13px]/4.5 wrap-anywhere text-muted-foreground">
             {facts()}
           </p>
         </div>
@@ -143,7 +133,7 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
           <SelectTrigger
             size="sm"
             variant="status"
-            class={cn("max-sm:ml-13", STATUS_TINTS[a().status])}
+            class={cn("ml-13", STATUS_TINTS[a().status])}
             aria-label={t("APPLICATIONS.STATUS")}
           >
             <SelectValue />
@@ -255,6 +245,6 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
           </ConfirmAction>
         </div>
       </div>
-    </Card>
+    </div>
   );
 }

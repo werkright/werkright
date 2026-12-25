@@ -45,6 +45,8 @@ function SheetContent(
     showCloseButton?: boolean;
     /** Accessible name of the close button. */
     closeLabel?: string;
+    /** Without it the page behind stays in sight, for a sheet that is not modal. */
+    showOverlay?: boolean;
   },
 ) {
   const rest = omit(
@@ -53,11 +55,14 @@ function SheetContent(
     "side",
     "showCloseButton",
     "closeLabel",
+    "showOverlay",
     "children",
   );
   return (
     <SheetPortal>
-      <SheetOverlay />
+      <Show when={props.showOverlay ?? true}>
+        <SheetOverlay />
+      </Show>
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={props.side ?? "right"}

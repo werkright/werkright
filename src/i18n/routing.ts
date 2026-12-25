@@ -1,12 +1,12 @@
 import { useLocation } from "@solidjs/router";
 import {
+  APPLICATION_GROUPS,
   FIELD_FILTERS,
   MARKET_CODES,
   POSTED_FILTERS,
   REGION_CODES,
   SAVED_TAB_VALUES,
   SETTINGS_TAB_VALUES,
-  STATUSES,
 } from "@/lib/config/constants";
 import { listOf, searchReader, type SearchReader } from "@/lib/utils/search";
 import {
@@ -96,7 +96,9 @@ export const searches = {
   }),
   "/applications": (r) => ({
     q: r.str("q"),
-    status: r.oneOf("status", [...STATUSES, "due"], ""),
+    group: r.oneOf("group", APPLICATION_GROUPS, ""),
+    /** The application whose details are open. */
+    id: r.str("id"),
   }),
   "/saved": (r) => ({ tab: r.oneOf("tab", SAVED_TAB_VALUES, "all") }),
   "/settings": (r) => ({

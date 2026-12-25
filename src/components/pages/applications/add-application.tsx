@@ -108,12 +108,10 @@ export function AddApplication(props: { application?: ApplicationDetail }) {
     setOpen(false);
     if (a) return;
     // A search or filter may hide the new entry.
-    navigate(href("/applications"), { replace: true, scroll: false });
-    setTimeout(() =>
-      document
-        .getElementById(`application-${id}`)
-        ?.scrollIntoView({ block: "center" }),
-    );
+    navigate(href("/applications", undefined, { id: String(id) }), {
+      replace: true,
+      scroll: false,
+    });
   };
 
   const submit = async (form: HTMLFormElement) => {
