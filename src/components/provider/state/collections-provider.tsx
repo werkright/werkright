@@ -485,9 +485,18 @@ export function CollectionsProvider(props: ParentProps) {
   const reload = (event: PageTransitionEvent) => {
     if (event.persisted && signedIn()) window.location.reload();
   };
+  // The user's agent writes to the account while the page is open in another tab.
+  const refresh = () => {
+    if (document.visibilityState === "visible" && signedIn())
+      revalidate([getSaved.key, getApplications.key]);
+  };
   onSettled(() => {
     window.addEventListener("pageshow", reload);
-    return () => window.removeEventListener("pageshow", reload);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("pageshow", reload);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   });
 
   const state: CollectionsState = {

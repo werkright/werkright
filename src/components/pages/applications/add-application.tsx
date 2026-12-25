@@ -19,7 +19,12 @@ import { useT, type MessageKey } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { MAX_FIELD } from "@/lib/config/constants";
 import { dayOf, dayStamp, today } from "@/lib/utils/format";
-import { Direction, EventKind, type ApplicationDetail } from "@/openapi";
+import {
+  ApplicationStatus,
+  Direction,
+  EventKind,
+  type ApplicationDetail,
+} from "@/openapi";
 
 const TEXT_FIELDS: {
   name: "title" | "company" | "url" | "source";
@@ -46,6 +51,8 @@ export function AddApplication(props: { application?: ApplicationDetail }) {
   const dateId = createUniqueId();
   // A listed job brings its own title, company and link, only the day can be wrong.
   const fields = () => (props.application?.job ? [] : TEXT_FIELDS);
+  // It was never sent, so it has no day.
+  const draft = () => props.application?.status === ApplicationStatus.draft;
 
   const change = (next: boolean) => {
     if (next) {
@@ -84,7 +91,7 @@ export function AddApplication(props: { application?: ApplicationDetail }) {
       company: value("company"),
       url: url && !/^https?:\/\//i.test(url) ? `https://${url}` : url,
       source: value("source"),
-      applied_at: date(),
+      applied_at: draft() ? null : date(),
     };
     const a = props.application;
     if (a?.job) await collections.save(a.id, { applied_at: date() });
@@ -97,7 +104,7 @@ export function AddApplication(props: { application?: ApplicationDetail }) {
     const id =
       a?.id ?? (await collections.add({ ...input, direction: direction() }));
     if (id === undefined) return;
-    await moveStart(id);
+    if (!draft()) await moveStart(id);
     setOpen(false);
     if (a) return;
     // A search or filter may hide the new entry.
@@ -217,23 +224,25 @@ export function AddApplication(props: { application?: ApplicationDetail }) {
               );
             }}
           </For>
-          <Field class="items-start">
-            <FieldLabel for={dateId}>
-              {t(
-                direction() === Direction.inbound
-                  ? "APPLICATIONS.DATE_RECEIVED"
-                  : "APPLICATIONS.DATE_APPLIED",
-              )}
-            </FieldLabel>
-            <DateInput
-              id={dateId}
-              required
-              class="h-9"
-              value={date()}
-              placeholder={t("APPLICATIONS.NO_DATE")}
-              onChange={(value) => value && setDate(value)}
-            />
-          </Field>
+          <Show when={!draft()}>
+            <Field class="items-start">
+              <FieldLabel for={dateId}>
+                {t(
+                  direction() === Direction.inbound
+                    ? "APPLICATIONS.DATE_RECEIVED"
+                    : "APPLICATIONS.DATE_APPLIED",
+                )}
+              </FieldLabel>
+              <DateInput
+                id={dateId}
+                required
+                class="h-9"
+                value={date()}
+                placeholder={t("APPLICATIONS.NO_DATE")}
+                onChange={(value) => value && setDate(value)}
+              />
+            </Field>
+          </Show>
         </form>
         <SheetFooter>
           <Show when={error()}>

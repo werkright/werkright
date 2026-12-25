@@ -23,7 +23,11 @@ import {
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { STATUSES, STATUS_LABELS, STATUS_TINTS } from "@/lib/config/constants";
-import { Direction, type ApplicationDetail } from "@/openapi";
+import {
+  ApplicationStatus,
+  Direction,
+  type ApplicationDetail,
+} from "@/openapi";
 import { cn } from "@/lib/utils/cn";
 import { isOpen, isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
@@ -57,6 +61,7 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
   const inbound = () => a().direction === Direction.inbound;
   const hasFollowUp = () => isOpen(a().status) || a().follow_up !== null;
   // A listed job opens its page, any other the employer's ad.
+  const draft = () => a().status === ApplicationStatus.draft;
   const link = () => {
     const job = a().job;
     if (job) return href(jobPath(job), { id: jobParam(job) });
@@ -70,9 +75,10 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
         (source && t("JOB.VIA", { source: sourceName(source, t) })),
       a().location,
       a().pay_text,
-      t(inbound() ? "APPLICATIONS.RECEIVED_ON" : "APPLICATIONS.APPLIED_ON", {
-        date: formatDay(a().applied_at ?? a().created_at, locale()),
-      }),
+      !draft() &&
+        t(inbound() ? "APPLICATIONS.RECEIVED_ON" : "APPLICATIONS.APPLIED_ON", {
+          date: formatDay(a().applied_at ?? a().created_at, locale()),
+        }),
     ]
       .filter(Boolean)
       .join(" · ");
@@ -233,7 +239,9 @@ export function ApplicationRow(props: { application: ApplicationDetail }) {
           </Button>
         </div>
         <div class="ml-auto flex text-muted-foreground">
-          <AddApplication application={a()} />
+          <Show when={!draft() || !a().job}>
+            <AddApplication application={a()} />
+          </Show>
           <ConfirmAction
             variant="ghost"
             size="icon-sm"
