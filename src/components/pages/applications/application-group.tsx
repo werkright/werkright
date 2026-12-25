@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { ApplicationLine } from "@/components/pages/applications/application-line";
 import { Button } from "@/components/ui/button";
@@ -28,8 +28,10 @@ export function ApplicationGroup(props: {
   const t = useT();
   // What waits for the employer for weeks and what is over would bury the rest.
   const folds = () => props.group === "quiet" || props.group === "closed";
-  const [open, setOpen] = createSignal(() => props.open || !folds());
-  const [all, setAll] = createSignal(() => props.open);
+  // Opening an application changes the address, only a real change may undo what the user folded.
+  const forced = createMemo(() => props.open);
+  const [open, setOpen] = createSignal(() => forced() || !folds());
+  const [all, setAll] = createSignal(() => forced());
   const shown = () =>
     all() ? props.applications : props.applications.slice(0, FIRST);
   const rest = () => props.applications.length - shown().length;
