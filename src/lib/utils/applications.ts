@@ -5,7 +5,7 @@ import {
   type ApplicationDetail,
   type Direction,
 } from "@/openapi";
-import type { ApplicationGroupId } from "@/lib/config/constants";
+import { BOARDS, type ApplicationGroupId } from "@/lib/config/constants";
 import { dayOf, today } from "@/lib/utils/format";
 
 const OPEN: ApplicationStatus[] = [
@@ -15,6 +15,14 @@ const OPEN: ApplicationStatus[] = [
   ApplicationStatus.interviewing,
   ApplicationStatus.offer,
 ];
+
+/** What an application's tile shows, the company's logo, else that of its job or of the board that listed it. */
+export function applicationLogo(a: Application) {
+  const board = BOARDS.find((name) => name === a.source);
+  const source = a.job?.source ?? board;
+  if (!a.logo && !source) return undefined;
+  return { source: source ?? "career-pages", logo: a.logo };
+}
 
 export const isOpen = (status: ApplicationStatus) => OPEN.includes(status);
 

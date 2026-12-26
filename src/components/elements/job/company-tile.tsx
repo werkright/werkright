@@ -11,7 +11,8 @@ const TILE_SIZES = {
 
 /** The employer's logo, or the logo of the board or ATS the job comes from where we have none. */
 export function CompanyTile(props: {
-  job: Job;
+  /** A job, or what an application without one knows. */
+  job: Pick<Job, "source" | "logo">;
   size: keyof typeof TILE_SIZES;
 }) {
   return (

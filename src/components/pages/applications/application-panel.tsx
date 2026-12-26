@@ -28,7 +28,7 @@ import {
   type ApplicationDetail,
 } from "@/openapi";
 import { cn } from "@/lib/utils/cn";
-import { isOpen, isOverdue } from "@/lib/utils/applications";
+import { applicationLogo, isOpen, isOverdue } from "@/lib/utils/applications";
 import { sourceName, formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 
@@ -82,7 +82,7 @@ export function ApplicationPanel(props: {
     <div class="flex flex-col gap-4" id={`application-${a().id}`}>
       <div class="flex flex-wrap items-start gap-3 pr-8">
         <Show
-          when={a().job}
+          when={applicationLogo(a())}
           fallback={
             <div class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
               <span

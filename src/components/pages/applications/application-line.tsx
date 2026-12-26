@@ -2,7 +2,12 @@ import { Show } from "solid-js";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { useLocale, useT } from "@/i18n";
 import { EVENT_KINDS, STATUS_LABELS } from "@/lib/config/constants";
-import { isOpen, isOverdue, movedAt } from "@/lib/utils/applications";
+import {
+  applicationLogo,
+  isOpen,
+  isOverdue,
+  movedAt,
+} from "@/lib/utils/applications";
 import { cn } from "@/lib/utils/cn";
 import { ago, formatDay, sourceName } from "@/lib/utils/format";
 import {
@@ -78,7 +83,7 @@ export function ApplicationLine(props: {
         onClick={() => props.onOpen()}
       >
         <Show
-          when={a().job}
+          when={applicationLogo(a())}
           fallback={
             <span
               class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-sm font-semibold text-muted-foreground uppercase"

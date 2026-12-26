@@ -31,6 +31,25 @@ export const SOURCE_NAMES: Record<string, string> = {
   "workday.com": "Workday",
 };
 
+/** Boards an application can name as its source, those with a logo in public/providers. */
+export const BOARDS = [
+  "arbeitsagentur.de",
+  "devjobs.de",
+  "freelance.de",
+  "freelancermap.de",
+  "gulp.de",
+  "himalayas.app",
+  "indeed.com",
+  "join.com",
+  "linkedin.com",
+  "malt.de",
+  "reed.co.uk",
+  "stepstone.de",
+  "upwork.com",
+  "wellfound.com",
+  "xing.com",
+];
+
 export const PAGE_SIZE = 20;
 /** The API serves no page beyond this many jobs. */
 export const MAX_LISTED = 10_020;

@@ -309,6 +309,11 @@ export interface Application {
   last_event?: Event | null;
   /** @nullable */
   location?: string | null;
+  /**
+   * The company's logo at `/logos/{hash}.png`, also without a listed job.
+   * @nullable
+   */
+  logo?: string | null;
   note: string;
   /**
    * Pay or rate as agreed or asked, free text.
