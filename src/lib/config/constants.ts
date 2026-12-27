@@ -587,10 +587,25 @@ export const AGENT_NAV: NavItem = {
   path: "/get-agent",
 };
 
+const HELP_NAV: NavItem = {
+  icon: "icon-[lucide--life-buoy]",
+  key: "HELP.TITLE",
+  path: "/docs",
+};
+
+const PRICING_NAV: NavItem = {
+  icon: "icon-[lucide--tag]",
+  key: "PRICING.TITLE",
+  path: "/pricing",
+};
+
 /** Sidebar sections in Jobright's order, each with its small muted label. */
 export const SIDEBAR_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
   { label: "NAV.EXPLORE", items: EXPLORE_NAV },
-  { label: "NAV.COLLECTIONS", items: [...COLLECTIONS_NAV, AGENT_NAV] },
+  {
+    label: "NAV.COLLECTIONS",
+    items: [...COLLECTIONS_NAV, AGENT_NAV, HELP_NAV],
+  },
 ];
 
 /** Pages drawn in Jobright's landing layout instead of the app shell. */
@@ -656,6 +671,9 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/withdraw": "DECLARATION.WITHDRAW_TITLE",
   "/agent": "GET_AGENT.NAV",
   "/get-agent": "GET_AGENT.NAV",
+  "/docs": "HELP.TITLE",
+  "/docs/:id": "HELP.TITLE",
+  "/pricing": "PRICING.TITLE",
 };
 
 /** Pages with a description of their own for search engines, the rest use the site's. */
@@ -664,6 +682,8 @@ export const PAGE_DESCRIPTIONS: Partial<Record<Pathname, MessageKey>> = {
   "/freelance": "META.FREELANCE",
   "/match": "META.MATCH",
   "/salaries": "META.SALARIES",
+  "/docs": "HELP.DESCRIPTION",
+  "/pricing": "PRICING.DESCRIPTION",
 };
 
 const PRIVACY_NAV: NavItem = {
@@ -720,6 +740,17 @@ export const PLAN_ROWS: {
   },
   { label: "PLAN.ROW_MAIL", free: "PLAN.MAIL_FREE", pro: "PLAN.MAIL_PRO" },
 ];
+
+/** What people ask before they pay, in this order. */
+export const PRICING_QUESTIONS: { question: MessageKey; answer: MessageKey }[] =
+  [
+    { question: "PRICING.RENEW_Q", answer: "PRICING.RENEW_A" },
+    { question: "PRICING.CANCEL_Q", answer: "PRICING.CANCEL_A" },
+    { question: "PRICING.REFUND_Q", answer: "PRICING.REFUND_A" },
+    { question: "PRICING.PAY_Q", answer: "PRICING.PAY_A" },
+    { question: "PRICING.MONEY_Q", answer: "PRICING.MONEY_A" },
+    { question: "PRICING.AI_Q", answer: "PRICING.AI_A" },
+  ];
 
 /** Footer links every page must carry, the imprint by law. */
 export const LEGAL_NAV: NavItem[] = [
@@ -799,7 +830,13 @@ export const SIGNIN_NAV: NavItem = {
 export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
   {
     title: "FOOTER.PRODUCT",
-    links: [...EXPLORE_NAV, ...COLLECTIONS_NAV, AGENT_NAV],
+    links: [
+      ...EXPLORE_NAV,
+      ...COLLECTIONS_NAV,
+      AGENT_NAV,
+      PRICING_NAV,
+      HELP_NAV,
+    ],
   },
   { title: "FOOTER.ACCOUNT", links: [SIGNIN_NAV, SETTINGS_NAV] },
   { title: "FOOTER.LEGAL", links: LEGAL_NAV },

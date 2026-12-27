@@ -1,6 +1,7 @@
 import { env } from "virtual:solid-env/client";
 import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
+import { HELP_PAGES } from "@/lib/config/help";
 import { jobParam } from "@/lib/utils/slug";
 
 const detailPath = (job: { freelance: boolean }) =>
@@ -13,6 +14,8 @@ const PAGES: StaticPathname[] = [
   "/freelance",
   "/salaries",
   "/get-agent",
+  "/docs",
+  "/pricing",
   "/privacy",
   "/terms",
 ];
@@ -64,7 +67,16 @@ export function pagesSitemap() {
         de: localizedHref("de", path),
         en: localizedHref("en", path),
       }),
-    ).join("\n"),
+    )
+      .concat(
+        HELP_PAGES.map((page) =>
+          entries({
+            de: localizedHref("de", "/docs/:id", { id: page.slug.de }),
+            en: localizedHref("en", "/docs/:id", { id: page.slug.en }),
+          }),
+        ),
+      )
+      .join("\n"),
   );
 }
 

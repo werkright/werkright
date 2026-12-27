@@ -8,6 +8,7 @@ import {
   SAVED_TAB_VALUES,
   SETTINGS_TAB_VALUES,
 } from "@/lib/config/constants";
+import { helpPage } from "@/lib/config/help";
 import { listOf, searchReader, type SearchReader } from "@/lib/utils/search";
 import {
   ContractKind,
@@ -42,6 +43,9 @@ const pathnames = {
   "/withdraw": { en: "/withdraw", de: "/widerrufen" },
   "/agent": { en: "/agent", de: "/agent" },
   "/get-agent": { en: "/get-agent", de: "/agent-installieren" },
+  "/docs": { en: "/docs", de: "/hilfe" },
+  "/docs/:id": { en: "/docs/:id", de: "/hilfe/:id" },
+  "/pricing": { en: "/pricing", de: "/preise" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Pathname = keyof typeof pathnames;
@@ -143,6 +147,13 @@ export function useRouteSearch<T>(read: (r: SearchReader) => T) {
 
 const isPathname = (path: string): path is Pathname => path in pathnames;
 
+const isStatic = (path: string): path is StaticPathname =>
+  isPathname(path) && !path.includes(":");
+
+/** The page a canonical path names, for links in our own texts. */
+export const staticPathname = (path: string) =>
+  isStatic(path) ? path : undefined;
+
 function build(
   locale: Locale,
   path: Pathname,
@@ -206,7 +217,15 @@ export function switchLocaleHref(
   to: Locale,
 ): string {
   const match = matchRoute(pathname, from);
-  return match ? build(to, match.path, match.params, search) : `/${to}`;
+  if (!match) return `/${to}`;
+  // A help page's address is a word of its language.
+  if (match.path === "/docs/:id") {
+    const page = helpPage(match.params.id ?? "", from);
+    return page
+      ? build(to, "/docs/:id", { id: page.slug[to] }, search)
+      : build(to, "/docs", {}, search);
+  }
+  return build(to, match.path, match.params, search);
 }
 
 /** Every localized pattern of a file route, for the router to match. */

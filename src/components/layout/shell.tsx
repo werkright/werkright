@@ -30,7 +30,9 @@ export default function Shell(props: ParentProps) {
 
   const description = () => {
     const current = route.current();
-    return t((current && PAGE_DESCRIPTIONS[current]) ?? "META.DESCRIPTION");
+    return t((current && PAGE_DESCRIPTIONS[current]) ?? "META.DESCRIPTION", {
+      app: env.VITE_APP_NAME,
+    });
   };
 
   return (

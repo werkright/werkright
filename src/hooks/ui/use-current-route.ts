@@ -10,6 +10,7 @@ export function useCurrentRoute() {
   const isActive = (path: StaticPathname) =>
     current() === path ||
     (path === "/jobs" && current() === "/jobs/:id") ||
-    (path === "/freelance" && current() === "/freelance/:id");
+    (path === "/freelance" && current() === "/freelance/:id") ||
+    (path === "/docs" && current() === "/docs/:id");
   return { current, isActive };
 }
