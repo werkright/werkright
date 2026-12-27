@@ -882,6 +882,9 @@ sudo apt install ./werkright-linux-x64.deb`,
   },
 ];
 
+/** The release file that Claude Desktop installs by itself, for every system. */
+export const AGENT_BUNDLE = "werkright.mcpb";
+
 export const AGENT_LOGIN = "werkright login";
 
 /** Assistants with a command that adds a local MCP server. */

@@ -1,15 +1,18 @@
 import { For } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { CodeBlock } from "@/components/elements/code/code-block";
+import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
 import {
   AGENT_ASSISTANTS,
+  AGENT_BUNDLE,
   AGENT_DOWNLOADS,
   AGENT_LOGIN,
   type AgentSystem,
 } from "@/lib/config/constants";
+import { cn } from "@/lib/utils/cn";
 import { AGENT_RELEASE, downloadsFor } from "@/lib/utils/system";
 import { SetupStep } from "./setup-step";
 import { WayTabs } from "./way-tabs";
@@ -31,7 +34,27 @@ export function AgentSetup(props: { system: AgentSystem | null }) {
       <p class="mt-3 max-w-180 text-sm/5.5">
         {t("GET_AGENT.INTRO", { app: env.VITE_APP_NAME })}
       </p>
-      <Tabs defaultValue={props.system ?? "windows"} class="mt-6 gap-6">
+      <div class="mt-6 flex flex-col gap-4 rounded-xl bg-muted p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-140">
+          <h3 class="text-sm/6 font-semibold">
+            {t("GET_AGENT.DESKTOP_TITLE")}
+          </h3>
+          <p class="text-sm/5">
+            {t("GET_AGENT.DESKTOP_TEXT", { app: env.VITE_APP_NAME })}
+          </p>
+        </div>
+        <a
+          href={`${AGENT_RELEASE}/download/${AGENT_BUNDLE}`}
+          class={cn(buttonVariants({ size: "lg" }), "shrink-0 gap-2 px-4")}
+        >
+          <span class="icon-[lucide--download] size-4" aria-hidden="true" />
+          {t("GET_AGENT.DESKTOP_BUTTON")}
+        </a>
+      </div>
+      <h3 class="mt-8 text-sm/6 font-semibold">
+        {t("GET_AGENT.OTHERS_TITLE")}
+      </h3>
+      <Tabs defaultValue={props.system ?? "windows"} class="mt-3 gap-6">
         <TabsList>
           <For each={downloadsFor(props.system)}>
             {(download) => (

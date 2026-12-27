@@ -741,7 +741,7 @@
     "LOGIN_TEXT": "Der Befehl öffnet {{ app }} in deinem Browser, dort bestätigst du den Agent einmal.",
     "ADD_TITLE": "Zum Assistenten hinzufügen",
     "ADD_TEXT": "Es funktioniert jeder Assistent, der einen lokalen MCP-Server starten kann. Einer, der nur im Browser läuft, kann den Agent nicht starten.",
-    "ADD_OTHER": "Claude Desktop und andere",
+    "ADD_OTHER": "Andere",
     "USE_TITLE": "Sag, was du suchst",
     "USE_TEXT": "Beschreibe deinem Assistenten in eigenen Worten, welche Arbeit du suchst, und zeig ihm deinen Lebenslauf. Er sucht auf {{ app }} und sagt dir, was passt und was fehlt. Du kannst ihm auch den Link einer Jobseite oder die Jobnummer geben.",
     "USE_EXAMPLE": "Such auf {{ app }} Jobs, die zu meinem Lebenslauf passen",
@@ -764,7 +764,11 @@
     "EMPTY_LINK": "Oder lass deinen KI-Assistenten Bewerbungen ausfüllen",
     "INSTALL_TITLE": "Agent installieren",
     "INSTALL_TEXT": "Füge den Befehl in ein Terminal ein.",
-    "ADD_OTHER_TEXT": "Das kommt in die MCP-Konfiguration des Assistenten."
+    "ADD_OTHER_TEXT": "Das kommt in die MCP-Konfiguration des Assistenten.",
+    "DESKTOP_TITLE": "Claude Desktop, ohne Terminal",
+    "DESKTOP_TEXT": "Lade die Datei herunter, öffne sie und bestätige die Installation in Claude. Schreib dann „Verbinde {{ app }}“ und bestätige es in deinem Browser.",
+    "DESKTOP_BUTTON": "Herunterladen",
+    "OTHERS_TITLE": "Claude Code, Codex und andere"
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Nicht gespeichert, bitte versuche es noch einmal.",

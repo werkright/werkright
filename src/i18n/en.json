@@ -741,7 +741,7 @@
     "LOGIN_TEXT": "This command opens {{ app }} in your browser, where you approve the agent once.",
     "ADD_TITLE": "Add it to your assistant",
     "ADD_TEXT": "Any assistant that can start a local MCP server works. One that runs only in the browser cannot start the agent.",
-    "ADD_OTHER": "Claude Desktop and others",
+    "ADD_OTHER": "Others",
     "USE_TITLE": "Say what you are looking for",
     "USE_TEXT": "Tell your assistant in your own words what work you want and show it your CV. It searches {{ app }} and tells you what fits and what is missing. You can also give it the link of a job page or the job number.",
     "USE_EXAMPLE": "Find jobs on {{ app }} that fit my CV",
@@ -764,7 +764,11 @@
     "EMPTY_LINK": "Or let your AI assistant fill in applications",
     "INSTALL_TITLE": "Install the agent",
     "INSTALL_TEXT": "Paste the command into a terminal.",
-    "ADD_OTHER_TEXT": "This goes into the assistant's MCP configuration."
+    "ADD_OTHER_TEXT": "This goes into the assistant's MCP configuration.",
+    "DESKTOP_TITLE": "Claude Desktop, no terminal",
+    "DESKTOP_TEXT": "Download the file, open it and confirm the installation in Claude. Then write “Connect {{ app }}” and approve it in your browser.",
+    "DESKTOP_BUTTON": "Download",
+    "OTHERS_TITLE": "Claude Code, Codex and others"
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Not saved, please try again.",
