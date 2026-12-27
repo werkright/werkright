@@ -8,6 +8,7 @@ import { jobParam, jobPath } from "@/lib/utils/slug";
 import type { Page } from "@/openapi";
 import { CompanyTile } from "@/components/elements/job/company-tile";
 import { Container } from "@/components/layout/container";
+import { BrandGlyph } from "@/components/elements/brand/logo-mark";
 import { PixelHeart } from "./art";
 
 /** Big count over a marquee of real listings where Jobright shows testimonials, then a dark statement card. */
@@ -60,8 +61,8 @@ export function LiveJobsSection(props: { jobs: Page }) {
       <Container class="mt-16">
         <div class="flex flex-col gap-4 rounded-r-4xl rounded-bl-4xl bg-tile p-4 text-white lg:h-60 lg:flex-row lg:gap-8 lg:rounded-r-[48px] lg:rounded-bl-[48px] lg:p-10">
           <div class="flex shrink-0 flex-col gap-2 lg:w-60 lg:items-center lg:justify-center lg:text-center">
-            <span class="grid size-12 place-items-center rounded-full bg-brand font-display text-2xl font-bold text-brand-foreground lg:size-18 lg:text-4xl">
-              {env.VITE_APP_NAME.charAt(0)}
+            <span class="grid size-12 place-items-center rounded-full bg-brand text-brand-foreground lg:size-18">
+              <BrandGlyph class="size-10 lg:size-15" />
             </span>
             <div class="text-base font-semibold">{env.VITE_APP_NAME}</div>
             <div class="text-xs text-white/70">{t("HOME.STATEMENT_ROLE")}</div>

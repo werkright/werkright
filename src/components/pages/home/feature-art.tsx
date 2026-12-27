@@ -1,3 +1,4 @@
+import { BrandGlyph } from "@/components/elements/brand/logo-mark";
 import { env } from "virtual:solid-env/client";
 import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
@@ -208,9 +209,7 @@ function AgentArt(props: Art) {
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-[0.8em]">
             <span class="grid size-[3em] place-items-center rounded-[0.8em] bg-brand text-brand-foreground">
-              <span class="font-display text-[1.9em]/[1] font-bold">
-                {env.VITE_APP_NAME.charAt(0)}
-              </span>
+              <BrandGlyph />
             </span>
             <span class="text-[1.7em] font-semibold">{env.VITE_APP_NAME}</span>
           </div>
