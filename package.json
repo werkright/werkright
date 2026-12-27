@@ -22,13 +22,14 @@
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
-    "@werkright/solid-base-ui": "^0.1.8",
+    "@werkright/solid-base-ui": "^0.1.9",
     "@werkright/solid-email": "^0.1.1",
     "css-tree": "^3",
     "mammoth": "^1.13.1",
     "micromark": "^4.0.3",
     "pdfjs-dist": "^6.5.438",
     "solid-js": "^2.0.5",
+    "temporal-polyfill": "^1.0.9",
     "valibot": "^1.6.0"
   },
   "devDependencies": {
