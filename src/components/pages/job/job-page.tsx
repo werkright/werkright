@@ -11,6 +11,7 @@ import { localeOf, useLocale, useT } from "@/i18n";
 import { useTranslation } from "@/hooks/jobs/use-translation";
 import { localizedHref } from "@/i18n/routing";
 import { getJob } from "@/lib/api/queries";
+import { MARKET_CODES } from "@/lib/config/constants";
 import { formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
 import { titles } from "@/lib/utils/translation";
@@ -49,7 +50,13 @@ export function JobPage(props: { param: string; path: DetailPath }) {
         rel="canonical"
         href={`${env.VITE_SITE_URL}${localizedHref(locale(), jobPath(job()), { id: jobParam({ id: job().lead_id, title: job().title }) })}`}
       />
-      <JobPostingData job={job()} />
+      {/* The list shows only our markets, a job elsewhere is reached by its address or a saved link alone. */}
+      <Show
+        when={job().countries.some((code) => MARKET_CODES.includes(code))}
+        fallback={<Meta name="robots" content="noindex" />}
+      >
+        <JobPostingData job={job()} />
+      </Show>
       <JobActionBar job={job()} />
       <Show when={job().closed_at}>
         {(closed) => (
