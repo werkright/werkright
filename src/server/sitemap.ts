@@ -16,6 +16,9 @@ const PAGES: StaticPathname[] = [
   "/get-agent",
   "/docs",
   "/pricing",
+  "/security",
+  "/about",
+  "/employers",
   "/privacy",
   "/terms",
 ];

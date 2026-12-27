@@ -674,6 +674,9 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/docs": "HELP.TITLE",
   "/docs/:id": "HELP.TITLE",
   "/pricing": "PRICING.TITLE",
+  "/security": "PAGES.SECURITY",
+  "/about": "PAGES.ABOUT",
+  "/employers": "PAGES.EMPLOYERS",
 };
 
 /** Pages with a description of their own for search engines, the rest use the site's. */
@@ -684,6 +687,9 @@ export const PAGE_DESCRIPTIONS: Partial<Record<Pathname, MessageKey>> = {
   "/salaries": "META.SALARIES",
   "/docs": "HELP.DESCRIPTION",
   "/pricing": "PRICING.DESCRIPTION",
+  "/security": "PAGES.SECURITY_LEAD",
+  "/about": "PAGES.ABOUT_LEAD",
+  "/employers": "PAGES.EMPLOYERS_LEAD",
 };
 
 const PRIVACY_NAV: NavItem = {
@@ -838,7 +844,25 @@ export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
       HELP_NAV,
     ],
   },
-  { title: "FOOTER.ACCOUNT", links: [SIGNIN_NAV, SETTINGS_NAV] },
+  {
+    title: "FOOTER.COMPANY",
+    links: [
+      { icon: "icon-[lucide--info]", key: "PAGES.ABOUT", path: "/about" },
+      {
+        icon: "icon-[lucide--lock]",
+        key: "PAGES.SECURITY",
+        path: "/security",
+      },
+      {
+        icon: "icon-[lucide--building-2]",
+        key: "PAGES.EMPLOYERS",
+        path: "/employers",
+      },
+      { icon: "icon-[lucide--mail]", key: "CONTACT.TITLE", path: "/contact" },
+      SIGNIN_NAV,
+      SETTINGS_NAV,
+    ],
+  },
   { title: "FOOTER.LEGAL", links: LEGAL_NAV },
 ];
 

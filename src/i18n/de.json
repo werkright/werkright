@@ -370,9 +370,9 @@
   "FOOTER": {
     "OPEN_SOURCE": "Open Source",
     "PRODUCT": "Produkt",
-    "ACCOUNT": "Konto",
     "LEGAL": "Rechtliches",
-    "GITHUB": "GitHub"
+    "GITHUB": "GitHub",
+    "COMPANY": "Unternehmen"
   },
   "HOME": {
     "HERO_TOP": "Schluss mit Gehaltsraten",
@@ -942,7 +942,13 @@
     "AI": "Bewerben mit KI",
     "AI_LEAD": "Wofür ein Assistent gut ist, wofür nicht und wer für das Ergebnis einsteht.",
     "TRACKER": "Bewerbungen verfolgen",
-    "TRACKER_LEAD": "Alle Bewerbungen in einer Liste, mit Schritten, Wiedervorlage und Export."
+    "TRACKER_LEAD": "Alle Bewerbungen in einer Liste, mit Schritten, Wiedervorlage und Export.",
+    "ASSISTANTS": "Deinen Assistenten verbinden",
+    "ASSISTANTS_LEAD": "Claude Desktop, Claude Code, Codex und jeder andere Assistent mit MCP.",
+    "DAILY": "Der tägliche Lauf",
+    "DAILY_LEAD": "Neue Jobs, Antworten und Entwürfe einmal am Tag, ohne dass etwas gesendet wird.",
+    "REFERENCE": "Befehle und Werkzeuge",
+    "REFERENCE_LEAD": "Alles, was der Agent kann, in zwei Tabellen, und seine Grenzen."
   },
   "PRICING": {
     "TITLE": "Preise",
@@ -968,5 +974,14 @@
     "MONEY_A": "Mit nichts. Unternehmen können keinen besseren Platz kaufen, und wir verkaufen deine Daten nicht.",
     "AI_Q": "Ist ein KI-Assistent dabei?",
     "AI_A": "Nein. Du benutzt deinen eigenen, zum Beispiel Claude, und zahlst bei seinem Anbieter, falls er etwas kostet."
+  },
+  "PAGES": {
+    "SECURITY": "Sicherheit",
+    "SECURITY_LEAD": "Was mit deinen Daten passiert, wer sie bekommt und was wir nicht haben.",
+    "ABOUT": "Über uns",
+    "ABOUT_LEAD": "Wer {{ app }} betreibt, womit es Geld verdient und was es nicht tut.",
+    "EMPLOYERS": "Für Arbeitgeber",
+    "EMPLOYERS_LEAD": "So korrigieren Sie eine Anzeige oder ein falsches Gehalt oder lassen eine Anzeige entfernen.",
+    "UPDATED": "Zuletzt geändert am {{ date }}."
   }
 }

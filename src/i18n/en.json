@@ -370,9 +370,9 @@
   "FOOTER": {
     "OPEN_SOURCE": "Open source",
     "PRODUCT": "Product",
-    "ACCOUNT": "Account",
     "LEGAL": "Legal",
-    "GITHUB": "GitHub"
+    "GITHUB": "GitHub",
+    "COMPANY": "Company"
   },
   "HOME": {
     "HERO_TOP": "No more guessing the pay",
@@ -942,7 +942,13 @@
     "AI": "Applying with AI",
     "AI_LEAD": "What an assistant is good for, what it is not, and who answers for the result.",
     "TRACKER": "Track your applications",
-    "TRACKER_LEAD": "Every application in one list, with its steps, follow ups and an export."
+    "TRACKER_LEAD": "Every application in one list, with its steps, follow ups and an export.",
+    "ASSISTANTS": "Connect your assistant",
+    "ASSISTANTS_LEAD": "Claude Desktop, Claude Code, Codex and every other assistant with MCP.",
+    "DAILY": "The daily run",
+    "DAILY_LEAD": "New jobs, replies and drafts once a day, without anything being sent.",
+    "REFERENCE": "Commands and tools",
+    "REFERENCE_LEAD": "Everything the agent can do, in two tables, and its limits."
   },
   "PRICING": {
     "TITLE": "Pricing",
@@ -968,5 +974,14 @@
     "MONEY_A": "We do not. Employers cannot buy a better place, and we do not sell your data.",
     "AI_Q": "Is an AI assistant included?",
     "AI_A": "No. You use your own, for example Claude, and pay its provider if that costs something."
+  },
+  "PAGES": {
+    "SECURITY": "Security",
+    "SECURITY_LEAD": "What happens to your data, who gets it, and what we do not have.",
+    "ABOUT": "About us",
+    "ABOUT_LEAD": "Who runs {{ app }}, how it earns money and what it does not do.",
+    "EMPLOYERS": "For employers",
+    "EMPLOYERS_LEAD": "How to correct an ad or a wrong salary, or have an ad removed.",
+    "UPDATED": "Last changed on {{ date }}."
   }
 }

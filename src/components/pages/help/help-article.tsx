@@ -12,12 +12,9 @@ import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { HELP_PAGES, type HelpPage } from "@/lib/config/help";
 import { formatDay } from "@/lib/utils/format";
-import { helpHtml, helpOutline, helpText } from "@/lib/utils/help";
+import { PROSE, helpHtml, helpOutline, helpText } from "@/lib/utils/help";
 import { HelpMenu } from "./help-menu";
 import { HelpSearch } from "./help-search";
-
-const PROSE =
-  "mt-6 space-y-3 text-[15px]/6.5 wrap-anywhere [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-foreground/6 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[13px] [&_h2]:scroll-mt-20 [&_h2]:pt-5 [&_h2]:text-xl/7 [&_h2]:font-bold [&_li]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-foreground/6 [&_pre]:p-3 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5";
 
 /** One help page: the menu on the left, the text, its outline on the right and the pages before and after it. */
 export function HelpArticle(props: { page: HelpPage }) {
@@ -64,7 +61,7 @@ export function HelpArticle(props: { page: HelpPage }) {
             </h1>
             <p class="mt-2 text-base/6 text-muted-foreground">{lead()}</p>
             <div
-              class={PROSE}
+              class={["mt-6", PROSE]}
               // oxlint-disable-next-line solid/no-innerhtml -- our own Markdown, raw html in it is escaped
               innerHTML={helpHtml(text(), locale())}
             />
