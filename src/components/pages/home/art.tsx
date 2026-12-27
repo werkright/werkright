@@ -100,17 +100,15 @@ export function DeskScene(props: { class: string }) {
       <g>
         <circle cx="905" cy="38" r="9" class="fill-card" />
         <circle cx="928" cy="58" r="5" class="fill-card" />
-        <path
-          d="M1046 289c-2-44 4-76 32-88 16-8 52-8 68 0 24 10 32 40 33 88z"
-          class="fill-card"
-        />
-        <path
-          d="M1060 218c-26-8-54-36-74-72l20-12c18 28 40 50 74 64"
-          class="fill-card"
-        />
-        <path d="m999 138-18 11" />
+      </g>
+
+      <g transform="translate(-26 0)">
         <path
           d="M986 146c-12-6-20-20-20-34 0-8 8-8 10 0l3 8-7-34c-2-9 8-11 11-2l8 30-2-36c0-10 11-10 12 0l3 36 5-28c2-9 12-7 11 2l-3 34c0 10-6 18-12 22"
+          class="fill-card"
+        />
+        <path
+          d="M1076 289c2-20 3-36 2-52-40-8-74-42-92-87l21-10c18 34 42 54 73 60 18-7 48-7 66 1 24 10 32 40 33 88z"
           class="fill-card"
         />
         <path d="M1098 176v28c8 10 24 10 32 0v-30" class="fill-card" />
@@ -132,7 +130,7 @@ export function DeskScene(props: { class: string }) {
           <circle cx="1132" cy="137" r="3" />
         </g>
         <path d="M1115 146c-2 5 0 7 4 7M1102 164c8 8 20 8 28 0" />
-        <path d="M1074 289v-34M1152 289v-34M1090 202c14 16 36 16 48 0" />
+        <path d="M1152 289v-34M1090 202c14 16 36 16 48 0" />
       </g>
     </svg>
   );
