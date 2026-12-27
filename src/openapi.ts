@@ -5,6 +5,114 @@
  * OpenAPI spec version: 0.1.0
  */
 import { apiFetch } from "./server/fetch";
+/**
+ * A site's own number of open jobs beside ours.
+ */
+export interface AdminCoverage {
+  checked_at: string;
+  /** Compared in these countries only, "DE", empty for all of the source. */
+  countries: string;
+  ours: number;
+  site: number;
+  source: string;
+}
+
+/**
+ * A site users asked their agent to apply on that has no form of ours yet.
+ */
+export interface AdminMissing {
+  asked: number;
+  last_at: string;
+  site: string;
+}
+
+/**
+ * A form that failed for a user, sent by the agent after the user agreed.
+ */
+export interface AdminReport {
+  created_at: string;
+  flow: string;
+  kind: string;
+  message: string;
+  site: string;
+}
+
+export interface AdminSource {
+  /** @minimum 0 */
+  failed_runs: number;
+  /** `broken`, `stale`, `blocked`, `flaky` or `ok`. */
+  health: string;
+  /** @nullable */
+  last_ok_at?: string | null;
+  /** @nullable */
+  last_run_at?: string | null;
+  new_day: number;
+  new_week: number;
+  /** Every open ad, copies and other countries included. */
+  open: number;
+  /** @nullable */
+  problem?: string | null;
+  /** @minimum 0 */
+  runs: number;
+  /** Those the job list shows. */
+  shown: number;
+  source: string;
+}
+
+/**
+ * Jobs first seen and closed on one day (UTC).
+ */
+export interface Day {
+  closed: number;
+  day: string;
+  new: number;
+}
+
+/**
+ * Whether the jobs the list shows for a country carry pay.
+ */
+export interface CountryPay {
+  country: string;
+  estimated: number;
+  none: number;
+  stated: number;
+}
+
+export interface AdminUsers {
+  /** @minimum 0 */
+  agent_applies_week: number;
+  /** @minimum 0 */
+  applications: number;
+  /** @minimum 0 */
+  new_week: number;
+  /** @minimum 0 */
+  pro: number;
+  /** @minimum 0 */
+  saved_searches: number;
+  /** @minimum 0 */
+  total: number;
+}
+
+export interface AdminStats {
+  /**
+   * When the counts over all jobs were taken, none right after a start.
+   * @nullable
+   */
+  counted_at?: string | null;
+  coverage: AdminCoverage[];
+  database_bytes: number;
+  days: Day[];
+  missing: AdminMissing[];
+  /** Jobs still waiting for the current job rules. */
+  old_rules: number;
+  open: number;
+  pay: CountryPay[];
+  reports: AdminReport[];
+  shown: number;
+  sources: AdminSource[];
+  users: AdminUsers;
+}
+
 export interface AgentToken {
   created_at: string;
   id: number;
@@ -701,6 +809,8 @@ export const JobKind = {
 } as const;
 
 export interface Me {
+  /** Sees `/admin`. */
+  admin: boolean;
   /** @nullable */
   avatar_url?: string | null;
   /** @nullable */
@@ -1082,7 +1192,7 @@ export type GetSalariesParams = {
   kind?: JobKind;
   /** Words that must all appear in the job title. */
   q?: string;
-  /** ISO country code, upper case. */
+  /** ISO country code, upper case. Without one the pay of all countries in the job list. */
   country?: string;
   /** ISO currency code the amounts are shown in, the country's own currency when empty. */
   currency?: string;
@@ -1135,6 +1245,22 @@ const jsonRequestOptions = <Method extends string>(
   headers: getHeaders({ "Content-Type": "application/json" }, headers),
   body: JSON.stringify(body),
 });
+
+export const getAdminStatsUrl = () => {
+  return `/v1/admin/stats`;
+};
+
+/**
+ * @summary The operator's numbers. For anybody else the route does not exist, an agent's token does not open it either.
+ */
+export const adminStats = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<AdminStats> => {
+  return apiFetch<AdminStats>(getAdminStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
 
 export const getPostContactUrl = () => {
   return `/v1/contact`;

@@ -75,6 +75,14 @@ export function SidebarMoreMenu() {
             </DropdownMenuItem>
           )}
         </Show>
+        <Show when={collections.me()?.admin}>
+          <DropdownMenuItem
+            render={(item) => <a {...item} href={href("/admin")} />}
+          >
+            <span class="icon-[lucide--gauge] size-4" aria-hidden="true" />
+            {t("ADMIN.TITLE")}
+          </DropdownMenuItem>
+        </Show>
         <DropdownMenuSeparator />
         <PreferenceItems />
         <DropdownMenuSeparator />

@@ -34,6 +34,7 @@ const pathnames = {
   "/match": { en: "/match", de: "/passende-jobs" },
   "/salaries": { en: "/salaries", de: "/gehaelter" },
   "/settings": { en: "/settings", de: "/einstellungen" },
+  "/admin": { en: "/admin", de: "/admin" },
   "/signin": { en: "/signin", de: "/anmelden" },
   "/privacy": { en: "/privacy", de: "/datenschutz" },
   "/imprint": { en: "/imprint", de: "/impressum" },

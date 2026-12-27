@@ -71,6 +71,14 @@ export function UserMenu(props: { me: Me }) {
           <span class={[SETTINGS_NAV.icon, "size-4"]} aria-hidden="true" />
           {t(SETTINGS_NAV.key)}
         </DropdownMenuItem>
+        <Show when={props.me.admin}>
+          <DropdownMenuItem
+            render={(item) => <a {...item} href={href("/admin")} />}
+          >
+            <span class="icon-[lucide--gauge] size-4" aria-hidden="true" />
+            {t("ADMIN.TITLE")}
+          </DropdownMenuItem>
+        </Show>
         <DropdownMenuItem onClick={() => void collections.signOut()}>
           <span class="icon-[lucide--log-out] size-4" aria-hidden="true" />
           {t("TOP.SIGN_OUT")}

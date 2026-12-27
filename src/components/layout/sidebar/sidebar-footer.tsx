@@ -50,6 +50,16 @@ export function SidebarFooter() {
           <LanguageToggle />
           <ThemeToggle />
         </Show>
+        <Show when={collections.me()?.admin}>
+          <SidebarLink
+            href={href("/admin")}
+            icon="icon-[lucide--gauge]"
+            label={t("ADMIN.TITLE")}
+            rail={false}
+            compact
+            current={route.isActive("/admin")}
+          />
+        </Show>
         <SidebarLink
           href={href(SETTINGS_NAV.path)}
           icon={SETTINGS_NAV.icon}

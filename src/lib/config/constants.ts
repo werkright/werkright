@@ -220,6 +220,38 @@ export const COUNTRY_FILTERS: {
   { code: "GB", key: "FILTER.GB", icon: "icon-[flag--gb-4x3]" },
 ];
 
+/** A crawled source's state in the dashboard. */
+export const HEALTH_BADGES: Record<
+  string,
+  {
+    key: MessageKey;
+    icon: string;
+    variant: "destructive" | "outline" | "success" | "secondary";
+  }
+> = {
+  broken: {
+    key: "ADMIN.BROKEN",
+    icon: "icon-[lucide--circle-x]",
+    variant: "destructive",
+  },
+  stale: {
+    key: "ADMIN.STALE",
+    icon: "icon-[lucide--clock-alert]",
+    variant: "destructive",
+  },
+  blocked: {
+    key: "ADMIN.BLOCKED",
+    icon: "icon-[lucide--ban]",
+    variant: "secondary",
+  },
+  flaky: {
+    key: "ADMIN.FLAKY",
+    icon: "icon-[lucide--triangle-alert]",
+    variant: "outline",
+  },
+  ok: { key: "ADMIN.OK", icon: "icon-[lucide--check]", variant: "success" },
+};
+
 /** The countries the jobs list filters by, the codes of COUNTRY_FILTERS. */
 export const MARKET_CODES = COUNTRY_FILTERS.map((c) => c.code).filter(Boolean);
 
@@ -672,6 +704,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/match": "MATCH.NAV",
   "/salaries": "NAV.SALARIES",
   "/settings": "NAV.SETTINGS",
+  "/admin": "ADMIN.TITLE",
   "/signin": null,
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",

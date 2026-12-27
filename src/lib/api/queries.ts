@@ -13,6 +13,7 @@ import {
   getJob as fetchJob,
   jobTranslation,
   getMe as fetchMe,
+  adminStats,
   getSalaries as fetchSalaries,
   importCollections,
   jobFacets,
@@ -171,6 +172,19 @@ export function preloadFeature(id: FeatureId, pathname: string) {
   void getFeatureJobs(kind, localeOf(pathname));
   void getSalaries(kind, "", "", "");
 }
+
+/** The operator's numbers, null for everybody else. */
+export const getAdminStats = query(async () => {
+  "use server";
+  if (!hasSession()) return null;
+  try {
+    return await adminStats();
+  } catch (error) {
+    if (error instanceof ApiError && [401, 404].includes(error.status))
+      return null;
+    throw error;
+  }
+}, "admin-stats");
 
 /** The signed in user, null for visitors, whose pages then open without the API too. */
 export async function readMe() {
