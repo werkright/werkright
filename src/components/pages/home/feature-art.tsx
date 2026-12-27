@@ -3,7 +3,6 @@ import { env } from "virtual:solid-env/client";
 import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
 import { usePayParts } from "@/hooks/jobs/use-stated-pay";
-import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { useLocale, useT } from "@/i18n";
 import {
   FILM_FORM,
@@ -17,19 +16,30 @@ import {
 } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
 import { ago, formatDay, money } from "@/lib/utils/format";
-import { WorkingTime, type Job, type Page, type Salaries } from "@/openapi";
+import {
+  WorkingTime,
+  type Job,
+  type JobKind,
+  type Page,
+  type Salaries,
+} from "@/openapi";
 import { titles } from "@/lib/utils/translation";
 import { FilmLogo } from "./film/film-parts";
 
-type Art = { jobs: Job[]; pay: Salaries };
+type Art = { jobs: Job[]; pay: Salaries; kind: JobKind };
 
 /** The picture of each feature step, drawn from live data. Lengths are in em of the panel, 72.8em wide. */
 export function FeatureArt(props: {
   id: LandingFeature;
   jobs: Page;
   pay: Salaries;
+  kind: JobKind;
 }) {
-  const art = () => ({ jobs: props.jobs.jobs, pay: props.pay });
+  const art = () => ({
+    jobs: props.jobs.jobs,
+    pay: props.pay,
+    kind: props.kind,
+  });
   return (
     <div class="@container relative size-full" inert aria-hidden="true">
       <div class="absolute inset-0 overflow-hidden text-left text-[calc(100cqw/72.8)] leading-normal">
@@ -56,11 +66,11 @@ export function FeatureArt(props: {
 }
 
 /** The card behind the card. */
-const Behind = (props: { class: string }) => (
+export const Behind = (props: { class: string }) => (
   <div class={["absolute rounded-[2em] bg-sprout", props.class]} />
 );
 
-const Sheet = (props: { class: string; children: JSX.Element }) => (
+export const Sheet = (props: { class: string; children: JSX.Element }) => (
   <div
     class={[
       "absolute rounded-[2em] bg-card shadow-[0_1em_4em_rgb(0_0_0/0.05)]",
@@ -143,7 +153,7 @@ function JobArt(props: Art) {
                 {t("HOME.ART.FROM_AD")}
               </div>
               <div class="mt-[1em] flex flex-col items-start gap-[0.7em]">
-                <For each={LANDING_AD_FACTS}>
+                <For each={LANDING_AD_FACTS[props.kind]}>
                   {(fact, i) => (
                     <div class="flex items-center gap-[0.6em]">
                       <Tick solid={i() === 0}>{t(fact)}</Tick>
@@ -248,7 +258,6 @@ function AgentArt(props: Art) {
 
 function SalaryArt(props: Art) {
   const t = useT();
-  const landing = useLandingKind();
   const locale = useLocale();
   const amount = (n: number) => money(n, props.pay.currency, locale());
   const spread = () =>
@@ -261,7 +270,7 @@ function SalaryArt(props: Art) {
       <Behind class="top-[16em] left-[16em] h-[38em] w-[8em]" />
       <Sheet class="top-[7em] left-[19em] h-[42em] w-[41em] px-[3em] pt-[3.2em]">
         <div class="text-[1.3em] font-semibold text-muted-foreground uppercase">
-          {t(SALARY_KIND_KEYS[landing.kind()].median)}
+          {t(SALARY_KIND_KEYS[props.kind].median)}
         </div>
         <div class="mt-[0.4em]">
           <span class="text-[4.6em]/[1.1] font-bold tracking-tight">

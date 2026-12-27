@@ -67,7 +67,7 @@ export function HeroSection(props: { jobs: Page; pay: Salaries }) {
 
         <Container class="mt-11 grid gap-6 lg:mt-24 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[642px_1fr]">
           <div class="relative">
-            <div class="flex justify-between sm:justify-center sm:gap-6 lg:justify-start lg:gap-3 lg:pt-3">
+            <div class="flex justify-between max-[350px]:zoom-[0.93] sm:justify-center sm:gap-6 lg:justify-start lg:gap-3 lg:pt-3">
               <For each={LANDING_LAURELS}>
                 {(laurel) => (
                   <Laurel top={t(laurel.top)} main={t(laurel.main)} />

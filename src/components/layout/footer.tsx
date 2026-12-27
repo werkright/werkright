@@ -9,7 +9,7 @@ import { useCollections } from "@/components/provider/state/collections-provider
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 
-/** Jobright's footer: logo and icons on one row, four link columns under it, mint under the landing page. */
+/** Jobright's footer: logo and icons on one row, its link columns under it, mint under the landing page. */
 export function Footer() {
   const t = useT();
   const href = useHref();
@@ -42,7 +42,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div class="mt-6 grid gap-6 lg:grid-cols-4 lg:gap-0">
+        <div class="mt-6 grid gap-6 lg:grid-cols-5 lg:gap-0">
           <For each={FOOTER_COLUMNS}>
             {(column) => (
               <div>

@@ -1,6 +1,7 @@
+import { FEATURE_PAGES, type FeatureId } from "@/lib/config/features";
 import { query } from "@solidjs/router";
 import { getRequestEvent, markSafeError, redirect } from "@solidjs/web";
-import type { Locale } from "@/i18n";
+import { localeOf, type Locale } from "@/i18n";
 import { isReader } from "@/server/reader";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
@@ -37,15 +38,16 @@ import {
   unsaveJob,
   Workplace,
 } from "@/openapi";
-import type {
-  ApplicationInput,
-  ApplicationPatch,
-  DeclarationInput,
-  EventInput,
-  GrantInput,
-  ImportInput,
+import {
   JobKind,
-  SavedSearch,
+  type Job,
+  type ApplicationInput,
+  type ApplicationPatch,
+  type DeclarationInput,
+  type EventInput,
+  type GrantInput,
+  type ImportInput,
+  type SavedSearch,
 } from "@/openapi";
 import {
   MATCH_LIMIT,
@@ -141,6 +143,34 @@ export const getSalaries = query(
   },
   "salaries",
 );
+
+const rated = (job: Job) =>
+  job.pay?.period === "day" || job.pay?.period === "hour";
+
+/** A feature page's example jobs. For projects IT ones near the reader, those that name a rate first. */
+export const getFeatureJobs = query(async (kind: JobKind, locale: Locale) => {
+  "use server";
+  if (kind === JobKind.job)
+    return listJobs({ kind, lang: locale, mixed: true, limit: PAGE_SIZE });
+  const page = await listJobs({
+    kind,
+    lang: locale,
+    field: "it",
+    country: locale === "de" ? "DE,AT,CH" : "GB",
+    limit: 3 * PAGE_SIZE,
+  });
+  return {
+    ...page,
+    jobs: page.jobs.toSorted((a, b) => Number(rated(b)) - Number(rated(a))),
+  };
+}, "feature-jobs");
+
+/** What a feature page's pictures show. */
+export function preloadFeature(id: FeatureId, pathname: string) {
+  const { kind } = FEATURE_PAGES[id];
+  void getFeatureJobs(kind, localeOf(pathname));
+  void getSalaries(kind, "", "", "");
+}
 
 /** The signed in user, null for visitors, whose pages then open without the API too. */
 export async function readMe() {

@@ -49,6 +49,17 @@ const pathnames = {
   "/security": { en: "/security", de: "/sicherheit" },
   "/about": { en: "/about", de: "/ueber-uns" },
   "/employers": { en: "/employers", de: "/arbeitgeber" },
+  "/jobs-with-salary": { en: "/jobs-with-salary", de: "/jobs-mit-gehalt" },
+  "/freelance-projects": {
+    en: "/freelance-projects",
+    de: "/freelance-projekte",
+  },
+  "/cv-job-match": { en: "/cv-job-match", de: "/lebenslauf-abgleich" },
+  "/application-tracker": {
+    en: "/application-tracker",
+    de: "/bewerbungstracker",
+  },
+  "/apply-with-ai": { en: "/apply-with-ai", de: "/bewerben-mit-ki" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Pathname = keyof typeof pathnames;

@@ -87,6 +87,7 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
                         id={feature.id}
                         jobs={props.jobs}
                         pay={props.pay}
+                        kind={landing.kind()}
                       />
                     </div>
                   </div>
@@ -106,7 +107,12 @@ export function Features(props: { jobs: Page; pay: Salaries }) {
               </h3>
               <p class="mt-3 text-xs/4">{t(feature.text)}</p>
               <div class="-mx-2 mt-6 aspect-728/546 self-stretch overflow-hidden rounded-xl bg-panel">
-                <FeatureArt id={feature.id} jobs={props.jobs} pay={props.pay} />
+                <FeatureArt
+                  id={feature.id}
+                  jobs={props.jobs}
+                  pay={props.pay}
+                  kind={landing.kind()}
+                />
               </div>
               <div class="mt-6">{cta(feature)}</div>
             </section>

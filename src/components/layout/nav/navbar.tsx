@@ -6,6 +6,7 @@ import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
   COLLECTIONS_NAV,
+  HERO_ROUTES,
   KIND_NAV,
   SALARIES_NAV,
 } from "@/lib/config/constants";
@@ -36,6 +37,10 @@ export function Navbar() {
   });
   const landing = useLandingKind();
   const onLanding = () => route.current() === "/";
+  const onHero = () => {
+    const current = route.current();
+    return current !== undefined && HERO_ROUTES.includes(current);
+  };
   // On the landing page the switch picks the category the page shows, elsewhere it navigates.
   const selected = (item: (typeof KIND_NAV)[number]) =>
     landing.kind() === item.kind;
@@ -50,7 +55,7 @@ export function Navbar() {
     <header
       class={[
         "sticky top-0 z-20 transition-colors",
-        route.current() === "/" && !scrolled()
+        onHero() && !scrolled()
           ? "bg-hero"
           : "bg-card shadow-[inset_0_-0.5px_0_var(--color-border)]",
       ]}

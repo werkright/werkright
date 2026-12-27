@@ -1,6 +1,7 @@
 import { env } from "virtual:solid-env/client";
 import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
+import { FEATURE_LIST } from "@/lib/config/features";
 import { HELP_PAGES } from "@/lib/config/help";
 import { jobParam } from "@/lib/utils/slug";
 
@@ -19,6 +20,7 @@ const PAGES: StaticPathname[] = [
   "/security",
   "/about",
   "/employers",
+  ...FEATURE_LIST.map((page) => page.path),
   "/privacy",
   "/terms",
 ];

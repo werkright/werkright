@@ -11,6 +11,7 @@ import { useLandingKind } from "@/hooks/ui/use-landing-kind";
 import { localeOf, useLocale } from "@/i18n";
 import { readSearch, searches } from "@/i18n/routing";
 import { getLandingJobs, getSalaries } from "@/lib/api/queries";
+import { LANDING_FAQ } from "@/lib/config/constants";
 
 export const route = {
   preload: ({ location }) => {
@@ -38,7 +39,7 @@ export default function Home() {
       <Features jobs={jobs()} pay={pay()} />
       <LiveJobsSection jobs={jobs()} />
       <div class="mt-6 lg:mt-12 lg:rounded-tl-[120px] lg:bg-hero">
-        <FaqSection />
+        <FaqSection title="HOME.FAQ_TITLE" items={LANDING_FAQ} />
         <ClosingSection />
       </div>
     </div>

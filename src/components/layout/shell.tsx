@@ -6,7 +6,11 @@ import { useOrigin } from "@/hooks/jobs/use-back-to-list";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { LOCALES, useLocale, useT } from "@/i18n";
 import { switchLocaleHref } from "@/i18n/routing";
-import { LANDING_ROUTES, PAGE_DESCRIPTIONS } from "@/lib/config/constants";
+import {
+  HERO_ROUTES,
+  LANDING_ROUTES,
+  PAGE_DESCRIPTIONS,
+} from "@/lib/config/constants";
 import { requestOrigin } from "@/lib/utils/origin";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { RouteProgress } from "@/components/elements/feedback/route-progress";
@@ -26,6 +30,11 @@ export default function Shell(props: ParentProps) {
   const landing = () => {
     const current = route.current();
     return current !== undefined && LANDING_ROUTES.includes(current);
+  };
+
+  const hero = () => {
+    const current = route.current();
+    return current !== undefined && HERO_ROUTES.includes(current);
   };
 
   const description = () => {
@@ -100,7 +109,7 @@ export default function Shell(props: ParentProps) {
             tabindex="-1"
             class={[
               "scroll-mt-16 outline-none",
-              route.current() === "/"
+              hero()
                 ? "flex-1 bg-card"
                 : "mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 md:pb-12 lg:px-8",
             ]}

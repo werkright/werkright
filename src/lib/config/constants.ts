@@ -1,3 +1,4 @@
+import { FEATURE_LIST } from "@/lib/config/features";
 import { LOCALES, type Locale, type MessageKey } from "@/i18n";
 import type { Pathname, StaticPathname } from "@/i18n/routing";
 import {
@@ -609,7 +610,16 @@ export const SIDEBAR_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
 ];
 
 /** Pages drawn in Jobright's landing layout instead of the app shell. */
-export const LANDING_ROUTES: Pathname[] = ["/", "/signin"];
+export const LANDING_ROUTES: Pathname[] = [
+  "/",
+  "/signin",
+  ...FEATURE_LIST.map((page) => page.path),
+];
+
+/** Landing pages that open with the mint hero across the full width. */
+export const HERO_ROUTES: Pathname[] = LANDING_ROUTES.filter(
+  (path) => path !== "/signin",
+);
 
 /** Jobright forces the icon rail up to 1280px wide. */
 export const WIDE_SIDEBAR_QUERY = "(min-width: 80.0625rem)";
@@ -677,6 +687,11 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/security": "PAGES.SECURITY",
   "/about": "PAGES.ABOUT",
   "/employers": "PAGES.EMPLOYERS",
+  "/jobs-with-salary": null,
+  "/freelance-projects": null,
+  "/cv-job-match": null,
+  "/application-tracker": null,
+  "/apply-with-ai": null,
 };
 
 /** Pages with a description of their own for search engines, the rest use the site's. */
@@ -690,6 +705,11 @@ export const PAGE_DESCRIPTIONS: Partial<Record<Pathname, MessageKey>> = {
   "/security": "PAGES.SECURITY_LEAD",
   "/about": "PAGES.ABOUT_LEAD",
   "/employers": "PAGES.EMPLOYERS_LEAD",
+  "/jobs-with-salary": "FEATURES.PAY.LEAD",
+  "/freelance-projects": "FEATURES.FREELANCE.LEAD",
+  "/cv-job-match": "FEATURES.MATCH.LEAD",
+  "/application-tracker": "FEATURES.TRACKER.LEAD",
+  "/apply-with-ai": "FEATURES.AGENT.LEAD",
 };
 
 const PRIVACY_NAV: NavItem = {
@@ -843,6 +863,14 @@ export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
       PRICING_NAV,
       HELP_NAV,
     ],
+  },
+  {
+    title: "FOOTER.FEATURES",
+    links: FEATURE_LIST.map((page) => ({
+      icon: page.icon,
+      key: `FEATURES.${page.id}.NAME`,
+      path: page.path,
+    })),
   },
   {
     title: "FOOTER.COMPANY",
@@ -1098,10 +1126,10 @@ export const FILM_STATUSES: { id: ApplicationStatus; class: string }[] = [
 ];
 
 /** What an ad on the landing page's first picture is praised for. */
-export const LANDING_AD_FACTS: MessageKey[] = [
-  "HOME.ART.PAY_STATED",
-  "HOME.ART.ORIGINAL",
-];
+export const LANDING_AD_FACTS: Record<JobKind, MessageKey[]> = {
+  job: ["HOME.ART.PAY_STATED", "HOME.ART.ORIGINAL"],
+  freelance: ["HOME.ART.RATE_STATED", "HOME.ART.ORIGINAL"],
+};
 
 /** The two applications on the tracker picture. */
 export const LANDING_TRACKED: {
@@ -1135,7 +1163,9 @@ export const LANDING_REPOS = [
 /** Scroll distance per feature step on the landing page, Jobright's 916px. */
 export const LANDING_STEP_PX = 916;
 
-export const LANDING_FAQ: { q: MessageKey; a: MessageKey; link?: NavItem }[] = [
+export type FaqItem = { q: MessageKey; a: MessageKey; link?: NavItem };
+
+export const LANDING_FAQ: FaqItem[] = [
   { q: "HOME.FAQ_SOURCE_Q", a: "HOME.FAQ_SOURCE_A" },
   { q: "HOME.FAQ_FREE_Q", a: "HOME.FAQ_FREE_A" },
   { q: "HOME.FAQ_ACCOUNT_Q", a: "HOME.FAQ_ACCOUNT_A" },
