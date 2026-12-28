@@ -1,11 +1,14 @@
 import type { RouteDefinition } from "@solidjs/router";
 import { Show, createMemo } from "solid-js";
 import SalaryRange from "@/components/elements/salary/salary-range";
+import { OccupationOverview } from "@/components/pages/salaries/occupation-overview";
 import { SalarySearch } from "@/components/pages/salaries/salary-search";
 import { readSearch, searches, useRouteSearch } from "@/i18n/routing";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
 import { SALARY_KIND_KEYS } from "@/lib/config/constants";
+import { OCCUPATION_PAGES } from "@/lib/config/occupations";
+import { JobKind } from "@/openapi";
 import { money } from "@/lib/utils/format";
 import { useRateNote } from "@/hooks/jobs/use-stated-pay";
 import { Card } from "@/components/ui/card";
@@ -69,6 +72,9 @@ export default function Salaries() {
           )}
         </Show>
       </Card>
+      <Show when={OCCUPATION_PAGES && search().kind === JobKind.job}>
+        <OccupationOverview country={search().country || "DE"} />
+      </Show>
     </AppPage>
   );
 }

@@ -16,6 +16,7 @@ import {
   getMe as fetchMe,
   adminStats,
   adminUsers,
+  getOccupation as fetchOccupation,
   getSalaries as fetchSalaries,
   importCollections,
   jobFacets,
@@ -23,6 +24,7 @@ import {
   listAgents,
   listApplications,
   listJobs,
+  listOccupations,
   listSaved,
   listSearches,
   cancelPlan,
@@ -149,6 +151,23 @@ export const getSalaries = query(
   },
   "salaries",
 );
+
+/** Pay by occupation in one country. */
+export const getOccupations = query(async (country: string) => {
+  "use server";
+  return listOccupations({ country });
+}, "occupations");
+
+/** One occupation's pay, null when too few ads there state any. */
+export const getOccupation = query(async (id: string, country: string) => {
+  "use server";
+  try {
+    return await fetchOccupation(id, { country });
+  } catch (error) {
+    if (error instanceof Error && error.message === NOT_FOUND) return null;
+    throw error;
+  }
+}, "occupation");
 
 const rated = (job: Job) =>
   job.pay?.period === "day" || job.pay?.period === "hour";

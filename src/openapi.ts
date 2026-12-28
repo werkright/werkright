@@ -814,6 +814,26 @@ export interface Facets {
   workplace: FacetsWorkplace;
 }
 
+/**
+ * Pay at the 10th, 25th, 50th, 75th and 90th percentile.
+ */
+export interface Percentiles {
+  median: number;
+  p10: number;
+  p25: number;
+  p75: number;
+  p90: number;
+}
+
+/**
+ * What ads state, a full time year for employees, a day for freelancers.
+ */
+export interface Figure {
+  ads: number;
+  employers: number;
+  range: Percentiles;
+}
+
 export interface Grant {
   code: string;
 }
@@ -949,6 +969,56 @@ export interface NetworkReads {
   refused: number;
 }
 
+/**
+ * Names and addresses are the website's (`src/lib/config/occupations.ts`).
+ */
+export interface Occupation {
+  /** Occupations of one group stand together in the overview. */
+  group: string;
+  id: string;
+}
+
+/**
+ * One occupation with its pay in one country.
+ */
+export type OccupationRow = Occupation & {
+  pay: Figure;
+};
+
+export interface OccupationList {
+  /** @nullable */
+  computed_at?: string | null;
+  currency: string;
+  occupations: OccupationRow[];
+}
+
+/**
+ * Pay of one level, region or country.
+ */
+export interface Part {
+  currency: string;
+  /** A level, a region code of the job list or a country code. */
+  key: string;
+  pay: Figure;
+}
+
+export interface OccupationPay {
+  computed_at: string;
+  /** The other countries that have this page. */
+  countries: Part[];
+  country: string;
+  currency: string;
+  freelance?: Figure | null;
+  /** From the first level to the highest. */
+  levels: Part[];
+  occupation: Occupation;
+  pay: Figure;
+  /** Best paid first. */
+  regions: Part[];
+  /** The rest of the group in this country. */
+  related: OccupationRow[];
+}
+
 export interface Page {
   /** `total` is a lower bound, the count stopped before the last match. */
   capped: boolean;
@@ -967,17 +1037,6 @@ export interface Page {
   rate_source: string;
   /** @minimum 0 */
   total: number;
-}
-
-/**
- * Pay at the 10th, 25th, 50th, 75th and 90th percentile.
- */
-export interface Percentiles {
-  median: number;
-  p10: number;
-  p25: number;
-  p75: number;
-  p90: number;
 }
 
 /**
@@ -1329,6 +1388,16 @@ export type SearchJobsParams = {
 
 export type DeleteSearchParams = {
   key: string;
+};
+
+export type ListOccupationsParams = {
+  /** DE, AT, CH or GB. */
+  country: string;
+};
+
+export type GetOccupationParams = {
+  /** DE, AT, CH or GB. */
+  country: string;
 };
 
 export type GetSalariesParams = {
@@ -2022,6 +2091,68 @@ export const deleteSearch = async (
   return apiFetch<void>(getDeleteSearchUrl(params), {
     ...options,
     method: "DELETE",
+  });
+};
+
+export const getListOccupationsUrl = (params: ListOccupationsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/occupations?${stringifiedParams}`
+    : `/v1/occupations`;
+};
+
+/**
+ * @summary Stated pay of every occupation with enough ads in a country.
+ */
+export const listOccupations = async (
+  params: ListOccupationsParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<OccupationList> => {
+  return apiFetch<OccupationList>(getListOccupationsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetOccupationUrl = (
+  id: string,
+  params: GetOccupationParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/v1/occupations/${id}?${stringifiedParams}`
+    : `/v1/occupations/${id}`;
+};
+
+/**
+ * @summary Stated pay of one occupation in a country, by level and region.
+ */
+export const getOccupation = async (
+  id: string,
+  params: GetOccupationParams,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<OccupationPay> => {
+  return apiFetch<OccupationPay>(getGetOccupationUrl(id, params), {
+    ...options,
+    method: "GET",
   });
 };
 

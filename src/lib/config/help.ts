@@ -155,5 +155,11 @@ export const HELP_SECTIONS: {
 
 export const HELP_PAGES: HelpPage[] = HELP_SECTIONS.flatMap((s) => s.pages);
 
+export function helpPageById(id: string) {
+  const page = HELP_PAGES.find((entry) => entry.id === id);
+  if (!page) throw new Error(`no help page ${id}`);
+  return page;
+}
+
 export const helpPage = (slug: string, locale: Locale) =>
   HELP_PAGES.find((page) => page.slug[locale] === slug);

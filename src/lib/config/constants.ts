@@ -570,6 +570,28 @@ export const KIND_LIST = {
   freelance: "/freelance",
 } as const satisfies Record<JobKind, StaticPathname>;
 
+/** Headings of the occupations in the pay overview, in its order. */
+export const OCCUPATION_GROUPS = [
+  { id: "it", key: "OCCUPATION.GROUP.IT" },
+  { id: "engineering", key: "OCCUPATION.GROUP.ENGINEERING" },
+  { id: "health", key: "OCCUPATION.GROUP.HEALTH" },
+  { id: "education", key: "OCCUPATION.GROUP.EDUCATION" },
+  { id: "finance", key: "OCCUPATION.GROUP.FINANCE" },
+  { id: "business", key: "OCCUPATION.GROUP.BUSINESS" },
+  { id: "office", key: "OCCUPATION.GROUP.OFFICE" },
+  { id: "sales", key: "OCCUPATION.GROUP.SALES" },
+  { id: "retail", key: "OCCUPATION.GROUP.RETAIL" },
+  { id: "trades", key: "OCCUPATION.GROUP.TRADES" },
+  { id: "construction", key: "OCCUPATION.GROUP.CONSTRUCTION" },
+  { id: "production", key: "OCCUPATION.GROUP.PRODUCTION" },
+  { id: "logistics", key: "OCCUPATION.GROUP.LOGISTICS" },
+  { id: "hospitality", key: "OCCUPATION.GROUP.HOSPITALITY" },
+  { id: "services", key: "OCCUPATION.GROUP.SERVICES" },
+  { id: "property", key: "OCCUPATION.GROUP.PROPERTY" },
+  { id: "legal", key: "OCCUPATION.GROUP.LEGAL" },
+  { id: "science", key: "OCCUPATION.GROUP.SCIENCE" },
+] as const satisfies { id: string; key: MessageKey }[];
+
 /** The salary page's words, a year of employment or a freelance day. */
 export const SALARY_KIND_KEYS = {
   job: {
@@ -849,6 +871,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/applications": "NAV.APPLICATIONS",
   "/match": "MATCH.NAV",
   "/salaries": "NAV.SALARIES",
+  "/salaries/:occupation/:country": "NAV.SALARIES",
   "/settings": "NAV.SETTINGS",
   "/admin": "ADMIN.TITLE",
   "/admin/jobs": "ADMIN.JOBS_PAGE",
