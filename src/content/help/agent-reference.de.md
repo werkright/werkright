@@ -36,6 +36,7 @@ Nur `job_apply`, `site_sign_up` und `site_update_profile` können etwas an eine 
 
 - Immer nur eine Bewerbung gleichzeitig.
 - Kostenlos zwei Bewerbungen innerhalb von 24 Stunden, mit [Pro](/pricing) unbegrenzt.
+- Formulare von 10 verschiedenen Jobs innerhalb von 24 Stunden im kostenlosen Tarif, von 100 mit Pro. Dasselbe Formular noch einmal zu öffnen zählt nicht. So kann kein Programm unsere Anleitungen massenhaft kopieren.
 - Eine Freigabeseite wartet 15 Minuten auf dich.
 - Eine zweite Bewerbung auf denselben Job wird abgelehnt, außer du verlangst sie.
 

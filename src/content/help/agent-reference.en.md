@@ -36,6 +36,7 @@ Only `job_apply`, `site_sign_up` and `site_update_profile` can send something to
 
 - One application at a time.
 - Two applications within 24 hours in the free plan, without a limit in [Pro](/pricing).
+- Forms of 10 different jobs within 24 hours in the free plan, of 100 in Pro. Opening the same form again does not count. This keeps programs from copying our instructions.
 - An approval page waits 15 minutes for you.
 - A second application to the same job is refused unless you ask for it.
 
