@@ -6,6 +6,7 @@ import {
   WorkingTime,
   Workplace,
 } from "@/openapi";
+import { NOT_FOR_GOOGLE } from "@/lib/config/constants";
 import { markdownHtml } from "@/lib/utils/markdown";
 
 const UNIT = {
@@ -89,7 +90,13 @@ function jobPosting(job: JobDetail) {
 /** The job's structured data, `<` escaped so the text cannot end the script element. */
 export function JobPostingData(props: { job: JobDetail }) {
   return (
-    <Show when={!props.job.closed_at && props.job.company}>
+    <Show
+      when={
+        !props.job.closed_at &&
+        props.job.company &&
+        !NOT_FOR_GOOGLE.includes(props.job.source)
+      }
+    >
       <script
         type="application/ld+json"
         // oxlint-disable-next-line solid/no-innerhtml -- JSON from our own data with every < escaped

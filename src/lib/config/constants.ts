@@ -34,6 +34,9 @@ export const SOURCE_NAMES: Record<string, string> = {
   "workday.com": "Workday",
 };
 
+/** Sources whose API terms allow showing their jobs but not handing them to Google for Jobs. */
+export const NOT_FOR_GOOGLE = ["himalayas.app", "remotive.com"];
+
 /** Boards an application can name as its source, those with a logo in public/providers. */
 export const BOARDS = [
   "arbeitsagentur.de",
