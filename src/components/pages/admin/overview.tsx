@@ -4,7 +4,8 @@ import type { AdminStats } from "@/openapi";
 import { AdminSection } from "./admin-section";
 import { BusiestSources } from "./busiest-sources";
 import { CoverageList } from "./coverage-list";
-import { DaysChart } from "./days-chart";
+import { IncomeTile } from "./income-tile";
+import { NewJobsChart } from "./new-jobs-chart";
 import { StatTile } from "./stat-tile";
 import { TodoList } from "./todo-list";
 
@@ -14,7 +15,7 @@ export function Overview(props: { stats: AdminStats }) {
   const href = useHref();
   const locale = useLocale();
   const number = (n: number) => n.toLocaleString(locale());
-  const latest = () => props.stats.days.at(-1);
+  const yesterday = () => props.stats.visits.at(-2);
   return (
     <>
       <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -26,11 +27,13 @@ export function Overview(props: { stats: AdminStats }) {
           {t("ADMIN.JOBS_NOTE", { n: number(props.stats.open) })}
         </StatTile>
         <StatTile
-          icon="icon-[lucide--circle-plus]"
-          label={t("ADMIN.NEW_TODAY")}
-          value={number(latest()?.new ?? 0)}
+          icon="icon-[lucide--eye]"
+          label={t("ADMIN.VISITORS")}
+          value={number(yesterday()?.visitors ?? 0)}
         >
-          {t("ADMIN.CLOSED_TODAY", { n: number(latest()?.closed ?? 0) })}
+          {t("ADMIN.VISITORS_NOTE", {
+            n: number(props.stats.visits.at(-1)?.visitors ?? 0),
+          })}
         </StatTile>
         <StatTile
           icon="icon-[lucide--users-round]"
@@ -39,13 +42,7 @@ export function Overview(props: { stats: AdminStats }) {
         >
           {t("ADMIN.USERS_NOTE", { n: number(props.stats.users.new_week) })}
         </StatTile>
-        <StatTile
-          icon="icon-[lucide--gem]"
-          label={t("ADMIN.PRO")}
-          value={number(props.stats.users.pro)}
-        >
-          {t("ADMIN.PRO_NOTE")}
-        </StatTile>
+        <IncomeTile users={props.stats.users} />
       </div>
       <div class="grid gap-4 lg:grid-cols-3">
         <AdminSection
@@ -53,7 +50,7 @@ export function Overview(props: { stats: AdminStats }) {
           note={t("ADMIN.DAYS_NOTE")}
           class="lg:col-span-2"
         >
-          <DaysChart days={props.stats.days} />
+          <NewJobsChart days={props.stats.days} />
         </AdminSection>
         <AdminSection title={t("ADMIN.TODO")}>
           <TodoList stats={props.stats} />

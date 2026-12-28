@@ -3,9 +3,11 @@ import { Spinner } from "@/components/elements/feedback/spinner";
 import { useLocale, useT } from "@/i18n";
 import type { AdminStats } from "@/openapi";
 import { AdminSection } from "./admin-section";
+import { IncomeTile } from "./income-tile";
 import { FailedForms } from "./failed-forms";
 import { StatTile } from "./stat-tile";
 import { UsersTable } from "./users-table";
+import { VisitsChart } from "./visits-chart";
 import { WantedSites } from "./wanted-sites";
 
 /** How many use the site and where the agent let them down. */
@@ -23,13 +25,7 @@ export function UsersPanel(props: { stats: AdminStats }) {
         >
           {t("ADMIN.USERS_NOTE", { n: number(props.stats.users.new_week) })}
         </StatTile>
-        <StatTile
-          icon="icon-[lucide--gem]"
-          label={t("ADMIN.PRO")}
-          value={number(props.stats.users.pro)}
-        >
-          {t("ADMIN.PRO_NOTE")}
-        </StatTile>
+        <IncomeTile users={props.stats.users} />
         <StatTile
           icon="icon-[lucide--list-checks]"
           label={t("ADMIN.APPLICATIONS")}
@@ -47,6 +43,9 @@ export function UsersPanel(props: { stats: AdminStats }) {
           {t("ADMIN.SEARCHES_NOTE")}
         </StatTile>
       </div>
+      <AdminSection title={t("ADMIN.VISITS")} note={t("ADMIN.VISITS_NOTE")}>
+        <VisitsChart visits={props.stats.visits} />
+      </AdminSection>
       <AdminSection title={t("ADMIN.ACCOUNTS")} note={t("ADMIN.ACCOUNTS_NOTE")}>
         <Loading fallback={<Spinner />}>
           <UsersTable />

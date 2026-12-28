@@ -37,6 +37,7 @@ function CountedSections(props: { rail: boolean }) {
       "/admin/coverage": todo.gaps,
       "/admin/users": todo.reports,
       "/admin/activity": todo.suspects,
+      "/admin/server": todo.server,
     };
   };
   return <Sections rail={props.rail} counts={counts()} />;

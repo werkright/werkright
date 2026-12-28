@@ -37,6 +37,28 @@ export interface AdminReport {
   site: string;
 }
 
+export interface AdminServer {
+  /** @minimum 0 */
+  cpus: number;
+  /** @minimum 0 */
+  disk_bytes: number;
+  /** @minimum 0 */
+  disk_used: number;
+  /** Programs that wanted a processor, averaged over 15 minutes. Above `cpus` they wait for each other. */
+  load: number;
+  /** @minimum 0 */
+  memory_bytes: number;
+  /**
+   * What programs hold, without the file cache the kernel gives back when asked.
+   * @minimum 0
+   */
+  memory_used: number;
+  /** @minimum 0 */
+  swap_bytes: number;
+  /** @minimum 0 */
+  swap_used: number;
+}
+
 export interface AdminSource {
   /** @minimum 0 */
   failed_runs: number;
@@ -87,10 +109,29 @@ export interface AdminUsers {
   new_week: number;
   /** @minimum 0 */
   pro: number;
+  /**
+   * Those of them that cancelled and are not charged again.
+   * @minimum 0
+   */
+  pro_ending: number;
   /** @minimum 0 */
   saved_searches: number;
   /** @minimum 0 */
   total: number;
+}
+
+/**
+ * One day (UTC) of the website. Programs that are not kept out count too.
+ */
+export interface VisitDay {
+  day: string;
+  /** @minimum 0 */
+  pages: number;
+  /**
+   * Different addresses.
+   * @minimum 0
+   */
+  visitors: number;
 }
 
 /**
@@ -155,9 +196,12 @@ export interface AdminStats {
   open: number;
   pay: CountryPay[];
   reports: AdminReport[];
+  server?: AdminServer | null;
   shown: number;
   sources: AdminSource[];
   users: AdminUsers;
+  /** The last 30 days, empty when Cloudflare is not set up. */
+  visits: VisitDay[];
   watch: Watch;
 }
 

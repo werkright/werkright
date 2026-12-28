@@ -1,7 +1,7 @@
 import { useLocale, useT } from "@/i18n";
 import type { AdminStats } from "@/openapi";
 import { AdminSection } from "./admin-section";
-import { DaysChart } from "./days-chart";
+import { NewJobsChart } from "./new-jobs-chart";
 import { PayBars } from "./pay-bars";
 import { StatTile } from "./stat-tile";
 
@@ -43,7 +43,7 @@ export function JobsPanel(props: { stats: AdminStats }) {
         </StatTile>
       </div>
       <AdminSection title={t("ADMIN.DAYS")} note={t("ADMIN.DAYS_NOTE")}>
-        <DaysChart days={props.stats.days} />
+        <NewJobsChart days={props.stats.days} />
       </AdminSection>
       <AdminSection title={t("ADMIN.PAY")} note={t("ADMIN.PAY_NOTE")}>
         <PayBars rows={props.stats.pay} />

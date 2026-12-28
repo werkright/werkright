@@ -38,6 +38,7 @@ const pathnames = {
   "/admin/jobs": { en: "/admin/jobs", de: "/admin/jobs" },
   "/admin/sources": { en: "/admin/sources", de: "/admin/quellen" },
   "/admin/coverage": { en: "/admin/coverage", de: "/admin/abdeckung" },
+  "/admin/server": { en: "/admin/server", de: "/admin/server" },
   "/admin/users": { en: "/admin/users", de: "/admin/nutzer" },
   "/admin/activity": { en: "/admin/activity", de: "/admin/aktivitaet" },
   "/signin": { en: "/signin", de: "/anmelden" },

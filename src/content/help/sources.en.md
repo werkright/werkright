@@ -1,6 +1,6 @@
 ## Where we look
 
-We read employers' own career pages, the application systems they use, public job services and job boards. At the moment jobs come from about 70 sources. Every ad names its source and links to the original.
+We read employers' own career pages, the application systems they use, public job services and job boards. At the moment jobs come from about 70 sources, among them the career pages of more than 36,000 employers. Every Sunday we look for new ones. Every ad names its source and links to the original.
 
 We are not a job board. Employers do not post ads here, and nobody can pay to appear higher up.
 

@@ -4,23 +4,25 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useLocale, useT } from "@/i18n";
+import { useLocale } from "@/i18n";
 import { intlLocale } from "@/lib/config/constants";
-import type { Day } from "@/openapi";
 
-/** New jobs per day as bars, the exact numbers in each bar's tooltip and above the highest and the latest. */
-export function DaysChart(props: { days: Day[] }) {
-  const t = useT();
+type Bar = { day: string; value: number; text: string };
+
+/** Dates that fit below the bars. */
+const LABELS = 14;
+
+/** One bar per day, the exact numbers in each bar's tooltip and above the highest and the latest. */
+export function DaysChart(props: { days: Bar[] }) {
   const locale = useLocale();
-  const most = () => Math.max(1, ...props.days.map((day) => day.new));
-  const number = (n: number) => n.toLocaleString(locale());
-  const date = (day: Day, style: Intl.DateTimeFormatOptions) =>
+  const most = () => Math.max(1, ...props.days.map((day) => day.value));
+  const step = () => Math.ceil(props.days.length / LABELS);
+  const date = (day: Bar, style: Intl.DateTimeFormatOptions) =>
     Temporal.PlainDate.from(day.day).toLocaleString(
       intlLocale(locale()),
       style,
     );
-  const text = (day: Day) =>
-    t("ADMIN.DAY", { new: number(day.new), closed: number(day.closed) });
+  const last = () => props.days.length - 1;
   return (
     <div class="flex h-48">
       <For each={props.days}>
@@ -31,20 +33,22 @@ export function DaysChart(props: { days: Day[] }) {
                 <button
                   {...trigger}
                   type="button"
-                  aria-label={`${date(day, { dateStyle: "medium" })}, ${text(day)}`}
+                  aria-label={`${date(day, { dateStyle: "medium" })}, ${day.text}`}
                   class="group flex h-full min-w-0 flex-1 cursor-default flex-col justify-end text-center"
                 >
-                  <span class="text-[11px] whitespace-nowrap text-muted-foreground">
-                    {day.new === most() || index() === props.days.length - 1
-                      ? number(day.new)
+                  <span class="flex justify-center text-[11px] whitespace-nowrap text-muted-foreground">
+                    {day.value === most() || index() === last()
+                      ? day.value.toLocaleString(locale())
                       : ""}
                   </span>
                   <span
                     class="mx-auto w-3/4 max-w-10 rounded-t-sm bg-leaf group-hover:bg-foreground"
-                    style={{ height: `${(day.new / most()) * 75}%` }}
+                    style={{ height: `${(day.value / most()) * 75}%` }}
                   />
-                  <span class="border-t border-border pt-1 text-[11px] text-muted-foreground max-sm:h-0 max-sm:overflow-hidden max-sm:pt-0">
-                    {date(day, { day: "numeric", month: "numeric" })}
+                  <span class="flex h-5 justify-center border-t border-border pt-1 text-[11px] whitespace-nowrap text-muted-foreground max-sm:h-0 max-sm:overflow-hidden max-sm:pt-0">
+                    {(last() - index()) % step() === 0
+                      ? date(day, { day: "numeric", month: "numeric" })
+                      : ""}
                   </span>
                 </button>
               )}
@@ -52,7 +56,7 @@ export function DaysChart(props: { days: Day[] }) {
             <TooltipContent>
               {date(day, { dateStyle: "medium" })}
               <br />
-              {text(day)}
+              {day.text}
             </TooltipContent>
           </Tooltip>
         )}

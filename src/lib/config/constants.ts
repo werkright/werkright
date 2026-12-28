@@ -22,6 +22,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   ashby: "Ashby",
   eploy: "Eploy",
   greenhouse: "Greenhouse",
+  "jobtrain.co.uk": "Jobtrain",
   lever: "Lever",
   personio: "Personio",
   "pinpointhq.com": "Pinpoint",
@@ -36,6 +37,7 @@ export const SOURCE_NAMES: Record<string, string> = {
 /** Boards an application can name as its source, those with a logo in public/providers. */
 export const BOARDS = [
   "arbeitsagentur.de",
+  "devjobs.at",
   "devjobs.de",
   "freelance.de",
   "freelancermap.de",
@@ -717,6 +719,11 @@ export const ADMIN_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
         key: "ADMIN.ACTIVITY",
         path: "/admin/activity",
       },
+      {
+        icon: "icon-[lucide--server]",
+        key: "ADMIN.SERVER",
+        path: "/admin/server",
+      },
     ],
   },
 ];
@@ -746,6 +753,12 @@ export const ADMIN_TODO = [
     icon: "icon-[lucide--file-x]",
     key: "ADMIN.REPORTS",
     path: "/admin/users",
+  },
+  {
+    id: "server",
+    icon: "icon-[lucide--server]",
+    key: "ADMIN.SERVER_FULL",
+    path: "/admin/server",
   },
 ] as const;
 
@@ -838,6 +851,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/admin/jobs": "ADMIN.JOBS_PAGE",
   "/admin/sources": "ADMIN.SOURCES",
   "/admin/coverage": "ADMIN.COVERAGE_PAGE",
+  "/admin/server": "ADMIN.SERVER",
   "/admin/users": "ADMIN.USERS",
   "/admin/activity": "ADMIN.ACTIVITY",
   "/signin": null,
