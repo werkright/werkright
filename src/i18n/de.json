@@ -881,7 +881,13 @@
     "MAIL_TEXT": "Danke für deine Bestellung. Damit bestätigen wir den Vertrag über {{ app }} Pro. Du hast jetzt unbegrenzt viele Bewerbungen über deinen Agent und gespeicherte Suchen, und Mails zu neuen Jobs kommen bis zu stündlich.",
     "MAIL_PRICE": "Der Preis beträgt 10 € im Monat plus die Mehrwertsteuer deines Landes. Mit Steuer sind das 11,90 € in Deutschland, 12 € in Österreich, 10,81 € in der Schweiz und 12 € in Großbritannien. Der genaue Betrag steht auf der Rechnung. Der bezahlte Monat endet am {{ date }}, dann verlängert er sich um einen weiteren Monat, wenn du nicht vorher kündigst. Die Rechnung kommt von unserem Zahlungsanbieter Stripe. Unten stehen unsere Bedingungen mit der Widerrufsbelehrung zum Aufbewahren.",
     "TAX_INCLUDED": "inklusive {{ rate }} % Mehrwertsteuer ({{ country }})",
-    "TAX_ON_TOP": "plus die Steuer deines Landes"
+    "TAX_ON_TOP": "plus die Steuer deines Landes",
+    "INVITE": "Du bist zu {{ app }} Pro eingeladen",
+    "INVITE_TEXT": "Kostenlos für die Dauer deiner Einladung. Ohne Zahlungsdaten, endet von selbst und es wird nichts abgebucht.",
+    "INVITE_USE": "Pro kostenlos starten",
+    "INVITE_REFUSED": "Diese Einladung gilt nicht mehr, oder dein Konto hat oder hatte Pro schon.",
+    "INVITE_SIGN_IN": "Melde dich an, um deine Einladung zu nutzen.",
+    "GIFT": "Kostenlos bis {{ date }} durch deine Einladung. Endet von selbst, es wird nichts abgebucht."
   },
   "DECLARATION": {
     "CANCEL_LINK": "Verträge hier kündigen",
@@ -1438,6 +1444,18 @@
     "VISIT_DAY": "{{ n }} Besucher, {{ pages }} Seiten",
     "NO_VISITS": "Noch keine Zahlen von Cloudflare.",
     "INCOME": "Einnahmen im Monat",
-    "INCOME_NOTE": "{{ n }} mit Pro, davon {{ ending }} gekündigt. Ohne Mehrwertsteuer, vor den Gebühren von Stripe"
+    "INCOME_NOTE": "{{ n }} mit Pro, davon {{ ending }} gekündigt. Ohne Mehrwertsteuer, vor den Gebühren von Stripe",
+    "INVITES": "Einladungen zu Pro",
+    "INVITES_NOTE": "Ein Link schaltet Pro kostenlos frei, einmal pro Konto. Es endet von selbst und wird nie zu einem bezahlten Tarif.",
+    "INVITE_SEATS": "Konten",
+    "INVITE_DAYS": "Tage",
+    "INVITE_CREATE": "Link erstellen",
+    "INVITE_NONE": "Noch keine Einladung.",
+    "INVITE_USED": "{{ used }} von {{ seats }} genutzt, je {{ days }} Tage",
+    "INVITE_CLOSE": "Schließen",
+    "INVITE_CLOSE_TITLE": "Diese Einladung schließen?",
+    "INVITE_CLOSE_TEXT": "Niemand kann den Link mehr nutzen. Konten, die ihn genutzt haben, behalten Pro bis zum Ende.",
+    "INVITE_LINK": "Link {{ lang }}",
+    "INVITED": "eingeladen bis {{ date }}"
   }
 }

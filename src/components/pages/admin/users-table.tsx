@@ -118,6 +118,15 @@ export function UsersTable() {
                       <Badge variant={user().pro ? "mint" : "secondary"}>
                         {t(user().pro ? "ADMIN.PLAN_PRO" : "ADMIN.PLAN_FREE")}
                       </Badge>
+                      <Show when={user().gift_until}>
+                        {(until) => (
+                          <Badge variant="outline">
+                            {t("ADMIN.INVITED", {
+                              date: formatDay(until(), locale()),
+                            })}
+                          </Badge>
+                        )}
+                      </Show>
                       <Show when={user().admin}>
                         <Badge variant="outline">{t("ADMIN.NAV")}</Badge>
                       </Show>

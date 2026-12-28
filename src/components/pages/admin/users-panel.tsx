@@ -5,6 +5,7 @@ import type { AdminStats } from "@/openapi";
 import { AdminSection } from "./admin-section";
 import { IncomeTile } from "./income-tile";
 import { FailedForms } from "./failed-forms";
+import { InviteCodes } from "./invite-codes";
 import { StatTile } from "./stat-tile";
 import { UsersTable } from "./users-table";
 import { VisitsChart } from "./visits-chart";
@@ -49,6 +50,11 @@ export function UsersPanel(props: { stats: AdminStats }) {
       <AdminSection title={t("ADMIN.ACCOUNTS")} note={t("ADMIN.ACCOUNTS_NOTE")}>
         <Loading fallback={<Spinner />}>
           <UsersTable />
+        </Loading>
+      </AdminSection>
+      <AdminSection title={t("ADMIN.INVITES")} note={t("ADMIN.INVITES_NOTE")}>
+        <Loading fallback={<Spinner />}>
+          <InviteCodes />
         </Loading>
       </AdminSection>
       <div class="grid items-start gap-4 lg:grid-cols-2">

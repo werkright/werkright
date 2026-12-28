@@ -1400,3 +1400,7 @@ export const SUSPECT_LABELS: Record<SuspectKind, MessageKey> = {
   peak: "ADMIN.SUSPECT_PEAK",
   signups: "ADMIN.SUSPECT_SIGNUPS",
 };
+
+/** What an invitation to Pro starts with in the dashboard, and the most the API takes. */
+export const INVITE_SEATS = { start: 1, max: 100 };
+export const INVITE_DAYS = { start: 90, max: 366 };

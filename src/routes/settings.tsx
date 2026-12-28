@@ -65,7 +65,7 @@ export default function Settings() {
             </TabsContent>
             <TabsContent value="plan">
               <SettingsHeading title={t("PLAN.TITLE")} />
-              <PlanSettings />
+              <PlanSettings code={search().code} />
             </TabsContent>
           </div>
         </Tabs>

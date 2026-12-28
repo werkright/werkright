@@ -133,6 +133,8 @@ export const searches = {
   "/saved": (r) => ({ tab: r.oneOf("tab", SAVED_TAB_VALUES, "all") }),
   "/settings": (r) => ({
     tab: r.oneOf("tab", SETTINGS_TAB_VALUES, "appearance"),
+    /** An invitation to the paid plan. */
+    code: r.str("code"),
   }),
   "/signin": (r) => ({
     return_to: r.str("return_to"),

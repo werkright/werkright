@@ -16,6 +16,9 @@ import {
   getMe as fetchMe,
   adminStats,
   adminUsers,
+  addCode,
+  deleteCode,
+  listCodes,
   getOccupation as fetchOccupation,
   getSalaries as fetchSalaries,
   importCollections,
@@ -31,6 +34,7 @@ import {
   getPlan as fetchPlan,
   refreshPlan,
   resumePlan,
+  redeemCode,
   subscribe,
   patchApplication,
   postApplication,
@@ -219,6 +223,23 @@ export const getAdminUsers = query(async () => {
   return forOperator(adminUsers);
 }, "admin-users");
 
+export const getAdminCodes = query(async () => {
+  "use server";
+  return forOperator(listCodes);
+}, "admin-codes");
+
+/** A new invitation to the paid plan for so many accounts, each for so many days. */
+export async function createCode(days: number, seats: number) {
+  "use server";
+  await addCode({ days, seats });
+}
+
+/** Closes an invitation, who used it keeps the plan. */
+export async function closeCode(code: string) {
+  "use server";
+  await deleteCode(code);
+}
+
 /** The signed in user, null for visitors, whose pages then open without the API too. */
 export async function readMe() {
   "use server";
@@ -393,6 +414,12 @@ export const getPlan = query(async (returned: boolean) => {
 export async function startCheckout(locale: Locale) {
   "use server";
   return (await subscribe({ locale })).url;
+}
+
+/** Uses an invitation to the paid plan. */
+export async function redeemPlanCode(code: string) {
+  "use server";
+  return redeemCode({ code });
 }
 
 /** Ends the plan after the paid month or takes that back. */

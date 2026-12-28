@@ -216,6 +216,11 @@ export interface AdminUser {
   created_at: string;
   /** @nullable */
   email?: string | null;
+  /**
+   * Until when the plan is free through an invitation.
+   * @nullable
+   */
+  gift_until?: string | null;
   id: number;
   /** @nullable */
   name?: string | null;
@@ -629,6 +634,13 @@ export interface ApplicationPatch {
  */
 export interface Checkout {
   url: string;
+}
+
+export interface CodeInput {
+  /** How long the plan is free for each account. */
+  days: number;
+  /** How many accounts may use it. */
+  seats: number;
 }
 
 export interface ContactInput {
@@ -1057,6 +1069,11 @@ export interface Plan {
    */
   ends_at?: string | null;
   /**
+   * Free until then through an invitation, nothing is charged after it.
+   * @nullable
+   */
+  gift_until?: string | null;
+  /**
    * The end of the paid month, the next one is charged then unless `ends_at` is set.
    * @nullable
    */
@@ -1075,6 +1092,17 @@ export interface Plan {
 }
 
 /**
+ * An invitation to the paid plan for free.
+ */
+export interface PlanCode {
+  code: string;
+  created_at: string;
+  days: number;
+  seats: number;
+  used: number;
+}
+
+/**
  * What one instance of the website counted since it last told.
  */
 export interface ReadsInput {
@@ -1089,6 +1117,10 @@ export interface ReadsInput {
   people: number;
   /** @minimum 0 */
   refused: number;
+}
+
+export interface RedeemInput {
+  code: string;
 }
 
 /**
@@ -1458,6 +1490,56 @@ const jsonRequestOptions = <Method extends string>(
   headers: getHeaders({ "Content-Type": "application/json" }, headers),
   body: JSON.stringify(body),
 });
+
+export const getListCodesUrl = () => {
+  return `/v1/admin/codes`;
+};
+
+/**
+ * @summary The invitations to the paid plan, for the operator only.
+ */
+export const listCodes = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<PlanCode[]> => {
+  return apiFetch<PlanCode[]>(getListCodesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getAddCodeUrl = () => {
+  return `/v1/admin/codes`;
+};
+
+/**
+ * @summary A new invitation, answers with all of them.
+ */
+export const addCode = async (
+  codeInput: CodeInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<PlanCode[]> => {
+  return apiFetch<PlanCode[]>(getAddCodeUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", codeInput, options?.headers),
+  });
+};
+
+export const getDeleteCodeUrl = (code: string) => {
+  return `/v1/admin/codes/${code}`;
+};
+
+/**
+ * @summary Closes an invitation for new accounts.
+ */
+export const deleteCode = async (
+  code: string,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteCodeUrl(code), {
+    ...options,
+    method: "DELETE",
+  });
+};
 
 export const getAdminStatsUrl = () => {
   return `/v1/admin/stats`;
@@ -1956,6 +2038,23 @@ export const subscribe = async (
   return apiFetch<Checkout>(getSubscribeUrl(), {
     ...options,
     ...jsonRequestOptions("POST", subscribeInput, options?.headers),
+  });
+};
+
+export const getRedeemCodeUrl = () => {
+  return `/v1/me/plan/redeem`;
+};
+
+/**
+ * @summary The paid plan for free through an invitation, once per account.
+ */
+export const redeemCode = async (
+  redeemInput: RedeemInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<Plan> => {
+  return apiFetch<Plan>(getRedeemCodeUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", redeemInput, options?.headers),
   });
 };
 

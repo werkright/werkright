@@ -16,7 +16,12 @@ import { useProPrice } from "@/hooks/ui/use-pro-price";
 import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
-import { endPlan, getPlan, startCheckout } from "@/lib/api/queries";
+import {
+  endPlan,
+  getPlan,
+  redeemPlanCode,
+  startCheckout,
+} from "@/lib/api/queries";
 import { PLAN_ROWS } from "@/lib/config/constants";
 import { cn } from "@/lib/utils/cn";
 import { formatDay } from "@/lib/utils/format";
@@ -26,7 +31,7 @@ import { SettingsRow } from "./settings-row";
 const APP = { app: env.VITE_APP_NAME };
 
 /** What the free and the paid plan hold, and the way in and out of the paid one. */
-export function PlanSettings() {
+export function PlanSettings(props: { code: string }) {
   const t = useT();
   const locale = useLocale();
   const href = useHref();
@@ -54,6 +59,15 @@ export function PlanSettings() {
   const buy = () =>
     run(async () => {
       window.location.assign(await startCheckout(locale()));
+    });
+  const [refused, setRefused] = createSignal(false);
+  const redeem = (code: string) =>
+    run(async () => {
+      try {
+        setChanged(await redeemPlanCode(code));
+      } catch {
+        setRefused(true);
+      }
     });
   const change = (ends: boolean) =>
     run(async () => {
@@ -84,7 +98,7 @@ export function PlanSettings() {
             <Match when={!collections.me()}>
               <SettingsRow
                 title={t("PLAN.PRO_NAME", APP)}
-                text={t("PLAN.SIGN_IN")}
+                text={t(props.code ? "PLAN.INVITE_SIGN_IN" : "PLAN.SIGN_IN")}
               >
                 <a
                   href={signinHref()}
@@ -92,6 +106,28 @@ export function PlanSettings() {
                 >
                   {t("TOP.SIGN_IN")}
                 </a>
+              </SettingsRow>
+            </Match>
+            <Match when={plan()?.gift_until && !plan()?.paid_until}>
+              <SettingsRow
+                title={t("PLAN.PRO_NAME", APP)}
+                text={t("PLAN.GIFT", { date: day(plan()?.gift_until) })}
+              />
+            </Match>
+            <Match when={props.code && !plan()?.pro}>
+              <SettingsRow
+                title={t("PLAN.INVITE", APP)}
+                text={t("PLAN.INVITE_TEXT")}
+                error={refused() ? t("PLAN.INVITE_REFUSED") : undefined}
+              >
+                <Button
+                  variant="brand"
+                  size="cta"
+                  disabled={busy()}
+                  onClick={() => void redeem(props.code)}
+                >
+                  {t("PLAN.INVITE_USE")}
+                </Button>
               </SettingsRow>
             </Match>
             <Match when={plan()?.pro}>

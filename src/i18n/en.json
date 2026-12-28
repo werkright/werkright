@@ -881,7 +881,13 @@
     "MAIL_TEXT": "Thank you for your order. This confirms the contract for {{ app }} Pro. You now have unlimited applications through your agent and saved searches, and mails about new jobs arrive up to hourly.",
     "MAIL_PRICE": "The price is €10 a month plus the VAT of your country. With the tax that is €11.90 in Germany, €12 in Austria, €10.81 in Switzerland and €12 in the United Kingdom. The exact amount is on the invoice. The paid month ends on {{ date }} and renews for another month unless you cancel before. The invoice comes from our payment provider Stripe. Our terms with the right of withdrawal are below for you to keep.",
     "TAX_INCLUDED": "including {{ rate }}% VAT ({{ country }})",
-    "TAX_ON_TOP": "plus the tax of your country"
+    "TAX_ON_TOP": "plus the tax of your country",
+    "INVITE": "You are invited to {{ app }} Pro",
+    "INVITE_TEXT": "Free for the time of your invitation. No payment details, it ends by itself and nothing is charged.",
+    "INVITE_USE": "Start free Pro",
+    "INVITE_REFUSED": "This invitation is no longer valid, or your account has or had Pro already.",
+    "INVITE_SIGN_IN": "Sign in to use your invitation.",
+    "GIFT": "Free until {{ date }} through your invitation. It ends by itself, nothing is charged."
   },
   "DECLARATION": {
     "CANCEL_LINK": "Cancel contracts here",
@@ -1438,6 +1444,18 @@
     "VISIT_DAY": "{{ n }} visitors, {{ pages }} pages",
     "NO_VISITS": "No numbers from Cloudflare yet.",
     "INCOME": "Income a month",
-    "INCOME_NOTE": "{{ n }} on Pro, {{ ending }} of them cancelled. Without VAT, before Stripe's fees"
+    "INCOME_NOTE": "{{ n }} on Pro, {{ ending }} of them cancelled. Without VAT, before Stripe's fees",
+    "INVITES": "Invitations to Pro",
+    "INVITES_NOTE": "A link gives Pro for free, once per account. It ends by itself and never turns into a paid plan.",
+    "INVITE_SEATS": "Accounts",
+    "INVITE_DAYS": "Days",
+    "INVITE_CREATE": "Create link",
+    "INVITE_NONE": "No invitation yet.",
+    "INVITE_USED": "{{ used }} of {{ seats }} used, {{ days }} days each",
+    "INVITE_CLOSE": "Close",
+    "INVITE_CLOSE_TITLE": "Close this invitation?",
+    "INVITE_CLOSE_TEXT": "Nobody can use the link any more. Accounts that used it keep Pro until it ends.",
+    "INVITE_LINK": "Link {{ lang }}",
+    "INVITED": "invited until {{ date }}"
   }
 }
