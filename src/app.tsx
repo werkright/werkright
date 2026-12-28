@@ -9,11 +9,15 @@ import { Router } from "./router";
 import NotFound from "./routes/[...404]";
 import { Unavailable } from "./components/elements/feedback/unavailable";
 import { NOT_FOUND } from "./server/fetch";
+import { TOO_MANY } from "./lib/config/constants";
 import { useCurrentRoute } from "./hooks/ui/use-current-route";
 import { LEGAL_NAV } from "./lib/config/constants";
 
 const isNotFound = (error: unknown) =>
   error instanceof Error && error.message === NOT_FOUND;
+
+const isTooMany = (error: unknown) =>
+  error instanceof Error && error.message === TOO_MANY;
 
 /** The legal texts need no API, they stay readable without the shell. */
 function Outage(props: ParentProps) {
@@ -42,7 +46,11 @@ export default function App() {
                     {/* A failed API read shows the not found page for a missing job, else a retry, instead of halting the app. */}
                     <Errored
                       fallback={(error) =>
-                        isNotFound(error()) ? <NotFound /> : <Unavailable />
+                        isNotFound(error()) ? (
+                          <NotFound />
+                        ) : (
+                          <Unavailable tooMany={isTooMany(error())} />
+                        )
                       }
                     >
                       <Loading fallback={<Spinner />}>{props.children}</Loading>

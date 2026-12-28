@@ -3,6 +3,7 @@ import { query } from "@solidjs/router";
 import { getRequestEvent, markSafeError, redirect } from "@solidjs/web";
 import { localeOf, type Locale } from "@/i18n";
 import { isReader } from "@/server/reader";
+import { admitReads } from "@/server/visitors";
 import { jobIdOf, jobParam, jobPath } from "@/lib/utils/slug";
 import { env } from "virtual:solid-env/server";
 import { ApiError, hasSession, NOT_FOUND } from "@/server/fetch";
@@ -52,6 +53,7 @@ import {
 } from "@/openapi";
 import {
   MATCH_LIMIT,
+  MATCH_READS,
   MATCH_TEXT,
   MATCH_TITLES,
   PAGE_SIZE,
@@ -85,6 +87,7 @@ function listFilter(kind: JobKind, search: RouteSearch<"/jobs">) {
 export const getJobs = query(
   async (kind: JobKind, search: RouteSearch<"/jobs">, locale: Locale) => {
     "use server";
+    await admitReads();
     return listJobs({
       ...listFilter(kind, search),
       lang: locale,
@@ -122,6 +125,7 @@ export const getJob = query(
     "use server";
     const id = jobIdOf(param);
     if (id === undefined) throw markSafeError(new Error(NOT_FOUND));
+    await admitReads();
     const job = await fetchJob(id);
     const own = jobParam(job);
     if (param !== own || path !== jobPath(job))
@@ -313,6 +317,7 @@ export type MatchSearch = {
 /** Jobs for a CV comparison with their ad texts, the comparison itself runs in the browser. Sent as a body, so nothing stands in an address or a log. */
 export async function findMatches(search: MatchSearch) {
   "use server";
+  await admitReads(MATCH_READS);
   const pages = await Promise.all(
     search.titles.slice(0, MATCH_TITLES).map((q) =>
       listJobs({

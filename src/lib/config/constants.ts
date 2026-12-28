@@ -11,6 +11,7 @@ import {
   type PayPeriod,
   Seniority,
   Workplace,
+  type SuspectKind,
 } from "@/openapi";
 import type { Fit } from "@/lib/match/rate";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
@@ -757,8 +758,14 @@ const IMPRINT_NAV: NavItem = {
   path: "/imprint",
 };
 
+/** Saved searches in the free plan, the number is the API's `users::plan`. A browser without an account keeps as many. */
+export const FREE_SEARCHES = 3;
+
 /** The message of a write the free plan does not allow. */
 export const PLAN_LIMIT = "plan limit";
+
+/** The message of a read refused because its address reads too much. */
+export const TOO_MANY = "too many reads";
 
 /** Characters of a contact message, the API refuses longer ones. */
 export const MAX_CONTACT = 5000;
@@ -769,6 +776,8 @@ export const MAX_REASON = 2000;
 export const MATCH_TITLES = 4;
 export const MATCH_LIMIT = 40;
 export const MATCH_TEXT = 6000;
+/** A comparison sends up to a hundred ads with their texts, it counts as this many job reads. */
+export const MATCH_READS = 25;
 /** Matches shown at once. */
 export const MATCH_SHOWN = 15;
 /** Where a remembered profile stays, only in this browser and only when the person asks for it. */
@@ -1208,3 +1217,12 @@ export const LANDING_FAQ: FaqItem[] = [
   { q: "HOME.FAQ_CODE_Q", a: "HOME.FAQ_CODE_A" },
   { q: "HOME.FAQ_MORE_Q", a: "HOME.FAQ_MORE_A", link: IMPRINT_NAV },
 ];
+
+/** What stands out in the dashboard, `who` is a network, an account's number or an hour. */
+export const SUSPECT_LABELS: Record<SuspectKind, MessageKey> = {
+  network: "ADMIN.SUSPECT_NETWORK",
+  account_reads: "ADMIN.SUSPECT_READS",
+  account_forms: "ADMIN.SUSPECT_FORMS",
+  peak: "ADMIN.SUSPECT_PEAK",
+  signups: "ADMIN.SUSPECT_SIGNUPS",
+};

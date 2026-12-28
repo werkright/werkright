@@ -34,6 +34,7 @@ import type { StaticPathname } from "@/i18n/routing";
 import {
   COLLECTIONS_STORAGE_KEY,
   EVENT_STATUS,
+  FREE_SEARCHES,
   PLAN_LIMIT,
   STATUS_EVENT,
   STATUSES,
@@ -276,6 +277,9 @@ const otherTabs: PersistenceSyncAPI = [
   () => {},
 ];
 
+const isLimit = (error: unknown) =>
+  error instanceof Error && error.message === PLAN_LIMIT;
+
 /** After a refused write the account may differ from what is shown, unless the API is out of reach. */
 const recover = async () => {
   if ((await readMe().catch(() => undefined)) === undefined) return;
@@ -365,7 +369,8 @@ export function CollectionsProvider(props: ParentProps) {
       try {
         await sent;
       } catch (error) {
-        void recover();
+        // Nothing to read again after a limit, and it would take the message away.
+        if (!isLimit(error)) void recover();
         throw error;
       }
     };
@@ -378,11 +383,7 @@ export function CollectionsProvider(props: ParentProps) {
   const report = (write: Promise<void>) => {
     setFailed(undefined);
     void write.catch((error: unknown) =>
-      setFailed(
-        error instanceof Error && error.message === PLAN_LIMIT
-          ? "limit"
-          : "change",
-      ),
+      setFailed(isLimit(error) ? "limit" : "change"),
     );
   };
 
@@ -662,6 +663,11 @@ export function CollectionsProvider(props: ParentProps) {
       const key = searchKeyOf(search.path, search.query);
       if (state.store.searches[key] !== undefined) {
         state.removeSearch(key);
+        return;
+      }
+      // A sign in moves them into the account, which has room for no more.
+      if (!me() && state.counts.searches() >= FREE_SEARCHES) {
+        setFailed("limit");
         return;
       }
       const now = Temporal.Now.instant().toString();

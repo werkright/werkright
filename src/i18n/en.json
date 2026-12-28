@@ -180,7 +180,9 @@
   "UNAVAILABLE": {
     "TITLE": "Temporarily unavailable",
     "TEXT": "This page could not be loaded right now. Please try again in a moment.",
-    "RETRY": "Try again"
+    "RETRY": "Try again",
+    "MANY_TITLE": "Too many pages at once",
+    "MANY_TEXT": "This address opened an unusual number of jobs. Please wait a minute. If it stays like this, try again tomorrow or write to us."
   },
   "PAY": {
     "TO": "to",
@@ -493,12 +495,12 @@
   },
   "PRIVACY": {
     "TITLE": "Privacy",
-    "UPDATED": "Last updated: 24 December 2026",
+    "UPDATED": "Last updated: 28 December 2026",
     "INTRO": "This policy explains which personal data {{ app }} processes when you use the website, for what purpose and on which legal basis. {{ app }} runs without analytics, advertising or tracking.",
     "CONTROLLER_TITLE": "1. Controller",
     "CONTROLLER_BODY": "{{ name }}, trading as {{ app }}\n{{ address }}\nGermany\nEmail: {{ email }}",
     "HOSTING_TITLE": "2. Hosting and delivery",
-    "HOSTING_BODY": "The website runs on a server of netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Germany. Every request reaches the server through the network of Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, which handles DNS, encryption and protection against attacks. In doing so Cloudflare processes your IP address, the requested address, the time and technical details of your browser. We have a data processing agreement under Art. 28 GDPR with both providers. Cloudflare is certified under the EU-US Data Privacy Framework, and the European Commission's standard contractual clauses apply as well. The legal basis is our legitimate interest in delivering the website securely and quickly under Art. 6 (1) (f) GDPR.\nOur own server keeps no access logs with IP addresses for this website.",
+    "HOSTING_BODY": "The website runs on a server of netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Germany. Every request reaches the server through the network of Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, which handles DNS, encryption and protection against attacks. In doing so Cloudflare processes your IP address, the requested address, the time and technical details of your browser. We have a data processing agreement under Art. 28 GDPR with both providers. Cloudflare is certified under the EU-US Data Privacy Framework, and the European Commission's standard contractual clauses apply as well. The legal basis is our legitimate interest in delivering the website securely and quickly under Art. 6 (1) (f) GDPR.\nOur own server keeps no access logs with IP addresses for this website. So that nobody copies the job data in bulk, our server counts how many jobs an IP address, its network and an account through the agent open. It keeps this for about a day, in memory only. If a network or an account stands out, we see the shortened network without the single address, or the number of the account, and get an email about it. The legal basis is our legitimate interest in protecting the job data against bulk copying under Art. 6 (1) (f) GDPR.",
     "ACCOUNT_TITLE": "3. Account and sign in",
     "ACCOUNT_BODY": "An account is optional. You sign in with Google, GitHub or Discord. We send you to that provider, whose privacy policy applies there. Once you agree, the provider gives us your user ID, your name, your profile picture and your email address, the latter only if the provider reports it as verified. A verified email address lets us link sign ins through different providers to the same account. For the session we set a cookie holding a random key, and our server stores only its hash. The legal basis is the performance of the user agreement under Art. 6 (1) (b) GDPR. Sessions expire after 30 days or end when you sign out. We keep account data until you ask us to delete it, an email to {{ email }} is enough.",
     "COLLECTIONS_TITLE": "4. Saved jobs and applications",
@@ -1309,6 +1311,21 @@
     "NOTHING": "Nothing reported.",
     "ASKED": "{{ n }} times, last {{ ago }}",
     "COUNTED": "Jobs counted {{ ago }}, renewed every 30 minutes.",
-    "COUNTING": "The jobs are being counted right now."
+    "COUNTING": "The jobs are being counted right now.",
+    "WATCH": "Suspicious activity",
+    "WATCH_NOTE": "Jobs opened on the website in the last 24 hours and who stands out. A restart begins the count anew.",
+    "WATCH_HOUR": "{{ people }} by people, {{ engines }} by search engines, {{ refused }} refused",
+    "NO_READS": "Nothing was counted since the last restart.",
+    "PEOPLE": "People and unknown programs",
+    "ENGINES": "Search engines",
+    "REFUSED": "Refused",
+    "NO_SUSPECTS": "Nobody stands out.",
+    "OF_LIMIT": "{{ n }} of {{ limit }}",
+    "REFUSED_N": "{{ n }} refused",
+    "SUSPECT_NETWORK": "Network {{ who }} opens many jobs",
+    "SUSPECT_READS": "Account {{ who }} reads many jobs through the agent",
+    "SUSPECT_FORMS": "Account {{ who }} asks for many forms",
+    "SUSPECT_PEAK": "Far more reads than usual from {{ who }}",
+    "SUSPECT_SIGNUPS": "Many new accounts in 24 hours"
   }
 }

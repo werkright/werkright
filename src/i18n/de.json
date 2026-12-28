@@ -180,7 +180,9 @@
   "UNAVAILABLE": {
     "TITLE": "Gerade nicht erreichbar",
     "TEXT": "Diese Seite konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
-    "RETRY": "Erneut versuchen"
+    "RETRY": "Erneut versuchen",
+    "MANY_TITLE": "Zu viele Seiten auf einmal",
+    "MANY_TEXT": "Von dieser Adresse wurden ungewöhnlich viele Jobs geöffnet. Warte bitte eine Minute. Bleibt es dabei, versuch es morgen wieder oder schreib uns."
   },
   "PAY": {
     "TO": "bis",
@@ -493,12 +495,12 @@
   },
   "PRIVACY": {
     "TITLE": "Datenschutz",
-    "UPDATED": "Stand: 24. Dezember 2026",
+    "UPDATED": "Stand: 28. Dezember 2026",
     "INTRO": "Diese Erklärung beschreibt, welche personenbezogenen Daten {{ app }} verarbeitet, wenn du die Website nutzt, wofür und auf welcher Rechtsgrundlage. {{ app }} kommt ohne Analyse, Werbung und Tracking aus.",
     "CONTROLLER_TITLE": "1. Verantwortlicher",
     "CONTROLLER_BODY": "{{ name }}, handelnd unter {{ app }}\n{{ address }}\nDeutschland\nE-Mail: {{ email }}",
     "HOSTING_TITLE": "2. Hosting und Auslieferung",
-    "HOSTING_BODY": "Die Website läuft auf einem Server der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Deutschland. Alle Anfragen erreichen den Server über das Netzwerk der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, die DNS, Verschlüsselung und den Schutz vor Angriffen übernimmt. Dabei verarbeitet Cloudflare deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt und technische Angaben deines Browsers. Mit beiden Anbietern besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert, zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und schnellen Auslieferung der Website nach Art. 6 Abs. 1 lit. f DSGVO.\nUnser eigener Server speichert für diese Website keine Zugriffsprotokolle mit IP-Adressen.",
+    "HOSTING_BODY": "Die Website läuft auf einem Server der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Deutschland. Alle Anfragen erreichen den Server über das Netzwerk der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, die DNS, Verschlüsselung und den Schutz vor Angriffen übernimmt. Dabei verarbeitet Cloudflare deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt und technische Angaben deines Browsers. Mit beiden Anbietern besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert, zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und schnellen Auslieferung der Website nach Art. 6 Abs. 1 lit. f DSGVO.\nUnser eigener Server speichert für diese Website keine Zugriffsprotokolle mit IP-Adressen. Damit niemand die Jobdaten massenhaft kopiert, zählt unser Server, wie viele Jobs eine IP-Adresse, ihr Netz und ein Konto über den Agent öffnen. Das behält er etwa einen Tag lang, nur im Arbeitsspeicher. Fällt ein Netz oder ein Konto auf, sehen wir das gekürzte Netz ohne die einzelne Adresse oder die Nummer des Kontos und bekommen eine E-Mail darüber. Rechtsgrundlage ist unser berechtigtes Interesse, die Jobdaten vor massenhaftem Kopieren zu schützen, nach Art. 6 Abs. 1 lit. f DSGVO.",
     "ACCOUNT_TITLE": "3. Konto und Anmeldung",
     "ACCOUNT_BODY": "Ein Konto ist freiwillig. Du meldest dich über Google, GitHub oder Discord an. Dazu leiten wir dich zum jeweiligen Anbieter weiter, dort gilt dessen Datenschutzerklärung. Nach deiner Zustimmung erhalten wir vom Anbieter deine Nutzerkennung, deinen Namen, dein Profilbild und deine E-Mail-Adresse, Letztere nur, wenn der Anbieter sie als bestätigt meldet. Über eine bestätigte E-Mail-Adresse verbinden wir Anmeldungen über verschiedene Anbieter mit demselben Konto. Für die Sitzung setzen wir ein Cookie mit einem zufälligen Schlüssel, auf dem Server speichern wir nur dessen Hashwert. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags nach Art. 6 Abs. 1 lit. b DSGVO. Sitzungen laufen nach 30 Tagen ab oder enden mit der Abmeldung. Kontodaten speichern wir, bis du die Löschung verlangst, eine E-Mail an {{ email }} genügt.",
     "COLLECTIONS_TITLE": "4. Gemerkte Jobs und Bewerbungen",
@@ -1309,6 +1311,21 @@
     "NOTHING": "Nichts gemeldet.",
     "ASKED": "{{ n }} mal, zuletzt {{ ago }}",
     "COUNTED": "Jobs gezählt {{ ago }}, alle 30 Minuten neu.",
-    "COUNTING": "Die Jobs werden gerade gezählt."
+    "COUNTING": "Die Jobs werden gerade gezählt.",
+    "WATCH": "Verdächtiges",
+    "WATCH_NOTE": "Geöffnete Jobs auf der Website in den letzten 24 Stunden und wer dabei auffällt. Nach einem Neustart fängt die Zählung von vorn an.",
+    "WATCH_HOUR": "{{ people }} von Menschen, {{ engines }} von Suchmaschinen, {{ refused }} abgelehnt",
+    "NO_READS": "Seit dem letzten Neustart wurde noch nichts gezählt.",
+    "PEOPLE": "Menschen und unbekannte Programme",
+    "ENGINES": "Suchmaschinen",
+    "REFUSED": "Abgelehnt",
+    "NO_SUSPECTS": "Niemand fällt auf.",
+    "OF_LIMIT": "{{ n }} von {{ limit }}",
+    "REFUSED_N": "{{ n }} abgelehnt",
+    "SUSPECT_NETWORK": "Netz {{ who }} öffnet viele Jobs",
+    "SUSPECT_READS": "Konto {{ who }} liest viele Jobs über den Agent",
+    "SUSPECT_FORMS": "Konto {{ who }} fragt viele Formulare ab",
+    "SUSPECT_PEAK": "Viel mehr Aufrufe als sonst ab {{ who }}",
+    "SUSPECT_SIGNUPS": "Viele neue Konten in 24 Stunden"
   }
 }

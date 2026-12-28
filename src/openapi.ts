@@ -93,6 +93,53 @@ export interface AdminUsers {
   total: number;
 }
 
+/**
+ * Job reads on the website within one hour.
+ */
+export interface WatchHour {
+  at: string;
+  /** @minimum 0 */
+  engines: number;
+  /** @minimum 0 */
+  people: number;
+  /** @minimum 0 */
+  refused: number;
+}
+
+export type SuspectKind = (typeof SuspectKind)[keyof typeof SuspectKind];
+
+export const SuspectKind = {
+  network: "network",
+  account_reads: "account_reads",
+  account_forms: "account_forms",
+  peak: "peak",
+  signups: "signups",
+} as const;
+
+export interface Suspect {
+  /** @minimum 0 */
+  count: number;
+  kind: SuspectKind;
+  /**
+   * The limit it runs into, none when the number only stands out.
+   * @minimum 0
+   * @nullable
+   */
+  limit?: number | null;
+  /**
+   * Requests over a limit that were refused.
+   * @minimum 0
+   */
+  refused: number;
+  who: string;
+}
+
+export interface Watch {
+  /** The last 24 hours, the oldest first, hours without a read left out. */
+  hours: WatchHour[];
+  suspects: Suspect[];
+}
+
 export interface AdminStats {
   /**
    * When the counts over all jobs were taken, none right after a start.
@@ -111,6 +158,7 @@ export interface AdminStats {
   shown: number;
   sources: AdminSource[];
   users: AdminUsers;
+  watch: Watch;
 }
 
 export interface AgentToken {
@@ -822,6 +870,15 @@ export interface Me {
   providers: string[];
 }
 
+export interface NetworkReads {
+  /** `203.0.113.0/24` or an IPv6 /48, never a single address. */
+  network: string;
+  /** @minimum 0 */
+  reads: number;
+  /** @minimum 0 */
+  refused: number;
+}
+
 export interface Page {
   /** `total` is a lower bound, the count stopped before the last match. */
   capped: boolean;
@@ -886,6 +943,23 @@ export interface Plan {
    * @nullable
    */
   status?: string | null;
+}
+
+/**
+ * What one instance of the website counted since it last told.
+ */
+export interface ReadsInput {
+  /**
+   * By search engines whose address was checked.
+   * @minimum 0
+   */
+  engines: number;
+  /** Those that read much today. */
+  networks: NetworkReads[];
+  /** @minimum 0 */
+  people: number;
+  /** @minimum 0 */
+  refused: number;
 }
 
 /**
@@ -1862,6 +1936,23 @@ export const deleteSearch = async (
   return apiFetch<void>(getDeleteSearchUrl(params), {
     ...options,
     method: "DELETE",
+  });
+};
+
+export const getAddReadsUrl = () => {
+  return `/v1/reads`;
+};
+
+/**
+ * @summary The job reads one instance of the website counted since it last told, for the operator's dashboard.
+ */
+export const addReads = async (
+  readsInput: ReadsInput,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getAddReadsUrl(), {
+    ...options,
+    ...jsonRequestOptions("POST", readsInput, options?.headers),
   });
 };
 

@@ -11,6 +11,7 @@ import { FormLists } from "./form-lists";
 import { PayTable } from "./pay-table";
 import { SourcesTable } from "./sources-table";
 import { StatTile } from "./stat-tile";
+import { WatchPanel } from "./watch-panel";
 
 const RELOAD = 60_000;
 
@@ -81,6 +82,9 @@ export function Dashboard(props: { stats: AdminStats }) {
           {t("ADMIN.OLD_RULES_NOTE")}
         </StatTile>
       </div>
+      <AdminSection title={t("ADMIN.WATCH")} note={t("ADMIN.WATCH_NOTE")}>
+        <WatchPanel watch={props.stats.watch} />
+      </AdminSection>
       <AdminSection title={t("ADMIN.DAYS")} note={t("ADMIN.DAYS_NOTE")}>
         <DaysChart days={props.stats.days} />
       </AdminSection>
