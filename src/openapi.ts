@@ -100,6 +100,16 @@ export interface CountryPay {
   stated: number;
 }
 
+/**
+ * An idea a user sent through their agent.
+ */
+export interface AdminSuggestion {
+  /** `search`, `job_data`, `applying`, `tracker`, `assistant` or `other`. */
+  about: string;
+  created_at: string;
+  text: string;
+}
+
 export interface AdminUsers {
   /** @minimum 0 */
   agent_applies_week: number;
@@ -199,6 +209,7 @@ export interface AdminStats {
   server?: AdminServer | null;
   shown: number;
   sources: AdminSource[];
+  suggestions: AdminSuggestion[];
   users: AdminUsers;
   /** The last 30 days, empty when Cloudflare is not set up. */
   visits: VisitDay[];

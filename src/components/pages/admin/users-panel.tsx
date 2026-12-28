@@ -9,6 +9,7 @@ import { InviteCodes } from "./invite-codes";
 import { StatTile } from "./stat-tile";
 import { UsersTable } from "./users-table";
 import { VisitsChart } from "./visits-chart";
+import { Suggestions } from "./suggestions";
 import { WantedSites } from "./wanted-sites";
 
 /** How many use the site and where the agent let them down. */
@@ -56,6 +57,12 @@ export function UsersPanel(props: { stats: AdminStats }) {
         <Loading fallback={<Spinner />}>
           <InviteCodes />
         </Loading>
+      </AdminSection>
+      <AdminSection
+        title={t("ADMIN.SUGGESTIONS")}
+        note={t("ADMIN.SUGGESTIONS_NOTE")}
+      >
+        <Suggestions suggestions={props.stats.suggestions} />
       </AdminSection>
       <div class="grid items-start gap-4 lg:grid-cols-2">
         <AdminSection title={t("ADMIN.REPORTS")} note={t("ADMIN.FORMS_NOTE")}>

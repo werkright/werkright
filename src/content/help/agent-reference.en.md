@@ -13,24 +13,32 @@
 
 You do not have to know these names, just say what you want. They help when your assistant asks which tools it may use.
 
-| Tool                                                                                                      | What it does                                         |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `job_search`, `job_get`                                                                                   | search jobs and read ads                             |
-| `job_questions`                                                                                           | read what an application form asks                   |
-| `job_apply`                                                                                               | fill in a form, and send it after your approval      |
-| `run_result`                                                                                              | see how a run ended that waited for you              |
-| `site_sign_in`, `site_signed_in`                                                                          | you sign in to a job site by hand                    |
-| `site_sign_up_questions`, `site_sign_up`                                                                  | prepare a new account on a job site, you complete it |
-| `site_profile`, `site_update_profile`                                                                     | read your profile there and change what you approve  |
-| `applications_list`, `application_get`, `application_save`, `application_add_events`, `applications_sync` | your application tracker                             |
-| `daily_start`, `daily_done`, `daily_decide`, `daily_profile`                                              | the [daily run](help:daily-run)                      |
-| `document_pdf`                                                                                            | turn a CV or letter into a PDF on your computer      |
-| `guide`                                                                                                   | rules for matching, CVs and letters                  |
-| `plan_status`, `plan_subscribe`, `plan_cancel`                                                            | your plan                                            |
-| `report_problem`                                                                                          | offer you a report about a failed form               |
-| `account_sign_in`, `status`                                                                               | connect the agent and check it                       |
+| Tool                                                                                                      | What it does                                                            |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `job_search`, `job_get`                                                                                   | search jobs and read ads                                                |
+| `job_questions`                                                                                           | read what an application form asks                                      |
+| `job_apply`                                                                                               | fill in a form, and send it after your approval                         |
+| `run_result`                                                                                              | see how a run ended that waited for you                                 |
+| `site_sign_in`, `site_signed_in`                                                                          | you sign in to a job site by hand                                       |
+| `site_sign_up_questions`, `site_sign_up`                                                                  | prepare a new account on a job site, you complete it                    |
+| `site_profile`, `site_update_profile`                                                                     | read your profile there and change what you approve                     |
+| `applications_list`, `application_get`, `application_save`, `application_add_events`, `applications_sync` | your application tracker                                                |
+| `daily_start`, `daily_done`, `daily_decide`, `daily_profile`                                              | the [daily run](help:daily-run)                                         |
+| `document_pdf`                                                                                            | turn a CV or letter into a PDF on your computer                         |
+| `guide`                                                                                                   | rules for matching, CVs and letters                                     |
+| `plan_status`, `plan_subscribe`, `plan_cancel`                                                            | your plan                                                               |
+| `next_steps`                                                                                              | shows what is open: drafts, follow ups, new jobs of your saved searches |
+| `report_problem`                                                                                          | offer you a report about a failed form                                  |
+| `suggest_improvement`                                                                                     | offer you to send us an idea, you read the text first                   |
+| `account_sign_in`, `status`                                                                               | connect the agent and check it                                          |
 
 Only `job_apply`, `site_sign_up` and `site_update_profile` can send something to another website, and each needs you.
+
+## Updates
+
+Your package manager updates the agent. On Debian, Ubuntu and Fedora the package brings our source along, so new versions come with `apt upgrade` or `dnf upgrade`. For Claude Desktop, download the new file and open it.
+
+Once a day the agent looks for the number of the newest version. `werkright status` and the approval page then say how to update. Set the environment variable `WERKRIGHT_NO_UPDATE_CHECK=1` to turn that off.
 
 ## Limits
 

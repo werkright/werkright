@@ -13,24 +13,32 @@
 
 Du musst diese Namen nicht kennen, sag einfach, was du willst. Sie helfen dir, wenn dein Assistent fragt, welche Werkzeuge er benutzen darf.
 
-| Werkzeug                                                                                                  | Was es tut                                                         |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `job_search`, `job_get`                                                                                   | Jobs suchen und Anzeigen lesen                                     |
-| `job_questions`                                                                                           | lesen, was ein Bewerbungsformular fragt                            |
-| `job_apply`                                                                                               | ein Formular ausfüllen und nach deiner Freigabe senden             |
-| `run_result`                                                                                              | nachsehen, wie ein Lauf ausging, der auf dich gewartet hat         |
-| `site_sign_in`, `site_signed_in`                                                                          | du meldest dich selbst bei einer Jobseite an                       |
-| `site_sign_up_questions`, `site_sign_up`                                                                  | ein neues Konto auf einer Jobseite vorbereiten, du schließt es ab  |
-| `site_profile`, `site_update_profile`                                                                     | dein Profil dort lesen und ändern, was du freigibst                |
-| `applications_list`, `application_get`, `application_save`, `application_add_events`, `applications_sync` | deine Bewerbungsliste                                              |
-| `daily_start`, `daily_done`, `daily_decide`, `daily_profile`                                              | der [tägliche Lauf](help:daily-run)                                |
-| `document_pdf`                                                                                            | aus Lebenslauf oder Anschreiben auf deinem Computer ein PDF machen |
-| `guide`                                                                                                   | Regeln für Abgleich, Lebenslauf und Anschreiben                    |
-| `plan_status`, `plan_subscribe`, `plan_cancel`                                                            | dein Tarif                                                         |
-| `report_problem`                                                                                          | dir einen Bericht zu einem gescheiterten Formular anbieten         |
-| `account_sign_in`, `status`                                                                               | den Agent verbinden und prüfen                                     |
+| Werkzeug                                                                                                  | Was es tut                                                                         |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `job_search`, `job_get`                                                                                   | Jobs suchen und Anzeigen lesen                                                     |
+| `job_questions`                                                                                           | lesen, was ein Bewerbungsformular fragt                                            |
+| `job_apply`                                                                                               | ein Formular ausfüllen und nach deiner Freigabe senden                             |
+| `run_result`                                                                                              | nachsehen, wie ein Lauf ausging, der auf dich gewartet hat                         |
+| `site_sign_in`, `site_signed_in`                                                                          | du meldest dich selbst bei einer Jobseite an                                       |
+| `site_sign_up_questions`, `site_sign_up`                                                                  | ein neues Konto auf einer Jobseite vorbereiten, du schließt es ab                  |
+| `site_profile`, `site_update_profile`                                                                     | dein Profil dort lesen und ändern, was du freigibst                                |
+| `applications_list`, `application_get`, `application_save`, `application_add_events`, `applications_sync` | deine Bewerbungsliste                                                              |
+| `daily_start`, `daily_done`, `daily_decide`, `daily_profile`                                              | der [tägliche Lauf](help:daily-run)                                                |
+| `document_pdf`                                                                                            | aus Lebenslauf oder Anschreiben auf deinem Computer ein PDF machen                 |
+| `guide`                                                                                                   | Regeln für Abgleich, Lebenslauf und Anschreiben                                    |
+| `plan_status`, `plan_subscribe`, `plan_cancel`                                                            | dein Tarif                                                                         |
+| `next_steps`                                                                                              | zeigen, was offen ist: Entwürfe, Nachfragen, neue Jobs deiner gespeicherten Suchen |
+| `report_problem`                                                                                          | dir einen Bericht zu einem gescheiterten Formular anbieten                         |
+| `suggest_improvement`                                                                                     | dir anbieten, uns eine Idee zu schicken, du liest den Text vorher                  |
+| `account_sign_in`, `status`                                                                               | den Agent verbinden und prüfen                                                     |
 
 Nur `job_apply`, `site_sign_up` und `site_update_profile` können etwas an eine andere Website senden, und jedes davon braucht dich.
+
+## Updates
+
+Dein Paketmanager aktualisiert den Agent. Unter Debian, Ubuntu und Fedora bringt das Paket unsere Quelle mit, neue Versionen kommen also mit `apt upgrade` oder `dnf upgrade`. Für Claude Desktop lädst du die neue Datei herunter und öffnest sie.
+
+Einmal am Tag sieht der Agent nach der Nummer der neuesten Version. `werkright status` und die Seite zum Bestätigen sagen dann, wie du aktualisierst. Mit der Umgebungsvariable `WERKRIGHT_NO_UPDATE_CHECK=1` schaltest du das ab.
 
 ## Grenzen
 

@@ -570,6 +570,16 @@ export const KIND_LIST = {
   freelance: "/freelance",
 } as const satisfies Record<JobKind, StaticPathname>;
 
+/** What an idea sent through the agent is about (API `services::sources::reports::About`). */
+export const SUGGESTION_LABELS: Record<string, MessageKey> = {
+  search: "ADMIN.ABOUT.SEARCH",
+  job_data: "ADMIN.ABOUT.JOB_DATA",
+  applying: "ADMIN.ABOUT.APPLYING",
+  tracker: "ADMIN.ABOUT.TRACKER",
+  assistant: "ADMIN.ABOUT.ASSISTANT",
+  other: "ADMIN.ABOUT.OTHER",
+};
+
 /** Headings of the occupations in the pay overview, in its order. */
 export const OCCUPATION_GROUPS = [
   { id: "it", key: "OCCUPATION.GROUP.IT" },
