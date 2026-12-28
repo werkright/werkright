@@ -8,7 +8,7 @@ werkright is run by one software developer in Germany. There are no investors an
 
 ## How it earns money
 
-Searching is free. [werkright Pro](/pricing) costs €10 a month for people who apply a lot through the agent. That is the only income. Employers cannot pay for a better place, and your data is not for sale.
+Searching is free. [werkright Pro](/pricing) costs €10 a month plus VAT (€11.90 in Germany) for people who apply a lot through the agent. That is the only income. Employers cannot pay for a better place, and your data is not for sale.
 
 This also means that we never earn anything when you take a certain job. We can show you every ad the same way.
 

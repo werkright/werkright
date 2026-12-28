@@ -8,7 +8,7 @@ werkright betreibt ein einzelner Softwareentwickler in Deutschland. Es gibt kein
 
 ## Womit es Geld verdient
 
-Suchen ist kostenlos. [werkright Pro](/pricing) kostet 10 € im Monat für alle, die sich viel über den Agent bewerben. Das ist die einzige Einnahme. Unternehmen können keinen besseren Platz kaufen, und deine Daten stehen nicht zum Verkauf.
+Suchen ist kostenlos. [werkright Pro](/pricing) kostet 10 € im Monat plus Mehrwertsteuer (11,90 € in Deutschland) für alle, die sich viel über den Agent bewerben. Das ist die einzige Einnahme. Unternehmen können keinen besseren Platz kaufen, und deine Daten stehen nicht zum Verkauf.
 
 Das heißt auch, dass wir nie daran verdienen, wenn du einen bestimmten Job nimmst. Wir können dir jede Anzeige gleich zeigen.
 

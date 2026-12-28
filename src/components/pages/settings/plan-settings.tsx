@@ -12,6 +12,7 @@ import { env } from "virtual:solid-env/client";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useProPrice } from "@/hooks/ui/use-pro-price";
 import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useLocale, useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
@@ -31,6 +32,7 @@ export function PlanSettings() {
   const href = useHref();
   const signinHref = useSigninHref();
   const collections = useCollections();
+  const pro = useProPrice();
   const loaded = createMemo(() =>
     collections.me() ? getPlan(true) : undefined,
   );
@@ -134,8 +136,8 @@ export function PlanSettings() {
             </Match>
             <Match when={plan()?.available}>
               <SettingsRow
-                title={t("PLAN.PRICE", APP)}
-                text={t("PLAN.PRICE_TEXT")}
+                title={t("PLAN.PRICE", { ...APP, price: pro.price() })}
+                text={t("PLAN.PRICE_TEXT", { tax: pro.tax() })}
                 error={error()}
               >
                 <Button

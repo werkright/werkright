@@ -3,6 +3,7 @@ import { env } from "virtual:solid-env/client";
 import { AppPage } from "@/components/layout/app/app-page";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useProPrice } from "@/hooks/ui/use-pro-price";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import { PLAN_ROWS, PRICING_QUESTIONS } from "@/lib/config/constants";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils/cn";
 export default function Pricing() {
   const t = useT();
   const href = useHref();
+  const pro = useProPrice();
   const plans = () =>
     [
       {
@@ -24,8 +26,8 @@ export default function Pricing() {
       },
       {
         name: t("PLAN.PRO_NAME", { app: env.VITE_APP_NAME }),
-        price: t("PRICING.PRO_PRICE"),
-        text: t("PRICING.MONTH"),
+        price: pro.price(),
+        text: t("PRICING.MONTH", { tax: pro.tax() }),
         rows: PLAN_ROWS.map((row) => ({ label: row.label, value: row.pro })),
         link: {
           href: href("/settings", undefined, { tab: "plan" }),

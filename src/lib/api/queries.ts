@@ -214,6 +214,13 @@ export async function readMe() {
 
 export const getMe = query(readMe, "me");
 
+/** The country a visitor's request comes from, for the VAT in the price. Cloudflare names it, Germany where it does not. */
+export const getBuyerCountry = query(async () => {
+  "use server";
+  const code = getRequestEvent()?.request.headers.get("cf-ipcountry");
+  return !code || code === "XX" || code === "T1" ? "DE" : code;
+}, "buyer-country");
+
 export const getSaved = query(async () => {
   "use server";
   return listSaved();
