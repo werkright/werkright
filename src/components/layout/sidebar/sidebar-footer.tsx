@@ -2,6 +2,7 @@ import { Show } from "solid-js";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
+import { useAdminArea } from "@/hooks/ui/use-admin-area";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
@@ -17,6 +18,7 @@ export function SidebarFooter() {
   const route = useCurrentRoute();
   const signinHref = useSigninHref();
   const collections = useCollections();
+  const admin = useAdminArea();
   return (
     <>
       <div class="flex shrink-0 justify-center px-4 py-3 shadow-[inset_0_1px_0_var(--color-border)] wide:group-data-[collapsed=false]/sidebar:hidden">
@@ -50,14 +52,13 @@ export function SidebarFooter() {
           <LanguageToggle />
           <ThemeToggle />
         </Show>
-        <Show when={collections.me()?.admin}>
+        <Show when={collections.me()?.admin && !admin()}>
           <SidebarLink
             href={href("/admin")}
             icon="icon-[lucide--gauge]"
-            label={t("ADMIN.TITLE")}
+            label={t("ADMIN.NAV")}
             rail={false}
             compact
-            current={route.isActive("/admin")}
           />
         </Show>
         <SidebarLink

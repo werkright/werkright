@@ -20,7 +20,7 @@ export function BrandGlyph(props: { class?: string }) {
 
 export function BrandMark() {
   return (
-    <span class="size-9 shrink-0 rounded-[9px] bg-brand text-brand-foreground">
+    <span class="block size-9 shrink-0 rounded-[9px] bg-brand text-brand-foreground">
       <BrandGlyph />
     </span>
   );

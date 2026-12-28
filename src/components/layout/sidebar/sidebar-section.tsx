@@ -2,6 +2,7 @@ import { For, Show } from "solid-js";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT, type MessageKey } from "@/i18n";
 import { useNavHref } from "@/hooks/jobs/use-nav-href";
+import type { StaticPathname } from "@/i18n/routing";
 import type { NavItem } from "@/lib/types";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { SidebarLink } from "./sidebar-link";
@@ -11,6 +12,8 @@ export function SidebarSection(props: {
   label?: MessageKey;
   items: NavItem[];
   rail: boolean;
+  /** Numbers for entries that are no collection of the user. */
+  counts?: Partial<Record<StaticPathname, number>>;
 }) {
   const t = useT();
   const href = useNavHref();
@@ -33,7 +36,7 @@ export function SidebarSection(props: {
             label={t(item.key)}
             rail={props.rail}
             current={route.isActive(item.path)}
-            count={collections.count(item.path)}
+            count={props.counts?.[item.path] ?? collections.count(item.path)}
           />
         )}
       </For>

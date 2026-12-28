@@ -1,5 +1,5 @@
 import { cookieStorage, makePersisted } from "@solid-primitives/storage";
-import { For, createSignal } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
 import { useMediaQuery } from "@werkright/solid-base-ui/unstable-use-media-query";
 import { env } from "virtual:solid-env/client";
 import { Logo } from "@/components/elements/brand/logo";
@@ -9,6 +9,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useAdminArea } from "@/hooks/ui/use-admin-area";
 import { useT } from "@/i18n";
 import { useHref } from "@/i18n/routing";
 import {
@@ -18,6 +19,7 @@ import {
   SIDEBAR_SECTIONS,
   WIDE_SIDEBAR_QUERY,
 } from "@/lib/config/constants";
+import { AdminNav } from "./admin-nav";
 import { SidebarFooter } from "./sidebar-footer";
 import { SidebarSection } from "./sidebar-section";
 
@@ -25,6 +27,7 @@ import { SidebarSection } from "./sidebar-section";
 export function Sidebar() {
   const t = useT();
   const href = useHref();
+  const admin = useAdminArea();
   const wide = useMediaQuery(WIDE_SIDEBAR_QUERY, { defaultMatches: true });
   // A cookie, so the server renders the rail too and nothing jumps on load.
   const [collapsed, setCollapsed] = makePersisted(createSignal(false), {
@@ -74,34 +77,43 @@ export function Sidebar() {
       </div>
       <nav class="group/nav flex min-h-0 flex-1 flex-col overflow-y-auto">
         <div class="flex flex-col gap-1 p-4 wide:group-data-[collapsed=false]/sidebar:gap-2">
-          <For each={SIDEBAR_SECTIONS}>
-            {(section) => (
-              <SidebarSection
-                label={section.label}
-                items={section.items}
-                rail={rail()}
-              />
-            )}
-          </For>
+          <Show
+            when={admin()}
+            fallback={
+              <For each={SIDEBAR_SECTIONS}>
+                {(section) => (
+                  <SidebarSection
+                    label={section.label}
+                    items={section.items}
+                    rail={rail()}
+                  />
+                )}
+              </For>
+            }
+          >
+            <AdminNav rail={rail()} />
+          </Show>
         </div>
       </nav>
-      <div class="mx-4 mb-3 hidden shrink-0 flex-wrap gap-x-3 gap-y-1 px-2 text-[11px]/4 text-muted-foreground wide:group-data-[collapsed=false]/sidebar:flex">
-        <For each={LEGAL_NAV}>
-          {(item) => (
-            <a href={href(item.path)} class="hover:underline">
-              {t(item.key)}
-            </a>
-          )}
-        </For>
-        <a
-          href={env.VITE_GITHUB_URL}
-          target="_blank"
-          rel="noopener"
-          class="hover:underline"
-        >
-          {t("FOOTER.OPEN_SOURCE")}
-        </a>
-      </div>
+      <Show when={!admin()}>
+        <div class="mx-4 mb-3 hidden shrink-0 flex-wrap gap-x-3 gap-y-1 px-2 text-[11px]/4 text-muted-foreground wide:group-data-[collapsed=false]/sidebar:flex">
+          <For each={LEGAL_NAV}>
+            {(item) => (
+              <a href={href(item.path)} class="hover:underline">
+                {t(item.key)}
+              </a>
+            )}
+          </For>
+          <a
+            href={env.VITE_GITHUB_URL}
+            target="_blank"
+            rel="noopener"
+            class="hover:underline"
+          >
+            {t("FOOTER.OPEN_SOURCE")}
+          </a>
+        </div>
+      </Show>
       <Tooltip>
         <TooltipTrigger
           aria-label={toggleLabel()}

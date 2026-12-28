@@ -76,7 +76,7 @@ export function UserMenu(props: { me: Me }) {
             render={(item) => <a {...item} href={href("/admin")} />}
           >
             <span class="icon-[lucide--gauge] size-4" aria-hidden="true" />
-            {t("ADMIN.TITLE")}
+            {t("ADMIN.NAV")}
           </DropdownMenuItem>
         </Show>
         <DropdownMenuItem onClick={() => void collections.signOut()}>

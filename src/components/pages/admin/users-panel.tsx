@@ -1,0 +1,57 @@
+import { useLocale, useT } from "@/i18n";
+import type { AdminStats } from "@/openapi";
+import { AdminSection } from "./admin-section";
+import { FailedForms } from "./failed-forms";
+import { StatTile } from "./stat-tile";
+import { WantedSites } from "./wanted-sites";
+
+/** How many use the site and where the agent let them down. */
+export function UsersPanel(props: { stats: AdminStats }) {
+  const t = useT();
+  const locale = useLocale();
+  const number = (n: number) => n.toLocaleString(locale());
+  return (
+    <>
+      <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        <StatTile
+          icon="icon-[lucide--users-round]"
+          label={t("ADMIN.USERS")}
+          value={number(props.stats.users.total)}
+        >
+          {t("ADMIN.USERS_NOTE", { n: number(props.stats.users.new_week) })}
+        </StatTile>
+        <StatTile
+          icon="icon-[lucide--gem]"
+          label={t("ADMIN.PRO")}
+          value={number(props.stats.users.pro)}
+        >
+          {t("ADMIN.PRO_NOTE")}
+        </StatTile>
+        <StatTile
+          icon="icon-[lucide--list-checks]"
+          label={t("ADMIN.APPLICATIONS")}
+          value={number(props.stats.users.applications)}
+        >
+          {t("ADMIN.APPLICATIONS_NOTE", {
+            n: number(props.stats.users.agent_applies_week),
+          })}
+        </StatTile>
+        <StatTile
+          icon="icon-[lucide--bookmark]"
+          label={t("ADMIN.SEARCHES")}
+          value={number(props.stats.users.saved_searches)}
+        >
+          {t("ADMIN.SEARCHES_NOTE")}
+        </StatTile>
+      </div>
+      <div class="grid items-start gap-4 lg:grid-cols-2">
+        <AdminSection title={t("ADMIN.REPORTS")} note={t("ADMIN.FORMS_NOTE")}>
+          <FailedForms reports={props.stats.reports} />
+        </AdminSection>
+        <AdminSection title={t("ADMIN.MISSING")} note={t("ADMIN.MISSING_NOTE")}>
+          <WantedSites sites={props.stats.missing} />
+        </AdminSection>
+      </div>
+    </>
+  );
+}

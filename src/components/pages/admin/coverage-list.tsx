@@ -1,17 +1,18 @@
 import { For, Show } from "solid-js";
 import { useLocale, useT } from "@/i18n";
-import { sourceName } from "@/lib/utils/format";
+import { isGap, share } from "@/lib/utils/admin";
 import type { AdminCoverage } from "@/openapi";
-
-/** Below this share of a site's own number something is missing, as in the weekly mail. */
-const ENOUGH = 0.9;
-const share = (row: AdminCoverage) => row.ours / Math.max(1, row.site);
+import { SourceName } from "./source-name";
 
 /** Each site's own number of jobs beside ours, the biggest gap first. */
-export function CoverageList(props: { rows: AdminCoverage[] }) {
+export function CoverageList(props: { rows: AdminCoverage[]; first?: number }) {
   const t = useT();
   const locale = useLocale();
-  const rows = () => props.rows.toSorted((a, b) => share(a) - share(b));
+  const number = (n: number) => n.toLocaleString(locale());
+  const rows = () =>
+    props.rows
+      .toSorted((a, b) => share(a) - share(b))
+      .slice(0, props.first ?? props.rows.length);
   return (
     <Show
       when={rows().length > 0}
@@ -19,36 +20,34 @@ export function CoverageList(props: { rows: AdminCoverage[] }) {
         <p class="text-sm text-muted-foreground">{t("ADMIN.NO_COVERAGE")}</p>
       }
     >
-      <ul class="flex flex-col gap-3 text-sm">
+      <ul class="flex flex-col gap-3.5">
         <For each={rows()}>
           {(row) => (
             <li>
-              <div class="flex justify-between gap-3">
-                <span class="min-w-0 truncate">
-                  {sourceName(row.source, t)} {row.countries}
-                </span>
-                <span class="shrink-0 text-muted-foreground">
-                  {t("ADMIN.OF", {
-                    ours: row.ours.toLocaleString(locale()),
-                    site: row.site.toLocaleString(locale()),
-                  })}
+              <div class="flex items-center justify-between gap-3">
+                <SourceName source={row.source} country={row.countries} />
+                <span class="flex shrink-0 items-baseline gap-3 tabular-nums">
+                  <span class="text-[13px] text-muted-foreground">
+                    {t("ADMIN.OF", {
+                      ours: number(row.ours),
+                      site: number(row.site),
+                    })}
+                  </span>
                   <span
                     class={[
-                      "ml-2 inline-block w-12 text-right font-semibold",
-                      share(row) < ENOUGH
-                        ? "text-destructive"
-                        : "text-foreground",
+                      "w-12 text-right font-semibold",
+                      isGap(row) && "text-destructive",
                     ]}
                   >
                     {Math.round(share(row) * 100)} %
                   </span>
                 </span>
               </div>
-              <div class="mt-1 h-1.5 rounded-full bg-muted">
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                 <div
                   class={[
                     "h-full rounded-full",
-                    share(row) < ENOUGH ? "bg-destructive" : "bg-leaf",
+                    isGap(row) ? "bg-destructive" : "bg-leaf",
                   ]}
                   style={{ width: `${Math.min(1, share(row)) * 100}%` }}
                 />

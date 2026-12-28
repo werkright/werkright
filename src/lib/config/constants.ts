@@ -642,6 +642,94 @@ export const SIDEBAR_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
   },
 ];
 
+/** The operator's sidebar, it takes the place of the job seeker's on every /admin page. */
+export const ADMIN_SECTIONS: { label: MessageKey; items: NavItem[] }[] = [
+  {
+    label: "ADMIN.NAV",
+    items: [
+      { icon: "icon-[lucide--gauge]", key: "ADMIN.TITLE", path: "/admin" },
+      {
+        icon: "icon-[lucide--briefcase]",
+        key: "ADMIN.JOBS_PAGE",
+        path: "/admin/jobs",
+      },
+    ],
+  },
+  {
+    label: "ADMIN.NAV_CRAWL",
+    items: [
+      {
+        icon: "icon-[lucide--rss]",
+        key: "ADMIN.SOURCES",
+        path: "/admin/sources",
+      },
+      {
+        icon: "icon-[lucide--circle-dashed]",
+        key: "ADMIN.COVERAGE_PAGE",
+        path: "/admin/coverage",
+      },
+    ],
+  },
+  {
+    label: "ADMIN.NAV_SITE",
+    items: [
+      {
+        icon: "icon-[lucide--users-round]",
+        key: "ADMIN.USERS",
+        path: "/admin/users",
+      },
+      {
+        icon: "icon-[lucide--activity]",
+        key: "ADMIN.ACTIVITY",
+        path: "/admin/activity",
+      },
+    ],
+  },
+];
+
+/** What the overview asks the operator to look at, the ids of `adminTodo`. */
+export const ADMIN_TODO = [
+  {
+    id: "sources",
+    icon: "icon-[lucide--rss]",
+    key: "ADMIN.TROUBLED",
+    path: "/admin/sources",
+  },
+  {
+    id: "gaps",
+    icon: "icon-[lucide--circle-dashed]",
+    key: "ADMIN.GAPS",
+    path: "/admin/coverage",
+  },
+  {
+    id: "suspects",
+    icon: "icon-[lucide--activity]",
+    key: "ADMIN.WATCH",
+    path: "/admin/activity",
+  },
+  {
+    id: "reports",
+    icon: "icon-[lucide--file-x]",
+    key: "ADMIN.REPORTS",
+    path: "/admin/users",
+  },
+] as const;
+
+/** The numbers of a source the dashboard's table shows and sorts by. */
+export const ADMIN_SOURCE_COLUMNS = [
+  { id: "open", key: "ADMIN.OPEN" },
+  { id: "shown", key: "ADMIN.SHOWN" },
+  { id: "new_day", key: "ADMIN.NEW_DAY" },
+  { id: "new_week", key: "ADMIN.NEW_WEEK" },
+] as const;
+
+/** The parts of a country's pay bar, from the ad, from us, none. */
+export const ADMIN_PAY_PARTS = [
+  { id: "stated", key: "ADMIN.STATED", color: "bg-leaf" },
+  { id: "estimated", key: "ADMIN.ESTIMATED", color: "bg-leaf/45" },
+  { id: "none", key: "ADMIN.NO_PAY", color: "bg-foreground/15" },
+] as const;
+
 /** Pages drawn in Jobright's landing layout instead of the app shell. */
 export const LANDING_ROUTES: Pathname[] = [
   "/",
@@ -706,6 +794,11 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/salaries": "NAV.SALARIES",
   "/settings": "NAV.SETTINGS",
   "/admin": "ADMIN.TITLE",
+  "/admin/jobs": "ADMIN.JOBS_PAGE",
+  "/admin/sources": "ADMIN.SOURCES",
+  "/admin/coverage": "ADMIN.COVERAGE_PAGE",
+  "/admin/users": "ADMIN.USERS",
+  "/admin/activity": "ADMIN.ACTIVITY",
   "/signin": null,
   "/privacy": "PRIVACY.TITLE",
   "/imprint": "IMPRINT.TITLE",
