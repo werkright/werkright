@@ -1350,6 +1350,22 @@
     "MISSED": "Fehlende Jobs",
     "MISSED_NOTE": "auf den Seiten mit Lücken",
     "MISSING_NOTE": "Seiten, auf denen sich Nutzer mit dem Agenten bewerben wollten.",
-    "READS": "Geöffnete Jobs pro Stunde"
+    "READS": "Geöffnete Jobs pro Stunde",
+    "ACCOUNTS": "Konten",
+    "ACCOUNTS_NOTE": "Die neuesten zuerst. Nur Zahlen, nie was jemand gemerkt oder wo sich jemand beworben hat.",
+    "FIND_USER": "Name, E-Mail oder Nummer",
+    "NO_USER": "Kein Konto gefunden.",
+    "NO_NAME": "Konto {{ id }}",
+    "USER": "Nutzer",
+    "PLAN": "Tarif",
+    "PLAN_PRO": "Pro",
+    "PLAN_FREE": "Kostenlos",
+    "JOINED": "Dabei seit",
+    "SIGNED_IN": "Letzte Anmeldung",
+    "SIGNED_OUT": "abgemeldet",
+    "AGENT_USED": "Agent benutzt",
+    "COL_APPLICATIONS": "Bewerbungen",
+    "COL_JOBS": "Gemerkt",
+    "COL_SEARCHES": "Suchen"
   }
 }

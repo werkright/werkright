@@ -723,6 +723,13 @@ export const ADMIN_SOURCE_COLUMNS = [
   { id: "new_week", key: "ADMIN.NEW_WEEK" },
 ] as const;
 
+/** How much an account uses the site. */
+export const ADMIN_USER_COLUMNS = [
+  { id: "applications", key: "ADMIN.COL_APPLICATIONS" },
+  { id: "saved_jobs", key: "ADMIN.COL_JOBS" },
+  { id: "saved_searches", key: "ADMIN.COL_SEARCHES" },
+] as const;
+
 /** The parts of a country's pay bar, from the ad, from us, none. */
 export const ADMIN_PAY_PARTS = [
   { id: "stated", key: "ADMIN.STATED", color: "bg-leaf" },

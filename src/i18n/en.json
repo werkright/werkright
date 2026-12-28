@@ -1350,6 +1350,22 @@
     "MISSED": "Missing jobs",
     "MISSED_NOTE": "on the sites with gaps",
     "MISSING_NOTE": "Sites users wanted to apply on through the agent.",
-    "READS": "Opened jobs per hour"
+    "READS": "Opened jobs per hour",
+    "ACCOUNTS": "Accounts",
+    "ACCOUNTS_NOTE": "The newest first. Only counts, never what someone saved or applied for.",
+    "FIND_USER": "Name, email or number",
+    "NO_USER": "No account found.",
+    "NO_NAME": "Account {{ id }}",
+    "USER": "User",
+    "PLAN": "Plan",
+    "PLAN_PRO": "Pro",
+    "PLAN_FREE": "Free",
+    "JOINED": "Joined",
+    "SIGNED_IN": "Last sign in",
+    "SIGNED_OUT": "signed out",
+    "AGENT_USED": "Agent used",
+    "COL_APPLICATIONS": "Applications",
+    "COL_JOBS": "Saved",
+    "COL_SEARCHES": "Searches"
   }
 }

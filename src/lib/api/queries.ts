@@ -15,6 +15,7 @@ import {
   jobTranslation,
   getMe as fetchMe,
   adminStats,
+  adminUsers,
   getSalaries as fetchSalaries,
   importCollections,
   jobFacets,
@@ -177,18 +178,27 @@ export function preloadFeature(id: FeatureId, pathname: string) {
   void getSalaries(kind, "", "", "");
 }
 
-/** The operator's numbers, null for everybody else. */
-export const getAdminStats = query(async () => {
-  "use server";
+/** Null for everybody but the operator. */
+async function forOperator<T>(read: () => Promise<T>) {
   if (!hasSession()) return null;
   try {
-    return await adminStats();
+    return await read();
   } catch (error) {
     if (error instanceof ApiError && [401, 404].includes(error.status))
       return null;
     throw error;
   }
+}
+
+export const getAdminStats = query(async () => {
+  "use server";
+  return forOperator(adminStats);
 }, "admin-stats");
+
+export const getAdminUsers = query(async () => {
+  "use server";
+  return forOperator(adminUsers);
+}, "admin-users");
 
 /** The signed in user, null for visitors, whose pages then open without the API too. */
 export async function readMe() {

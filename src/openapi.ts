@@ -161,6 +161,32 @@ export interface AdminStats {
   watch: Watch;
 }
 
+/**
+ * One account with how much it uses the site, never with what it saved, searched or applied for.
+ */
+export interface AdminUser {
+  admin: boolean;
+  /** @nullable */
+  agent_at?: string | null;
+  applications: number;
+  created_at: string;
+  /** @nullable */
+  email?: string | null;
+  id: number;
+  /** @nullable */
+  name?: string | null;
+  pro: boolean;
+  /** `google`, `github`, `discord`. */
+  providers: string[];
+  saved_jobs: number;
+  saved_searches: number;
+  /**
+   * None once the session ended or ran out.
+   * @nullable
+   */
+  signed_in_at?: string | null;
+}
+
 export interface AgentToken {
   created_at: string;
   id: number;
@@ -1331,6 +1357,22 @@ export const adminStats = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<AdminStats> => {
   return apiFetch<AdminStats>(getAdminStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getAdminUsersUrl = () => {
+  return `/v1/admin/users`;
+};
+
+/**
+ * @summary The newest accounts, for the operator only.
+ */
+export const adminUsers = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<AdminUser[]> => {
+  return apiFetch<AdminUser[]>(getAdminUsersUrl(), {
     ...options,
     method: "GET",
   });
