@@ -156,7 +156,16 @@ export function UsersTable() {
                         </span>
                       }
                     >
-                      {(at) => <>{ago(at(), locale())}</>}
+                      {(at) => (
+                        <>
+                          {ago(at(), locale())}
+                          <Show when={user().agent_version}>
+                            <span class="ml-1.5 text-[13px] text-muted-foreground">
+                              {user().agent_version}
+                            </span>
+                          </Show>
+                        </>
+                      )}
                     </Show>
                   </td>
                   <For each={ADMIN_USER_COLUMNS}>

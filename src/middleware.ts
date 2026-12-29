@@ -102,7 +102,7 @@ const agentProxy: StartMiddleware = async (event, next) => {
   if (!target) return next();
   const request = event.request;
   const headers = new Headers({ accept: "application/json" });
-  for (const name of ["authorization", "content-type"]) {
+  for (const name of ["authorization", "content-type", "user-agent"]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }

@@ -223,6 +223,11 @@ export interface AdminUser {
   admin: boolean;
   /** @nullable */
   agent_at?: string | null;
+  /**
+   * The version of the agent used last.
+   * @nullable
+   */
+  agent_version?: string | null;
   applications: number;
   created_at: string;
   /** @nullable */
