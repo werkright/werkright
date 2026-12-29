@@ -828,7 +828,7 @@
     "DESKTOP_BUTTON": "Download",
     "OTHERS_TITLE": "Claude Code, Codex and others",
     "NOTE_LIMITS_TITLE": "What the free plan holds",
-    "NOTE_LIMITS_TEXT": "Within 24 hours your agent can send two applications, open the forms of 10 jobs and read 1,000 jobs, on your account's first day 300. Your settings show how much is used and when it goes on."
+    "NOTE_LIMITS_TEXT": "Within 24 hours your agent can send two applications, open the forms of 10 jobs and read 1,000 jobs. Your settings show how much is used and when it goes on."
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Not saved, please try again.",

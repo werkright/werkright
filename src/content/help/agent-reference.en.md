@@ -45,7 +45,7 @@ Once a day the agent looks for the number of the newest version. `werkright stat
 - One application at a time.
 - Two applications within 24 hours in the free plan, without a limit in [Pro](/pricing).
 - Forms of 10 different jobs within 24 hours in the free plan, of 100 in Pro. Opening the same form again does not count. This keeps programs from copying our instructions.
-- 1,000 job reads within 24 hours, on an account's first day 300. An ad counts one, a search counts one for every 20 jobs it goes through.
+- 1,000 job reads within 24 hours. An ad counts one, a search counts one for every 20 jobs it goes through.
 - What is used and when it goes on is in your [settings](/settings) under Plan. You can also ask your assistant.
 - An approval page waits 15 minutes for you.
 - A second application to the same job is refused unless you ask for it.
