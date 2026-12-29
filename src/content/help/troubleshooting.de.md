@@ -28,7 +28,9 @@ Dann kennen wir das Formular noch nicht. Wir zählen, nach welchen Websites gefr
 
 Der Agent öffnet die Seite in seinem eigenen Fenster. Melde dich dort einmal selbst an. Beim nächsten Mal bist du noch angemeldet.
 
-## Zwei Bewerbungen sind verbraucht
+## Ein Limit ist aufgebraucht
+
+In deinen [Einstellungen](/settings) unter Tarif steht, wie viel verbraucht ist und wann wieder Platz ist.
 
 Kostenlos sind zwei Bewerbungen über den Agent innerhalb von 24 Stunden. Probeläufe zählen nicht. Du kannst dich immer auch selbst bewerben, oder sieh dir die [Preise](/pricing) an.
 

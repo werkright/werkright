@@ -1063,6 +1063,38 @@ export interface Page {
 }
 
 /**
+ * How much of a limit is used.
+ */
+export interface Use {
+  /**
+   * When there is room again, only while the limit is used up and time gives it back.
+   * @nullable
+   */
+  again_at?: string | null;
+  /**
+   * None without a limit.
+   * @minimum 0
+   * @nullable
+   */
+  max?: number | null;
+  /** @minimum 0 */
+  used: number;
+}
+
+/**
+ * What the account used of each limit, the daily ones in the running 24 hours.
+ */
+export interface Usage {
+  /** Applications sent through the agent. */
+  applies: Use;
+  /** Different jobs whose forms the agent opened. */
+  forms: Use;
+  /** Jobs the agent read, a search counts one for every 20 it goes through. */
+  reads: Use;
+  searches: Use;
+}
+
+/**
  * The user's plan and what it still allows. A limit of none means there is none.
  */
 export interface Plan {
@@ -1100,6 +1132,7 @@ export interface Plan {
    * @nullable
    */
   status?: string | null;
+  usage: Usage;
 }
 
 /**

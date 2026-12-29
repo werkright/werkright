@@ -12,6 +12,7 @@ import {
   Seniority,
   Workplace,
   type SuspectKind,
+  type Usage,
 } from "@/openapi";
 import type { Fit } from "@/lib/match/rate";
 import type { LegalSection, NavItem, Theme } from "@/lib/types";
@@ -990,7 +991,17 @@ export const PLAN_ROWS: {
     free: "PLAN.SEARCHES_FREE",
     pro: "PLAN.UNLIMITED",
   },
+  { label: "PLAN.ROW_FORMS", free: "PLAN.FORMS_FREE", pro: "PLAN.FORMS_PRO" },
+  { label: "PLAN.ROW_READS", free: "PLAN.READS", pro: "PLAN.READS" },
   { label: "PLAN.ROW_MAIL", free: "PLAN.MAIL_FREE", pro: "PLAN.MAIL_PRO" },
+];
+
+/** The limits an account sees its use of. */
+export const USAGE_ROWS: { id: keyof Usage; label: MessageKey }[] = [
+  { id: "applies", label: "PLAN.ROW_APPLY" },
+  { id: "forms", label: "PLAN.ROW_FORMS" },
+  { id: "reads", label: "PLAN.ROW_READS" },
+  { id: "searches", label: "PLAN.ROW_SEARCHES" },
 ];
 
 /** What people ask before they pay, in this order. */
@@ -1260,6 +1271,7 @@ export const AGENT_FORMS = [
 
 export const AGENT_NOTES: { title: MessageKey; text: MessageKey }[] = [
   { title: "GET_AGENT.NOTE_SEND_TITLE", text: "GET_AGENT.NOTE_SEND_TEXT" },
+  { title: "GET_AGENT.NOTE_LIMITS_TITLE", text: "GET_AGENT.NOTE_LIMITS_TEXT" },
   { title: "GET_AGENT.NOTE_DATA_TITLE", text: "GET_AGENT.NOTE_DATA_TEXT" },
   {
     title: "GET_AGENT.NOTE_CAPTCHA_TITLE",

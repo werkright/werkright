@@ -28,7 +28,9 @@ Then we do not know the form yet. We count which sites are asked for and see wha
 
 The agent opens the site in its own window. Sign in there once by hand. It stays signed in for the next time.
 
-## Two applications are used up
+## A limit is used up
+
+Your [settings](/settings) show under Plan how much is used and when there is room again.
 
 The free plan includes two applications through the agent within 24 hours. Dry runs do not count. You can always apply yourself, or see [Pricing](/pricing).
 

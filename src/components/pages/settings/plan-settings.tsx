@@ -9,6 +9,7 @@ import {
   createSignal,
 } from "solid-js";
 import { env } from "virtual:solid-env/client";
+import { PlanUsage } from "@/components/elements/collections/plan-usage";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -94,6 +95,17 @@ export function PlanSettings(props: { code: string }) {
       </div>
       <Errored fallback={<p class="text-[13px]/5">{t("PLAN.FAILED")}</p>}>
         <Loading fallback={null}>
+          <Show when={plan()?.usage}>
+            {(usage) => (
+              <div class="mb-4 border-t pt-4">
+                <h3 class="text-[13px]/5 font-semibold">{t("PLAN.USAGE")}</h3>
+                <p class="mb-3 text-[13px]/5 text-muted-foreground">
+                  {t("PLAN.USAGE_TEXT")}
+                </p>
+                <PlanUsage usage={usage()} />
+              </div>
+            )}
+          </Show>
           <Switch>
             <Match when={!collections.me()}>
               <SettingsRow

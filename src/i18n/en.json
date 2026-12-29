@@ -826,7 +826,9 @@
     "DESKTOP_TITLE": "Claude Desktop, no terminal",
     "DESKTOP_TEXT": "Download the file, open it and confirm the installation in Claude. Then write “Connect {{ app }}” and approve it in your browser.",
     "DESKTOP_BUTTON": "Download",
-    "OTHERS_TITLE": "Claude Code, Codex and others"
+    "OTHERS_TITLE": "Claude Code, Codex and others",
+    "NOTE_LIMITS_TITLE": "What the free plan holds",
+    "NOTE_LIMITS_TEXT": "Within 24 hours your agent can send two applications, open the forms of 10 jobs and read 1,000 jobs, on your account's first day 300. Your settings show how much is used and when it goes on."
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Not saved, please try again.",
@@ -887,7 +889,17 @@
     "INVITE_USE": "Start free Pro",
     "INVITE_REFUSED": "This invitation is no longer valid, or your account has or had Pro already.",
     "INVITE_SIGN_IN": "Sign in to use your invitation.",
-    "GIFT": "Free until {{ date }} through your invitation. It ends by itself, nothing is charged."
+    "GIFT": "Free until {{ date }} through your invitation. It ends by itself, nothing is charged.",
+    "ROW_FORMS": "Jobs whose form your agent opens",
+    "FORMS_FREE": "10 a day",
+    "FORMS_PRO": "100 a day",
+    "ROW_READS": "Jobs your agent reads",
+    "READS": "1,000 a day",
+    "USAGE": "Your limits",
+    "USAGE_TEXT": "Applications, forms and job reads count for 24 hours each. A search counts one read for every 20 jobs it goes through.",
+    "USED": "{{ n }} of {{ max }}",
+    "AGAIN": "Used up. There is room again {{ when }}.",
+    "FULL": "Full. Delete one to save another."
   },
   "DECLARATION": {
     "CANCEL_LINK": "Cancel contracts here",

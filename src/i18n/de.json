@@ -826,7 +826,9 @@
     "DESKTOP_TITLE": "Claude Desktop, ohne Terminal",
     "DESKTOP_TEXT": "Lade die Datei herunter, öffne sie und bestätige die Installation in Claude. Schreib dann „Verbinde {{ app }}“ und bestätige es in deinem Browser.",
     "DESKTOP_BUTTON": "Herunterladen",
-    "OTHERS_TITLE": "Claude Code, Codex und andere"
+    "OTHERS_TITLE": "Claude Code, Codex und andere",
+    "NOTE_LIMITS_TITLE": "Was der kostenlose Tarif enthält",
+    "NOTE_LIMITS_TEXT": "In 24 Stunden kann dein Agent zwei Bewerbungen senden, die Formulare von 10 Jobs öffnen und 1.000 Jobs lesen, am ersten Tag deines Kontos 300. In den Einstellungen siehst du, wie viel verbraucht ist und wann es weitergeht."
   },
   "COLLECTIONS": {
     "NOT_SAVED": "Nicht gespeichert, bitte versuche es noch einmal.",
@@ -887,7 +889,17 @@
     "INVITE_USE": "Pro kostenlos starten",
     "INVITE_REFUSED": "Diese Einladung gilt nicht mehr, oder dein Konto hat oder hatte Pro schon.",
     "INVITE_SIGN_IN": "Melde dich an, um deine Einladung zu nutzen.",
-    "GIFT": "Kostenlos bis {{ date }} durch deine Einladung. Endet von selbst, es wird nichts abgebucht."
+    "GIFT": "Kostenlos bis {{ date }} durch deine Einladung. Endet von selbst, es wird nichts abgebucht.",
+    "ROW_FORMS": "Jobs, deren Formular dein Agent öffnet",
+    "FORMS_FREE": "10 am Tag",
+    "FORMS_PRO": "100 am Tag",
+    "ROW_READS": "Jobs, die dein Agent liest",
+    "READS": "1.000 am Tag",
+    "USAGE": "Deine Limits",
+    "USAGE_TEXT": "Bewerbungen, Formulare und gelesene Jobs zählen jeweils 24 Stunden. Eine Suche zählt einmal je 20 Jobs, die sie durchgeht.",
+    "USED": "{{ n }} von {{ max }}",
+    "AGAIN": "Aufgebraucht. Platz ist wieder {{ when }}.",
+    "FULL": "Voll. Lösche eine, um eine neue zu speichern."
   },
   "DECLARATION": {
     "CANCEL_LINK": "Verträge hier kündigen",
