@@ -1426,3 +1426,6 @@ export const SUSPECT_LABELS: Record<SuspectKind, MessageKey> = {
 /** What an invitation to Pro starts with in the dashboard, and the most the API takes. */
 export const INVITE_SEATS = { start: 1, max: 100 };
 export const INVITE_DAYS = { start: 90, max: 366 };
+
+/** Set once the note for early users was closed in this browser. */
+export const EARLY_OFFER_STORAGE_KEY = "early_offer_closed";

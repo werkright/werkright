@@ -1,6 +1,7 @@
 import { useNavigate } from "@solidjs/router";
 import { For, Show, createMemo, createSignal } from "solid-js";
 import { AccountAside } from "@/components/elements/collections/account-aside";
+import { EarlyOffer } from "@/components/elements/collections/early-offer";
 import { EmptyState } from "@/components/elements/feedback/empty-state";
 import { ConfirmAction } from "@/components/elements/feedback/confirm-action";
 import { AppPage } from "@/components/layout/app/app-page";
@@ -137,6 +138,7 @@ export default function Applications() {
 
   return (
     <AppPage aside={collections.me() ? <AccountAside /> : undefined}>
+      <EarlyOffer />
       <Show
         when={all().length}
         fallback={

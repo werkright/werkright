@@ -1047,6 +1047,11 @@ export interface OccupationPay {
   related: OccupationRow[];
 }
 
+export interface Offer {
+  code: string;
+  days: number;
+}
+
 export interface Page {
   /** `total` is a lower bound, the count stopped before the last match. */
   capped: boolean;
@@ -1121,6 +1126,7 @@ export interface Plan {
    * @nullable
    */
   gift_until?: string | null;
+  offer?: Offer | null;
   /**
    * The end of the paid month, the next one is charged then unless `ends_at` is set.
    * @nullable
