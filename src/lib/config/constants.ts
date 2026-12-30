@@ -1148,6 +1148,11 @@ export const SOCIAL_LINKS: { name: string; icon: string; url: string }[] = [
     icon: "icon-[logos--youtube-icon]",
     url: "https://www.youtube.com/@werkright",
   },
+  {
+    name: "Mastodon",
+    icon: "icon-[logos--mastodon-icon]",
+    url: "https://mastodon.social/@werkright",
+  },
 ];
 
 /** The agent's repository under the GitHub organisation. */
