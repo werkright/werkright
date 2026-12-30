@@ -1,5 +1,8 @@
+import { Meta } from "@solidjs/meta";
 import type { RouteDefinition } from "@solidjs/router";
 import { Show, createMemo } from "solid-js";
+import { env } from "virtual:solid-env/client";
+import { ogUrl } from "@/og/links";
 import SalaryRange from "@/components/elements/salary/salary-range";
 import { OccupationOverview } from "@/components/pages/salaries/occupation-overview";
 import { SalarySearch } from "@/components/pages/salaries/salary-search";
@@ -46,6 +49,16 @@ export default function Salaries() {
         </>
       }
     >
+      <Show when={result().range}>
+        <Meta
+          property="og:image"
+          content={ogUrl(
+            "salary",
+            { ...search(), locale: locale() },
+            env.VITE_SITE_URL,
+          )}
+        />
+      </Show>
       <SalarySearch
         kind={search().kind}
         q={search().q}

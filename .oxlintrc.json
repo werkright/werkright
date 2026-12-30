@@ -56,7 +56,9 @@
         "solid/reactivity": "off",
         "solid/components-return-once": "off",
         "solid/style-prop": "off",
-        "solid/imports": "off"
+        "solid/imports": "off",
+        "solid/prefer-for": "off",
+        "solid/no-react-specific-props": "off"
       }
     },
     {

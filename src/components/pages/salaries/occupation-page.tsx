@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { formatDay, money } from "@/lib/utils/format";
 import { JobKind, type Figure, type OccupationPay } from "@/openapi";
+import { ogUrl } from "@/og/links";
 import { PayTable } from "./pay-table";
 
 /** Salaries a year, Austria pays holiday and Christmas pay as a 13th and 14th. */
@@ -73,6 +74,18 @@ export function OccupationPage(props: {
     >
       <Title>{`${title()} · ${env.VITE_APP_NAME}`}</Title>
       <Meta property="og:title" content={title()} />
+      <Meta
+        property="og:image"
+        content={ogUrl(
+          "occupation",
+          {
+            id: props.occupation.id,
+            country: props.data.country,
+            locale: locale(),
+          },
+          env.VITE_SITE_URL,
+        )}
+      />
       <Meta name="description" content={description()} />
       <Meta property="og:description" content={description()} />
       <Link
