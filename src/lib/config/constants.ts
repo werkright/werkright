@@ -1149,6 +1149,11 @@ export const SOCIAL_LINKS: { name: string; icon: string; url: string }[] = [
     url: "https://www.youtube.com/@werkright",
   },
   {
+    name: "Instagram",
+    icon: "icon-[logos--instagram-icon]",
+    url: "https://www.instagram.com/werkright/",
+  },
+  {
     name: "Mastodon",
     icon: "icon-[logos--mastodon-icon]",
     url: "https://mastodon.social/@werkright",
