@@ -1131,6 +1131,25 @@ export const FOOTER_COLUMNS: { title: MessageKey; links: NavItem[] }[] = [
   { title: "FOOTER.LEGAL", links: LEGAL_NAV },
 ];
 
+/** Our accounts elsewhere, the footer links them beside GitHub. */
+export const SOCIAL_LINKS: { name: string; icon: string; url: string }[] = [
+  {
+    name: "Discord",
+    icon: "icon-[logos--discord-icon]",
+    url: "https://discord.gg/psn8V8gNKk",
+  },
+  {
+    name: "Telegram",
+    icon: "icon-[logos--telegram]",
+    url: "https://t.me/werkright",
+  },
+  {
+    name: "YouTube",
+    icon: "icon-[logos--youtube-icon]",
+    url: "https://www.youtube.com/@werkright",
+  },
+];
+
 /** The agent's repository under the GitHub organisation. */
 export const AGENT_REPO = "werkright-agent";
 
