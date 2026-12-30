@@ -51,6 +51,15 @@
   },
   "overrides": [
     {
+      "files": ["src/og/**"],
+      "rules": {
+        "solid/reactivity": "off",
+        "solid/components-return-once": "off",
+        "solid/style-prop": "off",
+        "solid/imports": "off"
+      }
+    },
+    {
       "files": ["src/components/ui/**"],
       "rules": {
         "better-tailwindcss/enforce-canonical-classes": "off"

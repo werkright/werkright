@@ -14,6 +14,7 @@ import { getJob } from "@/lib/api/queries";
 import { MARKET_CODES } from "@/lib/config/constants";
 import { formatDay } from "@/lib/utils/format";
 import { jobParam, jobPath } from "@/lib/utils/slug";
+import { ogUrl } from "@/og/links";
 import { titles } from "@/lib/utils/translation";
 
 type DetailPath = "/jobs/:id" | "/freelance/:id";
@@ -43,6 +44,14 @@ export function JobPage(props: { param: string; path: DetailPath }) {
     <AppPage aside={<JobTools job={job()} />}>
       <Title>{`${title()} · ${env.VITE_APP_NAME}`}</Title>
       <Meta property="og:title" content={title()} />
+      <Meta
+        property="og:image"
+        content={ogUrl(
+          "job",
+          { id: job().id, locale: locale() },
+          env.VITE_SITE_URL,
+        )}
+      />
       <Meta name="description" content={summary()} />
       <Meta property="og:description" content={summary()} />
       {/* Every ad of a group points search engines at its lead ad. */}

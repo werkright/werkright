@@ -8,6 +8,8 @@ import { fontless } from "fontless";
 export default defineConfig({
   plugins: [
     solid({
+      // Share images are drawn from plain elements (ogwrap), not from Solid components.
+      exclude: /\/src\/og\//,
       // dist/server/server.js exports handleRequest, scripts/compile.ts serves it with Bun.serve.
       start: {
         middleware: "./src/middleware.ts",
@@ -62,5 +64,7 @@ export default defineConfig({
   ],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   server: { port: 3000 },
+  // Only src/og still holds JSX when it gets here, Solid compiles its own.
+  oxc: { jsx: { runtime: "automatic", importSource: "ogwrap" } },
   build: { target: "esnext", assetsInlineLimit: 0 },
 });

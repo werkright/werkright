@@ -42,3 +42,12 @@ export async function apiFetch<T>(url: string, init: RequestInit): Promise<T> {
   // 204 answers have no body.
   return JSON.parse((await res.text()) || "null");
 }
+
+/** An employer's logo from the API, null when it does not answer in time. */
+export async function logoData(hash: string): Promise<Uint8Array | null> {
+  const base = v.parse(schema.server.WR_API_URL, process.env.WR_API_URL);
+  const res = await fetch(`${base}/logos/${encodeURIComponent(hash)}.png`, {
+    signal: AbortSignal.timeout(3000),
+  }).catch(() => null);
+  return res?.ok ? res.bytes() : null;
+}
