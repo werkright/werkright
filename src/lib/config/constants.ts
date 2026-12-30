@@ -1153,6 +1153,16 @@ export const SOCIAL_LINKS: { name: string; icon: string; url: string }[] = [
     icon: "icon-[logos--mastodon-icon]",
     url: "https://mastodon.social/@werkright",
   },
+  {
+    name: "Bluesky",
+    icon: "icon-[logos--bluesky]",
+    url: "https://bsky.app/profile/werkright.bsky.social",
+  },
+  {
+    name: "X",
+    icon: "icon-[logos--x] dark:invert",
+    url: "https://x.com/werkright",
+  },
 ];
 
 /** The agent's repository under the GitHub organisation. */
