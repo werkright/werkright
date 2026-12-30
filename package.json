@@ -28,7 +28,7 @@
     "mammoth": "^1.13.1",
     "micromark": "^4.0.3",
     "micromark-extension-gfm-table": "^2.1.2",
-    "ogwrap": "^0.1.0",
+    "ogwrap": "^0.3.0",
     "pdfjs-dist": "^6.5.438",
     "solid-js": "^2.0.5",
     "temporal-polyfill": "^1.0.9",

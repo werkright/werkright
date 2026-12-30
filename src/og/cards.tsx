@@ -1,5 +1,5 @@
 /** @jsxImportSource ogwrap */
-import { card, createOg } from "ogwrap";
+import { Brand, Col, Frame, Row, Text, Title, card, createOg } from "ogwrap";
 import { env } from "virtual:solid-env/client";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?inline";
 import interLatinExt from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?inline";
@@ -35,18 +35,7 @@ import { OG_LINKS } from "./links";
 
 const bytes = (dataUrl: string) =>
   Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
-const dataUrl = (type: string, data: string | Uint8Array) =>
-  `data:${type};base64,${Buffer.from(data).toString("base64")}`;
-
-const ICON = dataUrl("image/svg+xml", icon);
 const INK = "#0a0a0a";
-const MUTED = "#5b635b";
-const LEAF = "#1c8f4e";
-const MINT = "#ecffe0";
-
-/** Long titles get smaller letters before they are cut after three lines. */
-const titleSize = (length: number) =>
-  length > 90 ? 52 : length > 55 ? 60 : 72;
 
 const localeOf = (value: string | undefined): Locale =>
   value === "de" ? "de" : "en";
@@ -56,23 +45,6 @@ const orNull = (error: unknown) => {
   if (error instanceof Error && error.message === NOT_FOUND) return null;
   throw error;
 };
-
-function Brand(props: { size: number }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: props.size / 4 }}>
-      <img src={ICON} width={props.size} height={props.size} />
-      <span
-        style={{
-          fontFamily: "Titillium Web",
-          fontWeight: 700,
-          fontSize: props.size * 0.75,
-        }}
-      >
-        {env.VITE_APP_NAME}
-      </span>
-    </div>
-  );
-}
 
 /** The figure to show, what the ad states before our estimate, and what it is called. */
 function payOf(job: Job, locale: Locale) {
@@ -99,9 +71,13 @@ function payOf(job: Job, locale: Locale) {
   };
 }
 
-function JobCard(props: { job: Job; logo: string | null; locale: Locale }) {
+function JobCard(props: {
+  job: Job;
+  logo: string | null;
+  locale: Locale;
+  accent: string;
+}) {
   const { t } = mailContext(props.locale);
-  const title = titles(props.job, props.locale).shown;
   const pay = payOf(props.job, props.locale);
   const facts = [
     props.job.locations.find(Boolean),
@@ -111,35 +87,9 @@ function JobCard(props: { job: Job; logo: string | null; locale: Locale }) {
     (fact, i, all) => fact && all.findIndex((other) => other === fact) === i,
   );
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        width: "100%",
-        height: "100%",
-        padding: "56px 64px",
-        backgroundColor: MINT,
-        color: INK,
-        fontFamily: "Inter",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 40,
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 20,
-            minWidth: 0,
-          }}
-        >
+    <Frame>
+      <Row justify="between" gap={40}>
+        <Row gap={20} style={{ minWidth: 0 }}>
           {props.logo && (
             <img
               src={props.logo}
@@ -153,40 +103,31 @@ function JobCard(props: { job: Job; logo: string | null; locale: Locale }) {
               }}
             />
           )}
-          <span style={{ fontSize: 34, fontWeight: 600, lineClamp: 1 }}>
+          <Text size={34} bold lines={1}>
             {props.job.company}
-          </span>
-        </div>
-        <Brand size={52} />
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <span
-          style={{
-            fontFamily: "Titillium Web",
-            fontWeight: 700,
-            fontSize: titleSize(title.length),
-            lineHeight: 1.12,
-            letterSpacing: "-0.01em",
-            lineClamp: 3,
-          }}
-        >
-          {title}
-        </span>
-        <span style={{ fontSize: 30, color: MUTED, lineClamp: 1 }}>
+          </Text>
+        </Row>
+        <Brand size={56} />
+      </Row>
+      <Col gap={20}>
+        <Title>{titles(props.job, props.locale).shown}</Title>
+        <Text size={30} muted lines={1}>
           {facts.join(" · ")}
-        </span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-        {pay && <span style={{ fontSize: 26, color: MUTED }}>{pay.label}</span>}
+        </Text>
+      </Col>
+      <Col gap={4}>
         {pay && (
-          <span
-            style={{ fontSize: 46, fontWeight: 700, color: LEAF, lineClamp: 1 }}
-          >
-            {pay.figure}
-          </span>
+          <Text size={26} muted>
+            {pay.label}
+          </Text>
         )}
-      </div>
-    </div>
+        {pay && (
+          <Text size={46} bold color={props.accent} lines={1}>
+            {pay.figure}
+          </Text>
+        )}
+      </Col>
+    </Frame>
   );
 }
 
@@ -199,6 +140,7 @@ function PayCard(props: {
   count: number;
   currency: string;
   locale: Locale;
+  accent: string;
 }) {
   const { t } = mailContext(props.locale);
   const keys = SALARY_KIND_KEYS[props.kind];
@@ -216,53 +158,28 @@ function PayCard(props: {
     { label: t("SALARIES.HIGH"), value: amount(range.p90) },
   ];
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        width: "100%",
-        height: "100%",
-        padding: "56px 64px",
-        backgroundColor: MINT,
-        color: INK,
-        fontFamily: "Inter",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          gap: 40,
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-          <span
-            style={{
-              fontFamily: "Titillium Web",
-              fontWeight: 700,
-              fontSize: props.title.length > 28 ? 46 : 58,
-              lineHeight: 1.12,
-              lineClamp: 2,
-            }}
-          >
-            {props.title}
-          </span>
-          <span style={{ fontSize: 30, color: MUTED }}>{props.place}</span>
-        </div>
-        <Brand size={52} />
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <span style={{ fontSize: 28, color: MUTED }}>{t(keys.median)}</span>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-          <span style={{ fontSize: 104, fontWeight: 800, color: LEAF }}>
+    <Frame>
+      <Row justify="between" align="start" gap={40}>
+        <Col gap={0} style={{ minWidth: 0 }}>
+          <Title size={props.title.length > 28 ? 46 : 58}>{props.title}</Title>
+          <Text size={30} muted>
+            {props.place}
+          </Text>
+        </Col>
+        <Brand size={56} />
+      </Row>
+      <Col gap={0}>
+        <Text muted>{t(keys.median)}</Text>
+        <Row align="baseline" gap={18}>
+          <Text size={104} bold color={props.accent}>
             {amount(range.median)}
-          </span>
-          <span style={{ fontSize: 34, color: MUTED }}>{t(keys.per)}</span>
-        </div>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          </Text>
+          <Text size={34} muted>
+            {t(keys.per)}
+          </Text>
+        </Row>
+      </Col>
+      <Col gap={18}>
         <div
           style={{
             display: "flex",
@@ -296,26 +213,27 @@ function PayCard(props: {
             }}
           />
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <Row justify="between">
           {ends.map((end, i) => (
-            <div
+            <Col
               key={end.label}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: ["flex-start", "center", "flex-end"][i],
-              }}
+              gap={0}
+              align={i === 0 ? "start" : i === 1 ? "center" : "end"}
             >
-              <span style={{ fontSize: 24, color: MUTED }}>{end.label}</span>
-              <span style={{ fontSize: 30, fontWeight: 600 }}>{end.value}</span>
-            </div>
+              <Text size={24} muted>
+                {end.label}
+              </Text>
+              <Text size={30} bold>
+                {end.value}
+              </Text>
+            </Col>
           ))}
-        </div>
-      </div>
-      <span style={{ fontSize: 24, color: MUTED }}>
+        </Row>
+      </Col>
+      <Text size={24} muted>
         {t(keys.basedOn, { n: props.count.toLocaleString(props.locale) })}
-      </span>
-    </div>
+      </Text>
+    </Frame>
   );
 }
 
@@ -327,40 +245,33 @@ export const og = createOg({
   // The container has 256 MB.
   cacheBytes: 8 * 1024 * 1024,
   concurrency: 1,
-  takumi: {
-    fonts: [
-      { name: "Inter", data: bytes(interLatin) },
-      { name: "Inter", data: bytes(interLatinExt) },
-      { name: "Titillium Web", weight: 700, data: bytes(titilliumLatin) },
-      { name: "Titillium Web", weight: 700, data: bytes(titilliumLatinExt) },
-    ],
+  brand: {
+    name: env.VITE_APP_NAME,
+    logo: icon,
+    accent: "#1c8f4e",
+    light: { background: "#ecffe0", text: INK, muted: "#5b635b" },
   },
+  fonts: {
+    sans: [bytes(interLatin), bytes(interLatinExt)],
+    display: [bytes(titilliumLatin), bytes(titilliumLatinExt)],
+  },
+  themes: ["light"],
+  locales: ["en", "de"],
   cards: {
     brand: card({
-      params: [],
       draw: () => (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-            height: "100%",
-            backgroundColor: MINT,
-            color: INK,
-          }}
-        >
-          <Brand size={140} />
-        </div>
+        <Frame align="center" justify="center">
+          <Brand size={160} />
+        </Frame>
       ),
     }),
     /** The salary search. Without enough jobs there is no card, so nobody puts any words they like on it. */
     salary: card({
-      params: ["q", "kind", "country", "currency", "locale"],
-      draw: async (params) => {
+      params: ["q", "kind", "country", "currency"],
+      data: async ({ params, locale: asked }) => {
         const kind =
           params.kind === JobKind.freelance ? JobKind.freelance : JobKind.job;
-        const locale = localeOf(params.locale);
+        const locale = localeOf(asked);
         const { t } = mailContext(locale);
         const country = payCountryByCode(params.country ?? "");
         const pay = await getSalaries({
@@ -371,23 +282,22 @@ export const og = createOg({
         });
         if (!pay.range) return null;
         const place = country ? t(country.key) : t("FILTER.ALL");
-        return (
-          <PayCard
-            title={params.q || place}
-            place={params.q ? place : ""}
-            kind={kind}
-            range={pay.range}
-            count={pay.count}
-            currency={pay.currency}
-            locale={locale}
-          />
-        );
+        return {
+          title: params.q || place,
+          place: params.q ? place : "",
+          kind,
+          range: pay.range,
+          count: pay.count,
+          currency: pay.currency,
+          locale,
+        };
       },
+      draw: (input) => <PayCard {...input.data} accent={input.colors.accent} />,
     }),
     occupation: card({
-      params: ["id", "country", "locale"],
-      draw: async (params) => {
-        const locale = localeOf(params.locale);
+      params: ["id", "country"],
+      data: async ({ params, locale: asked }) => {
+        const locale = localeOf(asked);
         const occupation = occupationById(params.id ?? "");
         const country = payCountryByCode(params.country ?? "");
         if (!OCCUPATION_PAGES || !occupation || !country) return null;
@@ -395,35 +305,35 @@ export const og = createOg({
           country: country.code,
         }).catch(orNull);
         if (!pay) return null;
-        return (
-          <PayCard
-            title={occupation.name[locale]}
-            place={mailContext(locale).t(country.key)}
-            kind={JobKind.job}
-            range={pay.pay.range}
-            count={pay.pay.ads}
-            currency={pay.currency}
-            locale={locale}
-          />
-        );
+        return {
+          title: occupation.name[locale],
+          place: mailContext(locale).t(country.key),
+          kind: JobKind.job,
+          range: pay.pay.range,
+          count: pay.pay.ads,
+          currency: pay.currency,
+          locale,
+        };
       },
+      draw: (input) => <PayCard {...input.data} accent={input.colors.accent} />,
     }),
     job: card({
-      params: ["id", "locale"],
-      draw: async (params) => {
+      params: ["id"],
+      data: async ({ params, locale: asked }) => {
         const id = Number(params.id);
         if (!Number.isSafeInteger(id) || id <= 0) return null;
         const job = await getJob(id).catch(orNull);
         if (!job) return null;
         const logo = job.logo ? await logoData(job.logo) : null;
-        return (
-          <JobCard
-            job={job}
-            logo={logo && dataUrl("image/png", logo)}
-            locale={localeOf(params.locale)}
-          />
-        );
+        return {
+          job,
+          logo:
+            logo &&
+            `data:image/png;base64,${Buffer.from(logo).toString("base64")}`,
+          locale: localeOf(asked),
+        };
       },
+      draw: (input) => <JobCard {...input.data} accent={input.colors.accent} />,
     }),
   },
 });
