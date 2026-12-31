@@ -1154,6 +1154,11 @@ export const SOCIAL_LINKS: { name: string; icon: string; url: string }[] = [
     url: "https://www.instagram.com/werkright/",
   },
   {
+    name: "TikTok",
+    icon: "icon-[logos--tiktok-icon] dark:invert dark:hue-rotate-180",
+    url: "https://www.tiktok.com/@werkright",
+  },
+  {
     name: "Mastodon",
     icon: "icon-[logos--mastodon-icon]",
     url: "https://mastodon.social/@werkright",
