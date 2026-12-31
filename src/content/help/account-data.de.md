@@ -20,6 +20,6 @@ Unter [Einstellungen](/settings) im Bereich Tarif oder ohne Anmeldung auf der Se
 
 ## Daten mitnehmen oder löschen
 
-Deine Bewerbungen kannst du auf der [Seite Bewerbungen](/applications) als CSV-Datei speichern. Um dein Konto mit allem darin zu löschen, schreib uns über das [Kontaktformular](/contact) von der Adresse deines Kontos aus.
+Deine Bewerbungen kannst du auf der [Seite Bewerbungen](/applications) als CSV-Datei speichern. Dein Konto mit allem darin löschst du in den [Einstellungen](/settings). Solange sich ein bezahlter Tarif verlängert, kündige ihn dort zuerst.
 
 Der ganze Text steht in unserer [Datenschutzerklärung](/privacy).

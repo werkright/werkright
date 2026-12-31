@@ -11,6 +11,7 @@ import {
   deleteAgent,
   deleteApplication,
   deleteEvent,
+  deleteMe,
   getJob as fetchJob,
   jobTranslation,
   getMe as fetchMe,
@@ -253,6 +254,18 @@ export async function readMe() {
 }
 
 export const getMe = query(readMe, "me");
+
+/** Deletes the signed in account with everything in it, `plan` when a paid plan would go on. */
+export async function deleteAccount(): Promise<"plan" | null> {
+  "use server";
+  try {
+    await deleteMe();
+    return null;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 402) return "plan";
+    throw error;
+  }
+}
 
 /** The country a visitor's request comes from, for the VAT in the price. Cloudflare names it, Germany where it does not. */
 export const getBuyerCountry = query(async () => {

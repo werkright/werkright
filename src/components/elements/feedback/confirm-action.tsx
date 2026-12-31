@@ -20,7 +20,7 @@ export function ConfirmAction(props: {
   children: JSX.Element;
   /** The trigger's accessible name when it shows only an icon. */
   label?: string;
-  variant: "ghost" | "chip";
+  variant: "ghost" | "chip" | "destructive";
   size: "icon-sm" | "chip";
   title: string;
   text: string;

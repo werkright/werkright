@@ -4,6 +4,7 @@ import { For, Show, type ParentProps } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { useOrigin } from "@/hooks/jobs/use-back-to-list";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
+import { useTopPlaces } from "@/hooks/ui/use-top-places";
 import { LOCALES, useLocale, useT } from "@/i18n";
 import { switchLocaleHref } from "@/i18n/routing";
 import {
@@ -27,6 +28,7 @@ export default function Shell(props: ParentProps) {
   const route = useCurrentRoute();
   const origin = requestOrigin();
   useOrigin();
+  useTopPlaces();
   const landing = () => {
     const current = route.current();
     return current !== undefined && LANDING_ROUTES.includes(current);

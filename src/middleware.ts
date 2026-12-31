@@ -1,7 +1,8 @@
 import type { StartMiddleware } from "@solidjs/vite-plugin";
 import { env } from "virtual:solid-env/server";
 import { LOCALES, pickLocale } from "./i18n";
-import { LANGUAGE_COOKIE } from "./lib/config/constants";
+import { LANGUAGE_COOKIE, PAGE_SIZE } from "./lib/config/constants";
+import { admitReads } from "./server/visitors";
 import { localizedHref } from "./i18n/routing";
 import { createAPIHandler } from "filesystem-routing/api";
 import routes from "virtual:file-routes";
@@ -88,6 +89,31 @@ const authProxy: StartMiddleware = async (event, next) => {
   });
 };
 
+/** Passes a request on to the API with only the named headers. */
+async function forward(
+  request: Request,
+  target: string,
+  names: string[],
+  cookie?: string,
+) {
+  const headers = new Headers({ accept: "application/json" });
+  for (const name of names) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  if (cookie) headers.set("cookie", cookie);
+  const body =
+    request.method === "GET" || request.method === "HEAD"
+      ? undefined
+      : await request.arrayBuffer();
+  return fetch(`${env.WR_API_URL}${target}`, {
+    method: request.method,
+    headers,
+    body,
+    redirect: "manual",
+  });
+}
+
 // The user's local agent reaches its account through this site: /agent/token trades its sign in code,
 // /agent/v1/me/... carries its bearer token. Only those paths, the API stays private otherwise.
 const agentProxy: StartMiddleware = async (event, next) => {
@@ -100,21 +126,47 @@ const agentProxy: StartMiddleware = async (event, next) => {
         ? path.slice("/agent".length)
         : null;
   if (!target) return next();
+  return forward(event.request, target + url.search, [
+    "authorization",
+    "content-type",
+    "user-agent",
+  ]);
+};
+
+// The phone app. It reads jobs as a visitor does, under the same limits, and acts for its user with the session it
+// signed in for, sent as a bearer token. The page's own cookies count for nothing here.
+const APP_JOBS = /^\/v1\/jobs(?:\/facets|\/\d+(?:\/translation)?)?$/;
+const APP_READS = /^\/v1\/jobs(?:\/\d+)?$/;
+const appProxy: StartMiddleware = async (event, next) => {
+  const url = new URL(event.request.url);
+  if (!url.pathname.startsWith("/app/")) return next();
   const request = event.request;
-  const headers = new Headers({ accept: "application/json" });
-  for (const name of ["authorization", "content-type", "user-agent"]) {
-    const value = request.headers.get(name);
-    if (value) headers.set(name, value);
+  const path = url.pathname.slice("/app".length);
+  if (APP_JOBS.test(path) && request.method === "GET") {
+    if (APP_READS.test(path))
+      try {
+        await admitReads(1, request);
+      } catch {
+        return new Response(null, { status: 429 });
+      }
+    // One read is one page of the list, without the ads' texts.
+    url.searchParams.delete("texts");
+    const limit = Number(url.searchParams.get("limit")) || PAGE_SIZE;
+    url.searchParams.set("limit", String(Math.min(limit, PAGE_SIZE)));
+    return forward(request, path + url.search, []);
   }
-  const body =
-    request.method === "GET" || request.method === "HEAD"
-      ? undefined
-      : await request.arrayBuffer();
-  return fetch(`${env.WR_API_URL}${target}${url.search}`, {
-    method: request.method,
-    headers,
-    body,
-  });
+  const token = /^Bearer ([\w-]+)$/.exec(
+    request.headers.get("authorization") ?? "",
+  )?.[1];
+  const account = path === "/v1/me" || path.startsWith("/v1/me/");
+  if (!token) return new Response(null, { status: account ? 401 : 404 });
+  const cookie = `session=${token}`;
+  if (account)
+    return forward(request, path + url.search, ["content-type"], cookie);
+  if (path !== "/auth/logout" || request.method !== "POST")
+    return new Response(null, { status: 404 });
+  const ended = await forward(request, path, [], cookie);
+  return new Response(null, { status: ended.status < 400 ? 204 : 502 });
 };
 
 // Stripe's events. The API checks the signature over the exact bytes, so they pass through untouched.
@@ -179,6 +231,7 @@ export default [
   permanentJobRedirect,
   authProxy,
   agentProxy,
+  appProxy,
   stripeProxy,
   logoProxy,
   localeRedirect,

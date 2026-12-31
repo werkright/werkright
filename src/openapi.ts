@@ -1800,6 +1800,22 @@ export const getMe = async (
   });
 };
 
+export const getDeleteMeUrl = () => {
+  return `/v1/me`;
+};
+
+/**
+ * @summary Deletes the account with everything in it. 402 while a paid plan renews itself, it has to be cancelled first.
+ */
+export const deleteMe = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<void> => {
+  return apiFetch<void>(getDeleteMeUrl(), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
 export const getListAgentsUrl = () => {
   return `/v1/me/agents`;
 };

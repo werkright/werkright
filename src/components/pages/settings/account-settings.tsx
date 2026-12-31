@@ -5,6 +5,7 @@ import { useSigninHref } from "@/hooks/ui/use-signin-href";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils/cn";
 import { AgentSettings } from "./agent-settings";
+import { DeleteAccount } from "./delete-account";
 import { SettingsRow } from "./settings-row";
 
 export function AccountSettings() {
@@ -45,6 +46,7 @@ export function AccountSettings() {
             </Button>
           </SettingsRow>
           <AgentSettings />
+          <DeleteAccount />
         </>
       )}
     </Show>

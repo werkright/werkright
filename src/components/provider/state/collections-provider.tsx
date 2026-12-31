@@ -40,6 +40,7 @@ import {
   STATUSES,
 } from "@/lib/config/constants";
 import { dayStamp, today } from "@/lib/utils/format";
+import { endSession } from "@/lib/utils/session";
 import {
   ApplicationStatus,
   Direction,
@@ -720,8 +721,7 @@ export function CollectionsProvider(props: ParentProps) {
     signOut: async () => {
       setFailed(undefined);
       try {
-        const response = await fetch("/auth/logout", { method: "POST" });
-        if (!response.ok) throw new Error(response.statusText);
+        await endSession();
         window.location.assign(`/${locale()}`);
       } catch {
         setFailed("signOut");

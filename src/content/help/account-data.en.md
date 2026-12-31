@@ -20,6 +20,6 @@ Under [Settings](/settings) in the Plan section, or without signing in on the pa
 
 ## Take your data with you or delete it
 
-Your applications can be saved as a CSV file on the [applications page](/applications). To delete your account and everything in it, write to us through the [contact form](/contact) from the address of your account.
+Your applications can be saved as a CSV file on the [applications page](/applications). You delete your account and everything in it in the [settings](/settings). While a paid plan renews, cancel it there first.
 
 The full text is in our [privacy policy](/privacy).

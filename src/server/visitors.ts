@@ -120,8 +120,10 @@ function isEngine(ip: string, agent: string) {
  * Counts job reads of the visitor's address, one is a job or a page of the list, and refuses them over the limit. The
  * job data is not to be copied in bulk. In memory only, each of the two instances counts for itself.
  */
-export async function admitReads(reads = 1) {
-  const request = getRequestEvent()?.request;
+export async function admitReads(
+  reads = 1,
+  request = getRequestEvent()?.request,
+) {
   if (!request || counted.has(request)) return;
   counted.add(request);
   const headers = request.headers;
