@@ -430,6 +430,7 @@
     "CONTINUE": "Weiter"
   },
   "FOOTER": {
+    "LISTED_ON": "Gelistet bei",
     "COMMUNITY": "Community",
     "OPEN_SOURCE": "Open Source",
     "PRODUCT": "Produkt",

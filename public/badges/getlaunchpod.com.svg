@@ -1,0 +1,21 @@
+<svg width="840" height="220" viewBox="0 0 840 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="werkright badge">
+  <defs>
+    <clipPath id="logo-clip"><circle cx="92" cy="110" r="39" /></clipPath>
+  </defs>
+  <rect x="2" y="2" width="836" height="216" rx="36" fill="#FFFDFB" stroke="#1B2233" stroke-width="4" />
+  <rect x="18" y="18" width="804" height="184" rx="28" fill="#FBF7F2" />
+  <circle cx="92" cy="110" r="56" fill="#FF6B4A" opacity="0.12" />
+  <circle cx="92" cy="110" r="43" fill="#FFFFFF" stroke="#1B2233" stroke-width="4" />
+  <image href="https://werkright.com/apple-touch-icon.png" x="53" y="71" width="78" height="78" clip-path="url(#logo-clip)" preserveAspectRatio="xMidYMid slice" />
+  <text x="174" y="80" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="24" font-weight="800" fill="#1B2233">werkright</text>
+  <text x="174" y="110" font-family="Inter, sans-serif" font-size="16" fill="#637088">Job search with the pay up front</text>
+  <text x="174" y="140" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1B2233">getlaunchpod.com/product/werkright-864848</text>
+  <g transform="translate(588 52)">
+    <rect x="0" y="0" width="214" height="116" rx="26" fill="#FFFFFF" stroke="#1B2233" stroke-width="3" />
+    <text x="18" y="34" font-family="Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#637088">DR GROWTH</text>
+    <text x="18" y="68" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="34" font-weight="800" fill="#1B2233">0</text>
+    <text x="18" y="92" font-family="Inter, sans-serif" font-size="14" fill="#637088">New launch · Productivity</text>
+    <circle cx="184" cy="36" r="10" fill="#FF6B4A" />
+    <circle cx="184" cy="36" r="20" fill="#FF6B4A" opacity="0.12" />
+  </g>
+</svg>

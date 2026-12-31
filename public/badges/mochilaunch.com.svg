@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="54" viewBox="0 0 200 54" role="img" aria-label="Featured on MochiLaunch">
+  <title>Featured on MochiLaunch</title>
+  <rect x="0.5" y="0.5" width="199" height="53" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.09"/>
+  <svg x="14" y="17" width="27" height="20" viewBox="200 282 600 436" fill="#5b74ff">
+    <g transform="translate(0,1000) scale(.1,-.1)">
+      <path d="M4785 7164 c-395 -60 -652 -254 -1191 -899 -131 -157 -671 -823 -842 -1040 -589 -744 -771 -1085 -748 -1397 20 -258 137 -512 319 -692 186 -184 431 -258 982 -298 107 -7 418 -12 840 -12 l670 -1 99 27 c178 49 368 159 482 280 23 24 122 142 220 263 684 845 935 1050 1320 1080 179 14 365 -27 519 -116 112 -64 223 -156 384 -319 125 -126 141 -139 121 -100 -31 62 -257 487 -343 645 -378 697 -743 1262 -1076 1665 -133 160 -428 455 -551 550 -200 154 -366 246 -559 310 -200 67 -436 86 -646 54z"/>
+    </g>
+  </svg>
+  <text x="50" y="24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.5" letter-spacing="1.7" fill="#8b93a1">FEATURED ON</text>
+  <text x="50" y="41" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" font-weight="700" fill="#ffffff">MochiLaunch</text>
+</svg>

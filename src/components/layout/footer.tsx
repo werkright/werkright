@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import { env } from "virtual:solid-env/client";
 import { useCurrentRoute } from "@/hooks/ui/use-current-route";
 import { useT } from "@/i18n";
@@ -9,6 +9,7 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/config/constants";
 import { Logo } from "@/components/elements/brand/logo";
+import { BadgeRow } from "@/components/layout/badge-row";
 import { useCollections } from "@/components/provider/state/collections-provider";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
@@ -110,6 +111,9 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <Show when={landing()}>
+        <BadgeRow />
+      </Show>
     </footer>
   );
 }
