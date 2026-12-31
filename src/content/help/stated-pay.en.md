@@ -20,6 +20,14 @@ Many ads name a range per year, contracts name a day rate. "Up to" gives only th
 
 Some ads name a range, many name nothing or only a pay grade such as "TVöD E 11". Look up the table of that agreement, it is public.
 
+## Netherlands
+
+Most amounts are gross pay per month for a full time week. We count twelve of them. The holiday allowance of at least 8 percent usually comes on top, so check whether the ad has it included already.
+
+## Ireland
+
+Few ads name a salary, so you often see our estimate there. Pay is in euros and usually a year's gross pay.
+
 ## Before you answer the salary question
 
 - Compare the ad's range with the [salaries page](/salaries).

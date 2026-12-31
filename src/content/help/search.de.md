@@ -14,7 +14,7 @@ Zusammengesetzte Wörter nehmen wir auseinander. „Entwickler“ findet auch �
 
 **Ohne Suche** stehen die neuesten Jobs oben. Damit nicht eine Quelle die ganze Seite füllt, bekommt sie unter den neuen Jobs höchstens 4 von 20 Plätzen hintereinander.
 
-Auf der englischen Seite stehen ohne Suche Jobs im Vereinigten Königreich und Anzeigen auf Englisch vorn.
+Auf der englischen Seite stehen ohne Suche Jobs im Vereinigten Königreich und in Irland und Anzeigen auf Englisch vorn.
 
 Niemand kann einen besseren Platz kaufen. Auch unser bezahlter Tarif ändert die Reihenfolge nicht.
 
@@ -28,4 +28,4 @@ Ein Job mit mehreren Orten erscheint einmal und nennt sie alle. Nennt ein Remote
 
 ## Welche Länder
 
-Du findest Jobs in Deutschland, Österreich, der Schweiz und dem Vereinigten Königreich.
+Du findest Jobs in Deutschland, Österreich, der Schweiz, dem Vereinigten Königreich, den Niederlanden und Irland.
