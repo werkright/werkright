@@ -54,12 +54,6 @@ export const BADGES: {
     width: 89,
   },
   {
-    name: "Findings24",
-    href: "https://findings24.com/tools/werkright-com",
-    src: "/badges/findings24.com.svg",
-    width: 80,
-  },
-  {
     name: "GetLaunchPod",
     href: "https://getlaunchpod.com/product/werkright-864848",
     src: "/badges/getlaunchpod.com.svg",
