@@ -1,6 +1,6 @@
 import { jobSitemap } from "@/openapi";
-import { sitemapIndex } from "@/server/sitemap";
+import { sitemapIndex, slowRead } from "@/server/sitemap";
 
 export async function GET() {
-  return sitemapIndex((await jobSitemap({ page: 0 })).pages);
+  return sitemapIndex((await jobSitemap(undefined, slowRead())).pages);
 }

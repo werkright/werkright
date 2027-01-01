@@ -33,6 +33,9 @@ const xml = (body: string) =>
     },
   });
 
+/** 20,000 titles take the API 8 to 14 seconds while the database is busy, a crawler waits for them. */
+export const slowRead = () => ({ signal: AbortSignal.timeout(60_000) });
+
 /** One address per language, each naming the others as its alternates. */
 function entries(hrefs: Record<(typeof LOCALES)[number], string>) {
   const links = LOCALES.map(
