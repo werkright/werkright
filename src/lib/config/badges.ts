@@ -168,12 +168,6 @@ export const BADGES: {
     width: 111,
   },
   {
-    name: "Softgin",
-    href: "https://softgin.com",
-    src: "/badges/softgin.com.svg",
-    width: 67,
-  },
-  {
     name: "Tooltrim",
     href: "https://tooltrim.com/en?utm_source=werkright&utm_medium=badge&utm_campaign=tool_submission",
     src: "/badges/tooltrim.com.svg",
@@ -182,12 +176,6 @@ export const BADGES: {
   {
     name: "Launched.tools",
     href: "https://launched.tools/tools/werkright",
-  },
-  {
-    name: "Visnook",
-    href: "https://visnook.com/rankings/werkright-com",
-    src: "/badges/visnook.com.webp",
-    width: 74,
   },
   {
     name: "LaunchBuff",
