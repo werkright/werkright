@@ -10,12 +10,13 @@ The result is a range. It is meant to hold the pay of eight in ten comparable jo
 
 ## How wrong it is
 
-Every day we test the model on open ads that state their pay and that it has not seen before. These were the results on 27 December 2026:
+Every day we test the model on open ads that state their pay and that it has not seen before. These were the results on 31 December 2026:
 
-- **Germany:** half of the estimates were less than 5.5 percent off, and 84 percent of the stated salaries were inside our range.
-- **Austria:** 6.7 percent off, 85 percent inside.
-- **Switzerland:** 7.2 percent off, 89 percent inside. Few Swiss ads state pay, so this rests on only 171 ads.
-- **United Kingdom:** 7.2 percent off, 82 percent inside.
+- **Germany:** half of the estimates were less than 9.9 percent off, and 71 percent of the stated salaries were inside our range.
+- **Austria:** 8.0 percent off, 83 percent inside.
+- **Switzerland:** 11.8 percent off, 89 percent inside. Few Swiss ads state pay, so this rests on only 1,081 ads.
+- **United Kingdom:** 6.2 percent off, 82 percent inside.
+- **Netherlands:** 10.2 percent off, 73 percent inside.
 
 So a single estimate can still be clearly wrong. We cannot test ads that never state their pay. They may pay differently.
 

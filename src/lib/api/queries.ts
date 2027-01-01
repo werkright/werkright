@@ -186,7 +186,7 @@ export const getFeatureJobs = query(async (kind: JobKind, locale: Locale) => {
     kind,
     lang: locale,
     field: "it",
-    country: locale === "de" ? "DE,AT,CH" : "GB,IE",
+    country: locale === "de" ? "DE,AT,CH" : "GB",
     limit: 3 * PAGE_SIZE,
   });
   return {

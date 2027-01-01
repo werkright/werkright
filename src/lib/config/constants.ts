@@ -226,7 +226,6 @@ export const COUNTRY_FILTERS: {
   { code: "CH", key: "FILTER.CH", icon: "icon-[flag--ch-4x3]" },
   { code: "GB", key: "FILTER.GB", icon: "icon-[flag--gb-4x3]" },
   { code: "NL", key: "FILTER.NL", icon: "icon-[flag--nl-4x3]" },
-  { code: "IE", key: "FILTER.IE", icon: "icon-[flag--ie-4x3]" },
 ];
 
 /** A crawled source's state in the dashboard. */
@@ -436,19 +435,11 @@ export const REGION_LABELS = {
   NL36: "REGION.NL36",
   NL41: "REGION.NL41",
   NL42: "REGION.NL42",
-  IE041: "REGION.IE041",
-  IE042: "REGION.IE042",
-  IE051: "REGION.IE051",
-  IE052: "REGION.IE052",
-  IE053: "REGION.IE053",
-  IE061: "REGION.IE061",
-  IE062: "REGION.IE062",
-  IE063: "REGION.IE063",
 } as const;
 
 export type RegionCode = keyof typeof REGION_LABELS;
 
-/** The regions per market: German states, Austrian Bundesländer, Swiss cantons, UK ITL 1 regions, Dutch provinces, Irish NUTS 3 regions. */
+/** The regions per market: German states, Austrian Bundesländer, Swiss cantons, UK ITL 1 regions, Dutch provinces. */
 export const REGION_CODES: Record<string, readonly RegionCode[]> = {
   DE: [
     "DE1",
@@ -525,7 +516,6 @@ export const REGION_CODES: Record<string, readonly RegionCode[]> = {
     "NL41",
     "NL42",
   ],
-  IE: ["IE041", "IE042", "IE051", "IE052", "IE053", "IE061", "IE062", "IE063"],
 };
 
 /** The posted chip: first seen within this many days. */

@@ -14,7 +14,7 @@ Das heißt auch, dass wir nie daran verdienen, wenn du einen bestimmten Job nimm
 
 ## Was wir tun
 
-- Wir sammeln offene Jobs und freiberufliche Projekte in Deutschland, Österreich, der Schweiz, dem Vereinigten Königreich, den Niederlanden und Irland aus öffentlichen Quellen und fassen die Anzeigen zu einem Job zusammen.
+- Wir sammeln offene Jobs und freiberufliche Projekte in Deutschland, Österreich, der Schweiz, dem Vereinigten Königreich und den Niederlanden aus öffentlichen Quellen und fassen die Anzeigen zu einem Job zusammen.
 - Wir [schätzen das Gehalt](help:pay-estimate), wenn eine Anzeige keins nennt, und veröffentlichen, wie oft wir danebenliegen.
 - Wir bauen einen [Agent](help:install-agent), der Bewerbungen auf deinem Computer ausfüllt und ohne deine Freigabe nichts sendet.
 

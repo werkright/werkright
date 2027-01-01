@@ -24,10 +24,6 @@ Manche Anzeigen nennen eine Spanne, viele nennen nichts oder nur eine Entgeltgru
 
 Die meisten Beträge sind Bruttolöhne im Monat für eine volle Woche. Wir rechnen mit zwölf davon. Das Urlaubsgeld von mindestens 8 Prozent kommt meistens dazu. Schau also nach, ob es in der Anzeige schon enthalten ist.
 
-## Irland
-
-Wenige Anzeigen nennen ein Gehalt, deshalb siehst du dort oft unsere Schätzung. Die Beträge sind in Euro und meistens als Bruttogehalt für ein Jahr angegeben.
-
 ## Bevor du die Gehaltsfrage beantwortest
 
 - Vergleich die Spanne aus der Anzeige mit der [Seite Gehälter](/salaries).

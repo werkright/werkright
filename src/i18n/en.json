@@ -41,7 +41,6 @@
     "ANY_SENIORITY": "Any experience level",
     "GB": "United Kingdom",
     "NL": "Netherlands",
-    "IE": "Ireland",
     "FIELD": "Field",
     "FIELD_IT": "IT (all IT fields)",
     "FIELD_ALL": "All fields",
@@ -368,7 +367,6 @@
     "NOTE_CH": "Few Swiss ads state pay, so these numbers rest on a small part of the market.",
     "NOTE_GB": "In the United Kingdom many ads state pay, public employers nearly always do.",
     "NOTE_NL": "In the Netherlands about every third ad states pay.",
-    "NOTE_IE": "In Ireland few ads state pay, so these numbers rest on a small part of the market.",
     "GROUP": {
       "IT": "IT and data",
       "ENGINEERING": "Engineering",
@@ -394,8 +392,7 @@
       "AT": "in Austria",
       "CH": "in Switzerland",
       "GB": "in the United Kingdom",
-      "NL": "in the Netherlands",
-      "IE": "in Ireland"
+      "NL": "in the Netherlands"
     }
   },
   "SETTINGS": {
@@ -488,7 +485,7 @@
     "FAQ_SALARY_Q": "Why do some jobs show no salary?",
     "FAQ_SALARY_A": "We show the salary the employer states in the ad. When an ad states none, we show our own estimate from comparable jobs, marked as an estimate. For freelance projects the estimate is a day rate. Some ads say too little for an estimate, then we show no salary.",
     "FAQ_REGIONS_Q": "Which countries are covered?",
-    "FAQ_REGIONS_A": "Germany, Austria, Switzerland, the United Kingdom, the Netherlands and Ireland.",
+    "FAQ_REGIONS_A": "Germany, Austria, Switzerland, the United Kingdom and the Netherlands.",
     "FAQ_DATA_Q": "What happens with my data?",
     "FAQ_DATA_A": "There is no analytics, no advertising and no tracking. The service runs on servers in Germany. The privacy policy has the details.",
     "FAQ_CODE_Q": "Is the code open source?",
@@ -615,7 +612,7 @@
     "LAW_TITLE": "13. Law",
     "LAW_BODY": "German law applies. Mandatory consumer protection rules of the country where you live remain unaffected. If a provision is invalid, the others remain valid.",
     "PLAN_TITLE": "6. {{ app }} Pro",
-    "PLAN_BODY": "{{ app }} Pro is a paid plan for account holders. It costs €10 a month plus the VAT of your country. With the tax that is €11.90 in Germany, €12 in Austria, €10.81 in Switzerland, €12 in the United Kingdom, €12.10 in the Netherlands and €12.30 in Ireland. The payment page shows the amount for your country before you order. It covers unlimited applications through the {{ app }} agent, unlimited saved searches and mails about new jobs up to once an hour. You pay for the software only. We do not apply for you, you approve every application yourself and send it from your computer.\n\nThe contract is made when you subscribe on the payment page and the payment succeeds. It runs for a month and renews by a month each time until you cancel. You can cancel any time to the end of the paid month, in the settings, through your agent or without signing in through “Cancel contracts here”. The right to terminate for good cause stays unaffected.\n\nStripe handles the payment on our behalf, there the service is called “Sold through Link”. We remain your contract partner. A change of price applies to a later month only, and only after you agreed to it.",
+    "PLAN_BODY": "{{ app }} Pro is a paid plan for account holders. It costs €10 a month plus the VAT of your country. With the tax that is €11.90 in Germany, €12 in Austria, €10.81 in Switzerland, €12 in the United Kingdom and €12.10 in the Netherlands. The payment page shows the amount for your country before you order. It covers unlimited applications through the {{ app }} agent, unlimited saved searches and mails about new jobs up to once an hour. You pay for the software only. We do not apply for you, you approve every application yourself and send it from your computer.\n\nThe contract is made when you subscribe on the payment page and the payment succeeds. It runs for a month and renews by a month each time until you cancel. You can cancel any time to the end of the paid month, in the settings, through your agent or without signing in through “Cancel contracts here”. The right to terminate for good cause stays unaffected.\n\nStripe handles the payment on our behalf, there the service is called “Sold through Link”. We remain your contract partner. A change of price applies to a later month only, and only after you agreed to it.",
     "WITHDRAWAL_TITLE": "7. Right of withdrawal",
     "WITHDRAWAL_BODY": "Right of withdrawal\n\nYou have the right to withdraw from this contract within 14 days without giving any reason. The withdrawal period will expire after 14 days from the day of the conclusion of the contract.\n\nTo exercise the right of withdrawal, you must inform us ({{ name }}, {{ address }}, email {{ email }}) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or email). You may use the attached model withdrawal form, but it is not obligatory. You can also declare your withdrawal online through “Withdraw from contract” on our website. We then confirm its receipt by email without delay, with its content, date and time.\n\nTo meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.\n\nEffects of withdrawal\n\nIf you withdraw from this contract, we shall reimburse to you all payments received from you without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise. In any event, you will not incur any fees as a result of such reimbursement. We ask nothing for the time until the withdrawal, even if you already used {{ app }} Pro.\n\nModel withdrawal form\n\n(Complete and return this form only if you wish to withdraw from the contract.)\n\nTo {{ name }}, {{ address }}, email {{ email }}\nI/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the following service (*)\nOrdered on (*)/received on (*)\nName of consumer(s)\nAddress of consumer(s)\nSignature of consumer(s) (only if this form is notified on paper)\nDate\n(*) Delete as appropriate."
   },
@@ -728,15 +725,7 @@
     "NL35": "Utrecht",
     "NL36": "South Holland",
     "NL41": "North Brabant",
-    "NL42": "Limburg",
-    "IE041": "Border",
-    "IE042": "West",
-    "IE051": "Mid-West",
-    "IE052": "South-East",
-    "IE053": "South-West",
-    "IE061": "Dublin",
-    "IE062": "Mid-East",
-    "IE063": "Midlands"
+    "NL42": "Limburg"
   },
   "JOB_FIELD": {
     "SOFTWARE": "Software development",
@@ -920,7 +909,7 @@
     "MANAGE": "See or cancel your plan",
     "MAIL_SUBJECT": "Your {{ app }} Pro is active",
     "MAIL_TEXT": "Thank you for your order. This confirms the contract for {{ app }} Pro. You now have unlimited applications through your agent and saved searches, and mails about new jobs arrive up to hourly.",
-    "MAIL_PRICE": "The price is €10 a month plus the VAT of your country. With the tax that is €11.90 in Germany, €12 in Austria, €10.81 in Switzerland, €12 in the United Kingdom, €12.10 in the Netherlands and €12.30 in Ireland. The exact amount is on the invoice. The paid month ends on {{ date }} and renews for another month unless you cancel before. The invoice comes from our payment provider Stripe. Our terms with the right of withdrawal are below for you to keep.",
+    "MAIL_PRICE": "The price is €10 a month plus the VAT of your country. With the tax that is €11.90 in Germany, €12 in Austria, €10.81 in Switzerland, €12 in the United Kingdom and €12.10 in the Netherlands. The exact amount is on the invoice. The paid month ends on {{ date }} and renews for another month unless you cancel before. The invoice comes from our payment provider Stripe. Our terms with the right of withdrawal are below for you to keep.",
     "TAX_INCLUDED": "including {{ rate }}% VAT ({{ country }})",
     "TAX_ON_TOP": "plus the tax of your country",
     "INVITE": "You are invited to {{ app }} Pro",
@@ -1043,7 +1032,7 @@
     "PAY_ESTIMATE": "How we estimate pay",
     "PAY_ESTIMATE_LEAD": "Where our figure comes from, how often it is wrong and when we show none.",
     "STATED_PAY": "Pay in job ads",
-    "STATED_PAY_LEAD": "What a stated salary means in Germany, Austria, Switzerland, the UK, the Netherlands and Ireland.",
+    "STATED_PAY_LEAD": "What a stated salary means in Germany, Austria, Switzerland, the UK and the Netherlands.",
     "SOURCES": "Where the jobs come from",
     "SOURCES_LEAD": "Our sources, how fresh the ads are and why one can be out of date.",
     "SEARCH_ORDER": "Search and order",
@@ -1160,7 +1149,7 @@
       "RIGHT_3": "Ads with stated pay and official wage statistics",
       "ROW_4": "How it can mislead",
       "LEFT_4": "In Austria it is often only the legal minimum, in Britain “up to” names only the top end",
-      "RIGHT_4": "Half of our German estimates were less than 5.5 percent off on 27 December 2026. A single one can be far off",
+      "RIGHT_4": "Half of our German estimates were less than 9.9 percent off on 31 December 2026. A single one can be far off",
       "ROW_5": "On the salaries page",
       "LEFT_5": "Counts",
       "RIGHT_5": "Does not count",
@@ -1177,7 +1166,7 @@
       "Q_2": "Can I use an estimate when I negotiate?",
       "A_2": "As a starting point for your own number, yes. It is not an offer. A collective agreement that applies to the job always beats it.",
       "Q_3": "Which countries are covered?",
-      "A_3": "Germany, Austria, Switzerland, the United Kingdom, the Netherlands and Ireland. Few Swiss ads name a salary, so you mostly see our estimate there.",
+      "A_3": "Germany, Austria, Switzerland, the United Kingdom and the Netherlands. Few Swiss ads name a salary, so you mostly see our estimate there.",
       "Q_4": "Is the figure gross or net?",
       "A_4": "Gross, for full time work. For part time work, calculate your share.",
       "Q_5": "Can employers pay for a better place?",

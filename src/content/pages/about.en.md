@@ -14,7 +14,7 @@ This also means that we never earn anything when you take a certain job. We can 
 
 ## What we do
 
-- We collect open jobs and freelance projects in Germany, Austria, Switzerland, the United Kingdom, the Netherlands and Ireland from public sources and put the ads for one job together.
+- We collect open jobs and freelance projects in Germany, Austria, Switzerland, the United Kingdom and the Netherlands from public sources and put the ads for one job together.
 - We [estimate the pay](help:pay-estimate) where an ad names none, and publish how often we are wrong.
 - We build an [agent](help:install-agent) that fills in applications on your computer and sends nothing without your approval.
 
