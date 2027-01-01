@@ -30,7 +30,7 @@ Ads usually name gross pay, per year for managers and specialists, per month or 
 
 ## Spain
 
-Most figures are gross pay per year. A monthly figure can be paid 12 or 14 times, so ask how many payments there are. We count twelve.
+Most figures are gross pay per year. A monthly figure can be paid 12 or 14 times, so ask how many payments there are. We count the number the ad names, else twelve, or fourteen where twelve would be less than the minimum wage.
 
 ## Italy
 

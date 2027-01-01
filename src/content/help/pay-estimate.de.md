@@ -10,15 +10,20 @@ Heraus kommt eine Spanne. Sie soll das Gehalt von acht aus zehn vergleichbaren J
 
 ## Wie falsch sie ist
 
-Jeden Tag prüfen wir das Modell an offenen Anzeigen, die ihr Gehalt nennen und die es noch nicht kannte. Das war das Ergebnis am 31. Dezember 2026:
+Die Anzeigen jedes fünften Arbeitgebers halten wir vom Modell fern und lassen es deren Gehalt danach schätzen. Die Hälfte der Schätzungen lag am 1. Januar 2027 näher dran als hier steht:
 
-- **Deutschland:** Die Hälfte der Schätzungen lag weniger als 9,9 Prozent daneben, und 71 Prozent der genannten Gehälter lagen in unserer Spanne.
-- **Österreich:** 8,0 Prozent daneben, 83 Prozent in der Spanne.
-- **Schweiz:** 11,8 Prozent daneben, 89 Prozent in der Spanne. Wenige Schweizer Anzeigen nennen ein Gehalt, deshalb stützt sich das auf nur 1.081 Anzeigen.
-- **Vereinigtes Königreich:** 6,2 Prozent daneben, 82 Prozent in der Spanne.
-- **Niederlande:** 10,2 Prozent daneben, 73 Prozent in der Spanne.
-- **Frankreich:** 15,9 Prozent daneben, **Irland:** 15,8 Prozent, **Spanien:** 22,7 Prozent. Das beruht auf wenigen Anzeigen (338, 162 und 502), nimm die Schätzungen dort also nur als grobe Richtung.
-- **Italien, Belgien und Portugal:** noch nicht gemessen. Dort zeigen wir keine Schätzung, nur das Gehalt aus der Anzeige.
+- **Niederlande:** 7,3 Prozent daneben.
+- **Deutschland:** 8,6 Prozent daneben.
+- **Vereinigtes Königreich:** 8,9 Prozent daneben.
+- **Österreich:** 9,6 Prozent daneben.
+- **Frankreich:** 10,7 Prozent daneben.
+- **Italien:** 11,9 Prozent daneben.
+- **Schweiz:** 13,3 Prozent daneben.
+- **Irland:** 14,1 Prozent daneben.
+- **Spanien:** 15,2 Prozent daneben.
+- **Belgien und Portugal:** 19,0 und 22,7 Prozent daneben. Das beruht auf nur 90 und 69 Anzeigen, nimm die Schätzungen dort also nur als grobe Richtung.
+
+Über alle Länder lagen 78 Prozent der genannten Gehälter in unserer Spanne.
 
 Eine einzelne Schätzung kann also trotzdem deutlich falsch sein. Anzeigen, die nie ein Gehalt nennen, können wir nicht prüfen. Vielleicht zahlen sie anders.
 

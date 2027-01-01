@@ -10,15 +10,20 @@ The result is a range. It is meant to hold the pay of eight in ten comparable jo
 
 ## How wrong it is
 
-Every day we test the model on open ads that state their pay and that it has not seen before. These were the results on 31 December 2026:
+We keep the ads of every fifth employer away from the model and let it guess their pay afterwards. Half of its guesses were closer than this on 1 January 2027:
 
-- **Germany:** half of the estimates were less than 9.9 percent off, and 71 percent of the stated salaries were inside our range.
-- **Austria:** 8.0 percent off, 83 percent inside.
-- **Switzerland:** 11.8 percent off, 89 percent inside. Few Swiss ads state pay, so this rests on only 1,081 ads.
-- **United Kingdom:** 6.2 percent off, 82 percent inside.
-- **Netherlands:** 10.2 percent off, 73 percent inside.
-- **France:** 15.9 percent off, **Ireland:** 15.8 percent, **Spain:** 22.7 percent. These rest on few ads (338, 162 and 502), so take the estimates there as a rough guide.
-- **Italy, Belgium and Portugal:** not measured yet, so we show no estimate there, only the pay an ad states.
+- **Netherlands:** 7.3 percent off.
+- **Germany:** 8.6 percent off.
+- **United Kingdom:** 8.9 percent off.
+- **Austria:** 9.6 percent off.
+- **France:** 10.7 percent off.
+- **Italy:** 11.9 percent off.
+- **Switzerland:** 13.3 percent off.
+- **Ireland:** 14.1 percent off.
+- **Spain:** 15.2 percent off.
+- **Belgium and Portugal:** 19.0 and 22.7 percent off. That rests on only 90 and 69 ads, so take the estimates there as a rough guide.
+
+In all countries together 78 percent of the stated salaries were inside our range.
 
 So a single estimate can still be clearly wrong. We cannot test ads that never state their pay. They may pay differently.
 

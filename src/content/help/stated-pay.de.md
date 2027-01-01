@@ -30,7 +30,7 @@ Genannt wird meist das Bruttogehalt, für Führungskräfte und Fachleute im Jahr
 
 ## Spanien
 
-Die meisten Beträge sind Bruttogehälter im Jahr. Ein Monatsgehalt wird 12 oder 14 Mal gezahlt, frag also nach der Zahl der Zahlungen. Wir rechnen mit zwölf.
+Die meisten Beträge sind Bruttogehälter im Jahr. Ein Monatsgehalt wird 12 oder 14 Mal gezahlt, frag also nach der Zahl der Zahlungen. Wir rechnen mit der Zahl aus der Anzeige, sonst mit zwölf, oder mit vierzehn, wenn zwölf unter dem Mindestlohn lägen.
 
 ## Italien
 
