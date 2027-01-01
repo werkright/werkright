@@ -233,18 +233,6 @@ export const BADGES: {
     width: 134,
   },
   {
-    name: "LaunchBuck",
-    href: "https://launchbuck.com/p/werkright",
-    src: "/badges/launchbuck.com.png",
-    width: 79,
-  },
-  {
-    name: "IndieShowcase",
-    href: "https://indieshowcase.io",
-    src: "/badges/indieshowcase.io.svg",
-    width: 88,
-  },
-  {
     name: "InventList",
     href: "https://inventlist.com/sites/werkright",
     src: "/badges/inventlist.com.svg",
@@ -256,12 +244,6 @@ export const BADGES: {
     src: "/badges/launchandloop.com.svg",
     width: 89,
     follow: true,
-  },
-  {
-    name: "FindAlternate",
-    href: "https://www.findalternate.com/werkright?ref=badge",
-    src: "/badges/findalternate.com.svg",
-    width: 75,
   },
   {
     name: "JustSimple Tools",
