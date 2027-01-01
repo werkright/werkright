@@ -123,4 +123,46 @@ export const BADGES: {
     width: 67,
     follow: true,
   },
+  {
+    name: "The Launch Directory",
+    href: "https://thelaunchdirectory.com/launch/werkright",
+    src: "/badges/thelaunchdirectory.com.svg",
+    width: 111,
+  },
+  {
+    name: "Maker Launches",
+    href: "https://makerlaunches.com/launch/werkright",
+    src: "/badges/makerlaunches.com.svg",
+    width: 111,
+  },
+  {
+    name: "Rapid Launches",
+    href: "https://rapidlaunches.com/launch/werkright",
+    src: "/badges/rapidlaunches.com.svg",
+    width: 111,
+  },
+  {
+    name: "Product Debuts",
+    href: "https://productdebuts.com/launch/werkright",
+    src: "/badges/productdebuts.com.svg",
+    width: 111,
+  },
+  {
+    name: "SaaS Directory List",
+    href: "https://saasdirectorylist.com/launch/werkright",
+    src: "/badges/saasdirectorylist.com.svg",
+    width: 111,
+  },
+  {
+    name: "Beast Launches",
+    href: "https://beastlaunches.com/launch/werkright",
+    src: "/badges/beastlaunches.com.svg",
+    width: 111,
+  },
+  {
+    name: "SaaS Directory Info",
+    href: "https://saasdirectoryinfo.com/launch/werkright",
+    src: "/badges/saasdirectoryinfo.com.svg",
+    width: 111,
+  },
 ];
