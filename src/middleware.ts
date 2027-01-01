@@ -224,7 +224,29 @@ const privatePages: StartMiddleware = async (event, next) => {
   return new Response(response.body, { status: response.status, headers });
 };
 
+// No other site may show our pages in a frame, where a click lands on what it lays over them. Scripts get no policy, the
+// page's own start inline.
+const SECURITY = {
+  "strict-transport-security": "max-age=31536000",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "content-security-policy":
+    "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+};
+const secured: StartMiddleware = async (event, next) => {
+  const response = await next();
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(SECURITY))
+    if (!headers.has(name)) headers.set(name, value);
+  return new Response(response.body, { status: response.status, headers });
+};
+
 export default [
+  secured,
   slowCrawlers,
   privatePages,
   createAPIHandler(routes),

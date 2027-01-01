@@ -5,5 +5,11 @@
   "sortTailwindcss": {
     "stylesheet": "./src/app.css"
   },
-  "ignorePatterns": ["dist", "bun.lock", "solid-env.d.ts", "file-routes.d.ts"]
+  "ignorePatterns": [
+    "dist",
+    "bun.lock",
+    "solid-env.d.ts",
+    "file-routes.d.ts",
+    "public/*.html"
+  ]
 }
