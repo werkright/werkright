@@ -67,4 +67,19 @@ export default defineConfig({
   // Only src/og still holds JSX when it gets here, Solid compiles its own.
   oxc: { jsx: { runtime: "automatic", importSource: "ogwrap" } },
   build: { target: "esnext", assetsInlineLimit: 0 },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            // What several pages share goes into one file. A job page named 61 files, and Google spent four of five
+            // visits on them instead of on jobs (2027-01-01).
+            codeSplitting: {
+              groups: [{ name: "shared", minShareCount: 3 }],
+            },
+          },
+        },
+      },
+    },
+  },
 });
