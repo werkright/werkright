@@ -168,12 +168,6 @@ export const BADGES: {
     width: 111,
   },
   {
-    name: "Tooltrim",
-    href: "https://tooltrim.com/en?utm_source=werkright&utm_medium=badge&utm_campaign=tool_submission",
-    src: "/badges/tooltrim.com.svg",
-    width: 96,
-  },
-  {
     name: "Launched.tools",
     href: "https://launched.tools/tools/werkright",
   },
@@ -182,10 +176,12 @@ export const BADGES: {
     href: "https://launchbuff.com",
     src: "/badges/launchbuff.com.svg",
     width: 77,
+    follow: true,
   },
   {
     name: "Finding Our Way",
     href: "https://findingourway.net/",
+    follow: true,
   },
   {
     name: "Another Directory",
@@ -293,6 +289,25 @@ export const BADGES: {
     href: "https://www.findgreatsites.com/",
     src: "/badges/findgreatsites.com.webp",
     width: 120,
+    follow: true,
+  },
+  {
+    name: "Mozolist",
+    href: "https://mozolist.com/launch/werkright",
+    src: "/badges/mozolist.com.svg",
+    width: 68,
+  },
+  {
+    name: "PeerBear",
+    href: "https://peerbear.io/p/werkright",
+    src: "/badges/peerbear.io.svg",
+    width: 77,
+  },
+  {
+    name: "AlterBase",
+    href: "https://alterbase.co/tool/werkright",
+    src: "/badges/alterbase.co.svg",
+    width: 96,
     follow: true,
   },
 ];
