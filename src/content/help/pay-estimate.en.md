@@ -17,6 +17,8 @@ Every day we test the model on open ads that state their pay and that it has not
 - **Switzerland:** 11.8 percent off, 89 percent inside. Few Swiss ads state pay, so this rests on only 1,081 ads.
 - **United Kingdom:** 6.2 percent off, 82 percent inside.
 - **Netherlands:** 10.2 percent off, 73 percent inside.
+- **France:** 15.9 percent off, **Ireland:** 15.8 percent, **Spain:** 22.7 percent. These rest on few ads (338, 162 and 502), so take the estimates there as a rough guide.
+- **Italy, Belgium and Portugal:** not measured yet, so we show no estimate there, only the pay an ad states.
 
 So a single estimate can still be clearly wrong. We cannot test ads that never state their pay. They may pay differently.
 

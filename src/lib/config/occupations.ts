@@ -69,6 +69,27 @@ export const PAY_COUNTRIES: {
     place: "OCCUPATION.IN.IT",
     note: "OCCUPATION.NOTE_IT",
   },
+  {
+    code: "IE",
+    slug: { en: "ireland", de: "irland" },
+    key: "FILTER.IE",
+    place: "OCCUPATION.IN.IE",
+    note: "OCCUPATION.NOTE_IE",
+  },
+  {
+    code: "BE",
+    slug: { en: "belgium", de: "belgien" },
+    key: "FILTER.BE",
+    place: "OCCUPATION.IN.BE",
+    note: "OCCUPATION.NOTE_BE",
+  },
+  {
+    code: "PT",
+    slug: { en: "portugal", de: "portugal" },
+    key: "FILTER.PT",
+    place: "OCCUPATION.IN.PT",
+    note: "OCCUPATION.NOTE_PT",
+  },
 ];
 
 export type PayCountry = (typeof PAY_COUNTRIES)[number];

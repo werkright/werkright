@@ -17,6 +17,8 @@ Jeden Tag prüfen wir das Modell an offenen Anzeigen, die ihr Gehalt nennen und 
 - **Schweiz:** 11,8 Prozent daneben, 89 Prozent in der Spanne. Wenige Schweizer Anzeigen nennen ein Gehalt, deshalb stützt sich das auf nur 1.081 Anzeigen.
 - **Vereinigtes Königreich:** 6,2 Prozent daneben, 82 Prozent in der Spanne.
 - **Niederlande:** 10,2 Prozent daneben, 73 Prozent in der Spanne.
+- **Frankreich:** 15,9 Prozent daneben, **Irland:** 15,8 Prozent, **Spanien:** 22,7 Prozent. Das beruht auf wenigen Anzeigen (338, 162 und 502), nimm die Schätzungen dort also nur als grobe Richtung.
+- **Italien, Belgien und Portugal:** noch nicht gemessen. Dort zeigen wir keine Schätzung, nur das Gehalt aus der Anzeige.
 
 Eine einzelne Schätzung kann also trotzdem deutlich falsch sein. Anzeigen, die nie ein Gehalt nennen, können wir nicht prüfen. Vielleicht zahlen sie anders.
 

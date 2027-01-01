@@ -24,6 +24,22 @@ Manche Anzeigen nennen eine Spanne, viele nennen nichts oder nur eine Entgeltgru
 
 Die meisten Beträge sind Bruttolöhne im Monat für eine volle Woche. Wir rechnen mit zwölf davon. Das Urlaubsgeld von mindestens 8 Prozent kommt meistens dazu. Schau also nach, ob es in der Anzeige schon enthalten ist.
 
+## Frankreich
+
+Genannt wird meist das Bruttogehalt, für Führungskräfte und Fachleute im Jahr, sonst im Monat oder pro Stunde. "13e mois" heißt dreizehntes Gehalt. Frag nach, ob es in der Jahressumme enthalten ist.
+
+## Spanien
+
+Die meisten Beträge sind Bruttogehälter im Jahr. Ein Monatsgehalt wird 12 oder 14 Mal gezahlt, frag also nach der Zahl der Zahlungen. Wir rechnen mit zwölf.
+
+## Italien
+
+Genannt wird meist das Bruttogehalt im Jahr, dort RAL genannt. Viele Tarifverträge zahlen es in 13 oder 14 Teilen aus, das ändert die Summe nicht.
+
+## Irland, Belgien und Portugal
+
+Die Beträge sind in Euro. Irische Anzeigen nennen meist das Bruttogehalt im Jahr, belgische und portugiesische das im Monat. In Belgien und Portugal kommen oft Zahlungen für Urlaub und Weihnachten dazu, die im Monatsbetrag meist fehlen.
+
 ## Bevor du die Gehaltsfrage beantwortest
 
 - Vergleich die Spanne aus der Anzeige mit der [Seite Gehälter](/salaries).

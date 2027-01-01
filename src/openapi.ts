@@ -1264,7 +1264,7 @@ export type ListJobsParams = {
    * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
    */
   q?: string;
-  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL). */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL, IE, FR, ES, IT, BE, PT). */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
@@ -1333,7 +1333,7 @@ export type JobFacetsParams = {
    * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
    */
   q?: string;
-  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL). */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL, IE, FR, ES, IT, BE, PT). */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;
@@ -1410,7 +1410,7 @@ export type SearchJobsParams = {
    * Java Entwickler`), `"a phrase"`, brackets and `-word` for what must not appear.
    */
   q?: string;
-  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL). */
+  /** ISO country codes, comma separated (`DE,AT`), any of them. Without one the markets (DE, AT, CH, GB, NL, IE, FR, ES, IT, BE, PT). */
   country?: string;
   /** Freelance projects or employment, both when empty. */
   kind?: JobKind;

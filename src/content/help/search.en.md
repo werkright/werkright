@@ -14,7 +14,7 @@ German compound words are taken apart. "Entwickler" also finds "Softwareentwickl
 
 **Without a search** the newest jobs come first. So that one source does not fill the whole page, it gets at most 4 of 20 places in a row of new jobs.
 
-On the English site, jobs in the UK and ads in English come first when you have not searched for anything.
+On the English site, jobs in the UK and Ireland and ads in English come first when you have not searched for anything.
 
 Nobody can buy a better place. Our paid plan does not change the order either.
 
@@ -28,4 +28,4 @@ A job with several places appears once and lists them. If a remote job names onl
 
 ## Which countries
 
-You find jobs in Germany, Austria, Switzerland, the United Kingdom and the Netherlands.
+You find jobs in Germany, Austria, Switzerland, the United Kingdom, Ireland, the Netherlands, Belgium, France, Spain, Italy and Portugal.

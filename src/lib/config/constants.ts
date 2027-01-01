@@ -229,6 +229,9 @@ export const COUNTRY_FILTERS: {
   { code: "FR", key: "FILTER.FR", icon: "icon-[flag--fr-4x3]" },
   { code: "ES", key: "FILTER.ES", icon: "icon-[flag--es-4x3]" },
   { code: "IT", key: "FILTER.IT", icon: "icon-[flag--it-4x3]" },
+  { code: "IE", key: "FILTER.IE", icon: "icon-[flag--ie-4x3]" },
+  { code: "BE", key: "FILTER.BE", icon: "icon-[flag--be-4x3]" },
+  { code: "PT", key: "FILTER.PT", icon: "icon-[flag--pt-4x3]" },
 ];
 
 /** A crawled source's state in the dashboard. */
@@ -492,11 +495,39 @@ export const REGION_LABELS = {
   ITI2: "REGION.ITI2",
   ITI3: "REGION.ITI3",
   ITI4: "REGION.ITI4",
+  IE041: "REGION.IE041",
+  IE042: "REGION.IE042",
+  IE051: "REGION.IE051",
+  IE052: "REGION.IE052",
+  IE053: "REGION.IE053",
+  IE061: "REGION.IE061",
+  IE062: "REGION.IE062",
+  IE063: "REGION.IE063",
+  BE10: "REGION.BE10",
+  BE21: "REGION.BE21",
+  BE22: "REGION.BE22",
+  BE23: "REGION.BE23",
+  BE24: "REGION.BE24",
+  BE25: "REGION.BE25",
+  BE31: "REGION.BE31",
+  BE32: "REGION.BE32",
+  BE33: "REGION.BE33",
+  BE34: "REGION.BE34",
+  BE35: "REGION.BE35",
+  PT11: "REGION.PT11",
+  PT15: "REGION.PT15",
+  PT19: "REGION.PT19",
+  PT1A: "REGION.PT1A",
+  PT1B: "REGION.PT1B",
+  PT1C: "REGION.PT1C",
+  PT1D: "REGION.PT1D",
+  PT20: "REGION.PT20",
+  PT30: "REGION.PT30",
 } as const;
 
 export type RegionCode = keyof typeof REGION_LABELS;
 
-/** The regions per market: German states, Austrian Bundesländer, Swiss cantons, UK ITL 1 regions, Dutch provinces, French and Italian regions, Spanish autonomous communities. */
+/** The regions per market: German states, Austrian Bundesländer, Swiss cantons, UK ITL 1 regions, Dutch provinces, French and Italian regions, Spanish autonomous communities, Irish NUTS 3 regions, Belgian provinces, Portuguese NUTS 2 regions. */
 export const REGION_CODES: Record<string, readonly RegionCode[]> = {
   DE: [
     "DE1",
@@ -633,6 +664,21 @@ export const REGION_CODES: Record<string, readonly RegionCode[]> = {
     "ITI3",
     "ITI4",
   ],
+  IE: ["IE041", "IE042", "IE051", "IE052", "IE053", "IE061", "IE062", "IE063"],
+  BE: [
+    "BE10",
+    "BE21",
+    "BE22",
+    "BE23",
+    "BE24",
+    "BE25",
+    "BE31",
+    "BE32",
+    "BE33",
+    "BE34",
+    "BE35",
+  ],
+  PT: ["PT11", "PT15", "PT19", "PT1A", "PT1B", "PT1C", "PT1D", "PT20", "PT30"],
 };
 
 /** The posted chip: first seen within this many days. */
