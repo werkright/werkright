@@ -10,6 +10,8 @@ export const BADGES: {
   width?: number;
   /** A link search engines count, only where the directory delists us without it. */
   follow?: true;
+  /** Attributes the directory finds its link by. */
+  data?: Record<string, string>;
 }[] = [
   {
     name: "Neeed Directory",
@@ -164,5 +166,163 @@ export const BADGES: {
     href: "https://saasdirectoryinfo.com/launch/werkright",
     src: "/badges/saasdirectoryinfo.com.svg",
     width: 111,
+  },
+  {
+    name: "Softgin",
+    href: "https://softgin.com",
+    src: "/badges/softgin.com.svg",
+    width: 67,
+  },
+  {
+    name: "Tooltrim",
+    href: "https://tooltrim.com/en?utm_source=werkright&utm_medium=badge&utm_campaign=tool_submission",
+    src: "/badges/tooltrim.com.svg",
+    width: 96,
+  },
+  {
+    name: "Launched.tools",
+    href: "https://launched.tools/tools/werkright",
+  },
+  {
+    name: "Visnook",
+    href: "https://visnook.com/rankings/werkright-com",
+    src: "/badges/visnook.com.webp",
+    width: 74,
+  },
+  {
+    name: "LaunchBuff",
+    href: "https://launchbuff.com",
+    src: "/badges/launchbuff.com.svg",
+    width: 77,
+  },
+  {
+    name: "Finding Our Way",
+    href: "https://findingourway.net/",
+  },
+  {
+    name: "Another Directory",
+    href: "https://another.directory/tools/werkright",
+    src: "/badges/another.directory.svg",
+    width: 107,
+    follow: true,
+  },
+  {
+    name: "StartupSkyline",
+    href: "https://startupskyline.com/",
+    src: "/badges/startupskyline.com.svg",
+    width: 123,
+    data: { "data-sk": "01MB7FDZN12DC6EMZQTGM2D739" },
+  },
+  {
+    name: "SaaSVault",
+    href: "https://saasvault.pro/p/werkright",
+    src: "/badges/saasvault.pro.svg",
+    width: 96,
+  },
+  {
+    name: "DevRove",
+    href: "https://devrove.com/tools/werkright",
+    src: "/badges/devrove.com.webp",
+    width: 75,
+    follow: true,
+  },
+  {
+    name: "DailyPings",
+    href: "https://dailypings.com/p/werkright",
+    src: "/badges/dailypings.com.svg",
+    width: 134,
+  },
+  {
+    name: "LaunchBuck",
+    href: "https://launchbuck.com/p/werkright",
+    src: "/badges/launchbuck.com.png",
+    width: 79,
+  },
+  {
+    name: "IndieShowcase",
+    href: "https://indieshowcase.io",
+    src: "/badges/indieshowcase.io.svg",
+    width: 88,
+  },
+  {
+    name: "InventList",
+    href: "https://inventlist.com/sites/werkright",
+    src: "/badges/inventlist.com.svg",
+    width: 80,
+  },
+  {
+    name: "Launch & Loop",
+    href: "https://launchandloop.com/product/werkright",
+    src: "/badges/launchandloop.com.svg",
+    width: 89,
+    follow: true,
+  },
+  {
+    name: "FindAlternate",
+    href: "https://www.findalternate.com/werkright?ref=badge",
+    src: "/badges/findalternate.com.svg",
+    width: 75,
+  },
+  {
+    name: "JustSimple Tools",
+    href: "https://www.justsimple.tools",
+    src: "/badges/justsimple.tools.webp",
+    width: 92,
+    follow: true,
+  },
+  {
+    name: "LaunchPaddock",
+    href: "https://launchpaddock.com/directory/werkright",
+    src: "/badges/launchpaddock.com.webp",
+    width: 83,
+    follow: true,
+  },
+  {
+    name: "LaunchBear",
+    href: "https://launchbear.co/products/werkright?ref=badge",
+    src: "/badges/launchbear.co.svg",
+    width: 89,
+  },
+  {
+    name: "HiProducty",
+    href: "https://www.hiproducty.com?ref=badge",
+    src: "/badges/hiproducty.com.svg",
+    width: 90,
+  },
+  {
+    name: "Toolquix",
+    href: "https://toolquix.com",
+    src: "/badges/toolquix.com.svg",
+    width: 107,
+  },
+  {
+    name: "WebTech",
+    href: "https://webtech.tools",
+  },
+  {
+    name: "ToolSuite Pro",
+    href: "https://mytoolssuitepro.com/?ref=badge",
+    src: "/badges/mytoolssuitepro.com.svg",
+    width: 89,
+  },
+  {
+    name: "Boosted",
+    href: "https://boosted.jawuil.dev",
+    src: "/badges/boosted.jawuil.dev.svg",
+    width: 89,
+    follow: true,
+  },
+  {
+    name: "LaunchVoid",
+    href: "https://www.launchvoid.com/startup/werkright",
+    src: "/badges/launchvoid.com.svg",
+    width: 114,
+  },
+  {
+    name: "FindGreatSites",
+    href: "https://www.findgreatsites.com/",
+    src: "/badges/findgreatsites.com.webp",
+    width: 120,
+    follow: true,
   },
 ];

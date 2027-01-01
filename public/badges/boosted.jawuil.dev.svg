@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><svg width="200" height="54" viewBox="0 0 200 54" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect stroke="#d8d8d8" stroke-width="1" fill="#eee" x="0.5" y="0.5" width="199" height="53" rx="8"></rect>
+        <text font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#666">
+            <tspan x="16" y="21">FEATURED ON</tspan>
+        </text>
+        <text font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#000">
+            <tspan x="16" y="45">Boosted</tspan>
+        </text>
+        <g transform="translate(150,7) scale(0.35)" viewBox="0 0 100 100">
+            <path fill="#3B82F6" d="M50 5L62 35H95L68 55L78 90L50 70L22 90L32 55L5 35H38L50 5Z"/>
+            <path fill="#60A5FA" d="M50 15L58 32H78L62 44L68 65L50 52L32 65L38 44L22 32H42L50 15Z"/>
+        </g>
+    </g>
+</svg>

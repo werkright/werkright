@@ -26,6 +26,7 @@ export function BadgeRow() {
                   {(badge) => (
                     <li>
                       <a
+                        {...badge.data}
                         href={badge.href}
                         target="_blank"
                         rel={badgeRel(badge)}

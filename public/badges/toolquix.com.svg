@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 54" width="240" height="54">
+  <defs>
+    <linearGradient id="featured-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16161c" />
+      <stop offset="100%" stop-color="#0c0c0e" />
+    </linearGradient>
+    <clipPath id="featured-clip">
+      <rect width="240" height="54" rx="12" />
+    </clipPath>
+  </defs>
+  <rect width="240" height="54" rx="12" fill="url(#featured-bg)" stroke="#DC143C" stroke-width="1.5" />
+  <g clip-path="url(#featured-clip)">
+    <rect x="0" y="0" width="56" height="54" fill="#DC143C" />
+    <text x="28" y="37" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">T</text>
+  </g>
+  <text x="72" y="23" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="11" fill="#94a3b8" letter-spacing="1">FEATURED ON</text>
+  <text x="72" y="43" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="18" fill="#DC143C" letter-spacing="-0.5">Toolquix</text>
+  <circle cx="212" cy="27" r="13" fill="rgba(220, 20, 60, 0.12)" stroke="#DC143C" stroke-width="1" />
+  <path d="M206 27 L210 31 L218 22" stroke="#DC143C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

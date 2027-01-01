@@ -9,10 +9,13 @@ const escape = (text: string) =>
 export const GET = () => {
   const links = BADGES.map((badge) => {
     const name = escape(badge.name);
+    const data = Object.entries(badge.data ?? {})
+      .map(([key, value]) => ` ${key}="${escape(value)}"`)
+      .join("");
     const shown = badge.src
       ? `<img src="${escape(badge.src)}" alt="${name}" width="${badge.width}" height="24" loading="lazy">`
       : name;
-    return `<a href="${escape(badge.href)}" target="_blank" rel="${badgeRel(badge)}">${shown}</a>`;
+    return `<a${data} href="${escape(badge.href)}" target="_blank" rel="${badgeRel(badge)}">${shown}</a>`;
   });
   const title = `${escape(env.VITE_APP_NAME)}, listed on`;
   return new Response(
