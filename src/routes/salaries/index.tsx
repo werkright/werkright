@@ -10,7 +10,6 @@ import { readSearch, searches, useRouteSearch } from "@/i18n/routing";
 import { useLocale, useT } from "@/i18n";
 import { getSalaries } from "@/lib/api/queries";
 import { SALARY_KIND_KEYS } from "@/lib/config/constants";
-import { OCCUPATION_PAGES } from "@/lib/config/occupations";
 import { JobKind } from "@/openapi";
 import { money } from "@/lib/utils/format";
 import { useRateNote } from "@/hooks/jobs/use-stated-pay";
@@ -85,7 +84,7 @@ export default function Salaries() {
           )}
         </Show>
       </Card>
-      <Show when={OCCUPATION_PAGES && search().kind === JobKind.job}>
+      <Show when={search().kind === JobKind.job}>
         <OccupationOverview country={search().country || "DE"} />
       </Show>
     </AppPage>

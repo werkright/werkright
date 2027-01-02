@@ -1,8 +1,5 @@
 import type { Locale, MessageKey } from "@/i18n";
 
-/** Pay pages by occupation wait for the retrained pay model (owner, 2026-12-28). Until then they only open in development. */
-export const OCCUPATION_PAGES: boolean = import.meta.env.DEV;
-
 /** The countries of the pay pages in their addresses. */
 export const PAY_COUNTRIES: {
   code: string;

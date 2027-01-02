@@ -12,11 +12,7 @@ import {
   SALARY_KIND_KEYS,
   WORKPLACE_LABELS,
 } from "@/lib/config/constants";
-import {
-  OCCUPATION_PAGES,
-  occupationById,
-  payCountryByCode,
-} from "@/lib/config/occupations";
+import { occupationById, payCountryByCode } from "@/lib/config/occupations";
 import { money, payRange } from "@/lib/utils/format";
 import { titles } from "@/lib/utils/translation";
 import {
@@ -300,7 +296,7 @@ export const og = createOg({
         const locale = localeOf(asked);
         const occupation = occupationById(params.id ?? "");
         const country = payCountryByCode(params.country ?? "");
-        if (!OCCUPATION_PAGES || !occupation || !country) return null;
+        if (!occupation || !country) return null;
         const pay = await getOccupation(occupation.id, {
           country: country.code,
         }).catch(orNull);

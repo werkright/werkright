@@ -3,7 +3,9 @@ import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
 import { FEATURE_LIST } from "@/lib/config/features";
 import { HELP_PAGES } from "@/lib/config/help";
+import { PAY_COUNTRIES, occupationById } from "@/lib/config/occupations";
 import { jobParam } from "@/lib/utils/slug";
+import { listOccupations } from "@/openapi";
 
 const detailPath = (job: { freelance: boolean }) =>
   job.freelance ? ("/freelance/:id" as const) : ("/jobs/:id" as const);
@@ -52,10 +54,11 @@ const urlset = (body: string) =>
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>`,
   );
 
-/** The sitemap index, the static pages' file and one file per page of jobs. */
+/** The sitemap index, the static pages' file, the pay pages' and one file per page of jobs. */
 export function sitemapIndex(pages: number) {
   const files = [
     "pages",
+    "salaries",
     ...Array.from({ length: pages }, (_, i) => `jobs-${i}`),
   ];
   return xml(
@@ -83,6 +86,33 @@ export function pagesSitemap() {
             en: localizedHref("en", "/docs/:id", { id: page.slug.en }),
           }),
         ),
+      )
+      .join("\n"),
+  );
+}
+
+/** The pay page of every occupation with enough ads, in every country. */
+export async function salariesSitemap() {
+  const countries = await Promise.all(
+    PAY_COUNTRIES.map(async (country) => ({
+      country,
+      rows: (await listOccupations({ country: country.code }, slowRead()))
+        .occupations,
+    })),
+  );
+  return urlset(
+    countries
+      .flatMap(({ country, rows }) =>
+        rows.flatMap((row) => {
+          const occupation = occupationById(row.id);
+          if (!occupation) return [];
+          const at = (locale: (typeof LOCALES)[number]) =>
+            localizedHref(locale, "/salaries/:occupation/:country", {
+              occupation: occupation.slug[locale],
+              country: country.slug[locale],
+            });
+          return [entries({ de: at("de"), en: at("en") })];
+        }),
       )
       .join("\n"),
   );

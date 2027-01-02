@@ -3,16 +3,12 @@ import { Show, createMemo } from "solid-js";
 import { OccupationPage } from "@/components/pages/salaries/occupation-page";
 import { localeOf, useLocale } from "@/i18n";
 import { getOccupation } from "@/lib/api/queries";
-import {
-  OCCUPATION_PAGES,
-  occupationBySlug,
-  payCountryBySlug,
-} from "@/lib/config/occupations";
+import { occupationBySlug, payCountryBySlug } from "@/lib/config/occupations";
 import type { Locale } from "@/i18n";
 import NotFound from "@/routes/[...404]";
 
 const find = (occupation: string, country: string, locale: Locale) => {
-  const entry = OCCUPATION_PAGES && occupationBySlug(occupation, locale);
+  const entry = occupationBySlug(occupation, locale);
   const place = payCountryBySlug(country, locale);
   return entry && place ? { occupation: entry, country: place } : undefined;
 };
