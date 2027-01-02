@@ -21,6 +21,7 @@ import {
   deleteCode,
   listCodes,
   getOccupation as fetchOccupation,
+  getOccupationCity as fetchOccupationCity,
   getSalaries as fetchSalaries,
   importCollections,
   jobFacets,
@@ -173,6 +174,17 @@ export const getOccupation = query(async (id: string, country: string) => {
     throw error;
   }
 }, "occupation");
+
+/** One occupation's open jobs in a city, null when there are too few. */
+export const getOccupationCity = query(async (id: string, city: string) => {
+  "use server";
+  try {
+    return await fetchOccupationCity(id, city);
+  } catch (error) {
+    if (error instanceof Error && error.message === NOT_FOUND) return null;
+    throw error;
+  }
+}, "occupation-city");
 
 const rated = (job: Job) =>
   job.pay?.period === "day" || job.pay?.period === "hour";

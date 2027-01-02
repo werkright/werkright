@@ -411,7 +411,19 @@
       "IE": "in Irland",
       "BE": "in Belgien",
       "PT": "in Portugal"
-    }
+    },
+    "CITIES": "{{ occupation }} Jobs nach Stadt",
+    "CITY_TITLE": "{{ occupation }} Jobs {{ place }}",
+    "CITY_META": "{{ n }} offene Stellen für {{ occupation }} {{ place }} von {{ employers }} Arbeitgebern. Die neuesten Anzeigen mit Link zum Original, ohne Anmeldung.",
+    "CITY_META_PAY": "{{ n }} offene Stellen für {{ occupation }} {{ place }} von {{ employers }} Arbeitgebern, im Median {{ median }} im Jahr. Die neuesten Anzeigen mit Link zum Original.",
+    "CITY_COUNT": "{{ n }} offene Stellen von {{ employers }} Arbeitgebern, gezählt am {{ day }}.",
+    "CITY_WIDE": "Orte im Umland zählen mit.",
+    "CITY_PAY": "Die {{ n }} Anzeigen mit Gehaltsangabe bieten im Median {{ median }} brutto im Jahr, die mittlere Hälfte zwischen {{ low }} und {{ high }}.",
+    "CITY_SALARY": "Gehalt {{ place }}",
+    "CITY_ALL": "Alle Stellen durchsuchen",
+    "CITY_NEWEST": "Neueste Stellen",
+    "CITY_OTHERS": "{{ occupation }} Jobs in anderen Städten",
+    "CITY_OCCUPATIONS": "Andere Jobs {{ place }}"
   },
   "SETTINGS": {
     "APPEARANCE": "Darstellung",

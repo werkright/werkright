@@ -8,6 +8,7 @@ import {
   SAVED_TAB_VALUES,
   SETTINGS_TAB_VALUES,
 } from "@/lib/config/constants";
+import { cityBySlug } from "@/lib/config/cities";
 import { helpPage } from "@/lib/config/help";
 import { occupationBySlug, payCountryBySlug } from "@/lib/config/occupations";
 import { listOf, searchReader, type SearchReader } from "@/lib/utils/search";
@@ -28,6 +29,10 @@ const pathnames = {
   "/": { en: "/", de: "/" },
   "/jobs": { en: "/jobs", de: "/stellen" },
   "/jobs/:id": { en: "/jobs/:id", de: "/stellen/:id" },
+  "/jobs/:occupation/:city": {
+    en: "/jobs/:occupation/:city",
+    de: "/stellen/:occupation/:city",
+  },
   "/freelance": { en: "/freelance", de: "/projekte" },
   "/freelance/:id": { en: "/freelance/:id", de: "/projekte/:id" },
   "/saved": { en: "/saved", de: "/gespeichert" },
@@ -252,6 +257,18 @@ export function switchLocaleHref(
     return page
       ? build(to, "/docs/:id", { id: page.slug[to] }, search)
       : build(to, "/docs", {}, search);
+  }
+  if (match.path === "/jobs/:occupation/:city") {
+    const occupation = occupationBySlug(match.params.occupation ?? "", from);
+    const city = cityBySlug(match.params.city ?? "", from);
+    return occupation && city
+      ? build(
+          to,
+          match.path,
+          { occupation: occupation.slug[to], city: city.slug[to] },
+          search,
+        )
+      : build(to, "/jobs", {}, search);
   }
   if (match.path === "/salaries/:occupation/:country") {
     const occupation = occupationBySlug(match.params.occupation ?? "", from);

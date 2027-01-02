@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils/cn";
 import { formatDay, money } from "@/lib/utils/format";
 import { JobKind, type Figure, type OccupationPay } from "@/openapi";
 import { ogUrl } from "@/og/links";
+import { CityLinks } from "./city-links";
 import { PayTable } from "./pay-table";
 
 /** Salaries a year, Austria pays holiday and Christmas pay as a 13th and 14th. */
@@ -176,6 +177,12 @@ export function OccupationPage(props: {
                 ...part,
               }))}
             />
+          </Section>
+        </Show>
+
+        <Show when={props.data.cities.length > 0}>
+          <Section title={t("OCCUPATION.CITIES", { occupation: name() })}>
+            <CityLinks pages={props.data.cities} by="city" />
           </Section>
         </Show>
 

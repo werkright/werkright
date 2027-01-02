@@ -1066,6 +1066,7 @@ export const PAGE_TITLES: Record<Pathname, MessageKey | null> = {
   "/": null,
   "/jobs": "NAV.JOBS",
   "/jobs/:id": "NAV.JOBS",
+  "/jobs/:occupation/:city": "NAV.JOBS",
   "/freelance": "NAV.FREELANCE",
   "/freelance/:id": "NAV.FREELANCE",
   "/saved": "NAV.SAVED",

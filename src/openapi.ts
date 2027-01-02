@@ -652,6 +652,25 @@ export interface Checkout {
   url: string;
 }
 
+/**
+ * One page, its occupation, its city and how many jobs were open at the last count.
+ */
+export interface CityPage {
+  city: string;
+  jobs: number;
+  occupation: string;
+}
+
+/**
+ * What the city's jobs state for a full time year.
+ */
+export interface CityPay {
+  ads: number;
+  median: number;
+  p25: number;
+  p75: number;
+}
+
 export interface CodeInput {
   /** How long the plan is free for each account. */
   days: number;
@@ -1006,6 +1025,24 @@ export interface Occupation {
   id: string;
 }
 
+export interface OccupationCity {
+  /** The occupation in the other cities, most jobs first. */
+  cities: CityPage[];
+  city: string;
+  computed_at: string;
+  country: string;
+  currency: string;
+  employers: number;
+  /** Whether the occupation has a pay page in this country. */
+  has_salary_page: boolean;
+  jobs: Job[];
+  occupation: Occupation;
+  /** The other occupations in this city, most jobs first. */
+  occupations: CityPage[];
+  open: number;
+  pay?: CityPay | null;
+}
+
 /**
  * One occupation with its pay in one country.
  */
@@ -1031,6 +1068,8 @@ export interface Part {
 }
 
 export interface OccupationPay {
+  /** Cities of this country with enough open jobs for a page, most jobs first. */
+  cities: CityPage[];
   computed_at: string;
   /** The other countries that have this page. */
   countries: Part[];
@@ -1398,7 +1437,7 @@ export type JobFacetsParams = {
 
 export type JobSitemapParams = {
   /**
-   * From 0.
+   * From 0, none for the number of pages alone.
    * @minimum 0
    */
   page?: number;
@@ -2264,6 +2303,22 @@ export const deleteSearch = async (
   });
 };
 
+export const getListOccupationCitiesUrl = () => {
+  return `/v1/occupation-cities`;
+};
+
+/**
+ * @summary Every occupation and city with enough open jobs for a page.
+ */
+export const listOccupationCities = async (
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<CityPage[]> => {
+  return apiFetch<CityPage[]>(getListOccupationCitiesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
 export const getListOccupationsUrl = (params: ListOccupationsParams) => {
   const normalizedParams = new URLSearchParams();
 
@@ -2321,6 +2376,24 @@ export const getOccupation = async (
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<OccupationPay> => {
   return apiFetch<OccupationPay>(getGetOccupationUrl(id, params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetOccupationCityUrl = (id: string, city: string) => {
+  return `/v1/occupations/${id}/cities/${city}`;
+};
+
+/**
+ * @summary The newest open jobs of one occupation in one city with what they pay.
+ */
+export const getOccupationCity = async (
+  id: string,
+  city: string,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<OccupationCity> => {
+  return apiFetch<OccupationCity>(getGetOccupationCityUrl(id, city), {
     ...options,
     method: "GET",
   });

@@ -2,10 +2,11 @@ import { env } from "virtual:solid-env/client";
 import { LOCALES } from "@/i18n";
 import { localizedHref, type StaticPathname } from "@/i18n/routing";
 import { FEATURE_LIST } from "@/lib/config/features";
+import { cityById } from "@/lib/config/cities";
 import { HELP_PAGES } from "@/lib/config/help";
 import { PAY_COUNTRIES, occupationById } from "@/lib/config/occupations";
 import { jobParam } from "@/lib/utils/slug";
-import { listOccupations } from "@/openapi";
+import { listOccupationCities, listOccupations } from "@/openapi";
 
 const detailPath = (job: { freelance: boolean }) =>
   job.freelance ? ("/freelance/:id" as const) : ("/jobs/:id" as const);
@@ -54,11 +55,12 @@ const urlset = (body: string) =>
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>`,
   );
 
-/** The sitemap index, the static pages' file, the pay pages' and one file per page of jobs. */
+/** The sitemap index, the static pages' file, the pay pages', the cities' and one file per page of jobs. */
 export function sitemapIndex(pages: number) {
   const files = [
     "pages",
     "salaries",
+    "cities",
     ...Array.from({ length: pages }, (_, i) => `jobs-${i}`),
   ];
   return xml(
@@ -114,6 +116,26 @@ export async function salariesSitemap() {
           return [entries({ de: at("de"), en: at("en") })];
         }),
       )
+      .join("\n"),
+  );
+}
+
+/** The jobs of every occupation in every city with enough of them. */
+export async function citiesSitemap() {
+  const rows = await listOccupationCities(slowRead());
+  return urlset(
+    rows
+      .flatMap((row) => {
+        const occupation = occupationById(row.occupation);
+        const city = cityById(row.city);
+        if (!occupation || !city) return [];
+        const at = (locale: (typeof LOCALES)[number]) =>
+          localizedHref(locale, "/jobs/:occupation/:city", {
+            occupation: occupation.slug[locale],
+            city: city.slug[locale],
+          });
+        return [entries({ de: at("de"), en: at("en") })];
+      })
       .join("\n"),
   );
 }
