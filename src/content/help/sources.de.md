@@ -1,6 +1,6 @@
 ## Wo wir suchen
 
-Wir lesen die Karriereseiten der Unternehmen, die Bewerbungssysteme, die sie benutzen, öffentliche Jobdienste und Jobbörsen. Im Moment kommen die Jobs aus rund 70 Quellen, darunter die Karriereseiten von über 36.000 Unternehmen. Jeden Sonntag suchen wir nach neuen. Jede Anzeige nennt ihre Quelle und verlinkt das Original.
+Wir lesen die Karriereseiten der Unternehmen, die Bewerbungssysteme, die sie benutzen, öffentliche Jobdienste und Jobbörsen. Im Moment kommen die Jobs aus rund 110 Quellen, darunter die Karriereseiten von über 49.000 Unternehmen. Jeden Sonntag suchen wir nach neuen. Jede Anzeige nennt ihre Quelle und verlinkt das Original.
 
 Wir sind keine Jobbörse. Arbeitgeber schalten hier keine Anzeigen, und niemand kann dafür zahlen, weiter oben zu stehen.
 
