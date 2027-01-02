@@ -304,10 +304,9 @@ export const BADGES: {
     width: 77,
   },
   {
-    name: "AlterBase",
-    href: "https://alterbase.co/tool/werkright",
-    src: "/badges/alterbase.co.svg",
-    width: 96,
-    follow: true,
+    name: "Open Source Alternatives",
+    href: "https://www.opensourcealternatives.to",
+    src: "/badges/opensourcealternatives.to.svg",
+    width: 324,
   },
 ];
